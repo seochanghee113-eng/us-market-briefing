@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>미국 증시·탐욕지수 데일리 리포트</title>
+    <link>https://seochanghee113-eng.github.io/us-market-briefing/</link>
+    <description>매일 아침 업데이트되는 미국 증시 마감 동향, CNN 공포·탐욕 지수, 미국 국채 금리·환율·주요 이슈 보고서</description>
+    <language>ko</language>
+    <atom:link href="https://seochanghee113-eng.github.io/us-market-briefing/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[2026.12.02] 미국 증시·탐욕지수 동향 보고서 (S&amp;P500 200일선 회복 · 공포지수 30.8)</title>
+      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</link>
+      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</guid>
+      <pubDate>Wed, 02 Dec 2026 21:55:00 +0900</pubDate>
+      <description>12월 1일 뉴욕장 마감 S&amp;P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), 다우 50,935.33(+0.22%). CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%, 12월 9일 FOMC 25bp 인상 경계.</description>
+    </item>
+  </channel>
+</rss>
