@@ -1,15 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>미국 증시·탐욕지수 데일리 리포트</title>
+    <title>미국장·국내장 데일리 리포트</title>
     <link>https://seochanghee113-eng.github.io/us-market-briefing/</link>
-    <description>매일 아침 업데이트되는 미국 증시 마감 동향, CNN 공포·탐욕 지수, 미국 국채 금리·환율·주요 이슈 보고서</description>
+    <description>매일 아침 미국 증시 마감·CNN 공포·탐욕 지수, 평일 장 마감 후 국내 증시(코스피·코스닥) 수급·섹터 리포트 블로그</description>
     <language>ko</language>
     <atom:link href="https://seochanghee113-eng.github.io/us-market-briefing/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[2026.12.03] 국내장 마감 — 코스피 5,518.27(+3.17%)·코스닥 756.13(+3.27%), '20만 전자·130만 닉스' 복귀</title>
+      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03-kr.html</link>
+      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03-kr.html</guid>
+      <category>국내장</category>
+      <pubDate>Thu, 03 Dec 2026 17:27:00 +0900</pubDate>
+      <description>코스피 5,518.27(+3.17%) 6거래일 연속 상승·5,500선 회복, 코스닥 756.13(+3.27%). 외국인 +7,397억·기관 +7,314억 vs 개인 -2조4,041억, 삼성전자 20만1,000원·SK하이닉스 133만7,000원, 전력기기·방산·건설 주도, 원/달러 1,321.3원.</description>
+    </item>
     <item>
       <title>[2026.12.03] 미국 증시·탐욕지수 동향 보고서 (다우 사상 최고치 · 반도체 조정 · 공포지수 32.4)</title>
       <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03.html</link>
       <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03.html</guid>
+      <category>미국장</category>
       <pubDate>Thu, 03 Dec 2026 07:45:00 +0900</pubDate>
       <description>12월 2일 뉴욕장 마감 다우 51,257.32(+0.63%) 사상 최고치, S&amp;P500 7,401.26(-0.04%), 나스닥 24,689.01(-0.45%), SOX -2.59%. CNN 공포·탐욕지수 32.4(공포), 미 국채 10년물 5.076%, 금 3,686달러, 금요일 고용보고서·12월 FOMC 전망.</description>
     </item>
@@ -17,6 +26,7 @@
       <title>[2026.12.02] 미국 증시·탐욕지수 동향 보고서 (S&amp;P500 200일선 회복 · 공포지수 30.8)</title>
       <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</link>
       <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</guid>
+      <category>미국장</category>
       <pubDate>Wed, 02 Dec 2026 21:55:00 +0900</pubDate>
       <description>12월 1일 뉴욕장 마감 S&amp;P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), 다우 50,935.33(+0.22%). CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%, 12월 9일 FOMC 25bp 인상 경계.</description>
     </item>
