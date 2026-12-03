@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>미국장·국내장 데일리 리포트 | 2026년 12월 3일 — 코스피 5,518 · S&amp;P500 7,401</title>
   <meta name="description" content="매일 아침 미국장, 평일 장 마감 후 국내장을 정리하는 시장 리포트 블로그. 2026년 12월 3일: 코스피 5,518.27(+3.17%)·코스닥 756.13(+3.27%), 다우 51,257.32 사상 최고치, S&P500 7,401.26(-0.04%), CNN 공포·탐욕지수 32.4, 원/달러 1,321.3원." />
-  <meta name="keywords" content="국내증시, 코스피, 코스닥, 미국증시, 미국주식, S&P500, 나스닥, 다우존스, CNN 공포탐욕지수, Fear and Greed Index, VIX, 미국 국채금리, FOMC, 반도체, 원달러환율, 증시마감" />
+  <meta name="keywords" content="국내증시, 코스피, 코스닥, 미국증시, 미국주식, S&P500, 나스닥, 다우존스, CNN 공포탐욕지수, Fear and Greed Index, VIX, 미국 국채금리, FOMC, 반도체, 원달러환율, 증시마감, 기릿의 주식노트, 팩트체크" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://seochanghee113-eng.github.io/us-market-briefing/" />
   <link rel="alternate" type="application/rss+xml" title="미국장·국내장 데일리 리포트 RSS" href="https://seochanghee113-eng.github.io/us-market-briefing/rss.xml" />
@@ -104,6 +104,28 @@
     .nav-links { margin-top: 12px; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; }
     .nav-links a { color: var(--accent); text-decoration: none; font-weight: 600; }
 
+    /* 방문자 위젯 */
+    .visit-widget {
+      display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px;
+      margin-top: 16px; padding: 12px 14px 10px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    }
+    .vw-stat { display: flex; flex-direction: column; gap: 1px; min-width: 58px; }
+    .vw-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .2px; }
+    .vw-value { font-size: 19px; font-weight: 800; line-height: 1.25; font-variant-numeric: tabular-nums; }
+    .vw-week { display: flex; align-items: flex-end; gap: 6px; margin-left: auto; }
+    .vw-day { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .vw-bar-wrap { height: 34px; display: flex; align-items: flex-end; }
+    .vw-bar { display: block; width: 13px; border-radius: 3px; background: var(--accent); opacity: .32; }
+    .vw-day.today .vw-bar { opacity: 1; }
+    .vw-dow { font-size: 10px; color: var(--muted); line-height: 1; }
+    .vw-note { flex-basis: 100%; font-size: 10.5px; color: var(--muted); line-height: 1.5; margin-top: 2px; }
+    @media (max-width: 520px) {
+      .vw-value { font-size: 17px; }
+      .vw-week { margin-left: 0; }
+      .vw-bar { width: 11px; }
+    }
+
     .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 26px; }
     @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
     @media (min-width: 960px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
@@ -137,6 +159,7 @@
     .cat { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
     .cat.kr { color: var(--kr); background: var(--kr-bg); }
     .cat.us { color: var(--us); background: var(--us-bg); }
+    .cat.fact { color: #6d28d9; background: rgba(109,40,217,0.10); }
     .post-date { font-size: 12.5px; color: var(--muted); }
     .post-title { font-size: 17.5px; font-weight: 800; line-height: 1.45; margin: 4px 0 8px; }
     .post-sum { font-size: 14px; color: var(--muted); }
@@ -175,6 +198,14 @@
       <a href="./sitemap.xml">Sitemap</a>
       <a href="./llms.txt">AI 검색용 요약 (llms.txt)</a>
     </nav>
+
+    <section class="visit-widget" id="visitors" aria-label="방문자 수">
+      <div class="vw-stat"><span class="vw-label">오늘 방문</span><span class="vw-value" id="vw-today">—</span></div>
+      <div class="vw-stat"><span class="vw-label">누적 방문</span><span class="vw-value" id="vw-total">—</span></div>
+      <div class="vw-stat"><span class="vw-label">최근 7일</span><span class="vw-value" id="vw-week">—</span></div>
+      <div class="vw-week" id="vw-bars" aria-hidden="true"></div>
+      <div class="vw-note">브라우저당 하루 1회 집계 · 한국 시간 자정에 새로 시작</div>
+    </section>
   </header>
 
   <section class="kpi-grid" aria-label="최신 시장 지표 요약">
@@ -191,9 +222,9 @@
     <a class="post-card" href="./posts/2026-12-03-kr.html">
       <div class="thumb"><img src="./charts/kr-indices-2026-12-03.png" alt="코스피·코스닥 1년 추이 차트" /></div>
       <div class="post-body">
-        <div class="cats"><span class="cat kr">🇰🇷 국내장 마감</span><span class="post-date">2026.12.03 (목) 17:27</span></div>
-        <div class="post-title">코스피 3.17% 급등 5,518선…'20만 전자·130만 닉스' 동시 복귀, 전력기기·방산이 끌었다</div>
-        <div class="post-sum">코스피 <strong>5,518.27(+3.17%)</strong>·코스닥 <strong>756.13(+3.27%)</strong> 동반 급등. 외국인 +7,397억·기관 +7,314억 순매수 vs 개인 -2조4,041억. 삼성전자 20만1,000원·SK하이닉스 133만7,000원 복귀, 원/달러 1,321.3원.</div>
+        <div class="cats"><span class="cat kr">🇰🇷 국내장 마감</span><span class="cat fact">🔎 기릿 팩트체크</span><span class="post-date">2026.12.03 (목) 17:27</span></div>
+        <div class="post-title">코스피 3.17% 급등 5,518선…'20만 전자·130만 닉스' 복귀, 전력기기·방산이 끌었다</div>
+        <div class="post-sum">코스피 <strong>5,518.27(+3.17%)</strong>·코스닥 <strong>756.13(+3.27%)</strong> 동반 급등. 외국인 +7,467억·기관 +7,321억 vs 개인 -2조4,043억. 삼성전자 20만1,000원·SK하이닉스 133만7,000원 복귀. <strong>기릿의 주식노트 팩트체크</strong> 수록.</div>
         <span class="more">전문 보기 →</span>
       </div>
     </a>
@@ -201,9 +232,9 @@
     <a class="post-card" href="./posts/2026-12-03.html">
       <div class="thumb"><img src="./charts/indices-2026-12-03.png" alt="미국 주요 지수 등락률 차트" /></div>
       <div class="post-body">
-        <div class="cats"><span class="cat us">🇺🇸 미국장</span><span class="post-date">2026.12.03 (목) 07:45</span></div>
+        <div class="cats"><span class="cat us">🇺🇸 미국장</span><span class="cat fact">🔎 기릿 팩트체크</span><span class="post-date">2026.12.03 (목) 07:45</span></div>
         <div class="post-title">다우 사상 최고치 vs 나스닥·반도체 약세… 200일선 지킨 S&amp;P500, 관건은 금요일 고용보고서</div>
-        <div class="post-sum">다우 <strong>51,257.32(+0.63%)</strong> 사상 최고치, S&amp;P500 7,401.26(-0.04%), 나스닥 24,689.01(-0.45%), SOX -2.59%. CNN 공포·탐욕지수 32.4(공포), 미 10년물 5.076%, 12월 FOMC·엔비디아 청문 대기.</div>
+        <div class="post-sum">다우 <strong>51,257.32(+0.63%)</strong> 사상 최고치, S&amp;P500 7,401.26(-0.04%), 나스닥 24,689.01(-0.45%), SOX -2.59%. CNN 공포·탐욕지수 32.4(공포), 미 10년물 5.076%. <strong>기릿의 주식노트 팩트체크</strong> 수록.</div>
         <span class="more">전문 보기 →</span>
       </div>
     </a>
@@ -217,14 +248,14 @@
         <span class="cat kr">국내장</span>
         <div>
           <div class="entry-title">코스피 5,518.27(+3.17%)·코스닥 756.13(+3.27%) — 5,500선 회복, 전력기기·방산 주도</div>
-          <div class="entry-desc">외국인·기관 동반 순매수, '20만 전자·130만 닉스' 복귀 · 17:27</div>
+          <div class="entry-desc">외국인·기관 동반 순매수, '20만 전자·130만 닉스' 복귀 · 기릿 팩트체크 · 17:27</div>
         </div>
       </a>
       <a class="entry" href="./posts/2026-12-03.html">
         <span class="cat us">미국장</span>
         <div>
           <div class="entry-title">다우 사상 최고치 · 반도체 조정 — CNN 공포·탐욕지수 32.4</div>
-          <div class="entry-desc">S&amp;P500 7,401.26(-0.04%) · 미 10년물 5.076% · 금요일 고용보고서 대기 · 07:45</div>
+          <div class="entry-desc">S&amp;P500 7,401.26(-0.04%) · 미 10년물 5.076% · 기릿 팩트체크 · 07:45</div>
         </div>
       </a>
     </div>
@@ -250,5 +281,76 @@
     모든 글은 시장 정보 정리이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.
   </footer>
 </div>
+
+<script>
+(function () {
+  var NS = 'zuvor-usmarket';
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  var todayEl = document.getElementById('vw-today');
+  var totalEl = document.getElementById('vw-total');
+  var weekEl = document.getElementById('vw-week');
+  var barsEl = document.getElementById('vw-bars');
+  if (!todayEl || !totalEl || !weekEl || !barsEl) return;
+
+  function fmtDate(d) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(d);
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  function dayKey(dateStr) { return 'd' + dateStr.replace(/-/g, ''); }
+  function num(n) { return Number(n).toLocaleString('ko-KR'); }
+
+  var now = new Date();
+  var days = [];
+  for (var i = 6; i >= 0; i--) days.push(fmtDate(new Date(now.getTime() - i * 86400000)));
+  var today = days[days.length - 1];
+
+  function req(path) {
+    return fetch(BASE + path, { cache: 'no-store', mode: 'cors' }).then(function (r) {
+      if (r.status === 404) return 0;
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json().then(function (j) { return Number(j && j.value) || 0; });
+    });
+  }
+
+  var seenKey = 'zuvor-visit-' + today;
+  var seen = false;
+  try { seen = window.localStorage.getItem(seenKey) === '1'; } catch (e) {}
+  if (!seen) { try { window.localStorage.setItem(seenKey, '1'); } catch (e) {} }
+
+  var pToday = req((seen ? 'get/' : 'hit/') + NS + '/' + dayKey(today));
+  var pTotal = req((seen ? 'get/' : 'hit/') + NS + '/total');
+  var pPast = days.slice(0, 6).map(function (d) { return req('get/' + NS + '/' + dayKey(d)); });
+
+  Promise.all([pToday, pTotal].concat(pPast)).then(function (v) {
+    var t = v[0], total = v[1], past = v.slice(2);
+    var vals = past.concat([t]);
+    todayEl.textContent = num(t);
+    totalEl.textContent = num(total);
+    weekEl.textContent = num(vals.reduce(function (a, b) { return a + b; }, 0));
+
+    var max = Math.max.apply(null, vals.concat([1]));
+    var dows = '일월화수목금토';
+    var parts = [];
+    for (var k = 0; k < vals.length; k++) {
+      var h = Math.max(3, Math.round(vals[k] / max * 34));
+      var dow = dows.charAt(new Date(days[k] + 'T12:00:00+09:00').getDay());
+      parts.push(
+        '<span class="vw-day' + (k === vals.length - 1 ? ' today' : '') + '" title="' +
+        days[k] + ' · ' + num(vals[k]) + '명">' +
+        '<span class="vw-bar-wrap"><span class="vw-bar" style="height:' + h + 'px"></span></span>' +
+        '<span class="vw-dow">' + dow + '</span></span>'
+      );
+    }
+    barsEl.innerHTML = parts.join('');
+  }).catch(function () {
+    // 집계 서버에 닿지 않으면 조용히 비워 둔다
+  });
+})();
+</script>
 </body>
 </html>
