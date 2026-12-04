@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0ea5b7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="5분 레이더">
+<link rel="manifest" href="/radar/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/radar/icon-192.png">
+<link rel="apple-touch-icon" href="/radar/icon-192.png">
+<title>내 주변 5분 레이더</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#12161f; --sub:#5a6472; --line:#e4e8f0;
+    --accent:#0ea5b7; --accent-ink:#ffffff; --accent-soft:#e3f7fa;
+    --food:#ef7c33; --cafe:#a2653a; --popup:#b14bd1; --shop:#2f79d0;
+    --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0b0e14; --card:#151a23; --ink:#eef2f8; --sub:#9aa5b5; --line:#242c39;
+      --accent:#2dd4e8; --accent-ink:#04222a; --accent-soft:#123039;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 90%,transparent);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:calc(12px + env(safe-area-inset-top)) 0 12px;
+  }
+  .headRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  h1{font-size:19px;margin:0;letter-spacing:-.02em}
+  .sub{font-size:12.5px;color:var(--sub);margin:4px 0 0}
+  .installBtn{
+    border:0;background:var(--accent);color:var(--accent-ink);
+    font-weight:800;font-size:12.5px;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;
+  }
+  .installBtn.hidden{display:none}
+  main{padding-top:16px}
+  .radarBox{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .radar{position:relative;width:min(62vw,224px);height:min(62vw,224px);margin:4px auto 0}
+  .radar .ring{position:absolute;border-radius:50%;border:1px solid var(--line)}
+  .radar .r1{inset:0}
+  .radar .r2{inset:16%}
+  .radar .r3{inset:32%;border-style:dashed;opacity:.8}
+  .sweep{
+    position:absolute;inset:0;border-radius:50%;
+    background:conic-gradient(from 0deg,color-mix(in srgb,var(--accent) 40%,transparent),transparent 70deg);
+    opacity:0;pointer-events:none;
+  }
+  .scanning .sweep{opacity:1;animation:spin 1.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .scanBtn{
+    position:absolute;inset:31%;border-radius:50%;border:0;cursor:pointer;
+    background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));
+    color:var(--accent-ink);font-weight:800;font-size:14.5px;line-height:1.25;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 40%,transparent);
+  }
+  .scanBtn:active{transform:scale(.96)}
+  .scanBtn small{font-size:10.5px;font-weight:700;opacity:.88}
+  .summary{font-size:13px;color:var(--sub);text-align:center;min-height:18px}
+  .summary b{color:var(--ink)}
+  .filters{margin:14px 0 0;display:flex;flex-direction:column;gap:9px}
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+  .seg button{border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:700;padding:9px 4px;border-radius:999px;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 1px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+  .status{font-size:12.5px;color:var(--sub);margin:10px 0 0;text-align:center;min-height:16px}
+  .status.err{color:#d14343}
+  .installTip{
+    margin-top:12px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));
+    border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.5;display:none;
+  }
+  .installTip.show{display:block}
+  ul.list{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
+  .cardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink)}
+  .dist{font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
+  .name{font-size:16px;font-weight:800;margin:7px 0 4px}
+  .meta{font-size:12.5px;color:var(--sub);margin:0 0 10px;line-height:1.45}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .act{
+    text-decoration:none;font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:10px;
+    border:1px solid var(--line);color:var(--ink);background:var(--bg);
+  }
+  .empty{margin-top:20px;text-align:center;color:var(--sub);font-size:13.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="headRow">
+      <h1>📍 내 주변 5분 레이더</h1>
+      <button class="installBtn" id="installBtn" type="button">📲 앱 설치</button>
+    </div>
+    <p class="sub" id="sub">내 위치 버튼을 누르면 도보 5분 거리 핫플·맛집·카페를 바로 찾아요</p>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+  <section class="radarBox">
+    <div class="radar" id="radar">
+      <div class="ring r1"></div>
+      <div class="ring r2"></div>
+      <div class="ring r3"></div>
+      <div class="sweep"></div>
+      <button class="scanBtn" id="scanBtn" type="button">
+        <span style="font-size:22px">📍</span>
+        <span>내 위치 스캔</span>
+        <small>5분 거리부터</small>
+      </button>
+    </div>
+    <div class="summary" id="summary"></div>
+  </section>
+
+  <div class="filters">
+    <div class="seg" id="distSeg" role="group" aria-label="거리">
+      <button type="button" data-r="250" aria-pressed="false">3분 · 250m</button>
+      <button type="button" data-r="450" aria-pressed="true">5분 · 450m</button>
+      <button type="button" data-r="800" aria-pressed="false">10분 · 800m</button>
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="카테고리">
+      <button class="chip" type="button" data-c="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-c="food" aria-pressed="false">🍽️ 맛집</button>
+      <button class="chip" type="button" data-c="cafe" aria-pressed="false">☕ 카페</button>
+      <button class="chip" type="button" data-c="shop" aria-pressed="false">🛍️ 샵·편집</button>
+      <button class="chip" type="button" data-c="spot" aria-pressed="false">🎪 놀거리</button>
+    </div>
+  </div>
+
+  <p class="status" id="status"></p>
+  <div class="installTip" id="installTip">
+    크롬 오른쪽 위 <b>⋮ 메뉴 → 홈 화면에 추가(또는 앱 설치)</b>를 누르시면 휴대폰 바탕화면에 앱 아이콘이 생겨요!
+  </div>
+
+  <ul class="list" id="list"></ul>
+  <div class="empty" id="empty">가운데 <b>내 위치 스캔</b>을 눌러 지금 계신 곳 주변 5분 거리를 탐색해 보세요.</div>
+</main>
+</div>
+
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/radar/sw.js").catch(function(){});
+  }
+
+  var deferredPrompt = null;
+  var installBtn = document.getElementById("installBtn");
+  var installTip = document.getElementById("installTip");
+  if (window.matchMedia("(display-mode: standalone)").matches) {
+    installBtn.classList.add("hidden");
+  }
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.classList.remove("hidden");
+  });
+  installBtn.addEventListener("click", function(){
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.finally(function(){ deferredPrompt = null; });
+    } else {
+      installTip.classList.toggle("show");
+    }
+  });
+
+  var S = { radius: 450, cat: "all", items: [], coords: null };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function haversine(lat1, lon1, lat2, lon2){
+    var R = 6371000, rad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
+    var a = Math.sin(dLat/2)**2 + Math.cos(lat1*rad)*Math.cos(lat2*rad)*Math.sin(dLon/2)**2;
+    return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+  }
+
+  function esc(s){
+    return String(s||"").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function classify(tags){
+    var am = tags.amenity || "", sh = tags.shop || "", tr = tags.tourism || "", le = tags.leisure || "";
+    if (am === "cafe" || am === "ice_cream" || sh === "bakery" || sh === "coffee" || sh === "pastry") return "cafe";
+    if (am === "restaurant" || am === "fast_food" || am === "bar" || am === "pub" || am === "food_court") return "food";
+    if (tr || le === "park" || am === "arts_centre" || am === "cinema" || am === "theatre") return "spot";
+    if (sh) return "shop";
+    return "spot";
+  }
+
+  var LABEL = { food:"🍽️ 맛집", cafe:"☕ 카페", shop:"🛍️ 샵·편집", spot:"🎪 놀거리" };
+
+  function render(){
+    var list = S.items.filter(function(x){
+      return x.dist <= S.radius && (S.cat === "all" || x.cat === S.cat);
+    });
+    var elList = $("list"), elEmpty = $("empty");
+    if (!S.items.length) {
+      elList.innerHTML = "";
+      return;
+    }
+    if (!list.length) {
+      elList.innerHTML = "";
+      elEmpty.style.display = "block";
+      elEmpty.textContent = "선택하신 반경·카테고리 안에는 등록된 장소가 없어요. 10분 거리나 전체 카테고리를 눌러 보세요.";
+      return;
+    }
+    elEmpty.style.display = "none";
+    elList.innerHTML = list.slice(0, 40).map(function(x){
+      var min = Math.max(1, Math.round(x.dist / 75));
+      var q = encodeURIComponent(x.name);
+      var naver = "https://map.naver.com/p/search/" + q;
+      var kakao = "https://map.kakao.com/link/map/" + q + "," + x.lat + "," + x.lon;
+      var subParts = [x.cuisine, x.addr, x.hours].filter(Boolean);
+      return '<li class="card">' +
+        '<div class="cardTop"><span class="badge">' + LABEL[x.cat] + '</span>' +
+        '<span class="dist">도보 약 ' + min + '분 · ' + x.dist + 'm</span></div>' +
+        '<div class="name">' + esc(x.name) + '</div>' +
+        (subParts.length ? '<p class="meta">' + esc(subParts.join(" · ")) + '</p>' : '<p class="meta">주변 등록 장소</p>') +
+        '<div class="actions">' +
+          '<a class="act" href="' + naver + '" target="_blank" rel="noopener">네이버지도</a>' +
+          '<a class="act" href="' + kakao + '" target="_blank" rel="noopener">카카오맵</a>' +
+        '</div></li>';
+    }).join("");
+  }
+
+  function fetchOverpass(lat, lon){
+    var q = '[out:json][timeout:12];(' +
+      'node["amenity"~"restaurant|cafe|fast_food|bar|pub|ice_cream|arts_centre|cinema"](around:800,'+lat+','+lon+');' +
+      'way["amenity"~"restaurant|cafe|fast_food|bar|pub|ice_cream|arts_centre|cinema"](around:800,'+lat+','+lon+');' +
+      'node["shop"~"bakery|coffee|gift|books|clothes|boutique|variety_store|department_store|florist"](around:800,'+lat+','+lon+');' +
+      'node["tourism"~"attraction|museum|gallery"](around:800,'+lat+','+lon+');' +
+    ');out center 80;';
+    var urls = [
+      "https://overpass-api.de/api/interpreter",
+      "https://overpass.kumi.systems/api/interpreter"
+    ];
+    function tryIdx(i){
+      if (i >= urls.length) return Promise.reject(new Error("지도 서버 응답 지연"));
+      return fetch(urls[i], { method:"POST", body: "data=" + encodeURIComponent(q) })
+        .then(function(r){ if (!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+        .catch(function(){ return tryIdx(i + 1); });
+    }
+    return tryIdx(0);
+  }
+
+  function scan(){
+    if (!navigator.geolocation) {
+      $("status").textContent = "이 브라우저에서는 위치 기능을 쓸 수 없어요.";
+      $("status").className = "status err";
+      return;
+    }
+    $("radar").classList.add("scanning");
+    $("scanBtn").disabled = true;
+    $("status").className = "status";
+    $("status").textContent = "현재 위치 확인 중...";
+
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      S.coords = { lat: lat, lon: lon };
+      $("status").textContent = "주변 5분~10분 거리 장소를 불러오는 중...";
+
+      fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon+"&accept-language=ko")
+        .then(function(r){ return r.json(); })
+        .then(function(g){
+          var a = g.address || {};
+          var dong = a.quarter || a.suburb || a.neighbourhood || a.city_district || "현재 위치";
+          $("sub").textContent = dong + " 기준 · 도보 5분 거리 스캔";
+        }).catch(function(){});
+
+      fetchOverpass(lat, lon).then(function(data){
+        var seen = {};
+        var list = [];
+        (data.elements || []).forEach(function(el){
+          var tags = el.tags || {};
+          var name = tags["name:ko"] || tags.name;
+          if (!name || seen[name]) return;
+          var elat = el.lat || (el.center && el.center.lat);
+          var elon = el.lon || (el.center && el.center.lon);
+          if (!elat || !elon) return;
+          seen[name] = true;
+          list.push({
+            name: name,
+            cat: classify(tags),
+            dist: haversine(lat, lon, elat, elon),
+            lat: elat,
+            lon: elon,
+            cuisine: tags.cuisine || "",
+            hours: tags.opening_hours || "",
+            addr: tags["addr:street"] || ""
+          });
+        });
+        list.sort(function(a, b){ return a.dist - b.dist; });
+        S.items = list;
+        $("summary").innerHTML = "주변 총 <b>" + list.length + "곳</b> 발견 (5분 이내 <b>" + list.filter(function(x){return x.dist<=450;}).length + "곳</b>)";
+        $("status").textContent = "스캔 완료! 가고 싶은 곳을 눌러 네이버지도·카카오맵으로 바로 보세요.";
+        render();
+      }).catch(function(err){
+        $("status").className = "status err";
+        $("status").textContent = "장소 조회가 잠시 지연됐어요. 다시 한 번 눌러 주세요.";
+      }).finally(function(){
+        $("radar").classList.remove("scanning");
+        $("scanBtn").disabled = false;
+      });
+    }, function(){
+      $("radar").classList.remove("scanning");
+      $("scanBtn").disabled = false;
+      $("status").className = "status err";
+      $("status").textContent = "위치 권한이 거부됐어요. 브라우저 설정에서 위치 허용 후 다시 눌러 주세요.";
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 });
+  }
+
+  $("scanBtn").addEventListener("click", scan);
+  $("distSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-r]");
+    if (!b) return;
+    S.radius = Number(b.dataset.r);
+    Array.from(this.querySelectorAll("button")).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+    render();
+  });
+  $("catChips").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-c]");
+    if (!b) return;
+    S.cat = b.dataset.c;
+    Array.from(this.querySelectorAll("button")).forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+    render();
+  });
+})();
+</script>
+</body>
+</html>
