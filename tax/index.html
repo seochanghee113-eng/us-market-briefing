@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 연말정산 시뮬레이터 | 몇 칸 입력으로 환급액·연금 최적 납입액까지</title>
+  <meta name="description" content="국세청 홈택스 미리보기 숫자를 보고 몇 칸만 입력하면 2026년 귀속 연말정산 예상 결정세액·환급액과 연금저축·IRP 추가 납입 최적 금액을 바로 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zuvor.pages.dev/tax/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="2026 연말정산 시뮬레이터" />
+  <meta property="og:description" content="홈택스 미리보기 숫자만 입력하세요. 예상 결정세액·환급액과 연금·IRP 추가 납입 최적 금액을 바로 계산합니다. 입력값은 서버로 전송되지 않습니다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/tax/" />
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb; --accent-bg: rgba(37,99,235,0.08);
+      --up: #dc2626; --down: #2563eb; --ok: #059669; --ok-bg: rgba(5,150,105,0.09);
+      --warn: #d97706; --warn-bg: rgba(217,119,6,0.12); --navy: #0f2a4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --accent-bg: rgba(96,165,250,0.12);
+        --up: #f87171; --down: #60a5fa; --ok: #34d399; --ok-bg: rgba(52,211,153,0.13);
+        --warn: #fbbf24; --warn-bg: rgba(251,191,36,0.14); --navy: #dbeafe;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+      padding: 20px 16px 56px; -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { margin-bottom: 18px; }
+    .tag { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .3px; }
+    h1 { font-size: 24px; font-weight: 800; line-height: 1.35; margin-top: 4px; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .meta a { color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    .banner {
+      background: var(--accent-bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 16px; font-size: 13.5px; margin-bottom: 18px;
+    }
+    .banner b { color: var(--accent); }
+    .banner .privacy { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; }
+
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 18px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 8px 24px rgba(16,24,40,0.04);
+    }
+    .step-title { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .step-no {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex: none;
+    }
+    .step-title h2 { font-size: 16.5px; font-weight: 800; }
+    .step-sub { font-size: 12.5px; color: var(--muted); margin-left: auto; text-align: right; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+    @media (max-width: 620px) { .grid2 { grid-template-columns: 1fr; } }
+    .field label { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field input[type="text"], .field select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      background: var(--bg); color: var(--text); font-size: 15px; font-family: inherit; text-align: right;
+    }
+    .field select { text-align: left; }
+    .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+    .field .unit { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .field.wide { grid-column: 1 / -1; }
+    .field.disabled input { opacity: .45; }
+
+    .tip {
+      flex: none; width: 16px; height: 16px; border-radius: 50%; background: var(--border); color: var(--muted);
+      font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+      cursor: help; position: relative; user-select: none;
+    }
+    .tip .tipbox {
+      display: none; position: absolute; left: 50%; bottom: 140%; transform: translateX(-50%);
+      width: min(280px, 62vw); background: var(--navy); color: #fff; padding: 8px 10px; border-radius: 8px;
+      font-size: 12px; font-weight: 500; line-height: 1.5; z-index: 30; box-shadow: 0 6px 18px rgba(0,0,0,.25);
+    }
+    .tip:hover .tipbox, .tip:focus .tipbox { display: block; }
+
+    .checkline { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .checkline input { width: 16px; height: 16px; accent-color: var(--accent); }
+
+    .hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .hint b { color: var(--warn); }
+
+    /* ── 결과 대시보드 ─────────────────────────── */
+    .result { position: sticky; top: 12px; }
+    .refund-box { text-align: center; padding: 6px 0 2px; }
+    .refund-label { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .refund-amount { font-size: 34px; font-weight: 800; line-height: 1.25; margin-top: 2px; }
+    .refund-amount.pos { color: var(--up); }
+    .refund-amount.neg { color: var(--down); }
+    .refund-amount small { font-size: 15px; font-weight: 700; color: var(--muted); }
+    .rows { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 10px; }
+    .row { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; padding: 3px 0; }
+    .row .k { color: var(--muted); }
+    .row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .row.total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 8px; font-size: 14px; }
+
+    .simbox { margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; }
+    .simbox h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; }
+    .bars { display: grid; gap: 8px; margin-top: 6px; }
+    .bar-item { font-size: 12.5px; }
+    .bar-track { height: 12px; border-radius: 6px; background: var(--border); overflow: hidden; margin-top: 3px; }
+    .bar-fill { height: 100%; border-radius: 6px; background: var(--accent); transition: width .3s ease; min-width: 2px; }
+    .bar-fill.after { background: var(--ok); }
+
+    .warnbox {
+      margin-top: 10px; background: var(--warn-bg); border: 1px solid var(--warn); border-radius: 10px;
+      padding: 9px 12px; font-size: 12.5px; color: var(--warn); font-weight: 700; display: none;
+    }
+    .warnbox.show { display: block; }
+    .okbox {
+      margin-top: 10px; background: var(--ok-bg); border: 1px solid var(--ok); border-radius: 10px;
+      padding: 9px 12px; font-size: 12.5px; color: var(--ok); font-weight: 700;
+    }
+
+    .btns { display: flex; gap: 10px; margin-top: 4px; }
+    button {
+      flex: 1; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 14px; font-weight: 700; font-family: inherit; cursor: pointer;
+    }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button:active { transform: translateY(1px); }
+    .quick { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .quick button { flex: none; padding: 6px 11px; font-size: 12.5px; border-radius: 999px; }
+    .quick button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    input[type="range"] { width: 100%; accent-color: var(--accent); margin: 10px 0 2px; }
+    .slider-val { font-size: 14px; font-weight: 800; color: var(--accent); text-align: right; }
+
+    /* ── 검산 상세 ─────────────────────────────── */
+    details { border: 1px solid var(--border); border-radius: 14px; background: var(--card); padding: 0; margin-bottom: 14px; overflow: hidden; }
+    summary { cursor: pointer; padding: 14px 18px; font-size: 14.5px; font-weight: 800; list-style: none; }
+    summary::before { content: "▸ "; color: var(--accent); }
+    details[open] summary::before { content: "▾ "; }
+    .detail-body { padding: 0 18px 16px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+    th { color: var(--muted); font-weight: 700; text-align: left; }
+    td:first-child { text-align: left; color: var(--muted); }
+    tr.sub td:first-child { padding-left: 22px; }
+    tr.strong td { font-weight: 800; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    footer { margin-top: 20px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+    footer p { margin-bottom: 6px; }
+    .saved-msg { color: var(--ok); font-weight: 700; margin-left: 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">🧮 세금 계산기</div>
+      <h1>2026 연말정산 시뮬레이터</h1>
+      <div class="meta">
+        2026년 귀속(2027년 1~2월 정산) 기준 · 소득세법·조세특례제한법 적용 ·
+        <a href="/">← 홈으로</a>
+      </div>
+    </header>
+
+    <div class="banner">
+      <b>국세청 홈택스 미리보기 숫자를 보고 몇 칸만 입력</b>하면 2026년 예상 결정세액·환급액과
+      연금·IRP 추가 납입 최적 금액을 바로 계산해 드립니다.
+      <span class="privacy">🔒 입력값은 서버로 전송·저장되지 않고, 브라우저 안에서만 계산됩니다. (저장은 이 기기의 브라우저에만)</span>
+    </div>
+
+    <div class="layout">
+      <div class="steps">
+
+        <!-- STEP 1 -->
+        <section class="card">
+          <div class="step-title">
+            <span class="step-no">1</span>
+            <h2>기본 급여 &amp; 인적공제</h2>
+            <span class="step-sub">원천징수영수증 · 홈택스 미리보기</span>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>올해 예상 총급여 <span class="tip" tabindex="0">?<span class="tipbox">비과세소득을 제외한 총급여액입니다. 홈택스 → My홈택스 → 연말정산 미리보기(10~12월) 또는 회사 원천징수영수증의 '총급여' 칸.</span></span></label>
+              <input type="text" id="salary" inputmode="numeric" placeholder="예: 50,000,000" />
+              <div class="unit">원</div>
+            </div>
+            <div class="field">
+              <label>기납부 소득세(원천징수 누계) <span class="tip" tabindex="0">?<span class="tipbox">올해 동안 급여에서 미리 떼인 소득세의 합계입니다. 원천징수영수증의 '기납부세액' 칸 — 환급액 계산의 기준이 됩니다.</span></span></label>
+              <input type="text" id="withheld" inputmode="numeric" placeholder="예: 3,000,000" />
+              <div class="unit">원</div>
+            </div>
+            <div class="field">
+              <label>배우자·부양가족 수 <span class="tip" tabindex="0">?<span class="tipbox">본인 제외, 기본공제 1인당 연 150만원. 배우자·20세 이하 자녀·60세 이상 부모 등 연소득 100만원 이하(근로소득만 있으면 총급여 500만원 이하) 가족.</span></span></label>
+              <input type="text" id="depOthers" inputmode="numeric" placeholder="0" />
+              <div class="unit">명 (1인당 150만원 공제)</div>
+            </div>
+            <div class="field">
+              <label>이 중 65세 이상 경로 <span class="tip" tabindex="0">?<span class="tipbox">65세 이상 부양가족 1인당 연 100만원 추가공제입니다. 위 인원수에 포함된 사람 중에서 세세요.</span></span></label>
+              <input type="text" id="depSenior" inputmode="numeric" placeholder="0" />
+              <div class="unit">명 (1인당 100만원 추가)</div>
+            </div>
+            <div class="field">
+              <label>이 중 6세 이하 어린이 <span class="tip" tabindex="0">?<span class="tipbox">6세 이하 부양가족 1인당 연 10만원 추가공제입니다. 위 인원수에 포함된 사람 중에서 세세요.</span></span></label>
+              <input type="text" id="depChild6" inputmode="numeric" placeholder="0" />
+              <div class="unit">명 (1인당 10만원 추가)</div>
+            </div>
+            <div class="field">
+              <label>이 중 장애인 <span class="tip" tabindex="0">?<span class="tipbox">장애인 부양가족 1인당 연 200만원 추가공제입니다. 위 인원수에 포함된 사람 중에서 세세요.</span></span></label>
+              <input type="text" id="depDisabled" inputmode="numeric" placeholder="0" />
+              <div class="unit">명 (1인당 200만원 추가)</div>
+            </div>
+            <div class="field">
+              <label>8세 이상 자녀 수 <span class="tip" tabindex="0">?<span class="tipbox">자녀세액공제 대상(8세 이상, 소득 요건 충족). 1명 25만원, 2명 55만원, 3명 이상 55만원+초과 1명당 40만원이 세액에서 빠집니다.</span></span></label>
+              <input type="text" id="children8" inputmode="numeric" placeholder="0" />
+              <div class="unit">명 (세액공제)</div>
+            </div>
+            <div class="field">
+              <label>4대보험료(연간, 본인부담) <span class="tip" tabindex="0">?<span class="tipbox">급여명세서의 국민연금+건강보험+장기요양보험+고용보험 본인부담 합계 × 12개월. 모르면 아래 자동 추정을 켜 두세요.</span></span></label>
+              <input type="text" id="fourInsurances" inputmode="numeric" placeholder="직접 입력하려면 추정 해제" />
+              <div class="unit">원</div>
+            </div>
+          </div>
+          <div class="checkline">
+            <input type="checkbox" id="fourAuto" checked />
+            <label for="fourAuto">4대보험료를 모를 경우 총급여 기반 자동 추정(약 8.75%: 국민연금 4.75% + 건강보험 3.55% + 장기요양)</label>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="card">
+          <div class="step-title">
+            <span class="step-no">2</span>
+            <h2>카드 · 대중교통 · 전통시장</h2>
+            <span class="step-sub">홈택스 간소화서비스 · 카드사 이용내역</span>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>신용카드 <span class="tip" tabindex="0">?<span class="tipbox">신용카드 사용액은 15% 공제. 카드사 앱·홈페이지의 '연말정산 이용내역' 또는 1~2월 홈택스 연말정산 간소화서비스에서 확인합니다.</span></span></label>
+              <input type="text" id="cardCredit" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (15%)</div>
+            </div>
+            <div class="field">
+              <label>체크카드·현금영수증 <span class="tip" tabindex="0">?<span class="tipbox">체크카드·직불카드·기명 선불카드·현금영수증은 30% 공제. 카드사·홈페이지 이용내역에서 확인합니다.</span></span></label>
+              <input type="text" id="cardDebit" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (30%)</div>
+            </div>
+            <div class="field">
+              <label>대중교통 <span class="tip" tabindex="0">?<span class="tipbox">버스·지하철·택시·철도 등 대중교통 사용액은 40% 공제. 교통카드 이용내역 또는 간소화서비스에서 확인합니다.</span></span></label>
+              <input type="text" id="cardTransit" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (40%)</div>
+            </div>
+            <div class="field">
+              <label>전통시장·알뜰시장 <span class="tip" tabindex="0">?<span class="tipbox">전통시장·알뜰시장 사용액은 40% 공제. 카드사 이용내역에서 '전통시장' 구분 금액으로 확인됩니다.</span></span></label>
+              <input type="text" id="cardMarket" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (40%)</div>
+            </div>
+            <div class="field wide" id="cultureField">
+              <label>문화·체육(도서·공연·영화·박물관·체육시설) <span class="tip" tabindex="0">?<span class="tipbox">총급여 7천만원 이하 근로자만 30% 공제(2025년 7월 이후 지출분부터 헬스장·수영장 포함). 7천만원 초과면 이 칸의 금액도 신용/체크 칸에 포함해 입력하세요.</span></span></label>
+              <input type="text" id="cardCulture" inputmode="numeric" placeholder="0" />
+              <div class="unit" id="cultureUnit">원 (30%)</div>
+            </div>
+          </div>
+          <p class="hint">총급여의 <b>25%</b>(최저사용금액)를 넘는 부분부터 공제되고, 기본 한도는 총급여 7천만원 이하 300만원(자녀 가산 최대 400만원)·초과 250만원입니다. 전통시장·대중교통(·문화체육) 공제분은 별도 추가 한도(이하 300만원 / 초과 200만원)까지 더 받을 수 있습니다.</p>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="card">
+          <div class="step-title">
+            <span class="step-no">3</span>
+            <h2>의료비 · 보험료 · 기부금 · 교육/주택</h2>
+            <span class="step-sub">홈택스 간소화서비스 · 영수증</span>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>보장성보험료 <span class="tip" tabindex="0">?<span class="tipbox">생명보험·상해보험 등 보장성보험료 연 100만원까지 12% 공제. 보험사 '연말정산 보험료 영수증' 또는 간소화서비스에서 확인합니다.</span></span></label>
+              <input type="text" id="lifeInsurance" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (연 100만 한도, 12%)</div>
+            </div>
+            <div class="field">
+              <label>장애인전용 보장성보험료 <span class="tip" tabindex="0">?<span class="tipbox">장애인을 피보험자로 하는 장애인전용 보장성보험료는 별도로 연 100만원까지 15% 공제됩니다.</span></span></label>
+              <input type="text" id="disabledInsurance" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (연 100만 한도, 15%)</div>
+            </div>
+            <div class="field">
+              <label>의료비 — 일반 <span class="tip" tabindex="0">?<span class="tipbox">본인·65세 이상·6세 이하·장애인을 제외한 가족의 의료비. 총급여의 3%를 넘는 부분만, 연 700만원 한도로 15% 공제됩니다.</span></span></label>
+              <input type="text" id="medGeneral" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (3% 문턱, 연 700만 한도)</div>
+            </div>
+            <div class="field">
+              <label>의료비 — 본인·65세·6세이하·장애인 <span class="tip" tabindex="0">?<span class="tipbox">이 분류의 의료비는 총급여 3% 문턱과 700만원 한도 없이 15% 공제됩니다(안경·콘택트렌즈는 1인당 연 50만원 한도).</span></span></label>
+              <input type="text" id="medUnlimited" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (한도·문턱 없음)</div>
+            </div>
+            <div class="field">
+              <label>난임시술비 <span class="tip" tabindex="0">?<span class="tipbox">난임시술비는 문턱·한도 없이 30% 세액공제됩니다.</span></span></label>
+              <input type="text" id="medInfertility" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (30%)</div>
+            </div>
+            <div class="field">
+              <label>교육비 <span class="tip" tabindex="0">?<span class="tipbox">본인·유아(6세 이하)는 한도 없음, 초·중·고 1인당 연 300만원, 대학생 1인당 연 1,000만원까지 15% 세액공제. 2026년 귀속부터 나이·소득 요건이 없어졌고, 9세 미만(초등 2학년 이하) 예체능 수강료도 1인당 연 300만원까지 공제됩니다.</span></span></label>
+              <input type="text" id="eduTotal" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (15%)</div>
+            </div>
+            <div class="field">
+              <label>정치자금 기부금 <span class="tip" tabindex="0">?<span class="tipbox">정당·후원회 등 정치자금 기부금: 10만원 이하분은 전액(100/110), 초과분은 15% 세액공제.</span></span></label>
+              <input type="text" id="donationPolitical" inputmode="numeric" placeholder="0" />
+              <div class="unit">원</div>
+            </div>
+            <div class="field">
+              <label>고향사랑 기부금 <span class="tip" tabindex="0">?<span class="tipbox">10만원 이하는 전액(100/110), 10~20만원 초과분은 40%, 20만원~2천만원 초과분은 15% 세액공제(2026년 귀속 개정). 답례품을 받으면 그만큼 기부금이 줄어든 것으로 계산하세요.</span></span></label>
+              <input type="text" id="donationHometown" inputmode="numeric" placeholder="0" />
+              <div class="unit">원</div>
+            </div>
+            <div class="field">
+              <label>일반·종교단체 기부금 <span class="tip" tabindex="0">?<span class="tipbox">등록된 종교단체·복지시설·사회복지공제 등 지정기부금: 15% 세액공제(1천만원 초과분 30%). 기부금영수증으로 확인합니다.</span></span></label>
+              <input type="text" id="donationOther" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (15%)</div>
+            </div>
+            <div class="field">
+              <label>주택담보대출 이자상환액 <span class="tip" tabindex="0">?<span class="tipbox">기준시가 6억원 이하 주택의 장기주택저당차입금 이자상환액. 금융사 '연말정산증명서'에서 확인하며, 무주택 또는 1주택 세대의 세대주(또는 요건 충족 세대원)여야 합니다.</span></span></label>
+              <input type="text" id="mortgageInterest" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (소득공제)</div>
+            </div>
+            <div class="field">
+              <label>대출 상환 조건 <span class="tip" tabindex="0">?<span class="tipbox">한도가 다릅니다: 15년 이상 고정금리+비거치식 2,000만 / 15년 이상 고정금리 또는 비거치식 1,800만 / 15년 이상(기타) 800만 / 10년 이상 15년 미만(고정금리 또는 비거치식) 600만.</span></span></label>
+              <select id="mortgageLimitType">
+                <option value="fixedAndAmortize">15년 이상 · 고정금리 + 비거치식 (한도 2,000만)</option>
+                <option value="fixedOrAmortize" selected>15년 이상 · 고정금리 또는 비거치식 (한도 1,800만)</option>
+                <option value="none15">15년 이상 · 기타 (한도 800만)</option>
+                <option value="ten">10년 이상 15년 미만 · 고정금리 또는 비거치식 (한도 600만)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>전세대출 원리금 상환액 <span class="tip" tabindex="0">?<span class="tipbox">무주택 세대주(세대주가 공제받지 않으면 세대원)가 국민주택규모 주택 임차를 위해 빌린 전세자금대출의 원리금 상환액 — 40%를 연 400만원까지 소득공제합니다.</span></span></label>
+              <input type="text" id="rentLoanPrincipal" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (40%, 연 400만 한도)</div>
+            </div>
+            <div class="field">
+              <label>월세 <span class="tip" tabindex="0">?<span class="tipbox">무주택 세대주(세대주가 공제받지 않으면 요건 충족 배우자·세대원)가 총급여 8천만원 이하일 때, 연 1,000만원까지 지출분의 17%(총급여 5,500만원 초과 15%)를 세액공제합니다.</span></span></label>
+              <input type="text" id="monthlyRent" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (세액공제)</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="card">
+          <div class="step-title">
+            <span class="step-no">4</span>
+            <h2>연금저축 · IRP 추가 납입 시뮬레이터</h2>
+            <span class="step-sub">12월 31일까지 납입분만 적용</span>
+          </div>
+          <div class="grid2">
+            <div class="field">
+              <label>올해 납입한 연금저축 <span class="tip" tabindex="0">?<span class="tipbox">연금저축펀드·보험·신탁 납입액. 금융사 앱의 '연말정산 납입확인서'에서 확인하며, 세액공제는 연 600만원까지입니다.</span></span></label>
+              <input type="text" id="pensionP" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (세액공제 한도 600만)</div>
+            </div>
+            <div class="field">
+              <label>퇴직연금(IRP·DC 추가납입) <span class="tip" tabindex="0">?<span class="tipbox">IRP 계좌 추가납입금·DC형 추가부담금. 연금저축과 합쳐 연 900만원까지 세액공제됩니다.</span></span></label>
+              <input type="text" id="pensionIrp" inputmode="numeric" placeholder="0" />
+              <div class="unit">원 (합산 한도 900만)</div>
+            </div>
+          </div>
+          <p class="hint" id="pensionRateHint"></p>
+          <label class="field" style="display:block;margin-top:8px">
+            <span style="display:flex;justify-content:space-between;align-items:baseline">
+              <span style="font-size:13px;font-weight:700;color:var(--muted)">12월 31일까지 추가 납입할 금액</span>
+            </span>
+            <input type="range" id="addSlider" min="0" max="9000000" step="100000" value="0" />
+            <div class="slider-val" id="addSliderVal">0원</div>
+          </label>
+          <div class="quick" id="quickButtons">
+            <button type="button" data-add="0" class="on">0원</button>
+            <button type="button" data-add="500000">+50만</button>
+            <button type="button" data-add="1000000">+100만</button>
+            <button type="button" data-add="3000000">+300만</button>
+            <button type="button" data-add="5000000">+500만</button>
+            <button type="button" data-add="max">최대</button>
+            <button type="button" data-add="optimal">⚡ 절세 최적 금액</button>
+          </div>
+        </section>
+
+        <div class="card btns">
+          <button type="button" id="saveBtn" class="primary">이 기기에 저장</button>
+          <button type="button" id="resetBtn">입력 초기화</button>
+          <span class="saved-msg" id="savedMsg" style="display:none">저장됨 ✓</span>
+        </div>
+      </div>
+
+      <!-- 결과 대시보드 -->
+      <aside class="result">
+        <section class="card">
+          <div class="refund-box">
+            <div class="refund-label" id="refundLabel">현재 기준 예상 환급액</div>
+            <div class="refund-amount pos" id="refundAmount">0<small>원</small></div>
+            <div class="refund-label" id="refundNote" style="font-weight:500"></div>
+          </div>
+          <div class="rows" id="currentRows"></div>
+          <div class="simbox">
+            <h3>연금 추가 납입 후</h3>
+            <div class="rows" id="simRows" style="border-top:none;padding-top:0"></div>
+            <div class="bars" id="compareBars"></div>
+            <div class="warnbox" id="floorWarn"></div>
+            <div class="okbox" id="allocBox"></div>
+          </div>
+        </section>
+
+        <details>
+          <summary>단계별 검산 상세 보기</summary>
+          <div class="detail-body" id="detailBody"></div>
+        </details>
+      </aside>
+    </div>
+
+    <footer>
+      <p>· 적용 기준: 소득세법(법률 제21221호)·조세특례제한법(법률 제21467호) 및 국세청 2026년 귀속 연말정산 안내. 과세표준 구간·근로소득공제·카드공제 자녀 가산·연금계좌 한도(600만/900만, 15%/12%)를 반영했습니다.</p>
+      <p>· 간이 계산기로서 중소기업 취업자 감면, 표준세액공제 선택, 주택마련저축·청약저축, 우리사주·특례기부금, 비과세 소득, 맞벌이 공제 배분 등은 반영하지 않습니다. 실제 정산 결과와 다를 수 있으니 확정은 홈택스 연말정산 미리보기와 회사 정산 결과로 확인하세요.</p>
+      <p>· 입력값은 어디로도 전송되지 않으며, '이 기기에 저장'을 누른 경우에만 이 브라우저(localStorage)에 저장됩니다.</p>
+    </footer>
+  </div>
+
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
