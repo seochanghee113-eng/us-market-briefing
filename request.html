@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강의 신청 | 서창희 공식 홈페이지 — 국민연금공단 노후준비강사</title>
+  <meta name="description" content="서창희(국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사) 강의 신청 페이지. 달력에서 희망 날짜를 고르고 시간·주제·기관·연락처를 남기면 zuvor79@naver.com으로 접수됩니다." />
+  <meta name="keywords" content="서창희 강사, 강의 신청, 노후준비강의, 국민연금 강의, 생애설계 강의, 금융사기 예방 강의, 노후준비 진단, 주택 리모델링 강의, 청년 금융기초, 장병 금융기초" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://zuvor.pages.dev/request.html" />
+  <meta name="theme-color" content="#0f2a4a" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="강의 신청 | 서창희 노후준비강사" />
+  <meta property="og:description" content="희망 날짜·시간·주제를 골라 강의를 신청하세요. 국민연금공단 노후준비강사 서창희." />
+  <meta property="og:url" content="https://zuvor.pages.dev/request.html" />
+  <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://zuvor.pages.dev/request.html",
+    "name": "서창희 강의 신청",
+    "inLanguage": "ko",
+    "isPartOf": { "@type": "WebSite", "name": "서창희 공식 홈페이지", "url": "https://zuvor.pages.dev/" },
+    "about": {
+      "@type": "Person",
+      "name": "서창희",
+      "alternateName": "Nathan Seo",
+      "jobTitle": "노후준비강사",
+      "email": "mailto:zuvor79@naver.com",
+      "worksFor": { "@type": "GovernmentOrganization", "name": "국민연금공단 서울북부지역본부 노후준비서비스팀" }
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb;
+      --up: #dc2626; --up-bg: rgba(220,38,38,0.09);
+      --down: #2563eb; --down-bg: rgba(37,99,235,0.09);
+      --navy: #0f2a4a;
+      --ok: #047857; --ok-bg: rgba(4,120,87,0.10);
+      --warn: #b45309; --warn-bg: rgba(180,83,9,0.10);
+      --field: #fbfcfe;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa;
+        --up: #f87171; --up-bg: rgba(248,113,113,0.14);
+        --down: #60a5fa; --down-bg: rgba(96,165,250,0.14);
+        --navy: #dbeafe;
+        --ok: #34d399; --ok-bg: rgba(52,211,153,0.13);
+        --warn: #fbbf24; --warn-bg: rgba(251,191,36,0.13);
+        --field: #131923;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.7;
+      padding: 20px 16px 48px;
+      -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* ── 미니 헤더 ─────────────────────────────── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none;
+      padding: 6px 2px;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .mini-head {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 10px 26px rgba(16,24,40,0.05);
+      padding: 16px 18px; margin-top: 8px;
+      display: flex; gap: 14px; align-items: center;
+    }
+    .mini-head img {
+      width: 56px; height: 76px; object-fit: cover; flex: 0 0 auto;
+      border-radius: 10px; border: 1px solid var(--border); background: #eef1f6;
+    }
+    .mini-name { font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .mini-name span { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+    .mini-role { font-size: 12.5px; color: var(--text); font-weight: 600; margin-top: 3px; word-break: keep-all; }
+    .mini-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; word-break: keep-all; }
+
+    .page-head { margin: 24px 0 16px; }
+    .page-head h1 { font-size: 24px; font-weight: 800; line-height: 1.35; letter-spacing: -0.3px; }
+    .page-head p { font-size: 13.5px; color: var(--muted); margin-top: 6px; word-break: keep-all; }
+
+    /* ── 단계 카드 ─────────────────────────────── */
+    .step {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 18px 20px; margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.03);
+    }
+    .step-head { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; }
+    .step-num {
+      flex: 0 0 auto; width: 22px; height: 22px; border-radius: 999px;
+      background: var(--navy); color: #fff; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    @media (prefers-color-scheme: dark) { .step-num { color: #0f131a; } }
+    .step-title { font-size: 16px; font-weight: 800; }
+    .step-desc { font-size: 12.5px; color: var(--muted); margin: 4px 0 14px; word-break: keep-all; }
+
+    /* ── 달력 ─────────────────────────────────── */
+    .cal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+    .cal-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; }
+    .cal-nav { display: flex; gap: 6px; }
+    .cal-nav button {
+      width: 36px; height: 36px; border-radius: 10px; cursor: pointer;
+      background: var(--field); border: 1px solid var(--border); color: var(--text);
+      font-size: 16px; font-weight: 700; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .cal-nav button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .cal-nav button:disabled { opacity: .35; cursor: not-allowed; }
+
+    .cal-dows, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .cal-dows { margin-bottom: 4px; }
+    .cal-dow { text-align: center; font-size: 11.5px; font-weight: 800; color: var(--muted); padding: 4px 0; }
+    .cal-dow.sun { color: var(--up); }
+    .cal-dow.sat { color: var(--down); }
+
+    .cal-cell { min-height: 46px; }
+    .cal-day {
+      width: 100%; height: 100%; min-height: 46px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+      background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); font-family: inherit; cursor: pointer;
+      padding: 4px 2px;
+      transition: border-color .12s ease, background-color .12s ease;
+    }
+    .cal-day .num { font-size: 14px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .cal-day .hname {
+      font-size: 9px; font-weight: 700; line-height: 1.1; color: var(--up);
+      max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .cal-day.sun .num { color: var(--up); }
+    .cal-day.sat .num { color: var(--down); }
+    .cal-day:hover:not(:disabled) { border-color: var(--accent); }
+    .cal-day:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .cal-day:disabled { opacity: .32; cursor: not-allowed; }
+    .cal-day.today { border-color: var(--accent); }
+    .cal-day.selected, .cal-day.selected:hover {
+      background: var(--accent); border-color: var(--accent);
+    }
+    .cal-day.selected .num, .cal-day.selected .hname { color: #fff; }
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 11px; color: var(--muted); }
+    .cal-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: 0; }
+    .cal-legend i.sun { background: var(--up); }
+    .cal-legend i.sat { background: var(--down); }
+    .cal-legend i.today { background: transparent; border: 2px solid var(--accent); width: 8px; height: 8px; }
+    .cal-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; word-break: keep-all; }
+
+    .date-summary {
+      margin-top: 14px; padding: 11px 14px; border-radius: 12px;
+      background: var(--field); border: 1px dashed var(--border);
+      font-size: 13.5px; font-weight: 700; color: var(--muted);
+    }
+    .date-summary.on { border-style: solid; border-color: rgba(37,99,235,0.45); color: var(--accent); background: rgba(37,99,235,0.06); }
+    @media (prefers-color-scheme: dark) { .date-summary.on { border-color: rgba(96,165,250,0.5); background: rgba(96,165,250,0.10); } }
+
+    /* ── 시간 선택 ─────────────────────────────── */
+    .time-opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .time-opts { grid-template-columns: repeat(3, 1fr); } }
+    .time-opt {
+      display: flex; align-items: center; gap: 9px; cursor: pointer;
+      background: var(--field); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 13px; font-size: 13.5px; font-weight: 700;
+    }
+    .time-opt input { accent-color: var(--accent); width: 16px; height: 16px; flex: 0 0 auto; }
+    .time-opt:hover { border-color: var(--accent); }
+    .time-opt.is-on { border-color: var(--accent); background: rgba(37,99,235,0.07); }
+    @media (prefers-color-scheme: dark) { .time-opt.is-on { background: rgba(96,165,250,0.12); } }
+    .time-opt small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    .custom-time { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 10px; }
+    .custom-time label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .custom-time input[type="time"] {
+      font: inherit; font-size: 14px; color: var(--text);
+      background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    /* ── 주제 칩 ───────────────────────────────── */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+      color: var(--text); background: var(--field);
+      border: 1px solid var(--border); border-radius: 999px; padding: 8px 14px;
+      transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* ── 입력 필드 ─────────────────────────────── */
+    .field { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .field > label { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: .1px; }
+    .field .hint { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .field input, .field textarea {
+      font: inherit; font-size: 14px; color: var(--text);
+      background: var(--field); border: 1px solid var(--border); border-radius: 10px;
+      padding: 11px 12px; width: 100%;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.14); }
+    .field textarea { min-height: 96px; resize: vertical; line-height: 1.6; }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .7; }
+    .req { color: var(--up); font-weight: 800; }
+    .grid2 { display: grid; gap: 0 14px; }
+    @media (min-width: 620px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+
+    /* ── 전송 ──────────────────────────────────── */
+    .submit-area { margin-top: 4px; }
+    .submit-btn {
+      width: 100%; font-family: inherit; font-size: 15.5px; font-weight: 800; cursor: pointer;
+      background: var(--accent); color: #fff; border: 1px solid var(--accent);
+      border-radius: 13px; padding: 15px 18px;
+    }
+    .submit-btn:hover:not(:disabled) { filter: brightness(1.07); }
+    .submit-btn:disabled { opacity: .6; cursor: default; }
+    .alt-row { margin-top: 12px; text-align: center; }
+    .alt-row a {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: none;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      background: var(--field);
+    }
+    .alt-row a:hover { border-color: var(--accent); }
+    .privacy { font-size: 11px; color: var(--muted); text-align: center; margin-top: 12px; word-break: keep-all; }
+
+    .notice {
+      margin-top: 14px; padding: 13px 15px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; line-height: 1.6; word-break: keep-all;
+    }
+    .notice.ok { color: var(--ok); background: var(--ok-bg); border: 1px solid rgba(4,120,87,0.35); }
+    .notice.err { color: var(--warn); background: var(--warn-bg); border: 1px solid rgba(180,83,9,0.35); }
+    .notice a { color: inherit; }
+
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.7; }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 520px) {
+      body { padding: 14px 12px 40px; }
+      .page-head h1 { font-size: 21px; }
+      .step { padding: 15px 13px 17px; border-radius: 15px; }
+      .cal-cell, .cal-day { min-height: 42px; }
+      .cal-day .num { font-size: 13px; }
+      .cal-day .hname { font-size: 8px; }
+      .mini-head img { width: 46px; height: 62px; }
+      .mini-name span { display: block; margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-link" href="./index.html">← 공식 홈페이지로 돌아가기</a>
+
+  <!-- REQUEST_HEADER_START : 강의 신청 페이지 프로필 헤더 -->
+  <header class="mini-head">
+    <img src="./assets/profile.jpg" alt="서창희 노후준비강사 프로필 사진" width="112" height="152" loading="eager" />
+    <div>
+      <div class="mini-name">서창희<span>Nathan Seo</span></div>
+      <div class="mini-role">국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사</div>
+      <div class="mini-sub">생애설계 · 국민연금 · 노후준비 진단 · 금융사기 예방 · 주택 리모델링 · 청년·장병 금융기초</div>
+    </div>
+  </header>
+  <!-- REQUEST_HEADER_END -->
+
+  <div class="page-head">
+    <h1>📅 강의 신청</h1>
+    <p>희망 날짜와 시간, 강의 주제를 아래에서 골라 주세요. 남겨 주신 내용은 이메일로 접수되며, 확인 후 회신드립니다.</p>
+  </div>
+
+  <form id="requestForm" novalidate>
+
+    <!-- 1. 달력 -->
+    <section class="step" aria-labelledby="step-date">
+      <div class="step-head"><span class="step-num">1</span><h2 class="step-title" id="step-date">희망 날짜 선택</h2></div>
+      <p class="step-desc">달력에서 강의를 받으실 날짜를 눌러 주세요. 오늘 이전 날짜는 선택할 수 없습니다.</p>
+
+      <div class="cal-top">
+        <div class="cal-title" id="calTitle">—</div>
+        <div class="cal-nav">
+          <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+          <button type="button" id="calNext" aria-label="다음 달">›</button>
+        </div>
+      </div>
+
+      <div class="cal-dows" aria-hidden="true">
+        <div class="cal-dow sun">일</div>
+        <div class="cal-dow">월</div>
+        <div class="cal-dow">화</div>
+        <div class="cal-dow">수</div>
+        <div class="cal-dow">목</div>
+        <div class="cal-dow">금</div>
+        <div class="cal-dow sat">토</div>
+      </div>
+      <div class="cal-grid" id="calGrid" role="group" aria-label="날짜 선택 달력"></div>
+
+      <div class="cal-legend" aria-hidden="true">
+        <span><i class="sun"></i>일요일·공휴일</span>
+        <span><i class="sat"></i>토요일</span>
+        <span><i class="today"></i>오늘</span>
+      </div>
+      <p class="cal-note">주말·공휴일에는 강의가 어려울 수 있습니다. 공휴일 표시는 참고용이며, 최종 일정은 회신으로 확정합니다.</p>
+
+      <div class="date-summary" id="dateSummary" role="status" aria-live="polite">아직 날짜를 선택하지 않았습니다.</div>
+    </section>
+
+    <!-- 2. 시간 -->
+    <section class="step" aria-labelledby="step-time">
+      <div class="step-head"><span class="step-num">2</span><h2 class="step-title" id="step-time">희망 시간</h2></div>
+      <p class="step-desc">강의 시간대를 선택해 주세요. 직접 입력을 고르면 시작·종료 시간을 적을 수 있습니다.</p>
+
+      <div class="time-opts" role="radiogroup" aria-label="희망 시간">
+        <label class="time-opt is-on">
+          <input type="radio" name="time" value="am" checked />
+          <span>오전<small>10:00 ~ 12:00</small></span>
+        </label>
+        <label class="time-opt">
+          <input type="radio" name="time" value="pm" />
+          <span>오후<small>14:00 ~ 16:00</small></span>
+        </label>
+        <label class="time-opt">
+          <input type="radio" name="time" value="custom" />
+          <span>직접 입력<small>시간을 직접 적기</small></span>
+        </label>
+      </div>
+
+      <div class="custom-time" id="customTime" hidden>
+        <label for="timeStart">시작</label>
+        <input type="time" id="timeStart" name="timeStart" value="10:00" />
+        <label for="timeEnd">종료</label>
+        <input type="time" id="timeEnd" name="timeEnd" value="12:00" />
+      </div>
+    </section>
+
+    <!-- 3. 주제 -->
+    <section class="step" aria-labelledby="step-topic">
+      <div class="step-head"><span class="step-num">3</span><h2 class="step-title" id="step-topic">희망 강의 주제</h2></div>
+      <p class="step-desc">듣고 싶은 주제를 눌러 주세요. 여러 개를 고를 수 있습니다.</p>
+
+      <div class="chips" role="group" aria-label="강의 주제 선택">
+        <button type="button" class="chip" data-topic="생애설계·국민연금" aria-pressed="false">생애설계·국민연금</button>
+        <button type="button" class="chip" data-topic="노후준비 진단" aria-pressed="false">노후준비 진단</button>
+        <button type="button" class="chip" data-topic="금융사기 예방" aria-pressed="false">금융사기 예방</button>
+        <button type="button" class="chip" data-topic="주택 리모델링" aria-pressed="false">주택 리모델링</button>
+        <button type="button" class="chip" data-topic="청년·장병 금융기초" aria-pressed="false">청년·장병 금융기초</button>
+        <button type="button" class="chip" data-topic="100+알파시대" aria-pressed="false">100+알파시대</button>
+        <button type="button" class="chip" data-topic="기타" aria-pressed="false">기타</button>
+      </div>
+
+      <div class="field" id="otherTopicWrap" hidden>
+        <label for="otherTopic">기타 주제<span class="hint"> — 원하시는 주제를 적어 주세요</span></label>
+        <input type="text" id="otherTopic" name="otherTopic" placeholder="예: 연금 수령 설계, 노후 자산 관리" autocomplete="off" />
+      </div>
+    </section>
+
+    <!-- 4. 기관·연락처·메모 -->
+    <section class="step" aria-labelledby="step-info">
+      <div class="step-head"><span class="step-num">4</span><h2 class="step-title" id="step-info">기관 정보와 연락처</h2></div>
+      <p class="step-desc">회신드릴 수 있도록 기관명과 연락처를 남겨 주세요.</p>
+
+      <div class="field">
+        <label for="org">기관명 <span class="req">*</span></label>
+        <input type="text" id="org" name="org" placeholder="예: 은평구 노인복지관" autocomplete="organization" />
+      </div>
+
+      <div class="grid2">
+        <div class="field">
+          <label for="manager">담당자 성함</label>
+          <input type="text" id="manager" name="manager" placeholder="예: 김담당" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="contact">회신 연락처 <span class="req">*</span></label>
+          <input type="text" id="contact" name="contact" placeholder="이메일 또는 휴대폰 번호" autocomplete="email" inputmode="email" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="memo">상세 메모<span class="hint"> — 대상·인원·장소·강의 길이 등</span></label>
+        <textarea id="memo" name="memo" placeholder="예: 60대 지역 주민 30명, 복지관 3층 강당, 90분 강의 희망"></textarea>
+      </div>
+    </section>
+
+    <!-- 5. 전송 -->
+    <section class="step submit-area" aria-labelledby="step-send">
+      <div class="step-head"><span class="step-num">5</span><h2 class="step-title" id="step-send">신청서 보내기</h2></div>
+      <p class="step-desc">아래 버튼을 누르면 신청 내용이 <strong>zuvor79@naver.com</strong> 으로 전송됩니다.</p>
+
+      <button type="submit" class="submit-btn" id="submitBtn">📧 강의 신청서 보내기</button>
+
+      <div class="notice" id="notice" hidden role="status" aria-live="polite"></div>
+
+      <div class="alt-row">
+        <a id="mailtoLink" href="mailto:zuvor79@naver.com">내 메일 앱으로 직접 보내기 (zuvor79@naver.com)</a>
+      </div>
+      <p class="privacy">입력하신 정보는 강의 일정 조율 목적으로만 사용합니다.</p>
+    </section>
+
+  </form>
+
+  <footer>
+    <div>© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a></div>
+    <div><a href="./index.html">← 홈페이지 첫 화면으로</a></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var RECIPIENT = 'zuvor79@naver.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + RECIPIENT;
+
+  /* 공휴일(관공서 공휴일 기준, 참고용) */
+  var HOLIDAYS = {
+    '2026-01-01': '신정',
+    '2026-02-16': '설연휴', '2026-02-17': '설날', '2026-02-18': '설연휴',
+    '2026-03-01': '삼일절', '2026-03-02': '대체',
+    '2026-05-01': '노동절', '2026-05-05': '어린이날',
+    '2026-05-24': '부처님오신날', '2026-05-25': '대체',
+    '2026-06-03': '지방선거', '2026-06-06': '현충일',
+    '2026-07-17': '제헌절',
+    '2026-08-15': '광복절', '2026-08-17': '대체',
+    '2026-09-24': '추석연휴', '2026-09-25': '추석', '2026-09-26': '추석연휴',
+    '2026-10-03': '개천절', '2026-10-05': '대체',
+    '2026-10-09': '한글날', '2026-12-25': '성탄절',
+    '2027-01-01': '신정',
+    '2027-02-06': '설연휴', '2027-02-07': '설날', '2027-02-08': '설연휴', '2027-02-09': '대체',
+    '2027-03-01': '삼일절',
+    '2027-05-01': '노동절', '2027-05-03': '대체', '2027-05-05': '어린이날', '2027-05-13': '부처님오신날',
+    '2027-06-06': '현충일', '2027-07-17': '제헌절', '2027-07-19': '대체',
+    '2027-08-15': '광복절', '2027-08-16': '대체',
+    '2027-09-14': '추석연휴', '2027-09-15': '추석', '2027-09-16': '추석연휴',
+    '2027-10-03': '개천절', '2027-10-04': '대체', '2027-10-09': '한글날', '2027-10-11': '대체',
+    '2027-12-25': '성탄절', '2027-12-27': '대체'
+  };
+  var DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+  function monthIndex(y, m) { return y * 12 + m; }
+
+  var today = new Date();
+  var TODAY = ymd(today.getFullYear(), today.getMonth(), today.getDate());
+  var viewY = today.getFullYear();
+  var viewM = today.getMonth();
+  var minIndex = monthIndex(today.getFullYear(), today.getMonth());
+  var maxIndex = minIndex + 18;
+  var selected = '';
+
+  var calGrid = document.getElementById('calGrid');
+  var calTitle = document.getElementById('calTitle');
+  var calPrev = document.getElementById('calPrev');
+  var calNext = document.getElementById('calNext');
+  var dateSummary = document.getElementById('dateSummary');
+  var noticeEl = document.getElementById('notice');
+  var form = document.getElementById('requestForm');
+  var submitBtn = document.getElementById('submitBtn');
+  var mailtoLink = document.getElementById('mailtoLink');
+
+  function renderCalendar() {
+    calTitle.textContent = viewY + '년 ' + (viewM + 1) + '월';
+    calPrev.disabled = monthIndex(viewY, viewM) <= minIndex;
+    calNext.disabled = monthIndex(viewY, viewM) >= maxIndex;
+
+    var firstDow = new Date(viewY, viewM, 1).getDay();
+    var daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+    var html = '';
+    var i, d, ds, dow, hol, past, cls, label;
+
+    for (i = 0; i < firstDow; i++) html += '<div class="cal-cell"></div>';
+
+    for (d = 1; d <= daysInMonth; d++) {
+      ds = ymd(viewY, viewM, d);
+      dow = new Date(viewY, viewM, d).getDay();
+      hol = HOLIDAYS[ds] || '';
+      past = ds < TODAY;
+      cls = 'cal-day';
+      if (dow === 0) cls += ' sun';
+      if (dow === 6) cls += ' sat';
+      if (ds === TODAY) cls += ' today';
+      if (ds === selected) cls += ' selected';
+      label = viewY + '년 ' + (viewM + 1) + '월 ' + d + '일 ' + DOW[dow] + '요일' + (hol ? ' ' + hol : '') + (past ? ' (지난 날짜)' : '');
+      html += '<div class="cal-cell"><button type="button" class="' + cls + '" data-date="' + ds + '"' +
+        (past ? ' disabled aria-disabled="true"' : '') + ' aria-label="' + label + '">' +
+        '<span class="num">' + d + '</span>' +
+        (hol ? '<span class="hname">' + hol + '</span>' : '') +
+        '</button></div>';
+    }
+
+    calGrid.innerHTML = html;
+  }
+
+  function updateDateSummary() {
+    if (!selected) {
+      dateSummary.textContent = '아직 날짜를 선택하지 않았습니다.';
+      dateSummary.classList.remove('on');
+      return;
+    }
+    var p = selected.split('-');
+    var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    var hol = HOLIDAYS[selected] ? ' · ' + HOLIDAYS[selected] : '';
+    dateSummary.textContent = '선택한 날짜: ' + dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() +
+      '일 (' + DOW[dt.getDay()] + ')' + hol;
+    dateSummary.classList.add('on');
+  }
+
+  calPrev.addEventListener('click', function () {
+    if (calPrev.disabled) return;
+    viewM--;
+    if (viewM < 0) { viewM = 11; viewY--; }
+    renderCalendar();
+  });
+  calNext.addEventListener('click', function () {
+    if (calNext.disabled) return;
+    viewM++;
+    if (viewM > 11) { viewM = 0; viewY++; }
+    renderCalendar();
+  });
+  calGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('button[data-date]') : null;
+    if (!btn || btn.disabled) return;
+    selected = btn.getAttribute('data-date');
+    renderCalendar();
+    updateDateSummary();
+    syncMailto();
+  });
+
+  /* ── 시간 ─────────────────────────────── */
+  var timeRadios = form.querySelectorAll('input[name="time"]');
+  var customTime = document.getElementById('customTime');
+  var timeStart = document.getElementById('timeStart');
+  var timeEnd = document.getElementById('timeEnd');
+
+  function checkedTime() {
+    for (var i = 0; i < timeRadios.length; i++) if (timeRadios[i].checked) return timeRadios[i].value;
+    return 'am';
+  }
+  function timeLabel() {
+    var v = checkedTime();
+    if (v === 'am') return '오전 10:00~12:00';
+    if (v === 'pm') return '오후 14:00~16:00';
+    return (timeStart.value || '10:00') + '~' + (timeEnd.value || '12:00');
+  }
+  function syncTime() {
+    for (var i = 0; i < timeRadios.length; i++) {
+      var opt = timeRadios[i].closest('.time-opt');
+      if (opt) opt.classList.toggle('is-on', timeRadios[i].checked);
+    }
+    customTime.hidden = checkedTime() !== 'custom';
+    syncMailto();
+  }
+  for (var t = 0; t < timeRadios.length; t++) timeRadios[t].addEventListener('change', syncTime);
+  timeStart.addEventListener('input', syncMailto);
+  timeEnd.addEventListener('input', syncMailto);
+
+  /* ── 주제 칩 ───────────────────────────── */
+  var chips = form.querySelectorAll('.chip');
+  var otherWrap = document.getElementById('otherTopicWrap');
+  var otherTopic = document.getElementById('otherTopic');
+
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () {
+      var on = this.getAttribute('aria-pressed') === 'true';
+      this.setAttribute('aria-pressed', on ? 'false' : 'true');
+      if (this.getAttribute('data-topic') === '기타') {
+        otherWrap.hidden = on;
+        if (on) otherTopic.value = '';
+      }
+      syncMailto();
+    });
+  }
+  otherTopic.addEventListener('input', syncMailto);
+
+  function selectedTopics() {
+    var out = [];
+    for (var i = 0; i < chips.length; i++) {
+      if (chips[i].getAttribute('aria-pressed') !== 'true') continue;
+      var name = chips[i].getAttribute('data-topic');
+      if (name === '기타') {
+        var extra = otherTopic.value.trim();
+        out.push(extra ? '기타(' + extra + ')' : '기타');
+      } else {
+        out.push(name);
+      }
+    }
+    return out;
+  }
+
+  /* ── 신청 내용 만들기 ──────────────────── */
+  function val(id) { return (document.getElementById(id).value || '').trim(); }
+
+  function dateLabel() {
+    if (!selected) return '';
+    var p = selected.split('-');
+    var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    return dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 (' + DOW[dt.getDay()] + ')';
+  }
+
+  function buildSubject() {
+    var topics = selectedTopics();
+    var org = val('org');
+    var datePart = selected || '날짜 미선택';
+    var timePart = timeLabel();
+    var tail = (org || '기관 미기재') + '/' + (topics.length ? topics.join('·') : '주제 미정');
+    return '[서창희 공식홈페이지 강의신청] ' + datePart + ' ' + timePart + ' - ' + tail;
+  }
+
+  function buildBody() {
+    var topics = selectedTopics();
+    return [
+      '■ 희망 날짜: ' + (dateLabel() || '미선택'),
+      '■ 희망 시간: ' + timeLabel(),
+      '■ 강의 주제: ' + (topics.length ? topics.join(', ') : '미정'),
+      '■ 기관명: ' + (val('org') || '-'),
+      '■ 담당자: ' + (val('manager') || '-'),
+      '■ 회신 연락처: ' + (val('contact') || '-'),
+      '',
+      '■ 상세 메모:',
+      (val('memo') || '-'),
+      '',
+      '— 서창희 공식 홈페이지 강의 신청 페이지에서 보냄'
+    ].join('\n');
+  }
+
+  function syncMailto() {
+    mailtoLink.href = 'mailto:' + RECIPIENT +
+      '?subject=' + encodeURIComponent(buildSubject()) +
+      '&body=' + encodeURIComponent(buildBody());
+  }
+
+  /* ── 검증 ─────────────────────────────── */
+  function validate() {
+    if (!selected) return '달력에서 희망 날짜를 먼저 선택해 주세요.';
+    if (!val('org')) return '기관명을 입력해 주세요.';
+    var contact = val('contact');
+    if (!contact) return '회신받으실 연락처(이메일 또는 휴대폰)를 입력해 주세요.';
+    if (contact.indexOf('@') > -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return '이메일 주소 형식을 확인해 주세요.';
+    if (checkedTime() === 'custom' && (!timeStart.value || !timeEnd.value)) return '직접 입력하실 시작·종료 시간을 모두 적어 주세요.';
+    return '';
+  }
+
+  function showNotice(kind, html) {
+    noticeEl.hidden = false;
+    noticeEl.className = 'notice ' + kind;
+    noticeEl.innerHTML = html;
+    noticeEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  function failNotice() {
+    showNotice('err',
+      '자동 전송이 되지 않았습니다. 잠시 뒤 다시 보내시거나, 아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>를 눌러 같은 내용을 보내 주세요. ' +
+      '(<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var problem = validate();
+    if (problem) { showNotice('err', problem); return; }
+
+    var payload = {
+      _subject: buildSubject(),
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      '희망 날짜': dateLabel(),
+      '희망 시간': timeLabel(),
+      '강의 주제': selectedTopics().join(', '),
+      '기관명': val('org'),
+      '담당자': val('manager'),
+      '회신 연락처': val('contact'),
+      '상세 메모': val('memo'),
+      name: val('manager') || val('org'),
+      email: val('contact').indexOf('@') > -1 ? val('contact') : '',
+      message: buildBody()
+    };
+
+    var oldLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '전송 중…';
+    noticeEl.hidden = true;
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (json) {
+        var ok = res.ok && (json && (json.success === true || json.success === 'true'));
+        if (!ok) throw new Error((json && json.message) || ('HTTP ' + res.status));
+        return json;
+      });
+    }).then(function () {
+      showNotice('ok',
+        '✅ 강의 신청서가 접수되었습니다. 남겨 주신 연락처로 확인 후 회신드립니다.<br />' +
+        '메일이 보이지 않으면 아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>로 한 번 더 보내 주세요.');
+      submitBtn.textContent = '신청서 전송 완료';
+      submitBtn.disabled = true;
+      return;
+    }).catch(function () {
+      failNotice();
+      submitBtn.disabled = false;
+    }).then(function () {
+      if (submitBtn.textContent === '전송 중…') submitBtn.textContent = oldLabel;
+    });
+  });
+
+  var inputs = form.querySelectorAll('#org, #manager, #contact, #memo');
+  for (var k = 0; k < inputs.length; k++) inputs[k].addEventListener('input', syncMailto);
+
+  renderCalendar();
+  updateDateSummary();
+  syncTime();
+  syncMailto();
+})();
+</script>
+</body>
+</html>

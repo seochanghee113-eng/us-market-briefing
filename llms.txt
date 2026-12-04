@@ -20,7 +20,8 @@
 - 메인 페이지(날짜별 아카이브): https://seochanghee113-eng.github.io/us-market-briefing/
 - 국내장 글: `/posts/YYYY-MM-DD-kr.html`
 - 미국장 글: `/posts/YYYY-MM-DD.html`
-- 방문자 위젯: 메인 상단에 오늘·누적·최근 7일 방문자 수(브라우저당 하루 1회 집계)
+- 방문자 위젯: 메인 페이지 최하단(아카이브·범례 아래, 푸터 위)에 오늘·누적·최근 7일 방문자 수(브라우저당 하루 1회 집계)
+- 강의 신청 페이지: https://zuvor.pages.dev/request.html (달력에서 희망 날짜·시간·주제를 골라 zuvor79@naver.com으로 신청)
 - 사이트맵: https://seochanghee113-eng.github.io/us-market-briefing/sitemap.xml
 - RSS 피드: https://seochanghee113-eng.github.io/us-market-briefing/rss.xml
 
