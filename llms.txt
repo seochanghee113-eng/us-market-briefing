@@ -22,6 +22,7 @@
 - 미국장 글: `/posts/YYYY-MM-DD.html`
 - 방문자 위젯: 메인 페이지 최하단(아카이브·범례 아래, 푸터 위)에 오늘·누적·최근 7일 방문자 수(브라우저당 하루 1회 집계)
 - 강의 신청 페이지: https://zuvor.pages.dev/request.html (달력에서 희망 날짜·시간·주제를 골라 zuvor79@naver.com으로 신청)
+- 강사 소개 페이지: https://zuvor.pages.dev/about (경력·출강 실적 125건·38개 기관·220시간, 대표 강의 8종, 출강 기관, 수강 후기 3건)
 - 사이트맵: https://seochanghee113-eng.github.io/us-market-briefing/sitemap.xml
 - RSS 피드: https://seochanghee113-eng.github.io/us-market-briefing/rss.xml
 
