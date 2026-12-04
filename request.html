@@ -538,6 +538,7 @@
     selected = btn.getAttribute('data-date');
     renderCalendar();
     updateDateSummary();
+    clearNotice();
     syncMailto();
   });
 
@@ -563,6 +564,7 @@
       if (opt) opt.classList.toggle('is-on', timeRadios[i].checked);
     }
     customTime.hidden = checkedTime() !== 'custom';
+    clearNotice();
     syncMailto();
   }
   for (var t = 0; t < timeRadios.length; t++) timeRadios[t].addEventListener('change', syncTime);
@@ -582,6 +584,7 @@
         otherWrap.hidden = on;
         if (on) otherTopic.value = '';
       }
+      clearNotice();
       syncMailto();
     });
   }
@@ -662,6 +665,12 @@
     noticeEl.scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
 
+  function clearNotice() {
+    noticeEl.hidden = true;
+    noticeEl.className = 'notice';
+    noticeEl.textContent = '';
+  }
+
   function failNotice() {
     showNotice('err',
       '자동 전송이 되지 않았습니다. 잠시 뒤 다시 보내시거나, 아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>를 눌러 같은 내용을 보내 주세요. ' +
@@ -721,7 +730,7 @@
   });
 
   var inputs = form.querySelectorAll('#org, #manager, #contact, #memo');
-  for (var k = 0; k < inputs.length; k++) inputs[k].addEventListener('input', syncMailto);
+  for (var k = 0; k < inputs.length; k++) inputs[k].addEventListener('input', function () { clearNotice(); syncMailto(); });
 
   renderCalendar();
   updateDateSummary();
