@@ -74,6 +74,7 @@
     slider.max = Math.max(100000, alloc.roomTotal);
     if (currentAdditional > alloc.roomTotal) { currentAdditional = alloc.roomTotal; slider.value = currentAdditional; alloc = C.allocateAdditional(input2.pensionP, input2.pensionIrp, currentAdditional); }
     $('addSliderVal').textContent = fmt(currentAdditional) + '원';
+    if (Number(slider.value) !== currentAdditional) slider.value = currentAdditional;
 
     var sim = C.simulateAdditional(input, base, currentAdditional);
     render(input, base, sim);
