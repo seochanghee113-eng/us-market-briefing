@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강의 신청 | 서창희 공식 홈페이지 — 국민연금공단 노후준비강사</title>
-  <meta name="description" content="서창희(국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사) 강의 신청 페이지. 달력에서 희망 날짜를 고르고 시간·주제·기관·연락처를 남기면 zuvor79@naver.com으로 접수됩니다." />
+  <meta name="description" content="서창희(국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사) 강의 신청 페이지. 달력에서 희망 날짜를 고르고 시간·주제·소속·연락처를 남기면 zuvor79@naver.com으로 접수됩니다." />
   <meta name="keywords" content="서창희 강사, 강의 신청, 노후준비강의, 국민연금 강의, 생애설계 강의, 금융사기 예방 강의, 노후준비 진단, 주택 리모델링 강의, 청년 금융기초, 장병 금융기초" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/request.html" />
@@ -369,20 +369,20 @@
       </div>
     </section>
 
-    <!-- 4. 기관·연락처·메모 -->
+    <!-- 4. 신청자 정보·연락처·메모 -->
     <section class="step" aria-labelledby="step-info">
-      <div class="step-head"><span class="step-num">4</span><h2 class="step-title" id="step-info">기관 정보와 연락처</h2></div>
-      <p class="step-desc">회신드릴 수 있도록 기관명과 연락처를 남겨 주세요.</p>
+      <div class="step-head"><span class="step-num">4</span><h2 class="step-title" id="step-info">신청자 정보와 연락처</h2></div>
+      <p class="step-desc">개인도 신청할 수 있습니다. 회신드릴 수 있도록 소속·단체명과 연락처를 남겨 주세요.</p>
 
       <div class="field">
-        <label for="org">기관명 <span class="req">*</span></label>
-        <input type="text" id="org" name="org" placeholder="예: 은평구 노인복지관" autocomplete="organization" />
+        <label for="org">소속 / 단체명 <span class="req">*</span><span class="hint"> — 개인·모임·기업·기관 등 / 개인은 “개인”이라고 적어 주세요</span></label>
+        <input type="text" id="org" name="org" placeholder="예: 개인 / ○○모임 / ○○기업 / 은평구 노인복지관" autocomplete="organization" />
       </div>
 
       <div class="grid2">
         <div class="field">
-          <label for="manager">담당자 성함</label>
-          <input type="text" id="manager" name="manager" placeholder="예: 김담당" autocomplete="name" />
+          <label for="manager">신청자 / 담당자 성함</label>
+          <input type="text" id="manager" name="manager" placeholder="예: 홍길동" autocomplete="name" />
         </div>
         <div class="field">
           <label for="contact">회신 연락처 <span class="req">*</span></label>
@@ -392,7 +392,7 @@
 
       <div class="field">
         <label for="memo">상세 메모<span class="hint"> — 대상·인원·장소·강의 길이 등</span></label>
-        <textarea id="memo" name="memo" placeholder="예: 60대 지역 주민 30명, 복지관 3층 강당, 90분 강의 희망"></textarea>
+        <textarea id="memo" name="memo" placeholder="예: 60대 주민 30명, 동네 모임 회원 15명, 90분 강의 희망"></textarea>
       </div>
     </section>
 
@@ -620,7 +620,7 @@
     var org = val('org');
     var datePart = selected || '날짜 미선택';
     var timePart = timeLabel();
-    var tail = (org || '기관 미기재') + '/' + (topics.length ? topics.join('·') : '주제 미정');
+    var tail = (org || '소속 미기재') + '/' + (topics.length ? topics.join('·') : '주제 미정');
     return '[서창희 공식홈페이지 강의신청] ' + datePart + ' ' + timePart + ' - ' + tail;
   }
 
@@ -630,8 +630,8 @@
       '■ 희망 날짜: ' + (dateLabel() || '미선택'),
       '■ 희망 시간: ' + timeLabel(),
       '■ 강의 주제: ' + (topics.length ? topics.join(', ') : '미정'),
-      '■ 기관명: ' + (val('org') || '-'),
-      '■ 담당자: ' + (val('manager') || '-'),
+      '■ 소속/단체명: ' + (val('org') || '-'),
+      '■ 신청자/담당자: ' + (val('manager') || '-'),
       '■ 회신 연락처: ' + (val('contact') || '-'),
       '',
       '■ 상세 메모:',
@@ -650,7 +650,7 @@
   /* ── 검증 ─────────────────────────────── */
   function validate() {
     if (!selected) return '달력에서 희망 날짜를 먼저 선택해 주세요.';
-    if (!val('org')) return '기관명을 입력해 주세요.';
+    if (!val('org')) return '소속 또는 단체명을 입력해 주세요. 개인이면 “개인”이라고 적어 주세요.';
     var contact = val('contact');
     if (!contact) return '회신받으실 연락처(이메일 또는 휴대폰)를 입력해 주세요.';
     if (contact.indexOf('@') > -1 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) return '이메일 주소 형식을 확인해 주세요.';
@@ -690,8 +690,8 @@
       '희망 날짜': dateLabel(),
       '희망 시간': timeLabel(),
       '강의 주제': selectedTopics().join(', '),
-      '기관명': val('org'),
-      '담당자': val('manager'),
+      '소속/단체명': val('org'),
+      '신청자/담당자': val('manager'),
       '회신 연락처': val('contact'),
       '상세 메모': val('memo'),
       name: val('manager') || val('org'),
