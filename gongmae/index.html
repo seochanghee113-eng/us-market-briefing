@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>온비드 공매 × 실거래가 '진짜 할인율' 판독기 | 권리함정 필터</title>
+  <meta name="description" content="온비드 공매 물건의 '감정가 대비 할인율' 착시를 걷어내고, 최저입찰가에 인수 보증금·체납관리비·부가세·수리·명도비를 더한 실질 취득원가를 국토부 실거래가와 비교해 진짜 할인율과 권리함정(지분·선순위 임차인·부가세 별도·시동불능)을 자동 판독합니다. 2026-12-06 온비드 실조회 11건 내장, 공공데이터포털 API 키를 넣으면 실시간 조회." />
+  <meta name="keywords" content="온비드, 공매, 부동산 공매, 차량 공매, 실거래가, 국토부 실거래가, 진짜 할인율, 권리함정, 지분물건, 임차인 보증금, 공공데이터" />
+  <meta name="author" content="서창희 (Changhee Seo)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://zuvor.pages.dev/gongmae/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="온비드 공매 × 실거래가 '진짜 할인율' 판독기" />
+  <meta property="og:description" content="감정가 대비 60~99% 할인은 시세 대비 할인이 아닙니다. 인수 보증금·체납관리비·부가세·수리비를 더한 실질 취득원가로 진짜 할인율과 권리함정을 판독합니다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/gongmae/" />
+  <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="온비드 공매 × 실거래가 '진짜 할인율' 판독기" />
+  <meta name="twitter:description" content="감정가 할인율의 착시를 걷어내고 실질 취득원가로 판독합니다." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "온비드 공매 × 실거래가 진짜 할인율 판독기",
+    "url": "https://zuvor.pages.dev/gongmae/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko",
+    "description": "온비드 공매 물건의 감정가 대비 할인율 착시를 걷어내고, 인수 보증금·체납관리비·부가세·수리·명도비를 더한 실질 취득원가를 국토부 실거래가와 비교해 진짜 할인율과 권리함정을 판독하는 웹앱.",
+    "author": { "@type": "Person", "name": "서창희", "url": "https://zuvor.pages.dev/" },
+    "isAccessibleForFree": true
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0; --border-strong: #cfd6e4;
+      --text: #151924; --muted: #5d677c; --faint: #8b95a8;
+      --accent: #2563eb; --accent-bg: rgba(37,99,235,0.08);
+      --green: #047857; --green-bg: rgba(4,120,87,0.10);
+      --amber: #b45309; --amber-bg: rgba(180,83,9,0.12);
+      --red: #b91c1c; --red-bg: rgba(185,28,28,0.10);
+      --navy: #0f2a4a;
+      --shadow: 0 1px 2px rgba(16,24,40,0.04), 0 8px 24px rgba(16,24,40,0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b; --border-strong: #364052;
+        --text: #f1f5f9; --muted: #9aa7bd; --faint: #6f7c91;
+        --accent: #60a5fa; --accent-bg: rgba(96,165,250,0.12);
+        --green: #34d399; --green-bg: rgba(52,211,153,0.13);
+        --amber: #fbbf24; --amber-bg: rgba(251,191,36,0.14);
+        --red: #f87171; --red-bg: rgba(248,113,113,0.14);
+        --navy: #dbeafe;
+        --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.25);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.62;
+      padding: 22px 16px 60px; -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    /* ── header ─────────────────────────────── */
+    header { margin-bottom: 18px; }
+    .tag { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: .3px; }
+    h1 { font-size: 27px; font-weight: 800; line-height: 1.3; margin-top: 5px; letter-spacing: -.4px; }
+    h1 span { color: var(--accent); }
+    .lede { font-size: 14.5px; color: var(--muted); margin-top: 9px; max-width: 880px; }
+    .lede b { color: var(--text); }
+    .meta { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+    .meta a { font-weight: 600; }
+
+    /* ── 공식 스트립 ─────────────────────────── */
+    .formula {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; box-shadow: var(--shadow); margin-bottom: 16px;
+    }
+    .fstep {
+      font-size: 13px; font-weight: 700; padding: 7px 12px; border-radius: 9px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+    }
+    .fstep.hi { background: var(--accent-bg); border-color: var(--accent); color: var(--accent); font-weight: 800; }
+    .fop { color: var(--faint); font-weight: 800; font-size: 14px; }
+    .fnote { flex-basis: 100%; font-size: 12.5px; color: var(--faint); margin-top: 2px; }
+    .fnote b { color: var(--muted); }
+
+    /* ── KPI ────────────────────────────────── */
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px 15px; box-shadow: var(--shadow);
+    }
+    .kpi .k { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi .v { font-size: 24px; font-weight: 800; letter-spacing: -.5px; margin-top: 3px; }
+    .kpi .s { font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+    .kpi.gap .v { color: var(--red); }
+    .kpi.good .v { color: var(--green); }
+    .kpi.warn .v { color: var(--amber); }
+    .kpi .split { display: flex; gap: 10px; font-size: 12px; font-weight: 700; margin-top: 4px; }
+    .kpi .split .g { color: var(--green); } .kpi .split .y { color: var(--amber); } .kpi .split .r { color: var(--red); }
+
+    /* ── 공통 카드 ───────────────────────────── */
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+    .card > h2 { font-size: 17px; font-weight: 800; letter-spacing: -.2px; }
+    .card > .sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+    /* ── 툴바 ───────────────────────────────── */
+    .toolbar { padding: 13px 14px; position: sticky; top: 8px; z-index: 20; backdrop-filter: blur(8px); }
+    .filters { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .search { flex: 1 1 190px; min-width: 150px; }
+    .search input, .filters select, .panel input, .panel select, .calc input, .keyrow input, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 9px;
+      background: var(--bg); color: var(--text); font-size: 13.5px; font-family: inherit;
+    }
+    .search input:focus, .filters select:focus, .panel input:focus, .panel select:focus,
+    .calc input:focus, .keyrow input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+    .filters select { flex: 0 0 auto; width: auto; min-width: 120px; cursor: pointer; }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--bg); }
+    .seg button {
+      border: 0; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 12.5px; font-weight: 700; padding: 8px 11px; cursor: pointer; white-space: nowrap;
+    }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button.on { background: var(--card); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent); }
+    .seg button b { font-variant-numeric: tabular-nums; color: var(--faint); font-weight: 700; margin-left: 2px; }
+    .switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 700; cursor: pointer; }
+    .switch input { width: 15px; height: 15px; accent-color: var(--accent); }
+    .toolbar-note { font-size: 11.5px; color: var(--faint); margin-top: 8px; }
+
+    /* ── 물건 카드 ───────────────────────────── */
+    .board { display: grid; grid-template-columns: repeat(auto-fill, minmax(342px, 1fr)); gap: 14px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .board { grid-template-columns: 1fr; } }
+    .item {
+      position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 15px 16px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      border-top: 4px solid var(--border-strong);
+    }
+    .item[data-grade="green"] { border-top-color: var(--green); }
+    .item[data-grade="yellow"] { border-top-color: var(--amber); }
+    .item[data-grade="red"] { border-top-color: var(--red); }
+    .item[data-grade="none"] { border-top-color: var(--faint); }
+    .item-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 9px; }
+    .grade {
+      font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .grade.g-green { background: var(--green-bg); color: var(--green); }
+    .grade.g-yellow { background: var(--amber-bg); color: var(--amber); }
+    .grade.g-red { background: var(--red-bg); color: var(--red); }
+    .grade.g-none { background: var(--bg); color: var(--muted); border: 1px dashed var(--border-strong); }
+    .chip {
+      font-size: 11px; font-weight: 700; color: var(--muted); background: var(--bg);
+      border: 1px solid var(--border); padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    .chip.dday { color: var(--red); border-color: var(--red); background: var(--red-bg); }
+    .chip.dday.soon { color: var(--amber); border-color: var(--amber); background: var(--amber-bg); }
+    .item h3 { font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -.2px; }
+    .loc { font-size: 12px; color: var(--faint); margin-top: 4px; line-height: 1.5; }
+    .loc .mono { font-size: 11px; }
+
+    .numbers { margin-top: 11px; border-top: 1px dashed var(--border); padding-top: 9px; }
+    .nrow { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; padding: 2px 0; }
+    .nrow .k { color: var(--muted); }
+    .nrow .v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+    .nrow.dim .v { color: var(--faint); font-weight: 600; }
+    .nrow.cost .v { color: var(--amber); }
+    .nrow.total { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 6px; font-size: 14px; }
+    .nrow.total .k { color: var(--text); font-weight: 800; }
+    .nrow.total .v { font-weight: 800; }
+    .nrow .del { color: var(--faint); text-decoration: line-through; font-weight: 600; }
+
+    .rate-box { margin-top: 10px; display: flex; align-items: center; gap: 14px; }
+    .rate-main { flex: 1; min-width: 0; }
+    .rate-label { font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .2px; }
+    .rate-val { font-size: 30px; font-weight: 900; line-height: 1.15; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+    .rate-val.green { color: var(--green); } .rate-val.yellow { color: var(--amber); }
+    .rate-val.red { color: var(--red); } .rate-val.none { color: var(--muted); font-size: 18px; letter-spacing: 0; }
+    .rate-sub { font-size: 11.5px; color: var(--faint); margin-top: 1px; }
+    .bars { flex: 0 0 118px; display: grid; gap: 5px; }
+    .bar-line { font-size: 10px; color: var(--faint); display: flex; align-items: center; gap: 5px; }
+    .bar-line span { width: 30px; flex: none; }
+    .track { flex: 1; height: 7px; background: var(--border); border-radius: 4px; overflow: hidden; }
+    .track i { display: block; height: 100%; border-radius: 4px; background: var(--faint); }
+    .track i.green { background: var(--green); } .track i.red { background: var(--red); }
+    .track i.amber, .track i.yellow { background: var(--amber); }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .rtag {
+      font-size: 10.5px; font-weight: 700; padding: 3px 7px; border-radius: 6px;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+    }
+    .rtag.critical { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .rtag.caution { background: var(--amber-bg); color: var(--amber); border-color: transparent; }
+    .rtag.ok { background: var(--green-bg); color: var(--green); border-color: transparent; }
+
+    .item-actions { display: flex; gap: 7px; margin-top: 12px; }
+    .btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 800; padding: 8px 12px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    }
+    .btn:hover { border-color: var(--border-strong); }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.ghost { background: transparent; }
+    .btn:active { transform: translateY(1px); }
+    .btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .item-actions .btn { flex: 1; }
+
+    .alt-note { font-size: 10.5px; color: var(--faint); margin-top: 7px; }
+    .alt-note b { color: var(--amber); }
+
+    /* ── 계산기 ─────────────────────────────── */
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 9px 12px; margin-top: 12px; }
+    @media (max-width: 860px) { .calc-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .calc-grid { grid-template-columns: 1fr; } }
+    .field label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .field input { font-variant-numeric: tabular-nums; text-align: right; }
+    .field .unit { font-size: 10.5px; color: var(--faint); margin-top: 2px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
+    .checks label { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); font-weight: 700; cursor: pointer; }
+    .checks input { width: 15px; height: 15px; accent-color: var(--red); }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .presets button {
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--muted); cursor: pointer;
+    }
+    .presets button:hover { border-color: var(--accent); color: var(--accent); }
+
+    .calc-out { margin-top: 16px; border-top: 1px dashed var(--border); padding-top: 14px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+    @media (max-width: 760px) { .calc-out { grid-template-columns: 1fr; } }
+    .score { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 14px 16px; }
+    .score .label { font-size: 12px; font-weight: 800; color: var(--muted); }
+    .score .big { font-size: 38px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .score .big.green { color: var(--green); } .score .big.yellow { color: var(--amber); }
+    .score .big.red { color: var(--red); } .score .big.none { color: var(--muted); font-size: 22px; }
+    .score .badge2 { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+    .score .badge2.green { background: var(--green-bg); color: var(--green); }
+    .score .badge2.yellow { background: var(--amber-bg); color: var(--amber); }
+    .score .badge2.red { background: var(--red-bg); color: var(--red); }
+    .score .badge2.none { background: var(--border); color: var(--muted); }
+    .score .cmp { font-size: 12.5px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .score .cmp b { color: var(--red); }
+    .outrows { display: grid; gap: 5px; align-content: start; }
+    .orow { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .orow .k { color: var(--muted); }
+    .orow .v { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .orow.total { border-top: 1px solid var(--border); padding-top: 6px; margin-top: 3px; font-size: 14px; }
+    .alert {
+      margin-top: 12px; padding: 9px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 700;
+      background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber);
+    }
+    .alert.red { background: var(--red-bg); color: var(--red); border-color: var(--red); }
+    .alert.green { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+    .breakeven { margin-top: 12px; background: var(--accent-bg); border: 1px solid var(--accent); border-radius: 11px; padding: 10px 13px; font-size: 12.5px; color: var(--muted); }
+    .breakeven b { color: var(--accent); font-size: 14px; }
+
+    /* ── API 패널 ───────────────────────────── */
+    details.panel { padding: 0; overflow: hidden; }
+    details.panel > summary {
+      cursor: pointer; list-style: none; padding: 16px 18px; font-size: 15.5px; font-weight: 800;
+    }
+    details.panel > summary::-webkit-details-marker { display: none; }
+    details.panel > summary::before { content: "▸ "; color: var(--accent); }
+    details.panel[open] > summary::before { content: "▾ "; }
+    details.panel > summary .sum-sub { display: block; font-size: 12px; color: var(--faint); font-weight: 600; margin-top: 2px; }
+    .panel-body { padding: 0 18px 18px; }
+    .keyrow { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .keyrow input { flex: 1 1 260px; }
+    .keyrow .btn { flex: 0 0 auto; }
+    .badge { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+    .badge.on { background: var(--green-bg); color: var(--green); border-color: transparent; }
+    .badge.off { background: var(--red-bg); color: var(--red); border-color: transparent; }
+    .hint { font-size: 11.5px; color: var(--faint); margin-top: 8px; line-height: 1.6; }
+    .hint b { color: var(--muted); }
+    .api-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+    @media (max-width: 800px) { .api-grid { grid-template-columns: 1fr; } }
+    fieldset { border: 1px solid var(--border); border-radius: 12px; padding: 13px; min-width: 0; }
+    legend { font-size: 12.5px; font-weight: 800; padding: 0 6px; color: var(--accent); }
+    .f2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .f2 .wide { grid-column: 1 / -1; }
+    .f2 label, .f1 label { font-size: 11px; font-weight: 700; color: var(--muted); display: block; margin-bottom: 2px; }
+    .f2 input, .f2 select, .f1 input { padding: 7px 9px; font-size: 12.5px; }
+    .prpt-list { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 4px; }
+    .prpt-list label { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .prpt-list input { width: 14px; height: 14px; accent-color: var(--accent); }
+    .status { margin-top: 12px; font-size: 12.5px; border-radius: 9px; padding: 9px 12px; display: none; white-space: pre-wrap; }
+    .status.show { display: block; }
+    .status.err { background: var(--red-bg); color: var(--red); border: 1px solid var(--red); }
+    .status.ok { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+    .status.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent); }
+    .status.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+    .status a { color: inherit; text-decoration: underline; }
+
+    .api-results { margin-top: 12px; }
+    .res-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .res-table th, .res-table td { padding: 6px 7px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .res-table th { color: var(--faint); font-weight: 700; font-size: 11px; }
+    .res-table td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .res-table tr:hover td { background: var(--bg); }
+    .res-table .mini { font-size: 10.5px; color: var(--faint); }
+    .apply-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 11px; }
+    .apply-row select { flex: 1 1 220px; width: auto; }
+    .api-sub { font-size: 12.5px; font-weight: 800; margin: 4px 0 6px; }
+    textarea { min-height: 84px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; }
+    .paste-wrap { margin-top: 12px; border-top: 1px dashed var(--border); padding-top: 12px; }
+
+    /* ── 기준/체크리스트 ─────────────────────── */
+    .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    @media (max-width: 760px) { .rules-grid { grid-template-columns: 1fr; } }
+    .rules-grid h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 6px; }
+    .rules-grid ol, .rules-grid ul { margin-left: 18px; font-size: 12.5px; color: var(--muted); }
+    .rules-grid li { margin-bottom: 5px; }
+    .rules-grid b { color: var(--text); }
+    .grade-legend { display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+    .grade-legend div { display: flex; gap: 8px; align-items: flex-start; }
+
+    footer { margin-top: 22px; font-size: 12px; color: var(--faint); border-top: 1px solid var(--border); padding-top: 14px; }
+    footer p { margin-bottom: 6px; }
+    footer b { color: var(--muted); }
+
+    /* ── 모달 ───────────────────────────────── */
+    .modal { position: fixed; inset: 0; background: rgba(9,13,20,.55); z-index: 100; display: flex; align-items: flex-start; justify-content: center; padding: 24px 14px; overflow-y: auto; }
+    .modal[hidden] { display: none; }
+    .sheet {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; width: 100%; max-width: 720px;
+      box-shadow: 0 24px 60px rgba(0,0,0,.3); margin: auto 0;
+    }
+    .sheet-head { display: flex; align-items: flex-start; gap: 10px; padding: 18px 20px 12px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--card); border-radius: 18px 18px 0 0; }
+    .sheet-head h2 { font-size: 18px; font-weight: 800; line-height: 1.4; flex: 1; }
+    .sheet-head .sub { font-size: 12px; color: var(--faint); font-weight: 500; margin-top: 3px; }
+    .x { border: 0; background: var(--bg); color: var(--muted); width: 32px; height: 32px; border-radius: 50%; font-size: 17px; cursor: pointer; flex: none; }
+    .sheet-body { padding: 16px 20px 20px; }
+    .sheet-body h3 { font-size: 13px; font-weight: 800; margin: 16px 0 7px; color: var(--muted); letter-spacing: .2px; }
+    .sheet-body h3:first-child { margin-top: 0; }
+    .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 13px; }
+    .kv .k { color: var(--muted); }
+    .kv .v { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .kv .v.neg { color: var(--red); }
+    .costlist { border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+    .costrow { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 8px 11px; font-size: 12.5px; border-bottom: 1px solid var(--border); }
+    .costrow:last-child { border-bottom: 0; }
+    .costrow .lbl { font-weight: 700; }
+    .costrow .amt { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+    .costrow .note { grid-column: 1 / -1; font-size: 11px; color: var(--faint); line-height: 1.5; }
+    .costrow.unc .amt { color: var(--amber); }
+    .uflag { font-size: 9.5px; font-weight: 800; color: var(--amber); background: var(--amber-bg); padding: 1px 5px; border-radius: 4px; margin-left: 5px; vertical-align: 1px; }
+    .rlist { display: grid; gap: 6px; }
+    .rrow { display: grid; grid-template-columns: 18px 1fr; gap: 7px; font-size: 12.5px; }
+    .rrow .ico { font-weight: 900; }
+    .rrow.critical .ico { color: var(--red); }
+    .rrow.caution .ico { color: var(--amber); }
+    .rrow .t { font-weight: 800; }
+    .rrow .n { color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .marketbox { background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; font-size: 12.5px; }
+    .marketbox .big { font-size: 17px; font-weight: 900; font-variant-numeric: tabular-nums; }
+    .marketbox .basis { color: var(--muted); font-size: 11.5px; margin-top: 3px; line-height: 1.55; }
+    .marketbox .src { color: var(--faint); font-size: 11px; margin-top: 4px; }
+    .sens { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .sens th, .sens td { padding: 6px 7px; border-bottom: 1px solid var(--border); text-align: right; font-variant-numeric: tabular-nums; }
+    .sens th:first-child, .sens td:first-child { text-align: left; color: var(--muted); }
+    .sens td.neg { color: var(--red); font-weight: 800; }
+    .verdict { font-size: 13px; line-height: 1.75; background: var(--accent-bg); border-radius: 11px; padding: 12px 14px; }
+    .terms { font-size: 12px; color: var(--muted); line-height: 1.7; }
+    .sheet-actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .sheet-actions .btn { flex: 1 1 160px; padding: 10px 12px; }
+    .empty { text-align: center; color: var(--faint); font-size: 13px; padding: 26px 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="tag">🏚️ 공매 판독기 · 공공데이터 웹앱</div>
+      <h1>온비드 공매 × 실거래가<br /><span>진짜 할인율 판독기</span></h1>
+      <p class="lede">
+        온비드의 <b>“감정가 대비 할인율”은 시세 대비 할인율이 아닙니다.</b>
+        최저입찰가에 <b>인수 보증금 · 체납관리비 · 부가세 · 수리 · 명도비</b>를 더한 <b>실질 취득원가</b>를
+        최근 국토부 실거래가와 비교해, 물건마다 <b>진짜 할인율</b>과 <b>권리함정</b>을 자동 판독합니다.
+      </p>
+      <div class="meta">
+        기준 2026-12-06 16:40 KST · 온비드 실조회 11건 + 국토부 실거래 집계 ·
+        <a href="/">← 홈으로</a> · <a href="/tax/">연말정산 계산기</a>
+      </div>
+    </header>
+
+    <section class="formula" aria-label="실질 취득원가 공식">
+      <span class="fstep">최저입찰가</span><span class="fop">+</span>
+      <span class="fstep">인수 보증금</span><span class="fop">+</span>
+      <span class="fstep">체납관리비·부가세</span><span class="fop">+</span>
+      <span class="fstep">수리·명도비</span><span class="fop">=</span>
+      <span class="fstep hi">실질 취득원가</span>
+      <span class="fnote">이 값을 <b>최근 실거래가(시세)</b>와 비교한 것이 ‘진짜 할인율’입니다. 감정가는 시세가 아닙니다.</span>
+    </section>
+
+    <section id="kpi" class="kpis" aria-label="오늘의 판독 요약"></section>
+
+    <section class="card toolbar" aria-label="필터">
+      <div class="filters">
+        <div class="search"><input id="q" type="search" placeholder="물건명 · 지역 · 물건번호 검색" autocomplete="off" /></div>
+        <div class="seg" id="gradeFilter" role="group" aria-label="판독 등급">
+          <button type="button" data-grade="all" class="on">전체 <b data-count="all">0</b></button>
+          <button type="button" data-grade="green">🟢 실속 <b data-count="green">0</b></button>
+          <button type="button" data-grade="yellow">🟡 확인 <b data-count="yellow">0</b></button>
+          <button type="button" data-grade="red">🔴 함정 <b data-count="red">0</b></button>
+        </div>
+        <select id="kind" aria-label="물건 유형">
+          <option value="all">전체 유형</option>
+          <option value="estate">부동산</option>
+          <option value="car">차량</option>
+        </select>
+        <select id="sort" aria-label="정렬">
+          <option value="real">진짜 할인율 높은 순</option>
+          <option value="ending">입찰 마감 임박 순</option>
+          <option value="display">표시 할인율 큰 순</option>
+          <option value="cost">실질 취득원가 낮은 순</option>
+        </select>
+        <label class="switch"><input type="checkbox" id="conservative" checked /> 불확실 비용 포함</label>
+      </div>
+      <div class="toolbar-note">
+        보수적 판독은 부가세·명도비·수리비 등 <b>금액이 확정되지 않은 비용을 추정치로 포함</b>합니다. 끄면 공고문상 확정된 비용만 계산합니다.
+      </div>
+    </section>
+
+    <section id="board" class="board" aria-label="물건 목록"></section>
+    <p id="empty" class="empty" hidden>조건에 맞는 물건이 없습니다. 필터를 바꿔 보세요.</p>
+
+    <section class="card" id="calculator">
+      <h2>🧮 직접 계산기 — 내 조건으로 판독</h2>
+      <p class="sub">공고문을 보며 숫자만 넣으면 진짜 할인율과 등급, 그리고 <b>“얼마까지 보증금을 인수해도 되는지”</b> 손익분기를 계산합니다.</p>
+      <div class="calc-grid">
+        <div class="field"><label for="cAppraisal">감정가 (선택)</label><input id="cAppraisal" type="text" inputmode="numeric" placeholder="예: 462,000,000" /><div class="unit">감정가 대비 표시 할인율 계산용</div></div>
+        <div class="field"><label for="cMinBid">최저입찰가 *</label><input id="cMinBid" type="text" inputmode="numeric" placeholder="예: 297,000,000" /><div class="unit">현재 회차 최저입찰가</div></div>
+        <div class="field"><label for="cMarket">시세 (실거래가) *</label><input id="cMarket" type="text" inputmode="numeric" placeholder="예: 378,000,000" /><div class="unit">국토부 실거래·중고 시세</div></div>
+        <div class="field"><label for="cDeposit">인수 보증금</label><input id="cDeposit" type="text" inputmode="numeric" placeholder="0" /><div class="unit">선순위 임차인 보증금 승계</div></div>
+        <div class="field"><label for="cArrears">체납관리비</label><input id="cArrears" type="text" inputmode="numeric" placeholder="0" /><div class="unit">전액 매수인 부담분</div></div>
+        <div class="field"><label for="cVat">부가세</label><input id="cVat" type="text" inputmode="numeric" placeholder="0" /><div class="unit">신탁 공매 ‘별도’ 물건</div></div>
+        <div class="field"><label for="cRepair">수리·명도비</label><input id="cRepair" type="text" inputmode="numeric" placeholder="0" /><div class="unit">점유자 명도·내부 수리</div></div>
+        <div class="field"><label for="cEtc">기타 비용</label><input id="cEtc" type="text" inputmode="numeric" placeholder="0" /><div class="unit">탁송·이전·법무 등</div></div>
+        <div class="field"><label for="cRate">목표 할인율</label><input id="cRate" type="text" inputmode="decimal" value="15" /><div class="unit">이 % 이상 남아야 🟢 실속</div></div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="cShare" /> 지분물건</label>
+        <label><input type="checkbox" id="cTenant" /> 대항력 있는 선순위 임차인</label>
+        <label><input type="checkbox" id="cOccupied" /> 점유자·명도 책임</label>
+      </div>
+      <div class="presets" id="presets" aria-label="예시 불러오기"></div>
+
+      <div class="calc-out">
+        <div class="score">
+          <div class="label">진짜 할인율</div>
+          <div class="big none" id="calcRate">—</div>
+          <div class="badge2 none" id="calcGrade">숫자를 입력하세요</div>
+          <div class="cmp" id="calcCmp">실질 취득원가와 시세를 비교합니다.</div>
+        </div>
+        <div class="outrows" id="calcRows"></div>
+      </div>
+      <div class="breakeven" id="calcBreakeven" hidden></div>
+      <div class="alert" id="calcAlert" hidden></div>
+    </section>
+
+    <details class="card panel" id="live">
+      <summary>⚙️ 공공데이터포털 API 연결 — 실시간 온비드·실거래가 조회
+        <span class="sum-sub">키가 없어도 위 11건으로 모든 기능이 작동합니다. 키를 넣으면 오늘 입찰 중인 물건을 직접 불러와 같은 엔진으로 판독합니다.</span>
+      </summary>
+      <div class="panel-body">
+        <div class="keyrow">
+          <input id="apiKey" type="password" placeholder="data.go.kr 일반 인증키(Decoding) 붙여넣기" autocomplete="off" spellcheck="false" />
+          <button class="btn" id="toggleKey" type="button">보기</button>
+          <button class="btn primary" id="saveKey" type="button">저장</button>
+          <button class="btn ghost" id="clearKey" type="button">삭제</button>
+          <span class="badge" id="keyBadge">키 없음</span>
+        </div>
+        <p class="hint">
+          키는 <b>이 브라우저(localStorage)에만</b> 저장되고 서버로 보내지 않습니다. 조회 시 공공데이터포털(<span class="mono">apis.data.go.kr</span>)로만 직접 전송됩니다.
+          온비드 목록은 <b>한국자산관리공사_차세대 온비드 부동산 물건목록 조회서비스</b>(15157207), 실거래가는 <b>국토교통부 아파트/연립다세대/오피스텔 매매</b> API를 씁니다.
+          각각 활용신청·승인이 필요하며, 인증키 하나로 두 기관 API를 함께 호출할 수 있습니다.
+        </p>
+
+        <div class="api-grid">
+          <fieldset>
+            <legend>① 온비드 입찰 중 물건</legend>
+            <div class="f2">
+              <div><label for="obSido">시도</label>
+                <select id="obSido">
+                  <option value="">전국</option>
+                  <option selected>서울특별시</option>
+                  <option>경기도</option>
+                  <option>인천광역시</option>
+                  <option>부산광역시</option>
+                  <option>대전광역시</option>
+                  <option>대구광역시</option>
+                  <option>광주광역시</option>
+                </select>
+              </div>
+              <div><label for="obSgg">시군구 (선택)</label><input id="obSgg" type="text" placeholder="예: 은평구" /></div>
+              <div><label for="obFails">유찰 최소 횟수</label><input id="obFails" type="text" inputmode="numeric" placeholder="0" /></div>
+              <div><label for="obRows">가져올 건수</label>
+                <select id="obRows"><option>20</option><option selected>50</option><option>100</option><option>200</option></select>
+              </div>
+            </div>
+            <div class="prpt-list" id="prptList"></div>
+            <div class="apply-row"><button class="btn primary" id="loadOnbid" type="button">온비드 물건 불러오기</button></div>
+            <p class="hint">지분(alcYn=Y)은 자동으로 🔴로 표시됩니다. 목록에는 임대차·체납·부가세가 없어 <b>불러온 물건은 기본 🟡(확인 필요)</b>로 시작하며, 공고문 확인 후 계산기로 확정합니다.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>② 국토부 실거래가</legend>
+            <div class="f2">
+              <div><label for="mLawd">법정동코드 5자리</label><input id="mLawd" type="text" inputmode="numeric" list="lawdList" placeholder="11305" /></div>
+              <div><label for="mMonth">계약년월</label><input id="mMonth" type="month" value="2026-11" /></div>
+              <div><label for="mKind">자산 종류</label>
+                <select id="mKind">
+                  <option value="apt">아파트</option>
+                  <option value="rh">연립·다세대</option>
+                  <option value="offi">오피스텔</option>
+                </select>
+              </div>
+              <div><label for="mArea">전용면적 ± (%)</label><input id="mArea" type="text" inputmode="numeric" value="15" /></div>
+              <div class="wide"><label for="mAreaRef">기준 면적 (㎡, 선택)</label><input id="mAreaRef" type="text" inputmode="decimal" placeholder="예: 43.81" /></div>
+            </div>
+            <div class="apply-row"><button class="btn primary" id="loadMolit" type="button">실거래가 불러오기</button></div>
+            <datalist id="lawdList"></datalist>
+            <p class="hint">금액은 <b>만원</b> 단위로 신고된 값을 원으로 환산합니다. 해제된 거래는 제외하고, 기준 면적 ±% 안의 거래만으로 <b>㎡당 중위가 × 면적</b>을 계산해 시세로 씁니다.</p>
+          </fieldset>
+        </div>
+
+        <div class="status" id="apiStatus" role="status" aria-live="polite"></div>
+        <div class="api-results" id="onbidResults"></div>
+        <div class="api-results" id="molitResults"></div>
+
+        <div class="paste-wrap">
+          <div class="api-sub">응답 붙여넣기 (키 없이 파서·판독 테스트)</div>
+          <p class="hint">브라우저 확장·회사망 때문에 직접 호출이 막히면, 포털에서 받은 JSON·XML 응답을 그대로 붙여넣어 같은 파서로 불러올 수 있습니다.</p>
+          <textarea id="pasteBox" placeholder="온비드 JSON 또는 국토부 XML 응답을 붙여넣으세요"></textarea>
+          <div class="apply-row"><button class="btn" id="parsePaste" type="button">붙여넣은 응답 파싱</button></div>
+        </div>
+      </div>
+    </details>
+
+    <section class="card" id="rules">
+      <h2>📐 판독 기준과 한계</h2>
+      <p class="sub">숫자가 어떻게 나왔는지 그대로 공개합니다. 추정치는 추정치라고 표시합니다.</p>
+      <div class="rules-grid">
+        <div>
+          <h3>계산식</h3>
+          <ol>
+            <li><b>표시 할인율</b> = (감정가 − 최저입찰가) ÷ 감정가</li>
+            <li><b>실질 취득원가</b> = 최저입찰가 + 인수 보증금 + 체납관리비 + 부가세 + 수리·명도비 + 기타</li>
+            <li><b>진짜 할인율</b> = (시세 − 실질 취득원가) ÷ 시세</li>
+            <li><b>손익분기 보증금</b> = 시세 − (최저입찰가 + 기타 비용) → 이보다 보증금이 크면 손해</li>
+          </ol>
+          <h3 style="margin-top:12px">등급</h3>
+          <div class="grade-legend">
+            <div><span class="grade g-green">🟢 실속</span><span>진짜 할인율 20% 이상 + 확인 리스크 가중치 3 이하</span></div>
+            <div><span class="grade g-yellow">🟡 확인필요</span><span>할인은 있으나 20% 미만이거나, 임차인·부가세·점유 등 확인할 것이 남음. 시세를 못 구하면 ‘판독 보류’도 여기</span></div>
+            <div><span class="grade g-red">🔴 권리함정</span><span>지분물건 · 선순위 임차인 보증금 인수 · 시세보다 비쌈(가격함정)</span></div>
+          </div>
+        </div>
+        <div>
+          <h3>입찰 전 확인 6가지</h3>
+          <ul>
+            <li><b>등기부등본</b> — 근저당·가압류·지분·신탁 여부</li>
+            <li><b>전입세대 열람</b> — 대항력 있는 임차인과 전입일·확정일</li>
+            <li><b>공매공고문</b> — 부가세 별도, 관리비 부담, 인도 조건</li>
+            <li><b>임대차계약서</b> — 보증금·차임, 배분요구 여부</li>
+            <li><b>관리사무소</b> — 체납관리비·장기수선충당금</li>
+            <li><b>현장</b> — 점유 형태, 누수·결로, 주차·층·향 (차량은 시동·사고이력)</li>
+          </ul>
+          <h3 style="margin-top:12px">한계</h3>
+          <p class="hint" style="margin-top:0">
+            시세는 국토부 실거래·중고차 낙찰·실매물을 바탕으로 한 <b>추정값</b>이며, 같은 단지·면적·층이라도 조건에 따라 달라집니다.
+            부가세·명도비·수리비는 공고문에 금액이 없어 가정한 값입니다(카드에서 <b>주황색</b>으로 표시).
+            취득세·등기비용은 시세 매수와 공통으로 드는 비용이라 양쪽에서 제외했습니다.
+            이 앱은 투자 권유가 아니며, 입찰 판단과 책임은 본인에게 있습니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p><b>데이터</b> · 2026-12-06 10:00~11:10 KST 온비드(www.onbid.co.kr) 로그인 없이 실조회한 부동산·차량 매물과, 국토부 실거래가 집계 사이트(부리핑·지핏·핀테이트·ifvest), 카비오·중고차 실매물을 교차 확인한 값입니다. 물건번호로 온비드 원문을 열 수 있습니다.</p>
+      <p><b>주의</b> · 가격·일정·권리관계는 이후 회차에서 바뀝니다. 응찰 전 온비드 공고문·등기부등본·전입세대 열람으로 반드시 재확인하십시오. 본 페이지의 계산은 참고용이며 투자 손익을 보장하지 않습니다.</p>
+      <p>© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: zuvor79@naver.com · <a href="/">홈</a> · <a href="/tax/">연말정산 계산기</a></p>
+    </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet-head">
+        <div style="flex:1">
+          <h2 id="modalTitle">물건 상세 판독</h2>
+          <div class="sub" id="modalSub"></div>
+        </div>
+        <button class="x" id="modalClose" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
