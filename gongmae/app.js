@@ -679,6 +679,7 @@
     var rights = [];
     if (raw.alcYn === 'Y') rights.push({ tag: '지분물건', level: 'critical', weight: 3, note: '지분물건(alcYn=Y) — 단독 처분·임대 불가, 시세 비교가 성립하지 않습니다.' });
     if (raw.evcRsbyTrgtCont && /매수/.test(raw.evcRsbyTrgtCont)) rights.push({ tag: '인도 책임 매수인', level: 'caution', weight: 2, note: '온비드 표시: 인도·인수 책임 ' + raw.evcRsbyTrgtCont });
+    if (num(raw.usbdNft) >= 10) rights.push({ tag: '장기 유찰 ' + raw.usbdNft + '회', level: 'caution', weight: 2, note: '10회 이상 유찰 — 가격이 시장과 맞지 않거나 권리·점유 문제가 있다는 신호입니다. 유찰 사유를 공고문에서 확인하세요.' });
     rights.push({ tag: '임대차·체납 미확인', level: 'caution', weight: 2, note: '실시간 목록 API에는 임차인·보증금·체납관리비·부가세가 없습니다. 물건상세와 공고문으로 확인하세요.' });
     return {
       id: id, kind: isCar ? 'car' : 'estate',
