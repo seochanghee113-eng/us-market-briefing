@@ -253,17 +253,30 @@
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) $('dlg').close(); });
 
   /* ───────── 시뮬레이터 ───────── */
+  var simNote = '';
   function fillSim(d, m) {
-    $('sIn').value = d.openN ? Math.max(1, Math.round(d.openN)) : 6;
-    $('sOut').value = d.closeN ? Math.max(1, Math.round(d.closeN)) : 5;
-    $('sBase').value = Math.round((D.nps[d.gu] ? D.nps[d.gu].series.slice(-1)[0][1] : 300) / 100) * 100 || 300;
+    // 국민연금 구 단위 실제 순증감에 맞춘 예시 입·퇴사 (이직 0.8%/월 가정 — 화면에 명시)
+    var ser = (D.nps[d.gu] || D.nps['서울']).series;
+    var base = Math.round(ser[ser.length - 1][1] / 100) * 100 || 300;
+    var np = npsOf(d.gu);
+    var net = Math.round(base * np.m12 / 100 / 12); // 12개월 변화율의 월평균
+    var turn = Math.max(1, Math.round(base * 0.008));
+    $('sIn').value = turn + Math.max(0, net);
+    $('sOut').value = turn + Math.max(0, -net);
+    $('sBase').value = base;
+    simNote = d.gu + '의 국민연금 사업장가입자 12개월 변화(' + pct(np.m12, 2) + ')를 월평균 ' + (net >= 0 ? '+' : '') + n(net, 0) + '명으로 바꾸고, 이직 0.8%/월을 더해 입·퇴사를 채웠습니다. 실제 입·퇴사는 국민연금 API로 사업장 단위 조회하세요.';
     $('sSame').value = Math.max(1, Math.round(d.stores * 0.11));
     $('sTotal').value = d.stores;
     $('sFlow').value = d.flow;
     $('sArea').value = 33;
     $('sRentUnit').value = d.rent;
     $('sTicket').value = d.ticket;
-    $('sDay').value = Math.max(5, Math.round(m.bepDaily * 2.2));
+    var labor = parseFloat($('sLabor').value) || 0, fixc = parseFloat($('sFixed').value) || 0, cost = parseFloat($('sCost').value);
+    if (isNaN(cost)) cost = 35;
+    var contrib = d.ticket * (1 - cost / 100);
+    var rent = d.rent * 1000 * 33;
+    var bepFull = contrib > 0 ? (rent + labor * 10000 + fixc * 10000) / contrib / 30 : 0;
+    $('sDay').value = Math.max(3, Math.round(bepFull * 1.35));
     runSim();
   }
 
@@ -333,7 +346,8 @@
           var ms = i.ticket * dv * 30;
           var b = ms > 0 ? (rv * 10000) / ms * 100 : 999;
           var rr = clamp(100 - (b - 5) * 5, 0, 100);
-          var mgn = i.contribution > 0 ? (dv - (rv * 10000 + i.labor * 10000 + i.fixed * 10000) / i.contribution / 30) / ((rv * 10000 + i.labor * 10000 + i.fixed * 10000) / i.contribution / 30) * 100 : 0;
+          var bepD = i.contribution > 0 ? (rv * 10000 + i.labor * 10000 + i.fixed * 10000) / i.contribution / 30 : 0;
+          var mgn = bepD > 0 ? (dv - bepD) / bepD * 100 : 0;
           var ss = clamp(50 + mgn * 0.35 - (i.density - 5) * 2.5, 0, 100);
           var p = pickGrade(i.j, ss, rr);
           var cls = p.grade === 'g' ? 'ok' : (p.grade === 'r' ? 'hot' : '');
@@ -357,7 +371,8 @@
         stat('인력 순증감', (i.net >= 0 ? '+' : '') + n(i.net, 0) + '명', '월 · 연환산 ' + pct(i.netRate * 12, 1), i.net >= 0 ? 'g' : 'r') +
       '</div>' +
       '<ul class="sim-why">' + why.map(function (w) { return '<li>' + w + '</li>'; }).join('') + '</ul>' +
-      '<div class="sim-fix">' + fix.map(function (f) { return '<div>' + f + '</div>'; }).join('') + '</div>' + sens;
+      '<div class="sim-fix">' + fix.map(function (f) { return '<div>' + f + '</div>'; }).join('') + '</div>' +
+      (simNote ? '<p class="sub" style="margin-top:8px">※ ' + simNote + '</p>' : '') + sens;
 
     function stat(k, v, s, cls) {
       return '<div class="stat ' + cls + '"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>';
@@ -385,6 +400,7 @@
   try { key = localStorage.getItem(LS_KEY) || ''; } catch (e) { key = ''; }
   $('apiKey').value = key;
 
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function msg(text, cls) {
     var el = $('apiMsg');
     el.className = 'msg on ' + (cls || 'info');
@@ -401,12 +417,12 @@
     if (!txt) return '응답이 비어 있습니다.';
     var code = (txt.match(/returnReasonCode"?\s*[:>]\s*"?(\d+)/) || txt.match(/resultCode"?\s*[:>]\s*"?(\d+)/) || [])[1];
     var raw = (txt.match(/returnAuthMsg"?\s*[:>]\s*"?([^"<]+)/) || txt.match(/resultMsg"?\s*[:>]\s*"?([^"<]+)/) || [])[1];
-    if (code && ERR[code]) return ERR[code] + (raw ? ' <span class="mono">(' + raw.trim() + ')</span>' : '');
+    if (code && ERR[code]) return ERR[code] + (raw ? ' <span class="mono">(' + esc(raw.trim()) + ')</span>' : '');
     if (/SERVICE_KEY_IS_NOT_REGISTERED|등록되지 않은/.test(txt)) return ERR['30'];
     if (/LIMITED_NUMBER/.test(txt)) return ERR['22'];
     if (/INVALID_REQUEST/.test(txt)) return ERR['10'];
     var m = txt.match(/<OpenAPI_ServiceResponse[\s\S]{0,300}?<\/OpenAPI_ServiceResponse>/);
-    return m ? 'API 오류: <span class="mono">' + m[0].replace(/</g, '&lt;').slice(0, 240) + '</span>' : 'API 응답을 해석하지 못했습니다.';
+    return m ? 'API 오류: <span class="mono">' + esc(m[0]).slice(0, 240) + '</span>' : 'API 응답을 해석하지 못했습니다.';
   }
 
   function get(url) {
@@ -429,8 +445,9 @@
   }
 
   function xmlParse(text) {
-    var doc = new DOMParser().parseFromString(text, 'text/xml');
-    if (doc.getElementsByTagName('parsererror').length) return null;
+    try {
+      var doc = new DOMParser().parseFromString(text, 'text/xml');
+      if (!doc || !doc.getElementsByTagName || doc.getElementsByTagName('parsererror').length) return null;
     var items = Array.prototype.slice.call(doc.getElementsByTagName('item')).map(function (it) {
       var o = {};
       Array.prototype.forEach.call(it.children, function (c) {
@@ -448,6 +465,7 @@
       if (el) head[t] = (el.textContent || '').trim();
     });
     return { items: items, head: head };
+    } catch (e) { return null; }
   }
 
   function fmtCell(v) {
