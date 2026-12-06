@@ -148,7 +148,8 @@
     return {
       minBid: minBid, appraisal: appraisal, market: market,
       total: total, totalAll: totalAll, totalConfirmed: totalConfirmed,
-      costSum: sumCosts(costs), uncertainSum: sumCosts(costs.filter(function (c) { return c.uncertain; })),
+      costSum: sumCosts(costs), costSumView: conservative ? sumCosts(costs) : sumCosts(costs.filter(function (c) { return !c.uncertain; })),
+      uncertainSum: sumCosts(costs.filter(function (c) { return c.uncertain; })),
       displayRate: displayRate, realRate: realRate, realRateAll: realRateAll, realRateConfirmed: realRateConfirmed,
       diff: (market && minBid) ? market - total : null,
       grade: grade, gradeAlt: gradeAlt, weight: weight, critical: critical,
@@ -272,9 +273,13 @@
     (item.costs || []).forEach(function (c) {
       if (count >= 2) return;
       if (!c.amount) return;
+      if (!state.conservative && c.uncertain) return;
       costsLine += '<span class="rtag">' + esc(c.label) + ' ' + shortWon(c.amount) + '</span>';
       count++;
     });
+    if (!state.conservative && ev.uncertainSum > 0) {
+      costsLine += '<span class="rtag">추정 ' + shortWon(ev.uncertainSum) + ' 제외</span>';
+    }
 
     return '<article class="item" data-grade="' + ev.grade + '" data-id="' + esc(item.id) + '">' +
       '<div class="item-top">' +
@@ -289,7 +294,7 @@
         '<div class="nrow dim"><span class="k">감정가</span><span class="v">' + (item.appraisal ? shortWon(item.appraisal) : '없음') + '</span></div>' +
         '<div class="nrow"><span class="k">최저입찰가</span><span class="v">' + shortWon(item.minBid) + '</span></div>' +
         '<div class="nrow ' + dispCls + '"><span class="k">표시 할인율</span><span class="v del">' + disp + '</span></div>' +
-        '<div class="nrow cost"><span class="k">+ 인수·부대비용</span><span class="v">' + (ev.costSum ? '+' + shortWon(ev.costSum) : '0원') + '</span></div>' +
+        '<div class="nrow cost"><span class="k">+ 인수·부대비용' + (state.conservative ? '' : ' (확정만)') + '</span><span class="v">' + (ev.costSumView ? '+' + shortWon(ev.costSumView) : '0원') + '</span></div>' +
         '<div class="nrow total"><span class="k">실질 취득원가</span><span class="v">' + shortWon(ev.total) + '</span></div>' +
         '<div class="nrow"><span class="k">시세 (실거래 기준)</span><span class="v">' + (ev.market ? shortWon(ev.market) : '미확인') + '</span></div>' +
       '</div>' +
@@ -359,6 +364,7 @@
       '<div class="k">표시 할인율 (감정가 대비)</div><div class="v">' + (ev.displayRate === null ? '계산 불가' : pct(ev.displayRate)) + '</div>' +
       '<div class="k">실질 취득원가 (보수)</div><div class="v">' + won(ev.totalAll) + '</div>' +
       '<div class="k">진짜 할인율 (현재 설정)</div><div class="v" style="color:var(--' + (ev.grade === 'green' ? 'green' : ev.grade === 'red' ? 'red' : 'amber') + ')">' + (ev.realRate === null ? '판독 보류' : pct(ev.realRate)) + '</div>' +
+      '<div class="k">확정 비용만 적용 시</div><div class="v">' + won(ev.totalConfirmed) + ' · ' + (ev.realRateConfirmed === null ? '판독 불가' : pct(ev.realRateConfirmed)) + '</div>' +
       (ev.displayRate !== null && ev.realRate !== null
         ? '<div class="k">감정가 착시 (표시 − 진짜)</div><div class="v">' + (ev.displayRate - ev.realRate).toFixed(1) + 'p</div>'
         : '') +
@@ -410,7 +416,11 @@
       h += '</tbody></table>';
     }
 
-    h += '<h3>판독 소견</h3><div class="verdict">' + esc(item.verdict || '') + '</div>';
+    h += '<h3>판독 소견</h3><div class="verdict">' + esc(
+      (item.marketFrom === 'api' && item.market)
+        ? '국토부 실거래가로 시세를 적용한 판독입니다. 실제 거래는 층·향·상태에 따라 달라지므로 공고문·현장과 함께 보십시오. 남은 확인 항목은 아래 권리·리스크 체크에 그대로 남아 있습니다.'
+        : (item.verdict || '')
+    ) + '</div>';
     if (item.note) h += '<h3>메모</h3><div class="terms">' + esc(item.note) + '</div>';
 
     h += '<div class="sheet-actions">' +
@@ -519,7 +529,7 @@
       alertBox.textContent = '⚠️ 시세 대비 메리트가 5% 미만입니다. 수리비가 조금만 늘어도 손해로 뒤집힙니다.';
     } else if (ev.realRate >= 20 && ev.weight <= 3) {
       alertBox.className = 'alert green';
-      alertBox.textContent = '🟢 실속 — 시세 대비 ' + pct(ev.realRate) + ' 남고, 확인된 중대 권리리스크가 없습니다. 공고문·등기부 확인 후 응찰하세요.';
+      alertBox.textContent = '🟢 실속 — 시세 대비 ' + pct(ev.realRate) + ' 남고, 지분·보증금 인수 같은 중대 함정은 없습니다. 공고문·등기부 확인으로 마무리하세요.';
     } else {
       alertBox.className = 'alert';
       alertBox.textContent = '🟡 확인필요 — 할인은 있으나 ' + (ev.realRate < 20 ? '20% 미만이거나 ' : '') + '점유·임차인·부가세 등 확인할 것이 남아 있습니다.';
@@ -535,7 +545,7 @@
       if (/보증금/.test(l)) buckets.deposit += a;
       else if (/관리비/.test(l)) buckets.arrears += a;
       else if (/부가세/.test(l)) buckets.vat += a;
-      else if (/명도|수리/.test(l)) buckets.repair += a;
+      else if (/명도|수리|정비/.test(l)) buckets.repair += a;
       else buckets.etc += a;
     });
     setMoney('cDeposit', buckets.deposit); setMoney('cArrears', buckets.arrears);
@@ -774,7 +784,16 @@
         dealType: childText(el, ['거래유형', 'dealingGbn'])
       });
     }
-    return { items: out, total: Number((doc.getElementsByTagName('totalCount')[0] || {}).textContent) || out.length, code: code };
+    return { items: out, total: Number((doc.getElementsByTagName('totalCount')[0] || {}).textContent) || out.length, code: code, kind: detectMolitKind(doc) };
+  }
+  function detectMolitKind(doc) {
+    if (doc.getElementsByTagName('offiNm').length || doc.getElementsByTagName('offiNm2').length) return 'offi';
+    if (doc.getElementsByTagName('연립다세대').length) return 'rh';
+    if (doc.getElementsByTagName('아파트').length) return 'apt';
+    return null;
+  }
+  function ymLabel(ym) {
+    return /^\d{6}$/.test(String(ym)) ? String(ym).slice(0, 4) + '-' + String(ym).slice(4) : String(ym || '');
   }
 
   function renderMolitResults(res) {
@@ -785,7 +804,7 @@
     var perSqm = scoped.map(function (t) { return t.price / t.area; });
     var medSqm = median(perSqm);
     var medTotal = median(scoped.map(function (t) { return t.price; }));
-    var kindName = { apt: '아파트', rh: '연립·다세대', offi: '오피스텔' }[$('mKind').value];
+    var kindName = { apt: '아파트', rh: '연립·다세대', offi: '오피스텔' }[res.kind || $('mKind').value];
     var ym = ($('mMonth').value || '').replace('-', '');
     state.molit = {
       res: res, usable: usable, scoped: scoped, perSqm: medSqm, medTotal: medTotal,
@@ -811,7 +830,7 @@
       '<div class="marketbox" style="margin:6px 0 10px"><div class="big">㎡당 중위 ' + shortWon(medSqm) + '</div>' +
       '<div style="font-size:12px;color:var(--muted)">' + scoped.length + '건 기준 · 범위 ' + shortWon(state.molit.lowSqm) + '~' + shortWon(state.molit.highSqm) + '/㎡' +
       (ref ? ' · 기준 면적 ' + ref + '㎡ ±' + (num($('mArea').value) || 0) + '%' : '') + '</div>' +
-      '<div class="basis">면적을 지정한 물건에는 <b>㎡당 중위가 × 물건 면적</b>로 시세를 적용합니다. 지정이 없으면 거래 중위가 ' + shortWon(medTotal) + '를 씁니다.</div></div>' +
+      '<div class="basis">면적을 지정한 물건에는 <b>㎡당 중위가 × 물건 면적</b>로 시세를 적용합니다. 지정이 없으면 중위 거래금액 ' + shortWon(medTotal) + '을 시세로 씁니다.</div></div>' +
       '<div style="overflow-x:auto"><table class="res-table"><thead><tr><th>동·지번</th><th style="text-align:right">면적</th><th style="text-align:right">거래금액</th><th style="text-align:right">㎡당</th><th style="text-align:right">층·계약일</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
       '<div class="apply-row"><select id="applyTarget">' + options + '</select>' +
       '<button class="btn primary" type="button" data-action="applyMarket">중위 실거래가를 시세로 적용</button></div>';
@@ -851,18 +870,18 @@
       value = Math.round(m.perSqm * item.area);
       low = Math.round(m.lowSqm * item.area);
       high = Math.round(m.highSqm * item.area);
-      basis = '국토부 ' + m.kindName + ' 실거래 ' + m.scoped.length + '건 중위 ' + won(m.perSqm) + '/㎡ × ' + item.area + '㎡ (' + m.ym + ')';
+      basis = '국토부 ' + m.kindName + ' 실거래 ' + m.scoped.length + '건 중위 ' + won(m.perSqm) + '/㎡ × ' + item.area + '㎡ (' + ymLabel(m.ym) + ')';
     } else {
       value = Math.round(m.medTotal); low = Math.round(m.medTotal * 0.9); high = Math.round(m.medTotal * 1.1);
-      basis = '국토부 ' + m.kindName + ' 실거래 ' + m.scoped.length + '건 중위 거래금액 (' + m.ym + ') — 면적 미확인 물건';
+      basis = '국토부 ' + m.kindName + ' 실거래 ' + m.scoped.length + '건 중위 거래금액 (' + ymLabel(m.ym) + ') — 면적 미확인 물건';
     }
     state.markets[item.id] = {
       value: value, low: low, high: high, basis: basis,
-      source: '국토부 실거래(API)', asOf: m.ym, confidence: 'high'
+      source: '국토부 실거래(API)', asOf: ymLabel(m.ym), confidence: 'high'
     };
     try { localStorage.setItem(LS.markets, JSON.stringify(state.markets)); } catch (e) { }
     renderBoard();
-    status('「' + esc(item.title) + '」 시세를 ' + won(value) + '로 적용했습니다. 카드와 상세 판독에 반영됩니다.', 'ok');
+    status('「' + esc(item.title) + '」 시세를 ' + won(value) + '으로 적용했습니다. 카드와 상세 판독에 반영됩니다.', 'ok');
     openDetail(item.id);
   }
 
