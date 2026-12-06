@@ -7,7 +7,7 @@
   <meta name="description" content="네이버 카페 '라오어 미국주식 무한매수법 & 밸류리밸런싱'(2021.02.14 개설, 멤버 14만)의 운영진 구성, 게시판 지도, 필독 공지, 2026년 하락장 국면의 운영진 메시지를 원문 링크와 함께 정리한 안내 페이지입니다. 매매법 규칙 전문은 카페 원문에서 확인하세요." />
   <meta name="keywords" content="무한매수법, 밸류리밸런싱, VR, 라오어, TQQQ, SOXL, 네이버 카페, 무한매수법 카페, 카페 가이드" />
   <meta name="author" content="서창희 (Changhee Seo)" />
-  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://zuvor.pages.dev/infinity" />
 
   <meta property="og:type" content="article" />
@@ -213,6 +213,19 @@
   </style>
 </head>
 <body>
+<div id="lock-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
+  <div style="width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px;text-align:center;">
+    <div style="font-size:28px;margin-bottom:8px;">🔒</div>
+    <h1 style="font-size:18px;font-weight:800;margin-bottom:6px;">비공개 페이지</h1>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">비밀번호를 입력하면 내용을 볼 수 있습니다.</p>
+    <form id="lock-form" style="display:flex;flex-direction:column;gap:10px;">
+      <input id="lock-pw" type="password" placeholder="비밀번호 입력" autocomplete="current-password" required style="padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:14px;outline:none;" />
+      <button type="submit" style="padding:11px 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">열기</button>
+    </form>
+    <p id="lock-err" style="display:none;margin-top:10px;font-size:12.5px;color:#dc2626;font-weight:600;">비밀번호가 맞지 않습니다.</p>
+  </div>
+</div>
+<div id="protected-content" style="display:none;">
 <div class="wrap">
 
   <a class="back-link" href="./">← 서창희 홈페이지</a>
@@ -503,5 +516,46 @@
   </footer>
 
 </div>
+</div>
+<script>
+(function () {
+  var HASH = '95abca6a0c7f8f6305b17262a7bc35be7f412ba3cfed549601c2fc2cc9ac61df';
+  var KEY = 'infinity_unlocked_v1';
+  var lockEl = document.getElementById('lock-screen');
+  var bodyEl = document.getElementById('protected-content');
+  var form = document.getElementById('lock-form');
+  var input = document.getElementById('lock-pw');
+  var errEl = document.getElementById('lock-err');
+
+  function unlock() {
+    lockEl.style.display = 'none';
+    bodyEl.style.display = 'block';
+  }
+
+  if (sessionStorage.getItem(KEY) === HASH) {
+    unlock();
+    return;
+  }
+
+  async function sha256(str) {
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    errEl.style.display = 'none';
+    var h = await sha256(input.value.trim());
+    if (h === HASH) {
+      sessionStorage.setItem(KEY, HASH);
+      unlock();
+    } else {
+      errEl.style.display = 'block';
+      input.value = '';
+      input.focus();
+    }
+  });
+})();
+</script>
 </body>
 </html>
