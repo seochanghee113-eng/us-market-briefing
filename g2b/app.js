@@ -160,7 +160,7 @@
     var next = open.map(function (it) { return dday(it.schedule && it.schedule.closeAt); }).sort(function (a, b) { return a.days - b.days; })[0];
     var sum = open.reduce(function (s, it) { var b = it.budget || {}; return s + (b.assigned || b.est || 0); }, 0);
     $('kpis').innerHTML =
-      kpi('진행 중 공고', open.length + '건', '마감 ' + (list.length - open.length) + '건 별도', '') +
+      kpi('진행 중 공고', open.length + '건', (list.length - open.length) > 0 ? ('마감 ' + (list.length - open.length) + '건 별도') : '지금 마감된 건 없음', '') +
       kpi('🟢 강사 참여 추천', gg + '건', '수행사 제안·발주처 문의 대상', 'good') +
       kpi('7일 내 마감', soon + '건', next ? ('가장 급한 건 ' + next.text) : '없음', soon ? 'warn' : '') +
       kpi('확인된 예산 합계', shortKRW(sum), '진행 중·금액 공개분', '');
@@ -189,10 +189,10 @@
     var d = dday(it.schedule && it.schedule.closeAt);
     var b = it.budget || {};
     var money = b.assigned || b.est;
-    var per = (it.sessions && it.sessions.n && money) ? Math.round(money / it.sessions.n) : null;
+    var per = (it.sessions && it.sessions.n >= 2 && money) ? Math.round(money / it.sessions.n) : null;
     var facts = [];
     facts.push('예산 <b>' + shortKRW(money) + '</b>');
-    if (per) facts.push('회당 <b>약 ' + shortKRW(per) + '</b>(' + it.sessions.n + '회 환산)');
+    if (per) facts.push('회당 <b>약 ' + shortKRW(per) + '</b>(' + it.sessions.n + '회 단순 환산)');
     facts.push('마감 <b>' + fmtDT(it.schedule && it.schedule.closeAt) + '</b>');
     facts.push('계약 <b>' + esc(it.contract || '—') + '</b>');
     facts.push('지역 <b>' + esc(it.region || '—') + '</b>');
@@ -250,7 +250,7 @@
     var d = dday(it.schedule && it.schedule.closeAt);
     var b = it.budget || {};
     var money = b.assigned || b.est;
-    var per = (it.sessions && it.sessions.n && money) ? Math.round(money / it.sessions.n) : null;
+    var per = (it.sessions && it.sessions.n >= 2 && money) ? Math.round(money / it.sessions.n) : null;
     var s = scoreOf(it);
     $('dTitle').textContent = it.title;
     $('dSub').innerHTML = esc(it.org || '') + ' · ' + esc(it.pblancNo || '') +
@@ -314,7 +314,7 @@
     var txt = [
       it.title,
       it.org + ' · ' + it.pblancNo,
-      '예산 ' + shortKRW(b.assigned || b.est) + (it.sessions && it.sessions.n ? ' / 회당 약 ' + shortKRW(Math.round((b.assigned || b.est) / it.sessions.n)) : ''),
+      '예산 ' + shortKRW(b.assigned || b.est) + (it.sessions && it.sessions.n >= 2 ? ' / 회당 약 ' + shortKRW(Math.round((b.assigned || b.est) / it.sessions.n)) : ''),
       '마감 ' + fmtDT(it.schedule && it.schedule.closeAt) + ' (' + d.text + ')',
       it.contract + ' · ' + it.award,
       '판독 ' + GRADE[gradeOf(it)].label + ' (' + scoreOf(it) + '/100)',

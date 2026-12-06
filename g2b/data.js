@@ -268,7 +268,7 @@ window.G2B_DATA = {
       pblancNo: 'R26BK01863882-000',
       budget: { est: 654545455, assigned: 720000000 },
       budgetNote: '추정가격 654,545,455원, 배정예산 720,000,000원',
-      sessions: { n: 12, label: '2027.1~12, 중3~고3 66명, 연 4,500T(1T=50분) 이상' },
+      sessions: { n: null, label: '2027.1~12, 중3~고3 66명, 연 4,500T(1T=50분) 이상' },
       schedule: { posted: '2026-11-30', closeAt: '2026-12-11T16:00', note: '개찰 12-11 16:00, 직찰' },
       contract: '일반경쟁',
       award: '협상에 의한 계약(기술 80 : 가격 20)',
