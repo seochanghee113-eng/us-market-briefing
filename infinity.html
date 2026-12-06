@@ -3,18 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>무한매수법 카페 가이드 | 라오어 미국주식 무한매수법 &amp; 밸류리밸런싱 카페 읽기 안내</title>
-  <meta name="description" content="네이버 카페 '라오어 미국주식 무한매수법 & 밸류리밸런싱'(2021.02.14 개설, 멤버 14만)의 운영진 구성, 게시판 지도, 필독 공지, 2026년 하락장 국면의 운영진 메시지를 원문 링크와 함께 정리한 안내 페이지입니다. 매매법 규칙 전문은 카페 원문에서 확인하세요." />
-  <meta name="keywords" content="무한매수법, 밸류리밸런싱, VR, 라오어, TQQQ, SOXL, 네이버 카페, 무한매수법 카페, 카페 가이드" />
+  <title>나스닥 레버리지 투자법 | 서창희 공식 홈페이지</title>
+  <meta name="description" content="QLD·TQQQ·SOXL 같은 나스닥 레버리지 ETF의 구조와 변동성 끌림(Volatility Drag)·연 비용, 원금을 20~40회로 나눠 종가 지정가(LOC)로 진입하고 회차가 진행될수록 목표 수익률과 손절 기준을 기계적으로 낮추는 단기 사이클 전략, 목표 가치와 ±15% 허용 밴드·현금 버퍼로 운용하는 동적 리밸런싱 전략을 숫자 예시와 함께 정리한 운용 가이드입니다." />
+  <meta name="keywords" content="나스닥 레버리지 투자법, TQQQ, QLD, SOXL, 레버리지 ETF, 변동성 끌림, 분할 매수, LOC 주문, 동적 리밸런싱, 목표 가치, 시스템 트레이딩, 자금 관리" />
   <meta name="author" content="서창희 (Changhee Seo)" />
-  <meta name="robots" content="noindex, nofollow" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/infinity" />
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="서창희 공식 홈페이지" />
-  <meta property="og:title" content="무한매수법 카페 가이드 | 라오어 카페 읽기 안내" />
-  <meta property="og:description" content="라오어 미국주식 무한매수법 & 밸류리밸런싱 카페의 운영진·게시판 지도·필독 공지·2026 하락장 메시지를 원문 링크와 함께 정리했습니다." />
+  <meta property="og:title" content="나스닥 레버리지 투자법 | 서창희 공식 홈페이지" />
+  <meta property="og:description" content="레버리지 ETF의 구조와 변동성 끌림, 분할 매수 기반 단기 사이클 전략, 목표 가치 추종 동적 리밸런싱 전략을 숫자 예시로 정리한 운용 가이드." />
   <meta property="og:url" content="https://zuvor.pages.dev/infinity" />
   <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
   <meta name="twitter:card" content="summary" />
@@ -26,15 +26,16 @@
       {
         "@type": "Article",
         "@id": "https://zuvor.pages.dev/infinity#article",
-        "headline": "무한매수법 카페 가이드 — 라오어 미국주식 무한매수법 & 밸류리밸런싱",
+        "headline": "나스닥 레버리지 투자법 — 레버리지 ETF를 규칙으로 다루는 두 가지 운용 체계",
         "url": "https://zuvor.pages.dev/infinity",
         "inLanguage": "ko",
         "datePublished": "2026-12-06",
         "dateModified": "2026-12-06",
         "isPartOf": { "@id": "https://zuvor.pages.dev/#website" },
         "author": { "@id": "https://zuvor.pages.dev/#person" },
-        "about": { "@type": "WebSite", "name": "라오어 미국주식 무한매수법 & 밸류리밸런싱", "url": "https://cafe.naver.com/infinitebuying" },
-        "description": "네이버 카페 운영진이 공개한 글을 소개·인용하는 안내 페이지. 방법론 규칙 전문은 카페 원문에서 확인."
+        "articleSection": "투자 전략",
+        "keywords": "나스닥 레버리지 투자법, TQQQ, QLD, SOXL, 변동성 끌림, 분할 매수, 동적 리밸런싱",
+        "description": "나스닥 레버리지 ETF의 구조와 위험, 분할 매수 기반 단기 사이클 전략, 목표 가치 추종 동적 리밸런싱 전략, 실전 운용 원칙을 정리한 투자 전략 가이드."
       },
       {
         "@type": "Person",
@@ -92,13 +93,13 @@
       box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 12px 32px rgba(16,24,40,0.05);
       padding: 24px 22px 22px; margin-top: 8px;
     }
-    .official-badge {
+    .guide-badge {
       display: inline-flex; align-items: center; gap: 6px;
       font-size: 11px; font-weight: 800; letter-spacing: .6px;
       color: #fff; background: var(--navy);
       padding: 4px 11px; border-radius: 999px; margin-bottom: 16px;
     }
-    @media (prefers-color-scheme: dark) { .official-badge { color: #0f131a; } }
+    @media (prefers-color-scheme: dark) { .guide-badge { color: #0f131a; } }
     h1 { font-size: 25px; font-weight: 800; line-height: 1.35; letter-spacing: -0.4px; }
     h1 .h1-sub { display: block; font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
     .hero-sub { font-size: 14px; color: var(--muted); margin-top: 12px; }
@@ -156,6 +157,8 @@
       content: ""; position: absolute; left: 0; top: 10px;
       width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
     }
+    ol.steps { padding-left: 20px; margin-top: 8px; }
+    ol.steps li { font-size: 14px; margin-top: 7px; }
 
     blockquote {
       background: var(--quote); border: 1px solid var(--border);
@@ -186,8 +189,6 @@
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { font-size: 12px; color: var(--muted); font-weight: 800; letter-spacing: .2px; }
     td { line-height: 1.55; }
-    td a { text-decoration: none; font-weight: 700; white-space: nowrap; }
-    td a:hover { text-decoration: underline; }
     .num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
     .tag {
       display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
@@ -196,6 +197,8 @@
     .tag.p { background: var(--up-bg); color: var(--up); }
     .tag.g { background: rgba(109,40,217,0.10); color: #6d28d9; }
     @media (prefers-color-scheme: dark) { .tag.g { background: rgba(167,139,250,0.16); color: #c4b5fd; } }
+
+    .note { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
 
     footer {
       text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.7;
@@ -213,349 +216,440 @@
   </style>
 </head>
 <body>
-<div id="lock-screen" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;">
-  <div style="width:100%;max-width:360px;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px;text-align:center;">
-    <div style="font-size:28px;margin-bottom:8px;">🔒</div>
-    <h1 style="font-size:18px;font-weight:800;margin-bottom:6px;">비공개 페이지</h1>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">비밀번호를 입력하면 내용을 볼 수 있습니다.</p>
-    <form id="lock-form" style="display:flex;flex-direction:column;gap:10px;">
-      <input id="lock-pw" type="password" placeholder="비밀번호 입력" autocomplete="current-password" required style="padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:14px;outline:none;" />
-      <button type="submit" style="padding:11px 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:700;cursor:pointer;">열기</button>
-    </form>
-    <p id="lock-err" style="display:none;margin-top:10px;font-size:12.5px;color:#dc2626;font-weight:600;">비밀번호가 맞지 않습니다.</p>
-  </div>
-</div>
-<div id="protected-content" style="display:none;">
 <div class="wrap">
 
   <a class="back-link" href="./">← 서창희 홈페이지</a>
 
   <header class="hero">
-    <span class="official-badge">CAFE GUIDE · 카페 읽기 안내</span>
-    <h1>무한매수법 카페 가이드<span class="h1-sub">라오어 미국주식 무한매수법 &amp; 밸류리밸런싱</span></h1>
+    <span class="guide-badge">STRATEGY GUIDE · 레버리지 운용 가이드</span>
+    <h1>나스닥 레버리지 투자법<span class="h1-sub">QLD · TQQQ · SOXL을 규칙으로 다루는 두 가지 운용 체계</span></h1>
     <p class="hero-sub">
-      미국 레버리지 ETF(TQQQ·SOXL) 단기매매법 <strong>무한매수법</strong>과 장기 자산배분법
-      <strong>밸류리밸런싱(VR)</strong>을 연구·중계하는 네이버 카페의 <strong>운영진 공개 글</strong>을
-      정리한 안내 페이지입니다. 매매 규칙 전문과 최신 버전은 카페 원문에서 확인하실 수 있습니다.
+      나스닥100과 반도체지수의 일간 수익률을 2배·3배로 추종하는 레버리지 ETF는 <strong>오래 담아 두는 자산이 아니라
+      규칙으로 다루는 도구</strong>입니다. 이 글은 그 도구를 놓고 실제로 쓰이는 두 가지 운용 체계 — 원금을 쪼개
+      회차로 진입하고 회차마다 청산 기준을 낮추는 <strong>단기 사이클 전략</strong>, 목표 가치와 허용 밴드로 비중을
+      되돌리는 <strong>동적 리밸런싱 전략</strong> — 를 숫자 예시와 함께 정리한 운용 가이드입니다.
+      <strong>매매 신호도, 수익 보장도 아닙니다.</strong>
     </p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="https://cafe.naver.com/infinitebuying" target="_blank" rel="noopener nofollow">카페 바로가기 ↗</a>
-      <a class="btn btn-ghost" href="https://cafe.naver.com/infinitebuying/6658" target="_blank" rel="noopener nofollow">무한매수법 공부 절차</a>
-      <a class="btn btn-ghost" href="https://cafe.naver.com/infinitebuying/6661" target="_blank" rel="noopener nofollow">VR 공부 절차</a>
+      <a class="btn btn-primary" href="#risk">레버리지의 구조와 위험</a>
+      <a class="btn btn-ghost" href="#cycle">전략 1 · 단기 사이클</a>
+      <a class="btn btn-ghost" href="#rebalance">전략 2 · 동적 리밸런싱</a>
     </div>
     <nav class="site-nav" aria-label="사이트 메뉴">
       <a href="./">홈</a>
       <a href="./about">강사 소개</a>
       <a href="./request">강의 신청</a>
-      <span class="cur">카페 가이드</span>
+      <span class="cur">레버리지 투자법</span>
     </nav>
   </header>
 
-  <section aria-label="카페 요약">
+  <section aria-label="핵심 숫자 요약">
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-name">개설일</div><div class="kpi-val">2021.02.14</div><div class="kpi-sub">매니저 라오어</div></div>
-      <div class="kpi"><div class="kpi-name">멤버</div><div class="kpi-val">140,058명</div><div class="kpi-sub">2026.12.06 기준</div></div>
-      <div class="kpi"><div class="kpi-name">전체 게시글</div><div class="kpi-val">74,308건</div><div class="kpi-sub">게시판 25개</div></div>
-      <div class="kpi"><div class="kpi-name">현행 방법론</div><div class="kpi-val">V4.0 / VR5.0</div><div class="kpi-sub">무매 V4.0 (2026.03)</div></div>
+      <div class="kpi"><div class="kpi-name">분할 회차</div><div class="kpi-val">20 · 30 · 40</div><div class="kpi-sub">원금을 나누는 조각 수</div></div>
+      <div class="kpi"><div class="kpi-name">청산 기준선</div><div class="kpi-val">+15% → −15%</div><div class="kpi-sub">회차가 쌓이며 내려감</div></div>
+      <div class="kpi"><div class="kpi-name">허용 밴드</div><div class="kpi-val">±15%</div><div class="kpi-sub">목표 가치 대비 이탈 폭</div></div>
+      <div class="kpi"><div class="kpi-name">점검 주기</div><div class="kpi-val">2주</div><div class="kpi-sub">목표 가치 갱신 단위</div></div>
     </div>
   </section>
 
-  <section>
+  <section id="risk">
     <div class="sec-head">
-      <h2><span class="h-emoji">🧭</span> 1. 어떤 카페인가</h2>
-      <p class="sec-sub">레버리지 ETF를 '규칙'으로 다루는 것을 목표로 하는 커뮤니티</p>
+      <h2><span class="h-emoji">⚙️</span> 1. 레버리지 ETF의 구조와 위험</h2>
+      <p class="sec-sub">2배·3배는 하루의 배수다 — 여기서 모든 위험이 갈린다</p>
     </div>
+
     <div class="card">
+      <h3>일간(Daily) 리셋이라는 전제</h3>
       <p>
-        카페는 2021년 2월 14일 개설됐고, 2026년 12월 기준 멤버 14만 명·게시글 7만 4천 건 규모입니다.
-        다루는 전략은 두 가지입니다. <strong>무한매수법</strong>은 TQQQ·SOXL 같은 3배 레버리지 ETF를
-        정해진 분할과 회차 규칙으로 사고파는 단기매매법이고, <strong>밸류리밸런싱(VR)</strong>은
-        TQQQ를 중심으로 기준값(V)과 밴드, 현금(pool) 비중을 정해 두고 2주 주기로 리밸런싱하는
-        장기 자산배분법입니다.
+        QLD는 나스닥100지수의 <strong>일간</strong> 수익률 2배, TQQQ는 3배, SOXL은 필라델피아 반도체지수의 3배를
+        목표로 합니다. 강조점은 '일간'입니다. 배수는 매일 종가에 리셋되므로, <strong>여러 날에 걸친 누적 수익률은
+        지수 누적 수익률의 2배·3배가 되지 않습니다.</strong> 지수가 오르내리며 제자리로 돌아오면 레버리지 ETF는
+        제자리보다 낮은 자리에 남습니다.
       </p>
-      <p>
-        카페의 특징은 방법론을 <strong>전부 공개</strong>한다는 점입니다(방법론 게시판은 비회원도 열람 가능).
-        대신 운영진은 <strong>수익률을 보장하지 않는다는 점</strong>을 여러 번 명시합니다.
-        매니저 라오어 스스로 "무한매수법의 연 장기수익률 15~25%면 QQQ 대비 특별히 뛰어나지 않다"는 비판을
-        사실이라고 인정하고, 이 두 방법의 존재 이유를 수익률이 아니라 "3배 레버리지를 다루는 연습"으로 설명합니다.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2><span class="h-emoji">👥</span> 2. 운영진 구성</h2>
-      <p class="sec-sub">게시글의 '멤버등급' 표기(매니저 / 카페 스탭 / 원로)로 구분됩니다</p>
-    </div>
-    <div class="card">
-      <span class="role">매니저</span>
-      <h3>라오어</h3>
-      <ul class="clean">
-        <li>카페 개설자이자 두 방법론의 저자. 『라오어의 미국주식 무한매수법』(2021.06.02, 경제분야 전국 2위), 『밸류리밸런싱』(2022.08.29, 경제분야 1위).</li>
-        <li>블로그 「레버리지가 아니면, 평범한 인생을 바꿀 수 없다」, 유튜브 「라오어 무한매수법 &amp; 밸류리밸런싱」(구독자 13.3만), 팬딩 채널을 함께 운영.</li>
-        <li>2020년 하반기부터 계좌·수익을 공개 인증해 왔고, 2022년 하락장의 격주 인증 기록이 카페에 그대로 남아 있습니다.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="role">카페 스탭</span>
-      <h3>기라노 · 투스틴</h3>
-      <ul class="clean">
-        <li><strong>기라노</strong> — 「무한매수법 &amp; TLP &amp; VR 총정리」 등 카페 내 대표 정리본을 작성한 스탭.</li>
-        <li><strong>투스틴</strong> — V2.1 실전 기록 연재와 VR 해설('저수지 이야기')을 남긴 스탭. 라오어가 공개 글에서 직접 언급.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="role">원로 · 회원</span>
-      <h3>미국농부 · 언이 등</h3>
-      <ul class="clean">
-        <li>TLP 운영방법, 언이시트(엑셀), 계산기 앱, 수익일지 앱 등 도구를 만들어 공유하는 장기 회원들이 자료실 생태계를 이룹니다.</li>
-        <li>운영진은 회원 제작 도구의 <strong>정확성을 보장하지 않으며</strong>, 사용 전 검증은 사용자 몫이라고 공지합니다.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2><span class="h-emoji">🗂️</span> 3. 게시판 지도</h2>
-      <p class="sec-sub">처음이라면 '첫 가입시 필독게시판 → 방법론 → 자료실' 순서가 가장 빠릅니다</p>
-    </div>
-    <div class="card">
-      <h3>필독 · 규칙</h3>
-      <div class="chip-row">
-        <span class="chip">첫 가입시 필독게시판</span><span class="chip">신고게시판(비밀, 익명)</span><span class="chip">수다방</span><span class="chip">자유게시판 (단문금지)</span>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 1 · 변동성 끌림(Volatility Drag) — 지수가 왕복해 제자리로 와도 배수 상품은 손실</caption>
+          <thead>
+            <tr><th>구분</th><th>1일차</th><th>2일차</th><th>2일 누적</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>나스닥100 지수</td><td class="num">+10.0%</td><td class="num">−9.09%</td><td class="num">0.0%</td></tr>
+            <tr><td>2배 ETF</td><td class="num">+20.0%</td><td class="num">−18.18%</td><td class="num">−1.8%</td></tr>
+            <tr><td>3배 ETF</td><td class="num">+30.0%</td><td class="num">−27.27%</td><td class="num">−5.5%</td></tr>
+          </tbody>
+        </table>
       </div>
-      <h3 style="margin-top:16px">방법론 · 학습</h3>
-      <div class="chip-row">
-        <span class="chip">라오어 무한매수법 방법론</span><span class="chip">라오어 VR 방법론</span><span class="chip">- 무한매수법</span><span class="chip">- VR 밸류리밸런싱</span><span class="chip">무한매수법 자료실</span><span class="chip">VR 자료실</span><span class="chip">Daily 자료</span>
+      <p class="note">
+        이틀 만에 지수는 그대로인데 3배 상품은 5% 넘게 줄었습니다. 어림식으로는
+        <strong>기대 누적수익 ≈ L×지수수익 − ((L²−L)/2)×분산</strong> — 배수 L이 커질수록, 변동성이 클수록
+        깎이는 몫이 커집니다. 횡보장이 길어지면 3배 상품은 상승장에서 번 것보다 더 많이 잃을 수 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>가격에 이미 녹아 있는 연 비용</h3>
+      <p>
+        레버리지 ETF는 총자산을 만들기 위해 자기자본 외에 <strong>차입</strong>을 씁니다. 2배 상품은 자기자본 1배에
+        차입 1배, 3배 상품은 차입 2배입니다. 차입 이자(금리 5% 가정 시 2배 약 5%·3배 약 10%)에 운용보수 약 1%를
+        더하면 <strong>3배 상품의 내재 비용은 연 11% 안팎</strong>이 됩니다. 이 비용은 별도로 청구되지 않고
+        <strong>가격 안에 반영</strong>되므로, 화면에 보이는 수익률에는 이미 차감된 상태입니다. 금리 수준에 따라
+        매년 달라지고, 금리가 높던 시기에는 배당이나 현금성 자산 이자로 일부 상쇄되기도 합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>몰빵 장기보유가 어려운 이유</h3>
+      <ul class="clean">
+        <li><strong>낙폭의 비대칭</strong> — 3배 상품은 하락장에서 고점 대비 80~90%까지 밀린 전례가 있습니다(2022년 나스닥100 3배 상품 −80%대, 반도체 3배 상품 −90%대). −80%를 만회하려면 이후 <strong>+400%</strong>가 필요합니다.</li>
+        <li><strong>변동성 끌림</strong> — 위 표처럼 방향이 없어도 손실이 쌓입니다. 보유 기간이 길수록 이 누적이 커집니다.</li>
+        <li><strong>연 비용</strong> — 차입 이자와 보수는 보유하는 모든 날에 붙습니다.</li>
+        <li><strong>심리와 강제 청산</strong> — 하루 20~30%가 흔들리는 구간을 버티지 못해 규칙을 버리거나, 신용·담보 문제로 원치 않는 시점에 매도하게 됩니다.</li>
+      </ul>
+      <p class="note">
+        그래서 레버리지 운용은 두 갈래로 나뉩니다. <strong>짧게 도는 대신 회차·청산 기준을 못 박는 방식(전략 1)</strong>과,
+        <strong>길게 들고 가되 허용 밴드로 비중을 계속 되돌리는 방식(전략 2)</strong>입니다. 둘은 목적이 다르고,
+        한 계좌에서 섞으면 규칙이 서로를 망칩니다.
+      </p>
+    </div>
+  </section>
+
+  <section id="cycle">
+    <div class="sec-head">
+      <h2><span class="h-emoji">🔁</span> 2. 전략 1 — 분할 매수·규칙 기반 단기 사이클</h2>
+      <p class="sec-sub">한 종목을 20~40조각으로 나눠 사 모으고, 회차마다 기준선을 낮춰 반드시 사이클을 끝낸다</p>
+    </div>
+
+    <div class="card">
+      <h3>한 문장 구조</h3>
+      <p>
+        미리 정한 원금을 <strong>20·30·40조각</strong>으로 나눠, 가격이 내려올수록 한 조각씩 기계적으로 사 모으고,
+        평균단가 위 정해진 지점에 닿으면 보유분을 나눠 팔아 사이클을 끝냅니다. 회차(이하 <strong>n</strong>)가 쌓일수록
+        매도 기준선이 <strong>평균단가 위에서 아래로</strong> 내려가고, 절반을 지나면 그 매도는 이익 실현이 아니라
+        <strong>손절</strong>이 됩니다. 즉 <strong>손절은 규칙 안에 설계된 부품</strong>이지 예외 상황이 아닙니다.
+      </p>
+      <ul class="clean">
+        <li><strong>대상</strong> — 변동성이 상대적으로 완만한 나스닥100 3배(TQQQ)부터 시작하고, 그 변동성에 익숙해진 뒤 반도체 3배(SOXL)로 넓힙니다.</li>
+        <li><strong>사이클 길이</strong> — 보통 몇 주에서 몇 달. 1년에 여러 번 돌지만, 하락장에서는 한 사이클이 반년을 넘길 수 있습니다.</li>
+        <li><strong>자금</strong> — 시작할 때 정한 원금 밖에서 돈을 넣지 않습니다. 이 규칙을 어기면 전략이 아니라 개인적인 변형입니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>국면 구분 — 회차가 기준선을 결정한다</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 2 · 40분할 기준 한 사이클의 국면</caption>
+          <thead>
+            <tr><th>국면</th><th>회차 n</th><th>기준 프리미엄 p</th><th>매도 성격</th><th>하는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>시작</td><td class="num">n = 0</td><td class="num">+15%</td><td>—</td><td>보유 0. 첫 진입만 시도</td></tr>
+            <tr><td><span class="tag p">전반전</span></td><td class="num">1 ~ 19.9</td><td class="num">+14.25% → 0%</td><td>이익 실현</td><td>기준선이 평단 위. 오를 때 보유의 1/4씩 매도</td></tr>
+            <tr><td><span class="tag">후반전</span></td><td class="num">20 ~ 39</td><td class="num">0% → −14.25%</td><td>손절</td><td>기준선이 평단 아래. 팔수록 손실 확정</td></tr>
+            <tr><td>소진 후 축소</td><td class="num">n &gt; 39</td><td>5일 평균가</td><td>전부 손절</td><td>보유를 소량씩 계속 줄이고(축소 매도), 남은 현금 일부로 다시 매수</td></tr>
+            <tr><td>복귀</td><td>종가 &gt; 평단 −15%</td><td>—</td><td>—</td><td>회차·1회 매수액을 승계해 일반 국면 재개</td></tr>
+          </tbody>
+        </table>
       </div>
-      <h3 style="margin-top:16px">기록 · 사람</h3>
-      <div class="chip-row">
-        <span class="chip">라오어 생각창고</span><span class="chip">라오어의 투자 현황(since2020.8)</span><span class="chip">라오어의 무한매수법 수익인증(3년반치)</span><span class="chip">투자일기</span><span class="chip">수익/손절 인증하기</span><span class="chip">휴먼게시판</span><span class="chip">은퇴를위한 계획</span>
+      <p class="note">
+        <strong>프리미엄이 0이 되는 지점이 후반전의 시작</strong>입니다. 40분할 나스닥100 3배는 <code>15 − 0.75n</code>,
+        20분할은 <code>15 − 1.5n</code>이므로 각각 n=20, n=10에서 0%가 됩니다. "분할 수의 절반을 지나면 손절 구간"이라는
+        설명이 공식과 정확히 맞물립니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>원금과 1회 매수액</h3>
+      <ul class="clean">
+        <li><strong>분할 수 선택</strong> — 적을수록 공격적이고 위험하며, 많을수록 방어적이고 안정적입니다. 같은 기간 기대수익은 분할 수가 적을 때 높은 경향이 있지만, 하락을 버티는 힘은 반대입니다.</li>
+        <li><strong>첫 매수</strong> — 원금 ÷ 분할 수. 예: 2만 달러를 20분할 → 1회 1,000달러, 40분할 → 1회 500달러.</li>
+        <li><strong>2회차부터</strong> — <strong>잔금 ÷ (분할 수 − n)</strong>. 40분할이면 잔금 ÷ (40 − n), 20분할이면 잔금 ÷ (20 − n). 회차가 쌓일수록 1회 매수액이 조금씩 커집니다.</li>
+        <li><strong>예시</strong> — 첫 매수에 500달러를 다 못 쓰고 478달러만 체결됐다면 잔금 19,522달러, n=1 → 19,522 ÷ 39 = <strong>500.56달러</strong>가 2회차 매수 시도액입니다.</li>
+        <li><strong>종목을 둘 이상 할 때</strong> — 원금을 각각 독립으로 잡습니다. 같은 종목을 다른 분할 수로 동시에 돌리려면 계좌를 나누는 편이 안전합니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>회차(n) 계산 — 네 가지 경우뿐</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 3 · 체결 결과에 따른 회차 갱신</caption>
+          <thead><tr><th>상황</th><th>계산</th><th>예시(n=7 기준)</th></tr></thead>
+          <tbody>
+            <tr><td>1회분 전량 매수 체결</td><td>직전 n + 1</td><td class="num">8</td></tr>
+            <tr><td>절반만 매수 체결</td><td>직전 n + 0.5</td><td class="num">7.5</td></tr>
+            <tr><td>보유 1/4 매도 체결</td><td>직전 n × 0.75</td><td class="num">5.25</td></tr>
+            <tr><td>지정가 매도 뒤 종가 지정가 매수가 다시 체결된 경우</td><td>직전 n × 0.25 + 1 (또는 + 0.5)</td><td class="num">2.75</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">소수점 제한을 두지 않습니다. 5.165479처럼 길게 나와도 그대로 씁니다. 회차가 곧 기준선이고 매수액이므로, 반올림해서 편하게 만들면 규칙이 흐트러집니다.</p>
+    </div>
+
+    <div class="card">
+      <h3>기준선 = 평균단가 × (1 + 프리미엄)</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 4 · 종목·분할 수별 프리미엄 p(%) — 매일 다시 계산한다</caption>
+          <thead><tr><th>종목 · 분할</th><th>p(%)</th><th>n = 0</th><th>p가 0이 되는 n</th></tr></thead>
+          <tbody>
+            <tr><td>나스닥100 3배 · 20분할</td><td class="num">15 − 1.5n</td><td class="num">+15%</td><td class="num">10</td></tr>
+            <tr><td>나스닥100 3배 · 40분할</td><td class="num">15 − 0.75n</td><td class="num">+15%</td><td class="num">20</td></tr>
+            <tr><td>반도체 3배 · 20분할</td><td class="num">20 − 2n</td><td class="num">+20%</td><td class="num">10</td></tr>
+            <tr><td>반도체 3배 · 40분할</td><td class="num">20 − n</td><td class="num">+20%</td><td class="num">20</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <strong>계산 예시</strong> — 반도체 3배 20분할, 평균단가 38.30달러, n=8.6이면
+        p = 20 − (2 × 8.6) = <strong>2.8%</strong>, 기준선은 38.30 × 1.028 = <strong>39.37달러</strong>.
+        그날 매수와 매도를 가르는 선이 39.37달러가 됩니다. 주문은 <strong>매수는 기준선보다 1센트 아래(39.36),
+        매도는 기준선 그대로(39.37)</strong>로 걸어 같은 가격에서 두 주문이 겹치지 않게 합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>매수 — 전부 종가 지정가(LOC), 가격대는 쪼개서</h3>
+      <ul class="clean">
+        <li><strong>첫 진입(n=0, 보유 0)</strong> — 전일 종가보다 <strong>10~15% 위</strong> 가격에 LOC 매수. 반드시 한 번은 체결되게 하려는 장치입니다. 예: 종가 45.93달러 → 51.44달러에 12주, 47.53달러에 1주, 44.13달러에 1주처럼 여러 가격에 나눠 겁니다.</li>
+        <li><strong>전반전(n=1~19.9)</strong> — 1회 매수액의 <strong>절반은 기준선, 절반은 평균단가</strong>, 그리고 급락 대비로 그 아래 가격에도 일부를 겁니다.</li>
+        <li><strong>후반전(n=20~39)</strong> — 1회 매수액 <strong>전량을 기준선</strong>에 걸고, 아래쪽에 추가 주문을 둡니다.</li>
+        <li><strong>주문 거부 대응</strong> — 증권사가 현재가 대비 ±20% 밖의 주문을 막는 경우가 있어, 같은 수량을 여러 가격대로 쪼개 걸어 우회합니다. 전략과 별개인 실행 요령입니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>매도 — 1/4씩 나눠 팔고, 남은 것은 지정가로</h3>
+      <ul class="clean">
+        <li><strong>1/4 매도</strong> — 보유의 4분의 1을 <strong>기준선에 LOC 매도</strong>. 오르면 계속 1/4씩 팔려 나가고, 팔릴 때마다 n이 ×0.75로 줄어 <strong>기준선이 다시 위로 올라갑니다.</strong></li>
+        <li><strong>최종 매도</strong> — 남은 보유 전량을 <strong>나스닥100 3배 +15%, 반도체 3배 +20%</strong> 지정가에 겁니다. 이 지정가는 프리마켓 시작 시각(서머타임 17:00, 비서머타임 18:00 KST)에 걸어 프리마켓·정규장·애프터장을 모두 활용합니다. 주간거래는 쓰지 않습니다.</li>
+        <li><strong>예시</strong> — 기준선 59.55달러 → 59.55달러에 35주 LOC 매도 + 75.76달러에 106주 지정가 매도.</li>
+      </ul>
+      <blockquote>
+        전반전 매도는 이익 실현이지만 후반전 매도는 손절일 가능성이 높습니다. 그래도 팔아야 합니다.
+        <strong>이 전략의 핵심은 손절을 규칙대로 하는 것</strong>입니다.
+        <cite>분할 매수 사이클 전략의 제1 원칙</cite>
+      </blockquote>
+    </div>
+
+    <div class="card">
+      <h3>잔금이 바닥났을 때 — 축소 국면</h3>
+      <p>
+        회차가 상한(20분할은 n&gt;19, 40분할은 n&gt;39)을 넘거나 <strong>1회 매수액으로 1주도 살 수 없게 되면</strong>
+        잔금이 남아 있어도 축소 국면으로 넘어갑니다. 남은 현금까지 총동원해 <strong>보유를 조금씩 줄이며 현금을
+        확보</strong>하는 단계입니다.
+      </p>
+      <ol class="steps">
+        <li><strong>첫날</strong> — 보유의 <strong>1/10(20분할) 또는 1/20(40분할)</strong>을 MOC(종가 시장가)로 매도. 무조건 체결됩니다. 예: 200주 → 20주 또는 10주, 198주 → 19주 또는 9주.</li>
+        <li><strong>둘째 날부터</strong> — <strong>직전 5거래일 종가 평균</strong>을 기준선으로 삼아, 그 <strong>위에서</strong> 직전 보유의 1/10·1/20씩 계속 축소합니다. 예(40분할 200주): 10 → 190 → 9 → 181 → 9 → 172 → 8 …</li>
+        <li><strong>동시에 다시 사기</strong> — 둘째 날부터 <strong>총현금(잔금 + 매도대금)의 1/4</strong>을 기준선 <strong>아래</strong>에서 LOC 매수. 예: 잔금 400달러 + 매도대금 300달러 = 700 → 175달러 매수 시도.</li>
+        <li><strong>매수 중단</strong> — 그 1/4 금액으로 1주도 살 수 없게 되면 매수를 멈추고 MOC 매도만 계속합니다.</li>
+        <li><strong>복귀</strong> — 종가가 <strong>보유 평단 대비 나스닥100 3배 −15%, 반도체 3배 −20%보다 위</strong>로 올라오면 그날부터 일반 국면. 예: 평단 40달러면 종가 34달러 초과 시 복귀하며, 하루 만에 끝나는 경우도 있습니다. 이때 회차와 1회 매수액은 그대로 승계합니다.</li>
+      </ol>
+      <p class="note">
+        축소 국면은 종가가 평단보다 낮은 구간이므로 <strong>매매가 전부 손절</strong>입니다. 그리고 이 구간에서도
+        <strong>외부 자금은 넣지 않습니다.</strong> 이 단계가 필요한 이유는, 잔금이 마르는 시점의 하루 종가 운에
+        결과가 크게 좌우되는 것을 피하고 <strong>여러 날에 걸쳐 확률을 평평하게 펴기</strong> 위해서입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>숫자로 따라가는 40분할 예시 (원금 2만 달러)</h3>
+      <ol class="steps">
+        <li><strong>준비</strong> — 원금 2만 달러, 40분할 → 1회 매수 500달러. 잔금은 다른 용도로 쓰지 않습니다.</li>
+        <li><strong>n=0</strong> — 전일 종가 45.93달러 → 51.44달러(+12%)에 LOC 진입. 종가가 44달러로 마감되면 여러 가격에 걸어 둔 주문이 14주 체결. n=1.</li>
+        <li><strong>n=1</strong> — 평단이 생겼으니 p = 15 − 0.75 = <strong>14.25%</strong>. 기준선 = 평단 × 1.1425. 매수는 기준선−0.01달러에 절반, 평단에 절반, 아래로 추가. 매도는 보유 1/4을 기준선에, 나머지를 +15% 지정가에.</li>
+        <li><strong>하락이 이어지면</strong> — 매일 1회 매수액(잔금 ÷ (40−n))을 기준선 아래에서 채웁니다. n이 올라갈수록 1회 매수액이 커집니다.</li>
+        <li><strong>n=20</strong> — p = 15 − 15 = <strong>0%</strong> → 기준선 = 평단. 여기서부터 매도는 손절입니다.</li>
+        <li><strong>소진</strong> — n&gt;39이고 1주도 못 사면 축소 국면. 첫날 보유 1/20 MOC 매도 → 이후 5일 평균가 위에서 1/20씩 축소 + 현금 1/4씩 재매수.</li>
+        <li><strong>복귀·종료</strong> — 종가가 평단−15% 위로 오면 일반 국면 복귀. 보유가 0이 되면 사이클 종료. 다음 사이클의 원금에 수익금을 포함할지(복리) 빼고 갈지(단리)는 처음에 정해 둡니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="rebalance">
+    <div class="sec-head">
+      <h2><span class="h-emoji">📐</span> 3. 전략 2 — 목표 가치 추종 동적 리밸런싱</h2>
+      <p class="sec-sub">목표 평가금(V)과 ±15% 허용 밴드, 현금 버퍼로 비중을 계속 되돌린다</p>
+    </div>
+
+    <div class="card">
+      <h3>다섯 개의 부품</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 5 · 리밸런싱 전략의 구성 요소</caption>
+          <thead><tr><th>부품</th><th>의미</th></tr></thead>
+          <tbody>
+            <tr><td><strong>목표 가치 V</strong></td><td>평가금이 따라가야 할 가이드라인. 밴드 폭과 상승 속도를 결정</td></tr>
+            <tr><td><strong>허용 밴드</strong></td><td>V × 0.85 ~ V × 1.15 (<strong>±15%</strong>). 평가금이 이 밖으로 나가면 사고팔아 안으로 되돌림(±10%·±5%도 선택 가능하나 기본은 ±15%)</td></tr>
+            <tr><td><strong>현금 버퍼(Pool)</strong></td><td>보유 현금. 상승 속도를 결정하는 두 번째 변수이자 하락장의 실탄</td></tr>
+            <tr><td><strong>기울기 G</strong></td><td>V가 올라가는 속도의 브레이크. 클수록 천천히 올라 장기 운용에 안정적. 적립식·거치식은 G=10, 인출식은 G=20에서 시작</td></tr>
+            <tr><td><strong>사이클</strong></td><td><strong>2주마다</strong> V를 갱신하고 매수표·매도표를 다시 만듦</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>상승률 공식</h3>
+      <blockquote>
+        다음 V = 현재 V + (Pool ÷ G) + 적립액 (인출식이면 − 인출액)
+      </blockquote>
+      <p>
+        <strong>예시</strong> — 2주마다 250달러 적립 중, V = 9,000달러, Pool = 1,000달러, G = 10이면
+        다음 V = 9,000 + (1,000 ÷ 10) + 250 = <strong>9,350달러</strong>, 새 밴드는
+        7,947.5 ~ 10,752.5달러입니다.
+      </p>
+      <p class="note">
+        직관은 단순합니다. <strong>현금이 많을수록, 적립이 클수록 V가 빨리 올라갑니다.</strong> V가 빨리 오르면
+        매수 여력이 커지는 대신 매도 지점도 빨리 다가옵니다. G는 이 속도를 늦추는 장치입니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>적립 · 거치 · 인출, 그리고 현금 사용 한도</h3>
+      <div class="tbl-wrap">
+        <table>
+          <caption>표 6 · 단계별 자금 흐름과 한 사이클 현금 사용 한도</caption>
+          <thead><tr><th>형태</th><th>매 사이클 자금</th><th>Pool 사용 한도</th><th>성격</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag p">적립식</span></td><td>일정액 투입(+)</td><td class="num">적립 후 Pool의 75%</td><td>자산을 키우는 단계</td></tr>
+            <tr><td><span class="tag">거치식</span></td><td>추가 투입 없음</td><td class="num">Pool의 50%</td><td>키운 자산을 지키는 단계</td></tr>
+            <tr><td><span class="tag g">인출식</span></td><td>일정액 인출(−)</td><td class="num">인출 후 Pool의 25%</td><td>현금 흐름을 만드는 단계</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="clean">
+        <li>한도는 <strong>단계가 올라갈수록 낮아집니다.</strong> 시간이 갈수록 더 방어적으로 운용한다는 뜻입니다.</li>
+        <li>큰 흐름은 <strong>적립식 → 거치식 → 인출식</strong>입니다. 거치식 전환의 실무 기준으로는 <strong>2주의 적립액의 260배</strong>가 흔히 쓰입니다. 예: 2주 50달러 적립이면 13,000달러 도달 시 거치식.</li>
+        <li>인출식은 "언제 팔지"를 고민하지 않아도 되도록 <strong>돈을 계속 빼낼 수 있게</strong> 설계된 단계입니다. 인출액이 매 사이클 V에서 차감되므로 V 상승이 느려집니다.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h3>이 전략의 정체 — 수익률을 일부러 누르는 설계</h3>
+      <p>
+        나스닥100 3배를 그대로 따라가되 낙폭을 줄이는 것이 목적입니다. 밴드 ±15%, G=10 조건으로 공개된
+        백테스트에서는 <strong>수익률은 3배 상품의 2.98배 수준, 위험(변동성)은 2.37배 수준</strong>으로,
+        <strong>평균 현금 비중 13% 내외</strong>를 들고도 수익률은 거의 그대로인 대신 낙폭이 2배 상품 수준으로
+        줄어드는 그림이 보고됩니다. 백테스트는 과거의 성질을 보여줄 뿐 미래를 보장하지 않습니다.
+      </p>
+      <p>
+        그래서 "3배 상품 몰빵보다 수익률이 나은 구간이 없다"는 지적은 <strong>설계상 맞는 말</strong>입니다.
+        G값이 커질수록 3배 대신 2.5배 정도의 효과를 내도록 <strong>일부러 수익률을 누르기</strong> 때문입니다.
+        대신 얻는 것은 <strong>전 재산을 넣을 수 있는 그릇</strong>이라는 성질입니다. 3배 상품에 전 재산을 넣고
+        하루 20~30% 등락을 버티는 것은 심리적으로 불가능에 가깝지만, 밴드와 현금 버퍼가 있으면 버틸 수 있습니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>실효 매입단가 — 증권사 평단이 의미를 잃는 이유</h3>
+      <ul class="clean">
+        <li><strong>명목 평단</strong> = 총 매수금 ÷ 보유수량. 증권사가 보여주는 값이며 <strong>매도를 해도 그대로</strong>입니다.</li>
+        <li><strong>실효 평단</strong> = <strong>(총 매수금 − 총 매도금) ÷ 보유수량</strong>. 실제로 아직 묶여 있는 돈 기준입니다.</li>
+        <li><strong>예시</strong> — 100만원으로 50주(평단 2만원) 매수 → 3만원에 10주 매도. 증권사는 여전히 "40주, 평단 2만원"이라고 표시하지만, 실제로는 70만원어치 40주를 들고 있는 것이므로 실효 평단은 <strong>1.75만원</strong>입니다.</li>
+      </ul>
+      <p class="note">
+        오르는 구간에서 계속 1/4씩 팔아 원금을 회수해 가면, 몇 년 뒤에는 명목 평단 27달러인데 실효 평단
+        0.66달러 같은 숫자가 나옵니다. 이 전략에서 <strong>매도가 핵심</strong>이기 때문에, 성과 판단은
+        명목 평단이 아니라 <strong>실효 평단과 계좌 총액</strong>으로 해야 합니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>하락장에서 하기 싫어지는 이유와 대응</h3>
+      <p>
+        상승장에서는 "언제 중간에 더 넣나"가 문제가 되고, 하락장에서는 "이걸 접을까"가 문제가 됩니다.
+        규칙을 유지하기 위한 장치 세 가지입니다.
+      </p>
+      <ol class="steps">
+        <li><strong>G를 높인다</strong> — 성장 과정의 변동성을 줄입니다.</li>
+        <li><strong>적립 → 거치 → 인출</strong>로 자금을 회수하는 구조를 미리 정해 둡니다. 출구가 있으면 버티기가 쉬워집니다.</li>
+        <li><strong>중간 진입·증액은 평가금이 직전 V보다 낮을 때만.</strong> 상승장에서 이 조건이 오지 않으면 기다리는 것이 규칙입니다.</li>
+      </ol>
+      <p class="note">
+        반대로 말하면, 하락장이라는 이유만으로 중단할 필요는 없습니다. 중단은 규칙을 바꾸는 일이고,
+        규칙을 바꾸는 순간 이 전략은 개인적인 예측 매매가 됩니다.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>두 전략 한눈에 비교</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>항목</th><th>전략 1 · 단기 사이클</th><th>전략 2 · 동적 리밸런싱</th></tr></thead>
+          <tbody>
+            <tr><td>대상</td><td>나스닥100 3배 → 반도체 3배</td><td>나스닥100 3배 (반도체는 장기 부적합으로 쓰지 않음)</td></tr>
+            <tr><td>시간축</td><td>수 주 ~ 수 개월, 1년에 여러 번</td><td>수년 ~ 십수 년, 2주 단위 점검</td></tr>
+            <tr><td>기준선</td><td>평단 × (1 + 프리미엄 p)</td><td>목표 가치 V, 밴드 ±15%</td></tr>
+            <tr><td>매매 트리거</td><td>기준선 위/아래 + 지정가 15%·20%</td><td>평가금이 밴드를 벗어날 때</td></tr>
+            <tr><td>자금</td><td>정한 원금 고정, 추가 투입 금지</td><td>적립식 → 거치식 → 인출식</td></tr>
+            <tr><td>손실 처리</td><td>후반전·축소 국면에서 <strong>규칙대로 손절</strong></td><td>손절 개념 없음. 밴드 안으로 되돌리며 버팀</td></tr>
+            <tr><td>끝나는 방식</td><td>보유 0 = 사이클 종료 → 재시작</td><td>끝이 없음. 인출식으로 전환해 현금 흐름화</td></tr>
+            <tr><td>성격</td><td>3배 레버리지를 <strong>다루는 연습</strong></td><td>3배 레버리지를 <strong>오래 담는 그릇</strong></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
   <section>
     <div class="sec-head">
-      <h2><span class="h-emoji">📐</span> 4. 두 전략, 개념 수준에서</h2>
-      <p class="sec-sub">규칙 전문·계산식은 이 페이지에 옮기지 않았습니다. 아래 원문 링크에서 확인하세요.</p>
+      <h2><span class="h-emoji">🧭</span> 4. 실전 운용 원칙</h2>
+      <p class="sec-sub">규칙을 지키는 일이 전략의 절반이다</p>
     </div>
-    <div class="card">
-      <span class="role">단기</span>
-      <h3>무한매수법 (현행 V4.0)</h3>
-      <ul class="clean">
-        <li>대상: TQQQ를 먼저, 변동성에 적응한 뒤 SOXL. 공식적으로는 이 두 종목만 다룹니다.</li>
-        <li>구조: 원금을 20·30·40분할로 나눠 회차(T)를 진행하고, 평균단가에서 일정 비율 위를 계산한 지점에서 일부를 팔아 회차를 되돌리는 방식.</li>
-        <li>V2.2에서 비율 계산(별%)이 도입됐고, V3.0을 거쳐 2026년 3월 <strong>V4.0</strong>이 현행 오피셜입니다. 2026년에는 잔금 소진 뒤 하락 구간을 처리하는 <strong>리버스모드</strong> 절차가 정식화됐습니다.</li>
-        <li>핵심 전제: 외부 자금 추가 투입 금지, 규칙 변형 금지, 그리고 "무매는 손절이 핵심"이라는 원칙.</li>
-      </ul>
-    </div>
-    <div class="card">
-      <span class="role">장기</span>
-      <h3>밸류리밸런싱 (VR5.0)</h3>
-      <ul class="clean">
-        <li>기준값 <strong>V</strong>와 V의 기울기를 정하는 <strong>G</strong>, 보유 현금 <strong>pool</strong>로 매수·매도 가격표를 만듭니다.</li>
-        <li>평가금이 V의 <strong>±15% 밴드</strong>를 벗어나면 매수·매도로 되돌리는 방식으로, 2주마다 V를 갱신합니다.</li>
-        <li>운용 형태는 적립식·거치식·인출식. 2026년 7기 프로젝트는 적립식(2주마다 100달러 추가)으로 진행됐습니다.</li>
-        <li>설계 의도는 TQQQ 수익률을 그대로 따라가되 낙폭을 줄이는 것입니다. 백테스트상 위험은 2.37배 수준으로 설명됩니다.</li>
-      </ul>
-    </div>
-  </section>
 
-  <section>
-    <div class="sec-head">
-      <h2><span class="h-emoji">⚠️</span> 5. 운영진이 공개한 원칙과 경고</h2>
-      <p class="sec-sub">카페를 읽을 때 먼저 알아야 할 세 가지 원칙과 네 가지 경고</p>
-    </div>
     <div class="card">
-      <h3>제1·2·3 원칙</h3>
+      <h3>감정과 예측을 배제한다</h3>
       <ul class="clean">
-        <li><strong>주식투자에 많은 시간을 쓰지 말자</strong></li>
-        <li><strong>나의 수익으로 타인에게 피해를 주지 말자</strong></li>
-        <li><strong>규칙을 만들어서 내 개인적인 예측을 아예 배제하자</strong></li>
-      </ul>
-      <blockquote>
-        "주식에 쓰는 시간은 하루 5분도 안 되고 … 시간을 벌고 있습니다. 개인 예측이 개입하지 않아 자괴감·스트레스가 없습니다."
-        <cite>라오어, 「라오어 투자법의 제 1,2,3 원칙」 (2025.10.28)</cite>
-      </blockquote>
-    </div>
-    <div class="card">
-      <h3>경고 ① 3배 레버리지를 권하지 않습니다</h3>
-      <blockquote>
-        "주식을 처음 시작하는데 라오어가 유명해서 TQQQ SOXL 투자해본다는 분들, 그러지 마세요.
-        장담합니다. 하락장 조금만 와도 우후죽순 포기하게 될겁니다."
-        <cite>라오어, 「저는 TQQQ SOXL 투자를 권유하지 않습니다」 (2026.07.15)</cite>
-      </blockquote>
-      <p style="margin-top:10px">라오어가 대외적으로 권하는 범위는 <strong>QLD 정도까지</strong>이며, 3배 레버리지는 "제가 하고 싶어서 하는 것"이라고 밝힙니다.</p>
-    </div>
-    <div class="card">
-      <h3>경고 ② 수익률은 장점이 아닙니다</h3>
-      <blockquote>
-        "무한매수법과 밸류리밸런싱은 수익률 때문이 아니라, 3배 레버리지를 다루는 연습입니다.
-        수익률은 장점이 아닙니다."
-        <cite>라오어, 「라오어에 대한 과한 기대나 오해가 있으신 것 같아서」 (2026.10.11)</cite>
-      </blockquote>
-    </div>
-    <div class="card">
-      <h3>경고 ③ 사칭·텔레그램 사기</h3>
-      <p>텔레그램에서 '라오어' 필명으로 종목 리딩을 하는 사칭 계정이 반복적으로 나타나고 있습니다. 운영진의 공식 입장은 명확합니다.</p>
-      <blockquote>
-        "저는 개별종목 투자를 하지도 않고 <strong>텔레그램 자체가 없습니다</strong>. 텔레그램 유도글은 무조건 사기계정입니다."
-        <cite>라오어, 2026.04.23 · 2026.11.10 공지</cite>
-      </blockquote>
-    </div>
-    <div class="card">
-      <h3>경고 ④ 자료 재배포 금지</h3>
-      <p>
-        운영진은 방법론 본문에 <strong>"재가공, 편집, 정리하여 다른 공간(개인 홈페이지, 유튜브 등)에서 제공하는 것을 금지"</strong>한다고
-        명시하고 있고, 스마트스토어 판매(9,900원)와 유튜브·블로그 홍보용 배포를 실제로 중단시킨 사례가 있습니다.
-        반면 "방법론 등 제가 적은 글은 가입 없이 모두 읽을 수 있습니다"라고 밝혀, <strong>원문 열람은 공개</strong>입니다.
-      </p>
-      <p>
-        그래서 이 페이지는 <strong>규칙 전문을 옮기지 않고</strong> 카페 소개와 원문 링크, 짧은 인용만 담았습니다.
-        규칙 전문은 카페 원문에서 확인하세요.
-      </p>
-    </div>
-  </section>
-
-  <section>
-    <div class="sec-head">
-      <h2><span class="h-emoji">📉</span> 6. 2026년 하락장, 운영진은 뭐라고 했나</h2>
-      <p class="sec-sub">2026년 하반기 급락 국면에서 나온 운영진 글의 핵심</p>
-    </div>
-    <div class="card">
-      <h3>"카페를 폐쇄한 적이 없습니다"</h3>
-      <p>
-        '라오어가 2022년에도 카페를 닫았다'는 소문이 돌자 2026년 11월 20일 직접 해명했습니다.
-        2022년에 했던 조치는 <strong>하루 동안의 전체 회원 글쓰기 금지</strong>였고, 그때도 폐쇄 의사는 없다고 적었다는 설명입니다.
-        강퇴 기준도 함께 공개했습니다 — 단순 비판으로는 강퇴하지 않고, 조롱·비아냥을 오래 반복한 경우에만 해당합니다.
-      </p>
-      <blockquote>
-        "하락장일수록 누구의 글도 곧이곧대로 믿지 마시고, 이는 라오어의 글도 마찬가지입니다.
-        제 글도 그대로 믿지 마시고 항상 팩트체크하는 자세로 임하시면 좋겠습니다."
-        <cite>라오어, 「저는 카페를 폐쇄한 적이 없습니다」 (2026.11.20)</cite>
-      </blockquote>
-    </div>
-    <div class="card">
-      <h3>2022년과 2026년의 비교</h3>
-      <p>
-        2022년의 공포는 '경기침체'였습니다. 장단기 금리 역전, 샴의 법칙, '나스닥 7천' 전망, 헝다발 리만 재현설이 겹쳤고,
-        TQQQ는 −83%, SOXL은 −91%까지 밀린 뒤였습니다. 2026년에 대해서는 이렇게 평가합니다.
-      </p>
-      <blockquote>
-        "2022년은 희망이 있었잖아요, 2022년보다 2026년이 더 힘든데요?"라는 질문에 —
-        "저는 희망으로 치면 지금이 훨씬 나아 보입니다. 장단기 금리차도 해소되었고 샴의 법칙도 성립하지 않습니다."
-        <cite>라오어, 「2022년이 힘들었던 이유」 (2026.11.25)</cite>
-      </blockquote>
-      <p class="note" style="margin-top:10px; font-size:12.5px; color:var(--muted)">
-        같은 글의 마무리도 함께 읽을 만합니다. "미래를 모르니 항상 현재는 어렵고, 지나간 과거는 쉬워 보일 뿐입니다."
-      </p>
-    </div>
-    <div class="card">
-      <h3>도구를 탓하지 말 것 · 자산 인증 중단</h3>
-      <ul class="clean">
-        <li>하락장에서 엑셀·프로그램 오류 논쟁이 커지자 "제작자를 탓하지도 아쉬운 소리도 하지 마세요. 모든 체크는 사용자 스스로 할 일"이라고 공지했습니다(2026.12.01).</li>
-        <li>2026년 4월에는 개인 자산 인증을 그만두겠다고 밝혔습니다. 이유는 자산이 커지며 가족이 노출될 위험을 우려해서였습니다.</li>
-        <li>2026년 10월에는 메리츠증권 임원진과 단독 미팅을 열고, 회원 건의(달러 표시, LOC 주문 한도 확대, 수수료 무료 연장)를 직접 전달했습니다.</li>
+        <li><strong>예측을 전제에서 뺀다</strong> — "시장이 오를 것"이라는 판단 없이, 가격이 어디로 가든 같은 방식으로 작동하는 규칙만 남깁니다. 매일 할 일은 표를 보고 주문을 거는 것으로 끝납니다.</li>
+        <li><strong>시간을 벌어야 지속된다</strong> — 하루 5분 이내로 끝나는 루틴이 아니면 대부분 몇 달을 넘기지 못합니다.</li>
+        <li><strong>기록이 규칙이다</strong> — 회차·평단·잔금·보유수량을 매일 갱신합니다. 기록이 틀리면 다음 주문이 틀립니다.</li>
       </ul>
     </div>
-  </section>
 
-  <section>
-    <div class="sec-head">
-      <h2><span class="h-emoji">🔗</span> 7. 원문 링크</h2>
-      <p class="sec-sub">가장 먼저 읽을 필독 글과 주요 공개 글 (카페 글 번호 기준)</p>
+    <div class="card">
+      <h3>자금 관리 — 담장을 넘지 않는다</h3>
+      <ul class="clean">
+        <li><strong>원금 재설정 금지</strong> — 시작한 원금 밖에서 돈을 넣지 않습니다. 넣는 순간 손실 회피가 아니라 물타기가 됩니다.</li>
+        <li><strong>생활자금과 분리</strong> — 1년 안에 써야 할 돈, 빚으로 만든 돈은 넣지 않습니다. 3배 상품은 -80% 구간을 실제로 만듭니다.</li>
+        <li><strong>현금도 포지션</strong> — 리밸런싱 전략에서 현금 버퍼는 대기 자금이 아니라 설계의 일부입니다. 현금을 다 쓰면 전략이 멈춥니다.</li>
+        <li><strong>비용·세금을 미리 계산</strong> — 거래 수수료, 환전 스프레드, 해외주식 양도소득세(연 기본공제와 세율은 변경될 수 있으니 최신 기준 확인)를 빼고 남는 것이 실제 성과입니다.</li>
+      </ul>
     </div>
-    <div class="card tbl-wrap">
-      <table>
-        <caption>링크 형식: cafe.naver.com/infinitebuying/{글 번호} · 2026.12.06 확인</caption>
-        <thead>
-          <tr><th>구분</th><th>제목</th><th>작성일</th><th>링크</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span class="tag p">필독</span></td><td>가입후 이 글을 가장 먼저 읽으셔야 합니다.</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6633" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>무한매수법 을 공부하는 절차입니다</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6658" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>밸류리밸런싱(VR)을 공부하는 절차입니다</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6661" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>라오어 투자법의 제 1,2,3 원칙</td><td class="num">2025.10.28</td><td><a href="https://cafe.naver.com/infinitebuying/75031" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>저는 TQQQ SOXL 투자를 권유하지 않습니다</td><td class="num">2026.07.15</td><td><a href="https://cafe.naver.com/infinitebuying/84715" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>라오어에 대한 과한 기대나 오해가 있으신 것 같아서</td><td class="num">2026.10.11</td><td><a href="https://cafe.naver.com/infinitebuying/87879" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag p">필독</span></td><td>다시 2022년과 비슷한 하락장에… 강퇴기준을 설명드립니다</td><td class="num">2026.11.21</td><td><a href="https://cafe.naver.com/infinitebuying/89722" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V4.0 방법론 _ 1. 일반모드</td><td class="num">2026.03.14</td><td><a href="https://cafe.naver.com/infinitebuying/79263" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V4.0 방법론 _ 2. 소진후 리버스모드</td><td class="num">2026.03.14</td><td><a href="https://cafe.naver.com/infinitebuying/79264" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V3.0 방법론 발표합니다</td><td class="num">2024.06.13</td><td><a href="https://cafe.naver.com/infinitebuying/59826" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag g">VR</span></td><td>밸류리밸런싱 VR5.0 방법론 의 개요</td><td class="num">2022.04.15</td><td><a href="https://cafe.naver.com/infinitebuying/38944" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag g">VR</span></td><td>밸류리밸런싱은 매도가 핵심입니다</td><td class="num">2023.11.16</td><td><a href="https://cafe.naver.com/infinitebuying/54744" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag g">VR</span></td><td>인출식VR 시작</td><td class="num">2025.06.16</td><td><a href="https://cafe.naver.com/infinitebuying/72315" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td><span class="tag g">VR</span></td><td>VR 7기 적립식VR 프로젝트 계획</td><td class="num">2026.07.01</td><td><a href="https://cafe.naver.com/infinitebuying/84120" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td>생각창고</td><td>저는 카페를 폐쇄한 적이 없습니다</td><td class="num">2026.11.20</td><td><a href="https://cafe.naver.com/infinitebuying/89596" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td>생각창고</td><td>2022년이 힘들었던 이유</td><td class="num">2026.11.25</td><td><a href="https://cafe.naver.com/infinitebuying/89972" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td>생각창고</td><td>프로그램, 엑셀 제작자를 탓하지도 아쉬운 소리도 하지 마세요</td><td class="num">2026.12.01</td><td><a href="https://cafe.naver.com/infinitebuying/90312" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-          <tr><td>투자현황</td><td>개인적인 자산인증을 정말 그만하려 합니다</td><td class="num">2026.04.16</td><td><a href="https://cafe.naver.com/infinitebuying/80606" target="_blank" rel="noopener nofollow">원문</a></td></tr>
-        </tbody>
-      </table>
+
+    <div class="card">
+      <h3>하락장 대응 체크리스트</h3>
+      <ul class="clean">
+        <li>지금 회차와 기준선을 다시 계산했는가, 어제 숫자를 그대로 쓰고 있지 않은가.</li>
+        <li>후반전에 들어섰다면, 지금 매도는 손절이라는 사실을 받아들였는가.</li>
+        <li>축소 국면의 매도 비율(1/10·1/20)과 재매수 금액(현금 1/4)을 지켰는가.</li>
+        <li>외부 자금을 넣고 싶은 충동이 들었다면, 그것은 규칙 위반 신호다.</li>
+        <li>낙폭이 커졌다고 종목을 바꾸거나 분할 수를 중간에 바꾸지 않았는가.</li>
+      </ul>
     </div>
   </section>
 
   <section>
     <div class="notice">
-      <strong>읽기 전 안내</strong>
-      이 페이지는 카페 운영진이 공개한 글을 <strong>소개·인용</strong>하는 안내 문서입니다.
-      방법론의 저작권과 상표권은 카페 매니저 라오어에게 있으며, 원저작자는 방법론 내용의 재가공·정리·재배포를 금지하고 있습니다.
-      규칙 전문과 최신 버전, 수정 사항은 반드시 카페 원문에서 확인하세요.
-      이 페이지의 내용은 정보 소개이며 투자 권유가 아닙니다. 3배 레버리지 ETF는 큰 손실이 발생할 수 있습니다.
+      <strong>투자 유의 고지</strong>
+      이 페이지는 레버리지 ETF 운용 방식에 대한 <strong>정보 제공</strong>을 목적으로 하며, 특정 상품의 매수·매도를
+      권유하거나 수익을 보장하지 않습니다. 레버리지 ETF는 하루 20~30%의 등락과 고점 대비 80~90%의 하락이 실제로
+      발생하는 상품이며, <strong>원금 전부를 잃을 수 있습니다.</strong> 여기의 수치와 예시는 원리를 설명하기 위한
+      계산 예시이고, 과거의 성과나 백테스트는 미래의 결과를 보장하지 않습니다. 투자 판단과 그 결과에 대한 책임은
+      투자자 본인에게 있습니다.
     </div>
   </section>
 
   <footer>
     <div class="foot-brand">© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a></div>
     <div>
-      카페: <a href="https://cafe.naver.com/infinitebuying" target="_blank" rel="noopener nofollow">라오어 미국주식 무한매수법 &amp; 밸류리밸런싱</a> ·
-      <a href="./">홈으로</a> · <a href="./about">강사 소개</a> · <a href="./request">강의 신청</a>
+      <a href="./">홈으로</a> · <a href="./about">강사 소개</a> · <a href="./request">강의 신청</a> ·
+      <a href="./articles">칼럼</a>
     </div>
-    <div>정리 기준일 2026.12.06 · 인용한 글의 저작권은 원저작자에게 있습니다.</div>
+    <div>정리 기준일 2026.12.06 · 이 페이지의 내용은 정보 제공 목적이며 투자 권유가 아닙니다.</div>
   </footer>
 
 </div>
-</div>
-<script>
-(function () {
-  var HASH = '95abca6a0c7f8f6305b17262a7bc35be7f412ba3cfed549601c2fc2cc9ac61df';
-  var KEY = 'infinity_unlocked_v1';
-  var lockEl = document.getElementById('lock-screen');
-  var bodyEl = document.getElementById('protected-content');
-  var form = document.getElementById('lock-form');
-  var input = document.getElementById('lock-pw');
-  var errEl = document.getElementById('lock-err');
-
-  function unlock() {
-    lockEl.style.display = 'none';
-    bodyEl.style.display = 'block';
-  }
-
-  if (sessionStorage.getItem(KEY) === HASH) {
-    unlock();
-    return;
-  }
-
-  async function sha256(str) {
-    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(function (b) { return b.toString(16).padStart(2, '0'); }).join('');
-  }
-
-  form.addEventListener('submit', async function (e) {
-    e.preventDefault();
-    errEl.style.display = 'none';
-    var h = await sha256(input.value.trim());
-    if (h === HASH) {
-      sessionStorage.setItem(KEY, HASH);
-      unlock();
-    } else {
-      errEl.style.display = 'block';
-      input.value = '';
-      input.focus();
-    }
-  });
-})();
-</script>
 </body>
 </html>

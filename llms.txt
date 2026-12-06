@@ -36,6 +36,7 @@
 - 방문자 위젯: 메인 페이지 최하단(아카이브·범례 아래, 푸터 위)에 오늘·누적·최근 7일 방문자 수(브라우저당 하루 1회 집계)
 - 강의 신청 페이지: https://zuvor.pages.dev/request.html (달력에서 희망 날짜·시간·주제를 골라 zuvor79@naver.com으로 신청)
 - 강사 소개 페이지: https://zuvor.pages.dev/about (경력·출강 실적 125건·38개 기관·220시간, 대표 강의 8종, 출강 기관, 수강 후기 3건)
+- 나스닥 레버리지 투자법: https://zuvor.pages.dev/infinity (QLD·TQQQ·SOXL 레버리지 ETF의 구조와 변동성 끌림 위험, 원금 20~40분할 종가 지정가 진입·회차별 기계적 청산으로 도는 단기 사이클 전략, 목표 가치와 ±15% 밴드를 쓰는 동적 리밸런싱 전략 정리)
 - 칼럼: https://zuvor.pages.dev/articles (시장 리포트와 별도로 길게 쓴 글 목록, 첫 글 「다신(多神)의 헌법」)
 - 사이트맵: https://seochanghee113-eng.github.io/us-market-briefing/sitemap.xml
 - RSS 피드: https://seochanghee113-eng.github.io/us-market-briefing/rss.xml
