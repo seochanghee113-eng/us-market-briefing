@@ -293,7 +293,7 @@
       '<div class="numbers">' +
         '<div class="nrow dim"><span class="k">감정가</span><span class="v">' + (item.appraisal ? shortWon(item.appraisal) : '없음') + '</span></div>' +
         '<div class="nrow"><span class="k">최저입찰가</span><span class="v">' + shortWon(item.minBid) + '</span></div>' +
-        '<div class="nrow ' + dispCls + '"><span class="k">표시 할인율</span><span class="v del">' + disp + '</span></div>' +
+        '<div class="nrow ' + dispCls + '"><span class="k">표시 할인율</span><span class="v' + (ev.displayRate === null ? '' : ' del') + '">' + disp + '</span></div>' +
         '<div class="nrow cost"><span class="k">+ 인수·부대비용' + (state.conservative ? '' : ' (확정만)') + '</span><span class="v">' + (ev.costSumView ? '+' + shortWon(ev.costSumView) : '0원') + '</span></div>' +
         '<div class="nrow total"><span class="k">실질 취득원가</span><span class="v">' + shortWon(ev.total) + '</span></div>' +
         '<div class="nrow"><span class="k">시세 (실거래 기준)</span><span class="v">' + (ev.market ? shortWon(ev.market) : '미확인') + '</span></div>' +
@@ -512,7 +512,9 @@
     var maxT = market * (1 - target / 100) - (minBid + other);
     be.hidden = false;
     be.innerHTML = '인수 보증금 손익분기 — <b>' + shortWon(max0) + '</b>까지는 시세와 같아집니다. ' +
-      '‘' + target + '% 이상 남기려면’ <b>' + (maxT >= 0 ? shortWon(maxT) : '불가(이미 초과)') + '</b>까지만 인수해야 합니다. ' +
+      (maxT >= 0
+        ? '‘' + target + '% 이상 남기려면’ <b>' + shortWon(maxT) + '</b>까지만 인수해야 합니다.'
+        : '‘' + target + '% 이상 남기기’는 이미 불가능합니다 — 다른 비용만으로 시세의 ' + target + '%를 넘겼습니다.') +
       '<span style="display:block;margin-top:4px">현재 인수 보증금 ' + shortWon(moneyVal('cDeposit') || 0) + '</span>';
 
     alertBox.hidden = false;
