@@ -67,8 +67,15 @@
 
   function advice(d, m) {
     if (m.burden >= 20) return '33㎡ 월세가 ' + won(m.rent33) + ' — 하루 ' + n(m.bepDaily, 0) + '건을 팔아야 임대료만 나옵니다. 월세를 ' + won(m.rent10) + ' 이하로 낮추지 못하면 같은 업종이라도 다른 동네가 낫습니다.';
-    if (m.s < 45) return '폐업률 ' + n(d.closeRate) + '%·점포당 분기매출 ' + n(d.perStoreQ, 0) + '만원으로 경쟁이 빡빡합니다. 동종 점포 밀도와 객단가를 먼저 확인하세요.';
+    if (m.s < 45) {
+      var clo = '폐업률 ' + n(d.closeRate) + '%(' + (d.closeRate > D.bench.seoulClosure ? '서울 2.3%보다 높음' : '서울 2.3%보다 낮음') + ')';
+      var tail = d.salesChg < 0
+        ? '분기 매출이 ' + pct(d.salesChg) + ' 줄고 점포당 분기매출 ' + n(d.perStoreQ, 0) + '만원이라, 손님이 줄어드는 상권에서 경쟁이 세집니다.'
+        : '점포당 분기매출 ' + n(d.perStoreQ, 0) + '만원으로 매출 여력이 얇습니다.';
+      return clo + ' · ' + tail + ' 동종 점포 밀도와 객단가를 먼저 확인하세요.';
+    }
     if (m.j < 45) return '구 사업장가입자가 12개월 ' + pct(m.np.m12) + '로 줄었습니다. 직장인 수요에 기대는 업종이면 보수적으로 보세요.';
+    if (m.grade === 'y' && m.total >= 60) return '세 축에 큰 흠은 없지만 종합 ' + n(m.total, 1) + '점으로 🟢 기준(65)에 못 미칩니다. 월세를 조금만 낮추면 넘어갑니다 — 아래 시뮬레이터로 확인하세요.';
     return '세 축 모두 무난합니다. 다만 이 값은 상권 평균이지 내 가게가 아니므로, 아래 시뮬레이터로 손익분기를 확인하세요.';
   }
 
@@ -253,7 +260,7 @@
   $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) $('dlg').close(); });
 
   /* ───────── 시뮬레이터 ───────── */
-  var simNote = '';
+  var simNote = '', simRef = '';
   function fillSim(d, m) {
     // 국민연금 구 단위 실제 순증감에 맞춘 예시 입·퇴사 (이직 0.8%/월 가정 — 화면에 명시)
     var ser = (D.nps[d.gu] || D.nps['서울']).series;
@@ -264,6 +271,7 @@
     $('sIn').value = turn + Math.max(0, net);
     $('sOut').value = turn + Math.max(0, -net);
     $('sBase').value = base;
+    simRef = d.name + ' 상권 평균 ' + n(m.total, 0) + '점(' + GLABEL[m.grade] + ')';
     simNote = d.gu + '의 국민연금 사업장가입자 12개월 변화(' + pct(np.m12, 2) + ')를 월평균 ' + (net >= 0 ? '+' : '') + n(net, 0) + '명으로 바꾸고, 이직 0.8%/월을 더해 입·퇴사를 채웠습니다. 실제 입·퇴사는 국민연금 API로 사업장 단위 조회하세요.';
     $('sSame').value = Math.max(1, Math.round(d.stores * 0.11));
     $('sTotal').value = d.stores;
@@ -276,7 +284,7 @@
     var contrib = d.ticket * (1 - cost / 100);
     var rent = d.rent * 1000 * 33;
     var bepFull = contrib > 0 ? (rent + labor * 10000 + fixc * 10000) / contrib / 30 : 0;
-    $('sDay').value = Math.max(3, Math.round(bepFull * 1.35));
+    $('sDay').value = Math.max(3, Math.round(bepFull * 1.5));
     runSim();
   }
 
@@ -304,10 +312,10 @@
     // 축
     var annual = i.netRate * 12;
     i.j = clamp(50 + 8 * (annual - SEOUL.m12), 0, 100);
-    i.s = clamp(50 + i.margin * 0.35 - (i.density - 5) * 2.5, 0, 100);
+    i.s = clamp(50 + i.margin * 0.2 - (i.density - 5) * 2.5, 0, 100);
     i.r = clamp(100 - (i.burden - 5) * 5, 0, 100);
-    i.total = 0.30 * i.j + 0.35 * i.s + 0.35 * i.r;
-    i.grade = i.total >= 65 ? 'g' : (i.total >= 45 ? 'y' : 'r');
+    i.score = 0.30 * i.j + 0.35 * i.s + 0.35 * i.r;
+    i.grade = i.score >= 65 ? 'g' : (i.score >= 45 ? 'y' : 'r');
     // 개선 조건
     i.rentFor10 = i.monthSales * 0.10;
     i.dayFor10 = i.contribution > 0 ? (i.rent / 0.10) / (i.ticket * 30) : 0;
@@ -348,7 +356,7 @@
           var rr = clamp(100 - (b - 5) * 5, 0, 100);
           var bepD = i.contribution > 0 ? (rv * 10000 + i.labor * 10000 + i.fixed * 10000) / i.contribution / 30 : 0;
           var mgn = bepD > 0 ? (dv - bepD) / bepD * 100 : 0;
-          var ss = clamp(50 + mgn * 0.35 - (i.density - 5) * 2.5, 0, 100);
+          var ss = clamp(50 + mgn * 0.2 - (i.density - 5) * 2.5, 0, 100);
           var p = pickGrade(i.j, ss, rr);
           var cls = p.grade === 'g' ? 'ok' : (p.grade === 'r' ? 'hot' : '');
           return '<td class="' + cls + '">' + n(p.total, 0) + '</td>';
@@ -356,11 +364,11 @@
       }).join('') + '</tbody></table>';
 
     $('simOut').innerHTML =
-      '<div class="sim-head"><span class="gbig ' + i.grade + '">' + GLABEL[i.grade] + ' ' + n(i.total, 1) + '점 · ' + GNAME[i.grade] + '</span>' +
-        '<span class="sub" style="margin:0">J ' + n(i.j, 0) + ' · S ' + n(i.s, 0) + ' · R ' + n(i.r, 0) + ' (0.30 / 0.35 / 0.35)</span></div>' +
+      '<div class="sim-head"><span class="gbig ' + i.grade + '">' + GLABEL[i.grade] + ' ' + n(i.score, 1) + '점 · ' + GNAME[i.grade] + '</span>' +
+        '<span class="sub" style="margin:0">J ' + n(i.j, 0) + ' · S ' + n(i.s, 0) + ' · R ' + n(i.r, 0) + ' (0.30 / 0.35 / 0.35)' + (simRef ? ' · ' + simRef : '') + '</span></div>' +
       '<div class="sim-grid2">' +
         stat('예상 월매출', won(i.monthSales), '객단가×' + n(i.day, 0) + '건×30일', '') +
-        stat('월세(33㎡ 기준 아님·입력면적)', won(i.rent), n(i.area, 0) + '㎡ × ' + n(i.rentUnit, 1) + '천원', '') +
+        stat('월세', won(i.rent), n(i.area, 0) + '㎡ × ' + n(i.rentUnit, 1) + '천원', '') +
         stat('임대부담률', n(i.burden, 1) + '%', '월매출 대비', i.burden >= 20 ? 'r' : i.burden >= 12 ? 'y' : 'g') +
         stat('손익분기', '하루 ' + n(i.bepDay, 1) + '건', '인건비·고정비 포함', i.day >= i.bepDay ? 'g' : 'r') +
       '</div>' +
