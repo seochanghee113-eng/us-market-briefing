@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>은퇴·창업용 인력·상권 X-ray | 국민연금 입퇴사 × 상가 점포 × 실거래·임대료 교차 판독</title>
+<meta name="description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. ① 국민연금 사업장가입자 월별 순증감(일자리 활력) ② 업종별 점포 수·개폐업·경쟁 밀도 ③ 임대료·공실률·상업용 실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 2026년 2분기 서울시 상권분석서비스·한국부동산원 임대동향조사·국민연금공단 빅데이터 실측값 내장, data.go.kr 인증키를 넣으면 3종 API 실시간 조회, 내 조건 입력 시뮬레이터 포함." />
+<meta name="keywords" content="상권분석, 창업, 은퇴 창업, 국민연금 가입 사업장, 입사 퇴사, 소상공인 상가정보, 상권 과밀도, 임대료 부담, 공실률, 상업용 부동산 실거래가, 손익분기, 서울 상권, 공공데이터" />
+<meta name="author" content="서창희 (Changhee Seo)" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://zuvor.pages.dev/xray/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:site_name" content="서창희 공식 홈페이지" />
+<meta property="og:title" content="은퇴·창업용 인력·상권 X-ray" />
+<meta property="og:description" content="일자리(국민연금 입퇴사) · 점포 경쟁(개폐업·점포당 매출) · 임대료(㎡당 월세·공실)를 한 화면에서 교차 판독. 표본 상권 10곳 실측, 3종 공공API 연동, 내 조건 손익분기 시뮬레이터." />
+<meta property="og:url" content="https://zuvor.pages.dev/xray/" />
+<meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="은퇴·창업용 인력·상권 X-ray" />
+<meta name="twitter:description" content="국민연금 입퇴사 × 상가 점포 × 임대료·실거래가 교차 판독" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "은퇴·창업용 인력·상권 X-ray",
+  "url": "https://zuvor.pages.dev/xray/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "국민연금 사업장가입자 순증감(일자리 활력), 상가 점포 수·개폐업(경쟁 밀도), 한국부동산원 임대료·공실률과 국토부 상업용 실거래가를 교차해 창업 후보 상권을 등급으로 판독하는 웹앱. 서울 주요 상권 10곳의 2026년 2분기 실측값 내장.",
+  "author": { "@type": "Person", "name": "서창희", "url": "https://zuvor.pages.dev/" },
+  "isAccessibleForFree": true
+}
+</script>
+<style>
+:root{
+  --bg:#f5f7f6; --card:#fff; --border:#e3e8e6; --border-strong:#cbd6d2;
+  --text:#12211d; --muted:#5b6b66; --faint:#8a9994;
+  --accent:#0f766e; --accent-2:#115e59; --accent-bg:rgba(15,118,110,.09);
+  --green:#0f8a5f; --green-bg:rgba(15,138,95,.11);
+  --amber:#a16207; --amber-bg:rgba(161,98,7,.13);
+  --red:#b3261e; --red-bg:rgba(179,38,30,.10);
+  --navy:#0b2b3a;
+  --shadow:0 1px 2px rgba(16,36,32,.05),0 10px 26px rgba(16,36,32,.05);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1412; --card:#141d1a; --border:#233029; --border-strong:#33443c;
+    --text:#eaf2ef; --muted:#a0b1ab​; --faint:#7d8e88;
+    --accent:#5eead4; --accent-2:#99f6e4; --accent-bg:rgba(94,234,212,.12);
+    --green:#4ade80; --green-bg:rgba(74,222,128,.14);
+    --amber:#fbbf24; --amber-bg:rgba(251,191,36,.14);
+    --red:#f87171; --red-bg:rgba(248,113,113,.14);
+    --navy:#d7ece5;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 28px rgba(0,0,0,.28);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.62;padding:22px 16px 64px;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:1180px;margin:0 auto}
+a{color:var(--accent);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums}
+header{margin-bottom:16px}
+.tag{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.6px}
+h1{font-size:27px;font-weight:800;line-height:1.28;margin-top:5px;letter-spacing:-.5px}
+h1 span{color:var(--accent)}
+.lede{font-size:14.5px;color:var(--muted);margin-top:9px;max-width:900px}
+.lede b{color:var(--text)}
+.meta{font-size:12.5px;color:var(--faint);margin-top:8px}
+.meta b{color:var(--muted)}
+
+.formula{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow);margin:14px 0 16px}
+.fstep{font-size:12.5px;font-weight:700;padding:7px 11px;border-radius:9px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+.fstep b{color:var(--text);font-weight:800}
+.fstep.hi{background:var(--accent-bg);border-color:var(--accent);color:var(--accent);font-weight:800}
+.fop{color:var(--faint);font-weight:800;font-size:14px}
+.fnote{flex-basis:100%;font-size:12.5px;color:var(--faint);margin-top:2px}
+.fnote b{color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+.kpi .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kpi .v{font-size:23px;font-weight:800;letter-spacing:-.6px;margin-top:2px}
+.kpi .s{font-size:11.5px;color:var(--faint);margin-top:2px;line-height:1.45}
+.kpi.good .v{color:var(--green)} .kpi.warn .v{color:var(--amber)} .kpi.bad .v{color:var(--red)}
+.kpi .split{display:flex;gap:9px;font-size:12px;font-weight:800;margin-top:4px}
+.kpi .split .g{color:var(--green)} .kpi .split .y{color:var(--amber)} .kpi .split .r{color:var(--red)}
+
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:17px 18px;margin-bottom:16px;box-shadow:var(--shadow)}
+.card>h2{font-size:17px;font-weight:800;letter-spacing:-.2px}
+.card>.sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+details.card>summary{cursor:pointer;font-size:16px;font-weight:800;list-style:none}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"＋";float:right;color:var(--faint);font-weight:700}
+details.card[open]>summary::after{content:"−"}
+.defs .dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:13px}
+@media(max-width:820px){.defs .dgrid{grid-template-columns:1fr}}
+.dbox{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 13px}
+.dbox h4{font-size:13px;font-weight:800;margin-bottom:4px}
+.dbox p{font-size:12.5px;color:var(--muted)}
+.dbox code{font-size:11.5px;background:var(--accent-bg);color:var(--accent);padding:1px 5px;border-radius:5px;display:inline-block;margin-top:5px;line-height:1.5}
+.grades{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;font-size:12.5px}
+.grades span{border-radius:8px;padding:5px 10px;font-weight:700}
+.grades .g{background:var(--green-bg);color:var(--green)}
+.grades .y{background:var(--amber-bg);color:var(--amber)}
+.grades .r{background:var(--red-bg);color:var(--red)}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#06231f}}
+.sel{margin-left:auto;display:flex;gap:6px;align-items:center}
+.sel select{font:inherit;font-size:12.5px;font-weight:700;padding:6px 9px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.sel label{font-size:12px;color:var(--faint);font-weight:700}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:15px 16px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.dcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--border)}
+.dcard.g::before{background:var(--green)} .dcard.y::before{background:var(--amber)} .dcard.r::before{background:var(--red)}
+.dhead{display:flex;gap:10px;align-items:flex-start}
+.badge{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:17px;background:var(--bg);border:1px solid var(--border)}
+.dcard.g .badge{background:var(--green-bg);border-color:transparent}
+.dcard.y .badge{background:var(--amber-bg);border-color:transparent}
+.dcard.r .badge{background:var(--red-bg);border-color:transparent}
+.dhead h3{font-size:16.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3}
+.dhead p{font-size:11.5px;color:var(--faint);margin-top:1px}
+.dscore{margin-left:auto;text-align:right;flex:none}
+.dscore .n{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.1}
+.dscore .l{font-size:10.5px;color:var(--faint);font-weight:700}
+.dcard.g .dscore .n{color:var(--green)} .dcard.y .dscore .n{color:var(--amber)} .dcard.r .dscore .n{color:var(--red)}
+.bars{display:grid;gap:5px;margin:11px 0 10px}
+.bar{display:grid;grid-template-columns:78px 1fr 62px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:700}
+.bar .track{height:7px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.bar .fill{height:100%;border-radius:4px;background:var(--accent);opacity:.85}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:800}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 9px}
+@media(max-width:520px){.minis{grid-template-columns:repeat(2,1fr)}}
+.mini{background:var(--bg);border:1px solid var(--border);border-radius:9px;padding:7px 8px}
+.mini .k{font-size:10.5px;color:var(--faint);font-weight:700;line-height:1.3}
+.mini .v{font-size:13px;font-weight:800;margin-top:1px}
+.mini .v small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.verdict{font-size:12.5px;color:var(--muted);border-top:1px dashed var(--border);padding-top:9px}
+.verdict b{color:var(--text)}
+.dmore{margin-top:9px;font-size:12.5px;font-weight:800;background:none;border:0;color:var(--accent);cursor:pointer;padding:0}
+.empty{grid-column:1/-1;text-align:center;color:var(--faint);font-size:13px;padding:26px 0}
+
+/* form / simulator */
+.sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:860px){.sim-grid{grid-template-columns:repeat(2,1fr)}}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:11.5px;font-weight:800;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:14px;font-weight:700;padding:8px 9px;border-radius:9px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);width:100%}
+.field .hint{font-size:10.5px;color:var(--faint);font-weight:600}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.presets button{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px dashed var(--border-strong);background:transparent;color:var(--muted);cursor:pointer}
+.sim-out{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+.sim-head{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.gbig{font-size:15px;font-weight:800;padding:7px 12px;border-radius:10px}
+.gbig.g{background:var(--green-bg);color:var(--green)} .gbig.y{background:var(--amber-bg);color:var(--amber)} .gbig.r{background:var(--red-bg);color:var(--red)}
+.sim-grid2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+@media(max-width:860px){.sim-grid2{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px 11px}
+.stat .k{font-size:11px;color:var(--muted);font-weight:700}
+.stat .v{font-size:19px;font-weight:800;letter-spacing:-.4px;margin-top:1px}
+.stat .s{font-size:10.5px;color:var(--faint);margin-top:1px}
+.stat.g .v{color:var(--green)} .stat.y .v{color:var(--amber)} .stat.r .v{color:var(--red)}
+.sim-why{margin-top:11px;font-size:12.5px;color:var(--muted)}
+.sim-why li{margin-left:16px}
+.sim-fix{margin-top:10px;background:var(--accent-bg);border:1px solid var(--accent);border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--text)}
+.sim-fix b{color:var(--accent-2)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{text-align:right;padding:6px 7px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11px;color:var(--faint);font-weight:800;background:var(--bg)}
+td.hot{background:var(--red-bg);color:var(--red);font-weight:800}
+td.ok{background:var(--green-bg);color:var(--green);font-weight:800}
+
+/* API */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.tab{font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:9px;border:1px solid var(--border);background:var(--bg);color:var(--muted);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{color:#06231f}}
+.keybox{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:4px}
+.keybox .field{flex:1 1 320px}
+.btn{font:inherit;font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#06231f}}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.warn{border-color:var(--border-strong);background:transparent;color:var(--muted)}
+.btn:disabled{opacity:.5;cursor:default}
+.pane{display:none}
+.pane[data-on="1"]{display:block}
+.rowline{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px}
+.rowline .field{flex:1 1 150px}
+.presets button.on{border-style:solid;border-color:var(--accent);color:var(--accent)}
+.msg{margin-top:10px;font-size:12.5px;border-radius:10px;padding:9px 12px;display:none}
+.msg.on{display:block}
+.msg.err{background:var(--red-bg);color:var(--red)}
+.msg.ok{background:var(--green-bg);color:var(--green)}
+.msg.info{background:var(--accent-bg);color:var(--accent-2)}
+.res{margin-top:12px;font-size:12.5px}
+.res h4{font-size:13px;font-weight:800;margin:10px 0 4px}
+.res ul{margin-left:16px;color:var(--muted)}
+.paste{width:100%;min-height:110px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;padding:9px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);margin-top:8px}
+.src{font-size:12px;color:var(--muted)}
+.src li{margin-left:16px;margin-top:5px}
+.src b{color:var(--text)}
+.warnbox{background:var(--amber-bg);border:1px solid var(--amber);border-radius:11px;padding:11px 13px;font-size:12.5px;color:var(--text);margin-top:11px}
+.warnbox b{color:var(--amber)}
+footer{margin-top:22px;font-size:12px;color:var(--faint);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+/* dialog */
+dialog{border:0;border-radius:18px;padding:0;max-width:760px;width:calc(100% - 28px);background:var(--card);color:var(--text);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
+.dlg-head{display:flex;gap:10px;align-items:flex-start;padding:17px 18px 12px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--card)}
+.dlg-body{padding:15px 18px 20px;max-height:70vh;overflow:auto}
+.dlg-body h4{font-size:13px;font-weight:800;margin:15px 0 5px}
+.dlg-body h4:first-child{margin-top:0}
+.dlg-body p{font-size:13px;color:var(--muted)}
+.dlg-body .kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}
+@media(max-width:560px){.dlg-body .kv{grid-template-columns:1fr}}
+.kvitem{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--muted)}
+.kvitem b{display:block;font-size:14px;color:var(--text)}
+.x{margin-left:auto;background:none;border:0;font-size:22px;line-height:1;color:var(--faint);cursor:pointer}
+.calcstep{font-size:12px;color:var(--muted);margin-top:6px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:9px 11px;line-height:1.75}
+.calcstep .mono{color:var(--text);font-weight:700}
+.spark{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="tag">PUBLIC DATA X-RAY · 서울 상권 10곳 실측</p>
+  <h1>은퇴·창업용 <span>인력·상권 X-ray</span></h1>
+  <p class="lede">
+    창업 분석은 대개 <b>매출</b>만 봅니다. 이 화면은 <b>① 국민연금 사업장가입자의 월별 순증감(실제 일자리 활력)</b>,
+    <b>② 업종 점포 수와 개·폐업(경쟁 밀도)</b>, <b>③ ㎡당 임대료·공실률·상업용 실거래가</b>를 겹쳐
+    “일자리는 도는데 가게는 이미 넘치는 곳”과 “비어 가는 데 임대료만 높은 곳”을 갈라냅니다.
+  </p>
+  <p class="meta">기준 <b>상권·임대료 2026년 2분기</b> · <b>국민연금 2026년 10월</b> · 출처 서울시 상권분석서비스·한국부동산원 상업용부동산 임대동향조사·국민연금공단 대국민 빅데이터.</p>
+</header>
+
+<div class="formula">
+  <div class="fstep">① <b>일자리</b> 국민연금 가입자 3·12개월</div>
+  <div class="fop">×</div>
+  <div class="fstep">② <b>경쟁</b> 점포·폐업률·점포당 매출</div>
+  <div class="fop">×</div>
+  <div class="fstep">③ <b>임대</b> ㎡당 월세·공실률</div>
+  <div class="fop">→</div>
+  <div class="fstep hi">판독 등급 🟢 🟡 🔴</div>
+  <div class="fnote">같은 33㎡(10평) 가게를 기준으로 <b>월세가 점포당 월매출의 몇 %</b>인지 계산합니다. 이 비율이 20%를 넘으면 매출이 조금만 흔들려도 적자입니다.</div>
+</div>
+
+<section class="kpis" id="kpis"></section>
+
+<details class="card defs">
+  <summary>판독 지수 정의·계산식 (눈으로 검산할 수 있게 공개)</summary>
+  <div class="dgrid">
+    <div class="dbox">
+      <h4>① 일자리 활력 <span class="mono">J</span></h4>
+      <p>국민연금 사업장가입자 수(근무지 기준, 시군구)의 3개월·12개월 변화율을 <b>서울 전체 변화율과 비교</b>합니다.</p>
+      <code>J = 50 + 8×(Δ3M − 서울Δ3M) + 8×(Δ12M − 서울Δ12M)</code>
+    </div>
+    <div class="dbox">
+      <h4>② 상권 여력 <span class="mono">S</span></h4>
+      <p>폐업률이 서울 중간값(2.3%)보다 낮은지, 점포당 분기매출이 4,000만원보다 높은지, 매출이 늘고 있는지.</p>
+      <code>S = 45 + 12×(2.3 − 폐업률) + 8×(점포당매출/4000 − 1) + 3×매출변화%</code>
+    </div>
+    <div class="dbox">
+      <h4>③ 임대 여력 <span class="mono">R</span></h4>
+      <p>33㎡ 월세를 점포당 월매출로 나눈 <b>임대부담률</b>과 공실률. 5% 이하면 만점, 20%면 0점.</p>
+      <code>R = 100 − (임대부담률 − 5)×5 − max(0, 공실률 − 4)×1.5</code>
+    </div>
+  </div>
+  <div class="grades">
+    <span class="g">🟢 종합 65점 이상 — 일자리·매출이 받쳐주고 임대료도 감당 가능</span>
+    <span class="y">🟡 45~65점 — 한 축이 눌림. 조건(월세·객단가)을 낮춰야 함</span>
+    <span class="r">🔴 45점 미만 — 임대부담 과다 또는 퇴사·폐업 신호</span>
+  </div>
+  <p class="sub" style="margin-top:10px">종합 = 0.30×J + 0.35×S + 0.35×R (임대·경쟁에 가중). 각 축은 0~100점으로 자른 뒤 합산합니다. 산식·입력값은 카드의 ‘자세히’에서 숫자로 다시 보여줍니다.</p>
+</details>
+
+<div class="toolbar">
+  <div class="chips" id="guChips"></div>
+  <div class="chips" id="gradeChips"></div>
+  <div class="sel">
+    <label for="sortSel">정렬</label>
+    <select id="sortSel">
+      <option value="score">종합점수 높은 순</option>
+      <option value="rent">임대부담 낮은 순</option>
+      <option value="rentdesc">임대부담 높은 순</option>
+      <option value="close">폐업률 낮은 순</option>
+      <option value="workers">직장인구 많은 순</option>
+      <option value="sales">분기 매출 큰 순</option>
+    </select>
+  </div>
+</div>
+
+<section class="grid" id="list"></section>
+
+<section class="card" id="simCard">
+  <h2>내 점포 X-ray — 숫자를 넣으면 손익분기와 등급이 나옵니다</h2>
+  <p class="sub">입사자·퇴사자, 동종 점포 수, 월 임대료, 객단가를 직접 넣어 보세요. 위 카드의 <b>‘시뮬레이터로’</b>를 누르면 그 상권의 실측값이 자동으로 채워집니다.</p>
+  <div class="presets" id="simPresets"></div>
+  <div class="sim-grid">
+    <div class="field"><label for="sIn">월 입사자 수</label><input id="sIn" type="number" value="6" min="0" step="1"><span class="hint">국민연금 신규취득 기준</span></div>
+    <div class="field"><label for="sOut">월 퇴사자 수</label><input id="sOut" type="number" value="9" min="0" step="1"><span class="hint">국민연금 상실 기준</span></div>
+    <div class="field"><label for="sBase">사업장 가입자 수</label><input id="sBase" type="number" value="300" min="1" step="1"><span class="hint">동네(구) 규모</span></div>
+    <div class="field"><label for="sSame">동종 업종 점포 수</label><input id="sSame" type="number" value="24" min="1" step="1"><span class="hint">반경 내 같은 업종</span></div>
+    <div class="field"><label for="sTotal">상권 전체 점포 수</label><input id="sTotal" type="number" value="212" min="1" step="1"><span class="hint">경쟁 밀도 계산용</span></div>
+    <div class="field"><label for="sFlow">분기 유동인구(만명)</label><input id="sFlow" type="number" value="65.5" min="0" step="0.1"><span class="hint">모르면 0</span></div>
+    <div class="field"><label for="sArea">전용면적(㎡)</label><input id="sArea" type="number" value="33" min="3" step="1"><span class="hint">33㎡ ≈ 10평</span></div>
+    <div class="field"><label for="sRentUnit">㎡당 월 임대료(천원)</label><input id="sRentUnit" type="number" value="38" min="0" step="0.1"><span class="hint">부동산원 1층 기준</span></div>
+    <div class="field"><label for="sTicket">평균 객단가(원)</label><input id="sTicket" type="number" value="17823" min="100" step="100"><span class="hint">결제 1건 금액</span></div>
+    <div class="field"><label for="sDay">하루 예상 결제건수</label><input id="sDay" type="number" value="40" min="0" step="1"><span class="hint">내 가게 목표</span></div>
+    <div class="field"><label for="sCost">원가율(%)</label><input id="sCost" type="number" value="35" min="0" max="95" step="1"><span class="hint">재료·매입 원가</span></div>
+    <div class="field"><label for="sLabor">인건비(만원/월)</label><input id="sLabor" type="number" value="250" min="0" step="10"><span class="hint">1인 기준</span></div>
+    <div class="field"><label for="sFixed">기타 고정비(만원/월)</label><input id="sFixed" type="number" value="60" min="0" step="10"><span class="hint">관리·공과·카드</span></div>
+  </div>
+  <div class="sim-out" id="simOut"></div>
+</section>
+
+<section class="card" id="apiCard">
+  <h2>공공데이터 3종 실시간 연동 <span class="mono" style="font-size:12px;color:var(--faint)">data.go.kr</span></h2>
+  <p class="sub">공공데이터포털 <b>일반 인증키(Decoding)</b>를 넣으면 ① 국민연금 가입 사업장 내역 ② 소상공인 상가(상권)정보 ③ 국토부 상업·주거 실거래가를 이 브라우저에서 직접 호출합니다. 키는 이 기기에만 저장되고 서버로 보내지 않습니다.</p>
+  <div class="keybox">
+    <div class="field">
+      <label for="apiKey">일반 인증키 (Decoding)</label>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="data.go.kr 마이페이지 › 일반 인증키(Decoding)">
+      <span class="hint">발급: data.go.kr › 활용신청 (국민연금 3046071 · 상가 15012005 · 상업업무용 실거래가 15126475)</span>
+    </div>
+    <button class="btn" id="keySave">저장</button>
+    <button class="btn warn" id="keyDel">삭제</button>
+  </div>
+  <div class="msg" id="apiMsg"></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-pane="nps">① 국민연금 사업장 입·퇴사</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="store">② 상가업소·업종 점포</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="molit">③ 실거래가(상업·주거)</button>
+    <button class="tab" role="tab" aria-selected="false" data-pane="paste">응답 붙여넣기(키 없이)</button>
+  </div>
+
+  <div class="pane" data-pane="nps" data-on="1">
+    <div class="rowline">
+      <div class="field" style="flex:2 1 260px"><label for="npsName">사업장명 (필수)</label><input id="npsName" placeholder="예: 삼성전자(주)" autocomplete="off"></div>
+      <div class="field"><label for="npsBiz">사업자번호 앞 6자리 (선택)</label><input id="npsBiz" placeholder="예: 124815" inputmode="numeric"></div>
+      <button class="btn" id="npsGo">사업장 찾기</button>
+    </div>
+    <p class="sub" style="margin-top:8px">사업장명을 찾으면 그 사업장의 <b>월별 가입자 수·신규취득(입사)·상실(퇴사)</b>를 12개월치 불러옵니다. 공개 범위는 가입자 3인 이상 법인과 10인 이상 개인사업장이라, 영세 사업장은 조회되지 않을 수 있습니다.</p>
+    <div class="res" id="npsRes"></div>
+  </div>
+
+  <div class="pane" data-pane="store">
+    <div class="rowline">
+      <div class="field"><label for="storeDong">행정동 코드</label><input id="storeDong" value="1138058000" inputmode="numeric"></div>
+      <div class="field"><label for="storeInd">업종(중분류) 코드·이름 (선택)</label><input id="storeInd" placeholder="예: 커피-음료 / I212"></div>
+      <button class="btn" id="storeGo">점포 세기</button>
+    </div>
+    <div class="presets" id="storePresets"></div>
+    <p class="sub" style="margin-top:8px">동 단위 점포 <b>총수와 업종 분포</b>를 세어 ‘동종 점포 밀도’를 계산합니다. API는 한 번에 1,000건까지만 주므로, 총수가 많으면 상위 업종 분포만 표본으로 셉니다.</p>
+    <div class="res" id="storeRes"></div>
+  </div>
+
+  <div class="pane" data-pane="molit">
+    <div class="rowline">
+      <div class="field"><label for="mLawd">시군구 코드(5자리)</label><input id="mLawd" value="11380" inputmode="numeric"></div>
+      <div class="field"><label for="mYm">계약년월</label><input id="mYm" value="202609" inputmode="numeric"></div>
+      <div class="field"><label for="mKind">유형</label>
+        <select id="mKind">
+          <option value="nrg">상업업무용</option>
+          <option value="apt">아파트</option>
+          <option value="offi">오피스텔</option>
+        </select>
+      </div>
+      <button class="btn" id="mGo">실거래 조회</button>
+    </div>
+    <p class="sub" style="margin-top:8px">상업업무용 실거래의 <b>㎡당 중위 매매가</b>와, 임대료를 넣었을 때의 <b>표면 임대수익률</b>을 계산합니다. (예: ㎡당 38천원 × 12 / ㎡당 매매가)</p>
+    <div class="res" id="molitRes"></div>
+  </div>
+
+  <div class="pane" data-pane="paste">
+    <p class="sub">키가 없어도 됩니다. 공공데이터포털 화면에서 받은 응답(JSON/XML)을 그대로 붙여넣으면 표로 바꾸고 판독기에 반영합니다.</p>
+    <textarea class="paste" id="pasteBox" placeholder="응답 전체를 붙여넣으세요. JSON·XML 모두 인식합니다."></textarea>
+    <div class="rowline"><button class="btn" id="pasteGo">해석하기</button></div>
+    <div class="res" id="pasteRes"></div>
+  </div>
+
+  <div class="msg info on" style="margin-top:12px">
+    <b>연동 상태</b> — 요청 경로·CORS·오류 코드 처리는 실제 호출로 검증했습니다(가짜 키 → <span class="mono">SERVICE_KEY_IS_NOT_REGISTERED_ERROR(30)</span>). 실데이터 목록은 <b>인증키가 없어 아직 받아보지 못했습니다</b>. 키를 넣으면 바로 조회됩니다.
+  </div>
+</section>
+
+<section class="card" id="srcCard">
+  <h2>자료·한계 — 무엇이 실측이고 무엇이 추정인지</h2>
+  <ul class="src">
+    <li><b>실측(내장)</b> · 상권 매출·점포 수·개업/폐업·폐업률·유동인구·직장인구·점포당 매출·평균 결제액·상권변화지표: <b>서울시 상권분석서비스</b> 2026년 2분기(서울 열린데이터광장).</li>
+    <li><b>실측(내장)</b> · ㎡당 월 임대료·공실률: <b>한국부동산원 상업용부동산 임대동향조사</b> 2026년 2분기(상권별 통계표).</li>
+    <li><b>실측(내장)</b> · 사업장가입자 수 월별(시군구, 근무지 기준): <b>국민연금공단 대국민 빅데이터 서비스</b> 2025년 10월~2026년 10월.</li>
+    <li><b>계산값</b> · 일자리·상권·임대 지수와 종합 등급, 33㎡ 월세, 임대부담률, 손익분기: 위 실측값에 이 페이지의 산식을 적용한 값입니다. 산식은 위 ‘판독 지수 정의’와 카드 ‘자세히’에 그대로 있습니다.</li>
+    <li><b>추정</b> · 카드의 ‘하루 N건이면 임대료만 회수’는 원가율 35%·객단가를 상권 평균 결제액으로 둔 가정입니다. 내 조건은 아래 시뮬레이터에서 직접 바꾸세요.</li>
+    <li><b>주의</b> · 국민연금 가입자 수는 <b>근무지(사업장 소재지)</b> 기준 시군구 값이라 상권 하나의 고용과 정확히 일치하지 않습니다. 2026년 2~3월 전 시군구 동반 급감은 신고·집계 주기에서 온 것으로 보이며, 그래서 3개월·12개월 변화로 판단합니다.</li>
+    <li><b>주의</b> · 상권 매출은 카드 결제 추정치이고, 임대료는 조사 표본의 1층 기준입니다. 실제 계약은 같은 길 최근 2~3건을 기준으로 확인해야 합니다.</li>
+  </ul>
+  <div class="warnbox"><b>읽는 법</b> — 등급은 ‘창업해도 된다/안 된다’는 판정이 아니라 <b>어느 축이 발목을 잡는지</b>를 보여주는 지도입니다. 🔴도 월세를 낮추거나 객단가를 올리면 바뀝니다. 시뮬레이터의 ‘이 조건이면 🟢’를 보세요.</div>
+</section>
+
+<footer>
+  <div>© 2026 서창희 · <a href="https://zuvor.pages.dev/">공식 홈페이지</a> · <a href="https://zuvor.pages.dev/tax/">연말정산 시뮬레이터</a> · <a href="https://zuvor.pages.dev/gongmae/">공매 진짜 할인율 판독기</a></div>
+  <div>투자·창업 판단과 책임은 본인에게 있습니다.</div>
+</footer>
+</div>
+
+<dialog id="dlg"><div class="dlg-head"><div><h3 id="dlgTitle" style="font-size:17px;font-weight:800"></h3><p id="dlgSub" style="font-size:11.5px;color:var(--faint)"></p></div><button class="x" id="dlgClose" aria-label="닫기">×</button></div><div class="dlg-body" id="dlgBody"></div></dialog>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

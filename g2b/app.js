@@ -191,7 +191,7 @@
     var money = b.assigned || b.est;
     var per = (it.sessions && it.sessions.n >= 2 && money) ? Math.round(money / it.sessions.n) : null;
     var facts = [];
-    facts.push('예산 <b>' + shortKRW(money) + '</b>');
+    facts.push('예산 <b>' + (money ? shortKRW(money) : '미공개') + '</b>');
     if (per) facts.push('회당 <b>약 ' + shortKRW(per) + '</b>(' + it.sessions.n + '회 단순 환산)');
     facts.push('마감 <b>' + fmtDT(it.schedule && it.schedule.closeAt) + '</b>');
     facts.push('계약 <b>' + esc(it.contract || '—') + '</b>');
