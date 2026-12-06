@@ -116,6 +116,8 @@ details.card[open]>summary::after{content:"−"}
 
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fgroup{display:flex;align-items:center;gap:6px}
+.clabel{font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.3px}
 .chip{font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
 @media (prefers-color-scheme:dark){.chip[aria-pressed="true"]{color:#06231f}}
@@ -141,8 +143,8 @@ details.card[open]>summary::after{content:"−"}
 .dcard.g .dscore .n{color:var(--green)} .dcard.y .dscore .n{color:var(--amber)} .dcard.r .dscore .n{color:var(--red)}
 .bars{display:grid;gap:5px;margin:11px 0 10px}
 .bar{display:grid;grid-template-columns:78px 1fr 62px;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);font-weight:700}
-.bar .track{height:7px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
-.bar .fill{height:100%;border-radius:4px;background:var(--accent);opacity:.85}
+.bar .track{display:block;height:7px;background:var(--bg);border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.bar .fill{display:block;height:100%;border-radius:4px;background:var(--accent);opacity:.85}
 .bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:800}
 .minis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 9px}
 @media(max-width:520px){.minis{grid-template-columns:repeat(2,1fr)}}
@@ -292,8 +294,8 @@ dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
 </details>
 
 <div class="toolbar">
-  <div class="chips" id="guChips"></div>
-  <div class="chips" id="gradeChips"></div>
+  <div class="fgroup"><span class="clabel">지역</span><div class="chips" id="guChips"></div></div>
+  <div class="fgroup"><span class="clabel">등급</span><div class="chips" id="gradeChips"></div></div>
   <div class="sel">
     <label for="sortSel">정렬</label>
     <select id="sortSel">
