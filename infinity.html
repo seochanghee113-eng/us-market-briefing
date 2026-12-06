@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>무한매수법 카페 가이드 | 라오어 미국주식 무한매수법 &amp; 밸류리밸런싱 카페 읽기 안내</title>
+  <meta name="description" content="네이버 카페 '라오어 미국주식 무한매수법 & 밸류리밸런싱'(2021.02.14 개설, 멤버 14만)의 운영진 구성, 게시판 지도, 필독 공지, 2026년 하락장 국면의 운영진 메시지를 원문 링크와 함께 정리한 안내 페이지입니다. 매매법 규칙 전문은 카페 원문에서 확인하세요." />
+  <meta name="keywords" content="무한매수법, 밸류리밸런싱, VR, 라오어, TQQQ, SOXL, 네이버 카페, 무한매수법 카페, 카페 가이드" />
+  <meta name="author" content="서창희 (Changhee Seo)" />
+  <meta name="robots" content="index, follow, max-snippet:-1" />
+  <link rel="canonical" href="https://zuvor.pages.dev/infinity" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="무한매수법 카페 가이드 | 라오어 카페 읽기 안내" />
+  <meta property="og:description" content="라오어 미국주식 무한매수법 & 밸류리밸런싱 카페의 운영진·게시판 지도·필독 공지·2026 하락장 메시지를 원문 링크와 함께 정리했습니다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/infinity" />
+  <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://zuvor.pages.dev/infinity#article",
+        "headline": "무한매수법 카페 가이드 — 라오어 미국주식 무한매수법 & 밸류리밸런싱",
+        "url": "https://zuvor.pages.dev/infinity",
+        "inLanguage": "ko",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "isPartOf": { "@id": "https://zuvor.pages.dev/#website" },
+        "author": { "@id": "https://zuvor.pages.dev/#person" },
+        "about": { "@type": "WebSite", "name": "라오어 미국주식 무한매수법 & 밸류리밸런싱", "url": "https://cafe.naver.com/infinitebuying" },
+        "description": "네이버 카페 운영진이 공개한 글을 소개·인용하는 안내 페이지. 방법론 규칙 전문은 카페 원문에서 확인."
+      },
+      {
+        "@type": "Person",
+        "@id": "https://zuvor.pages.dev/#person",
+        "name": "서창희",
+        "alternateName": ["Nathan Seo", "Changhee Seo"],
+        "jobTitle": "노후준비강사",
+        "email": "mailto:zuvor79@naver.com",
+        "url": "https://zuvor.pages.dev/about"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb;
+      --navy: #0f2a4a; --navy-soft: rgba(37,99,235,0.07);
+      --up: #dc2626; --up-bg: rgba(220,38,38,0.09);
+      --down: #2563eb; --down-bg: rgba(37,99,235,0.09);
+      --warn: #b45309; --warn-bg: rgba(180,83,9,0.10);
+      --quote: #f8fafd;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa;
+        --navy: #dbeafe; --navy-soft: rgba(96,165,250,0.12);
+        --up: #f87171; --up-bg: rgba(248,113,113,0.14);
+        --down: #60a5fa; --down-bg: rgba(96,165,250,0.14);
+        --warn: #fbbf24; --warn-bg: rgba(251,191,36,0.14);
+        --quote: #131923;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.72;
+      padding: 20px 16px 48px; -webkit-text-size-adjust: 100%;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    a { color: var(--accent); }
+    p { word-break: keep-all; }
+
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; text-decoration: none; padding: 6px 2px;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    /* ── 히어로 ─────────────────────────────── */
+    .hero {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 12px 32px rgba(16,24,40,0.05);
+      padding: 24px 22px 22px; margin-top: 8px;
+    }
+    .official-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: .6px;
+      color: #fff; background: var(--navy);
+      padding: 4px 11px; border-radius: 999px; margin-bottom: 16px;
+    }
+    @media (prefers-color-scheme: dark) { .official-badge { color: #0f131a; } }
+    h1 { font-size: 25px; font-weight: 800; line-height: 1.35; letter-spacing: -0.4px; }
+    h1 .h1-sub { display: block; font-size: 15px; font-weight: 700; color: var(--muted); margin-top: 6px; letter-spacing: 0; }
+    .hero-sub { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
+      font-size: 13.5px; font-weight: 700; text-decoration: none; line-height: 1.4;
+      padding: 9px 15px; border-radius: 10px; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-ghost { background: transparent; color: var(--accent); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--accent); }
+
+    .site-nav {
+      display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+    }
+    .site-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .site-nav a:hover { text-decoration: underline; }
+    .site-nav .cur { color: var(--muted); font-weight: 700; }
+
+    /* ── 요약 지표 ──────────────────────────── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi { background: var(--quote); border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; }
+    .kpi-name { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 18px; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+
+    /* ── 섹션 ──────────────────────────────── */
+    section { margin-top: 22px; }
+    .sec-head { margin-bottom: 2px; }
+    .sec-head h2 {
+      font-size: 18px; font-weight: 800; letter-spacing: -0.2px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sec-head .h-emoji { font-size: 17px; }
+    .sec-sub { font-size: 13px; color: var(--muted); margin-top: 4px; margin-bottom: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 20px 22px; margin-top: 12px;
+    }
+    .card h3 { font-size: 15.5px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.1px; }
+    .card p { font-size: 14px; }
+    .card p + p { margin-top: 9px; }
+    .role {
+      display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent);
+      letter-spacing: .3px; margin-bottom: 4px;
+    }
+
+    ul.clean { list-style: none; }
+    ul.clean li { position: relative; padding-left: 15px; font-size: 14px; margin-top: 7px; }
+    ul.clean li::before {
+      content: ""; position: absolute; left: 0; top: 10px;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--accent);
+    }
+
+    blockquote {
+      background: var(--quote); border: 1px solid var(--border);
+      border-left: 4px solid var(--accent); border-radius: 12px;
+      padding: 13px 15px; margin-top: 12px;
+      font-size: 13.5px; line-height: 1.7;
+    }
+    blockquote cite { display: block; font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-top: 8px; }
+
+    .notice {
+      background: var(--warn-bg); border: 1px solid rgba(180,83,9,0.25);
+      border-radius: 16px; padding: 16px 18px; font-size: 13.5px; line-height: 1.75;
+    }
+    .notice strong { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 5px; color: var(--warn); }
+    @media (prefers-color-scheme: dark) { .notice { border-color: rgba(251,191,36,0.3); } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      font-size: 12.5px; font-weight: 600; color: var(--navy);
+      background: var(--navy-soft); border: 1px solid rgba(37,99,235,0.16);
+      padding: 4px 10px; border-radius: 8px;
+    }
+    @media (prefers-color-scheme: dark) { .chip { border-color: rgba(96,165,250,0.24); } }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+    caption { caption-side: top; text-align: left; font-size: 12px; color: var(--muted); padding-bottom: 8px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; color: var(--muted); font-weight: 800; letter-spacing: .2px; }
+    td { line-height: 1.55; }
+    td a { text-decoration: none; font-weight: 700; white-space: nowrap; }
+    td a:hover { text-decoration: underline; }
+    .num { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+    .tag {
+      display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
+      background: var(--down-bg); color: var(--down); white-space: nowrap;
+    }
+    .tag.p { background: var(--up-bg); color: var(--up); }
+    .tag.g { background: rgba(109,40,217,0.10); color: #6d28d9; }
+    @media (prefers-color-scheme: dark) { .tag.g { background: rgba(167,139,250,0.16); color: #c4b5fd; } }
+
+    footer {
+      text-align: center; font-size: 12px; color: var(--muted); margin-top: 26px; line-height: 1.7;
+    }
+    footer .foot-brand { font-weight: 700; color: var(--text); font-size: 12.5px; margin-bottom: 6px; }
+
+    @media (max-width: 520px) {
+      body { padding: 14px 12px 40px; }
+      .hero { padding: 20px 16px 18px; border-radius: 18px; }
+      h1 { font-size: 21.5px; }
+      .card { padding: 17px 15px 19px; border-radius: 16px; }
+      .sec-head h2 { font-size: 16.5px; }
+      th, td { padding: 8px 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back-link" href="./">← 서창희 홈페이지</a>
+
+  <header class="hero">
+    <span class="official-badge">CAFE GUIDE · 카페 읽기 안내</span>
+    <h1>무한매수법 카페 가이드<span class="h1-sub">라오어 미국주식 무한매수법 &amp; 밸류리밸런싱</span></h1>
+    <p class="hero-sub">
+      미국 레버리지 ETF(TQQQ·SOXL) 단기매매법 <strong>무한매수법</strong>과 장기 자산배분법
+      <strong>밸류리밸런싱(VR)</strong>을 연구·중계하는 네이버 카페의 <strong>운영진 공개 글</strong>을
+      정리한 안내 페이지입니다. 매매 규칙 전문과 최신 버전은 카페 원문에서 확인하실 수 있습니다.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://cafe.naver.com/infinitebuying" target="_blank" rel="noopener nofollow">카페 바로가기 ↗</a>
+      <a class="btn btn-ghost" href="https://cafe.naver.com/infinitebuying/6658" target="_blank" rel="noopener nofollow">무한매수법 공부 절차</a>
+      <a class="btn btn-ghost" href="https://cafe.naver.com/infinitebuying/6661" target="_blank" rel="noopener nofollow">VR 공부 절차</a>
+    </div>
+    <nav class="site-nav" aria-label="사이트 메뉴">
+      <a href="./">홈</a>
+      <a href="./about">강사 소개</a>
+      <a href="./request">강의 신청</a>
+      <span class="cur">카페 가이드</span>
+    </nav>
+  </header>
+
+  <section aria-label="카페 요약">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-name">개설일</div><div class="kpi-val">2021.02.14</div><div class="kpi-sub">매니저 라오어</div></div>
+      <div class="kpi"><div class="kpi-name">멤버</div><div class="kpi-val">140,058명</div><div class="kpi-sub">2026.12.06 기준</div></div>
+      <div class="kpi"><div class="kpi-name">전체 게시글</div><div class="kpi-val">74,308건</div><div class="kpi-sub">게시판 25개</div></div>
+      <div class="kpi"><div class="kpi-name">현행 방법론</div><div class="kpi-val">V4.0 / VR5.0</div><div class="kpi-sub">무매 V4.0 (2026.03)</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">🧭</span> 1. 어떤 카페인가</h2>
+      <p class="sec-sub">레버리지 ETF를 '규칙'으로 다루는 것을 목표로 하는 커뮤니티</p>
+    </div>
+    <div class="card">
+      <p>
+        카페는 2021년 2월 14일 개설됐고, 2026년 12월 기준 멤버 14만 명·게시글 7만 4천 건 규모입니다.
+        다루는 전략은 두 가지입니다. <strong>무한매수법</strong>은 TQQQ·SOXL 같은 3배 레버리지 ETF를
+        정해진 분할과 회차 규칙으로 사고파는 단기매매법이고, <strong>밸류리밸런싱(VR)</strong>은
+        TQQQ를 중심으로 기준값(V)과 밴드, 현금(pool) 비중을 정해 두고 2주 주기로 리밸런싱하는
+        장기 자산배분법입니다.
+      </p>
+      <p>
+        카페의 특징은 방법론을 <strong>전부 공개</strong>한다는 점입니다(방법론 게시판은 비회원도 열람 가능).
+        대신 운영진은 <strong>수익률을 보장하지 않는다는 점</strong>을 여러 번 명시합니다.
+        매니저 라오어 스스로 "무한매수법의 연 장기수익률 15~25%면 QQQ 대비 특별히 뛰어나지 않다"는 비판을
+        사실이라고 인정하고, 이 두 방법의 존재 이유를 수익률이 아니라 "3배 레버리지를 다루는 연습"으로 설명합니다.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">👥</span> 2. 운영진 구성</h2>
+      <p class="sec-sub">게시글의 '멤버등급' 표기(매니저 / 카페 스탭 / 원로)로 구분됩니다</p>
+    </div>
+    <div class="card">
+      <span class="role">매니저</span>
+      <h3>라오어</h3>
+      <ul class="clean">
+        <li>카페 개설자이자 두 방법론의 저자. 『라오어의 미국주식 무한매수법』(2021.06.02, 경제분야 전국 2위), 『밸류리밸런싱』(2022.08.29, 경제분야 1위).</li>
+        <li>블로그 「레버리지가 아니면, 평범한 인생을 바꿀 수 없다」, 유튜브 「라오어 무한매수법 &amp; 밸류리밸런싱」(구독자 13.3만), 팬딩 채널을 함께 운영.</li>
+        <li>2020년 하반기부터 계좌·수익을 공개 인증해 왔고, 2022년 하락장의 격주 인증 기록이 카페에 그대로 남아 있습니다.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="role">카페 스탭</span>
+      <h3>기라노 · 투스틴</h3>
+      <ul class="clean">
+        <li><strong>기라노</strong> — 「무한매수법 &amp; TLP &amp; VR 총정리」 등 카페 내 대표 정리본을 작성한 스탭.</li>
+        <li><strong>투스틴</strong> — V2.1 실전 기록 연재와 VR 해설('저수지 이야기')을 남긴 스탭. 라오어가 공개 글에서 직접 언급.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="role">원로 · 회원</span>
+      <h3>미국농부 · 언이 등</h3>
+      <ul class="clean">
+        <li>TLP 운영방법, 언이시트(엑셀), 계산기 앱, 수익일지 앱 등 도구를 만들어 공유하는 장기 회원들이 자료실 생태계를 이룹니다.</li>
+        <li>운영진은 회원 제작 도구의 <strong>정확성을 보장하지 않으며</strong>, 사용 전 검증은 사용자 몫이라고 공지합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">🗂️</span> 3. 게시판 지도</h2>
+      <p class="sec-sub">처음이라면 '첫 가입시 필독게시판 → 방법론 → 자료실' 순서가 가장 빠릅니다</p>
+    </div>
+    <div class="card">
+      <h3>필독 · 규칙</h3>
+      <div class="chip-row">
+        <span class="chip">첫 가입시 필독게시판</span><span class="chip">신고게시판(비밀, 익명)</span><span class="chip">수다방</span><span class="chip">자유게시판 (단문금지)</span>
+      </div>
+      <h3 style="margin-top:16px">방법론 · 학습</h3>
+      <div class="chip-row">
+        <span class="chip">라오어 무한매수법 방법론</span><span class="chip">라오어 VR 방법론</span><span class="chip">- 무한매수법</span><span class="chip">- VR 밸류리밸런싱</span><span class="chip">무한매수법 자료실</span><span class="chip">VR 자료실</span><span class="chip">Daily 자료</span>
+      </div>
+      <h3 style="margin-top:16px">기록 · 사람</h3>
+      <div class="chip-row">
+        <span class="chip">라오어 생각창고</span><span class="chip">라오어의 투자 현황(since2020.8)</span><span class="chip">라오어의 무한매수법 수익인증(3년반치)</span><span class="chip">투자일기</span><span class="chip">수익/손절 인증하기</span><span class="chip">휴먼게시판</span><span class="chip">은퇴를위한 계획</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">📐</span> 4. 두 전략, 개념 수준에서</h2>
+      <p class="sec-sub">규칙 전문·계산식은 이 페이지에 옮기지 않았습니다. 아래 원문 링크에서 확인하세요.</p>
+    </div>
+    <div class="card">
+      <span class="role">단기</span>
+      <h3>무한매수법 (현행 V4.0)</h3>
+      <ul class="clean">
+        <li>대상: TQQQ를 먼저, 변동성에 적응한 뒤 SOXL. 공식적으로는 이 두 종목만 다룹니다.</li>
+        <li>구조: 원금을 20·30·40분할로 나눠 회차(T)를 진행하고, 평균단가에서 일정 비율 위를 계산한 지점에서 일부를 팔아 회차를 되돌리는 방식.</li>
+        <li>V2.2에서 비율 계산(별%)이 도입됐고, V3.0을 거쳐 2026년 3월 <strong>V4.0</strong>이 현행 오피셜입니다. 2026년에는 잔금 소진 뒤 하락 구간을 처리하는 <strong>리버스모드</strong> 절차가 정식화됐습니다.</li>
+        <li>핵심 전제: 외부 자금 추가 투입 금지, 규칙 변형 금지, 그리고 "무매는 손절이 핵심"이라는 원칙.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="role">장기</span>
+      <h3>밸류리밸런싱 (VR5.0)</h3>
+      <ul class="clean">
+        <li>기준값 <strong>V</strong>와 V의 기울기를 정하는 <strong>G</strong>, 보유 현금 <strong>pool</strong>로 매수·매도 가격표를 만듭니다.</li>
+        <li>평가금이 V의 <strong>±15% 밴드</strong>를 벗어나면 매수·매도로 되돌리는 방식으로, 2주마다 V를 갱신합니다.</li>
+        <li>운용 형태는 적립식·거치식·인출식. 2026년 7기 프로젝트는 적립식(2주마다 100달러 추가)으로 진행됐습니다.</li>
+        <li>설계 의도는 TQQQ 수익률을 그대로 따라가되 낙폭을 줄이는 것입니다. 백테스트상 위험은 2.37배 수준으로 설명됩니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">⚠️</span> 5. 운영진이 공개한 원칙과 경고</h2>
+      <p class="sec-sub">카페를 읽을 때 먼저 알아야 할 세 가지 원칙과 네 가지 경고</p>
+    </div>
+    <div class="card">
+      <h3>제1·2·3 원칙</h3>
+      <ul class="clean">
+        <li><strong>주식투자에 많은 시간을 쓰지 말자</strong></li>
+        <li><strong>나의 수익으로 타인에게 피해를 주지 말자</strong></li>
+        <li><strong>규칙을 만들어서 내 개인적인 예측을 아예 배제하자</strong></li>
+      </ul>
+      <blockquote>
+        "주식에 쓰는 시간은 하루 5분도 안 되고 … 시간을 벌고 있습니다. 개인 예측이 개입하지 않아 자괴감·스트레스가 없습니다."
+        <cite>라오어, 「라오어 투자법의 제 1,2,3 원칙」 (2025.10.28)</cite>
+      </blockquote>
+    </div>
+    <div class="card">
+      <h3>경고 ① 3배 레버리지를 권하지 않습니다</h3>
+      <blockquote>
+        "주식을 처음 시작하는데 라오어가 유명해서 TQQQ SOXL 투자해본다는 분들, 그러지 마세요.
+        장담합니다. 하락장 조금만 와도 우후죽순 포기하게 될겁니다."
+        <cite>라오어, 「저는 TQQQ SOXL 투자를 권유하지 않습니다」 (2026.07.15)</cite>
+      </blockquote>
+      <p style="margin-top:10px">라오어가 대외적으로 권하는 범위는 <strong>QLD 정도까지</strong>이며, 3배 레버리지는 "제가 하고 싶어서 하는 것"이라고 밝힙니다.</p>
+    </div>
+    <div class="card">
+      <h3>경고 ② 수익률은 장점이 아닙니다</h3>
+      <blockquote>
+        "무한매수법과 밸류리밸런싱은 수익률 때문이 아니라, 3배 레버리지를 다루는 연습입니다.
+        수익률은 장점이 아닙니다."
+        <cite>라오어, 「라오어에 대한 과한 기대나 오해가 있으신 것 같아서」 (2026.10.11)</cite>
+      </blockquote>
+    </div>
+    <div class="card">
+      <h3>경고 ③ 사칭·텔레그램 사기</h3>
+      <p>텔레그램에서 '라오어' 필명으로 종목 리딩을 하는 사칭 계정이 반복적으로 나타나고 있습니다. 운영진의 공식 입장은 명확합니다.</p>
+      <blockquote>
+        "저는 개별종목 투자를 하지도 않고 <strong>텔레그램 자체가 없습니다</strong>. 텔레그램 유도글은 무조건 사기계정입니다."
+        <cite>라오어, 2026.04.23 · 2026.11.10 공지</cite>
+      </blockquote>
+    </div>
+    <div class="card">
+      <h3>경고 ④ 자료 재배포 금지</h3>
+      <p>
+        운영진은 방법론 본문에 <strong>"재가공, 편집, 정리하여 다른 공간(개인 홈페이지, 유튜브 등)에서 제공하는 것을 금지"</strong>한다고
+        명시하고 있고, 스마트스토어 판매(9,900원)와 유튜브·블로그 홍보용 배포를 실제로 중단시킨 사례가 있습니다.
+        반면 "방법론 등 제가 적은 글은 가입 없이 모두 읽을 수 있습니다"라고 밝혀, <strong>원문 열람은 공개</strong>입니다.
+      </p>
+      <p>
+        그래서 이 페이지는 <strong>규칙 전문을 옮기지 않고</strong> 카페 소개와 원문 링크, 짧은 인용만 담았습니다.
+        규칙 전문은 카페 원문에서 확인하세요.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">📉</span> 6. 2026년 하락장, 운영진은 뭐라고 했나</h2>
+      <p class="sec-sub">2026년 하반기 급락 국면에서 나온 운영진 글의 핵심</p>
+    </div>
+    <div class="card">
+      <h3>"카페를 폐쇄한 적이 없습니다"</h3>
+      <p>
+        '라오어가 2022년에도 카페를 닫았다'는 소문이 돌자 2026년 11월 20일 직접 해명했습니다.
+        2022년에 했던 조치는 <strong>하루 동안의 전체 회원 글쓰기 금지</strong>였고, 그때도 폐쇄 의사는 없다고 적었다는 설명입니다.
+        강퇴 기준도 함께 공개했습니다 — 단순 비판으로는 강퇴하지 않고, 조롱·비아냥을 오래 반복한 경우에만 해당합니다.
+      </p>
+      <blockquote>
+        "하락장일수록 누구의 글도 곧이곧대로 믿지 마시고, 이는 라오어의 글도 마찬가지입니다.
+        제 글도 그대로 믿지 마시고 항상 팩트체크하는 자세로 임하시면 좋겠습니다."
+        <cite>라오어, 「저는 카페를 폐쇄한 적이 없습니다」 (2026.11.20)</cite>
+      </blockquote>
+    </div>
+    <div class="card">
+      <h3>2022년과 2026년의 비교</h3>
+      <p>
+        2022년의 공포는 '경기침체'였습니다. 장단기 금리 역전, 샴의 법칙, '나스닥 7천' 전망, 헝다발 리만 재현설이 겹쳤고,
+        TQQQ는 −83%, SOXL은 −91%까지 밀린 뒤였습니다. 2026년에 대해서는 이렇게 평가합니다.
+      </p>
+      <blockquote>
+        "2022년은 희망이 있었잖아요, 2022년보다 2026년이 더 힘든데요?"라는 질문에 —
+        "저는 희망으로 치면 지금이 훨씬 나아 보입니다. 장단기 금리차도 해소되었고 샴의 법칙도 성립하지 않습니다."
+        <cite>라오어, 「2022년이 힘들었던 이유」 (2026.11.25)</cite>
+      </blockquote>
+      <p class="note" style="margin-top:10px; font-size:12.5px; color:var(--muted)">
+        같은 글의 마무리도 함께 읽을 만합니다. "미래를 모르니 항상 현재는 어렵고, 지나간 과거는 쉬워 보일 뿐입니다."
+      </p>
+    </div>
+    <div class="card">
+      <h3>도구를 탓하지 말 것 · 자산 인증 중단</h3>
+      <ul class="clean">
+        <li>하락장에서 엑셀·프로그램 오류 논쟁이 커지자 "제작자를 탓하지도 아쉬운 소리도 하지 마세요. 모든 체크는 사용자 스스로 할 일"이라고 공지했습니다(2026.12.01).</li>
+        <li>2026년 4월에는 개인 자산 인증을 그만두겠다고 밝혔습니다. 이유는 자산이 커지며 가족이 노출될 위험을 우려해서였습니다.</li>
+        <li>2026년 10월에는 메리츠증권 임원진과 단독 미팅을 열고, 회원 건의(달러 표시, LOC 주문 한도 확대, 수수료 무료 연장)를 직접 전달했습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2><span class="h-emoji">🔗</span> 7. 원문 링크</h2>
+      <p class="sec-sub">가장 먼저 읽을 필독 글과 주요 공개 글 (카페 글 번호 기준)</p>
+    </div>
+    <div class="card tbl-wrap">
+      <table>
+        <caption>링크 형식: cafe.naver.com/infinitebuying/{글 번호} · 2026.12.06 확인</caption>
+        <thead>
+          <tr><th>구분</th><th>제목</th><th>작성일</th><th>링크</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag p">필독</span></td><td>가입후 이 글을 가장 먼저 읽으셔야 합니다.</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6633" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>무한매수법 을 공부하는 절차입니다</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6658" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>밸류리밸런싱(VR)을 공부하는 절차입니다</td><td class="num">2021.05.30</td><td><a href="https://cafe.naver.com/infinitebuying/6661" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>라오어 투자법의 제 1,2,3 원칙</td><td class="num">2025.10.28</td><td><a href="https://cafe.naver.com/infinitebuying/75031" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>저는 TQQQ SOXL 투자를 권유하지 않습니다</td><td class="num">2026.07.15</td><td><a href="https://cafe.naver.com/infinitebuying/84715" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>라오어에 대한 과한 기대나 오해가 있으신 것 같아서</td><td class="num">2026.10.11</td><td><a href="https://cafe.naver.com/infinitebuying/87879" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag p">필독</span></td><td>다시 2022년과 비슷한 하락장에… 강퇴기준을 설명드립니다</td><td class="num">2026.11.21</td><td><a href="https://cafe.naver.com/infinitebuying/89722" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V4.0 방법론 _ 1. 일반모드</td><td class="num">2026.03.14</td><td><a href="https://cafe.naver.com/infinitebuying/79263" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V4.0 방법론 _ 2. 소진후 리버스모드</td><td class="num">2026.03.14</td><td><a href="https://cafe.naver.com/infinitebuying/79264" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag">방법론</span></td><td>무한매수법 V3.0 방법론 발표합니다</td><td class="num">2024.06.13</td><td><a href="https://cafe.naver.com/infinitebuying/59826" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag g">VR</span></td><td>밸류리밸런싱 VR5.0 방법론 의 개요</td><td class="num">2022.04.15</td><td><a href="https://cafe.naver.com/infinitebuying/38944" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag g">VR</span></td><td>밸류리밸런싱은 매도가 핵심입니다</td><td class="num">2023.11.16</td><td><a href="https://cafe.naver.com/infinitebuying/54744" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag g">VR</span></td><td>인출식VR 시작</td><td class="num">2025.06.16</td><td><a href="https://cafe.naver.com/infinitebuying/72315" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td><span class="tag g">VR</span></td><td>VR 7기 적립식VR 프로젝트 계획</td><td class="num">2026.07.01</td><td><a href="https://cafe.naver.com/infinitebuying/84120" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td>생각창고</td><td>저는 카페를 폐쇄한 적이 없습니다</td><td class="num">2026.11.20</td><td><a href="https://cafe.naver.com/infinitebuying/89596" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td>생각창고</td><td>2022년이 힘들었던 이유</td><td class="num">2026.11.25</td><td><a href="https://cafe.naver.com/infinitebuying/89972" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td>생각창고</td><td>프로그램, 엑셀 제작자를 탓하지도 아쉬운 소리도 하지 마세요</td><td class="num">2026.12.01</td><td><a href="https://cafe.naver.com/infinitebuying/90312" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+          <tr><td>투자현황</td><td>개인적인 자산인증을 정말 그만하려 합니다</td><td class="num">2026.04.16</td><td><a href="https://cafe.naver.com/infinitebuying/80606" target="_blank" rel="noopener nofollow">원문</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="notice">
+      <strong>읽기 전 안내</strong>
+      이 페이지는 카페 운영진이 공개한 글을 <strong>소개·인용</strong>하는 안내 문서입니다.
+      방법론의 저작권과 상표권은 카페 매니저 라오어에게 있으며, 원저작자는 방법론 내용의 재가공·정리·재배포를 금지하고 있습니다.
+      규칙 전문과 최신 버전, 수정 사항은 반드시 카페 원문에서 확인하세요.
+      이 페이지의 내용은 정보 소개이며 투자 권유가 아닙니다. 3배 레버리지 ETF는 큰 손실이 발생할 수 있습니다.
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-brand">© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a></div>
+    <div>
+      카페: <a href="https://cafe.naver.com/infinitebuying" target="_blank" rel="noopener nofollow">라오어 미국주식 무한매수법 &amp; 밸류리밸런싱</a> ·
+      <a href="./">홈으로</a> · <a href="./about">강사 소개</a> · <a href="./request">강의 신청</a>
+    </div>
+    <div>정리 기준일 2026.12.06 · 인용한 글의 저작권은 원저작자에게 있습니다.</div>
+  </footer>
+
+</div>
+</body>
+</html>
