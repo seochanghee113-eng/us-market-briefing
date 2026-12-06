@@ -438,6 +438,13 @@
       .then(function (r) { return r.text().then(function (t) { return { status: r.status, text: t }; }); });
   }
 
+  function apiErr(o) {
+    try {
+      var t = JSON.stringify(o);
+      return /SERVICE_KEY_IS_NOT_REGISTERED|LIMITED_NUMBER|INVALID_REQUEST|NO_OPENAPI|returnReasonCode|errMsg|resultCode":\s*"(?:1[0-9]|2[0-9]|3[0-9])/.test(t);
+    } catch (e) { return false; }
+  }
+
   function digItems(obj) {
     var out = [];
     (function walk(o, depth) {
@@ -532,7 +539,10 @@
       var j = null; try { j = JSON.parse(r.text); } catch (e) { }
       if (!j) { msg(errText(r.text), 'err'); return; }
       var items = digItems(j);
-      if (!items.length) { msg('검색 결과가 없습니다. 사업장명을 더 짧게(예: 삼성전자) 입력해 보세요. 공개 범위는 3인 이상 법인·10인 이상 개인사업장입니다.', 'err'); return; }
+      if (!items.length) {
+        msg(apiErr(j) ? errText(r.text) : '검색 결과가 없습니다. 사업장명을 더 짧게(예: 삼성전자) 입력해 보세요. 공개 범위는 3인 이상 법인·10인 이상 개인사업장입니다.', 'err');
+        return;
+      }
       npsRows = items;
       msg('사업장 ' + items.length + '건을 찾았습니다. 한 곳을 고르면 월별 가입자·입퇴사 추이를 불러옵니다.', 'ok');
       $('npsRes').innerHTML =
@@ -637,7 +647,7 @@
       var items = digItems(j);
       var total = 0;
       (function find(o) { if (!o || typeof o !== 'object' || total) return; if (o.totalCount) { total = +o.totalCount; return; } Object.keys(o).forEach(function (k) { find(o[k]); }); })(j);
-      if (!items.length) { msg('점포가 없거나 응답 구조를 읽지 못했습니다. 행정동 코드(10자리)를 확인하세요.', 'err'); return; }
+      if (!items.length) { msg(apiErr(j) ? errText(r.text) : '점포가 없거나 응답 구조를 읽지 못했습니다. 행정동 코드(10자리)를 확인하세요.', 'err'); return; }
       var filtered = items;
       if (name) filtered = items.filter(function (it) { return (it.indsMclsNm || '').indexOf(name) >= 0 || (it.indsSclsNm || '').indexOf(name) >= 0 || (it.indsLclsNm || '').indexOf(name) >= 0; });
       var byInd = {};
@@ -685,7 +695,7 @@
       var parsed = null;
       try { parsed = JSON.parse(r.text); } catch (e) { }
       var items = [];
-      if (parsed) items = digItems(parsed);
+      if (parsed) { items = digItems(parsed); if (!items.length && apiErr(parsed)) { msg(errText(r.text), 'err'); return; } }
       else { var x = xmlParse(r.text); if (x) { items = x.items; if (!items.length && x.head.returnReasonCode) { msg(errText(r.text), 'err'); return; } } }
       if (!items.length) { msg('해당 월에 거래가 없거나 응답을 읽지 못했습니다. ' + (/SERVICE_KEY|LIMITED|INVALID/.test(r.text) ? errText(r.text) : '계약년월을 한 달 앞당겨 보세요.'), 'err'); return; }
       var rows = items.map(function (it) {
