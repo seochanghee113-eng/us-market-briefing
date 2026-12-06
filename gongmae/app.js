@@ -514,7 +514,7 @@
     be.innerHTML = '인수 보증금 손익분기 — <b>' + shortWon(max0) + '</b>까지는 시세와 같아집니다. ' +
       (maxT >= 0
         ? '‘' + target + '% 이상 남기려면’ <b>' + shortWon(maxT) + '</b>까지만 인수해야 합니다.'
-        : '‘' + target + '% 이상 남기기’는 이미 불가능합니다 — 다른 비용만으로 시세의 ' + target + '%를 넘겼습니다.') +
+        : '‘' + target + '% 이상 남기기’는 이미 불가능합니다 — 최저입찰가와 비용을 합치면 시세의 ' + (100 - target) + '%를 넘습니다.') +
       '<span style="display:block;margin-top:4px">현재 인수 보증금 ' + shortWon(moneyVal('cDeposit') || 0) + '</span>';
 
     alertBox.hidden = false;
