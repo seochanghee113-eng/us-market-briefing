@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects
+# 2026-12-06 사용자가 /aticles 로 오타 입력한 경로를 /articles 로 넘긴다.
+/aticles /articles 301
+/aticles/ /articles 301
+/aticles/* /articles/:splat 301

@@ -25,6 +25,10 @@
 ## 지난 리포트
 - [2026년 12월 2일 미국 증시 보고서](https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html): S&P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), 다우 50,935.33(+0.22%), CNN 공포·탐욕지수 30.8(공포), 미 10년물 5.066%, 원/달러 1,328.30원, WTI $87.69, 비트코인 $59,990.
 
+## 칼럼 (시장 리포트와 별도)
+- [다신(多神)의 헌법 — 특화 초지능의 상호 견제 생태계는 무엇을 견제하고, 무엇은 견제하지 못하는가](https://zuvor.pages.dev/articles/multi-ai-checks-and-balances) (2026-12-06): 『AI, 신의 탄생 인간의 종말』에 대한 반론을 겸한 에세이. 핵심 논지 ① “하나를 만들면 모두 죽는다”와 “하나만 잘 정렬하면 된다”는 최종 결정자가 하나라는 전제를 공유한다. ② 권력 분립이 인간 사회에서 작동한 조건은 담합의 느림·감시의 느림·서로 다른 정당성의 원천이었고, 기계에는 셋 다 없다. ③ 실제 연구 축은 CAIS(드렉슬러), d/acc(부테린), AI Control(레드우드 — 상시 감사 안전 15%/유용성 100% vs 신뢰 모델 감시 62%/97%), AI Debate(인간 판정 60%→88%). ④ 세 구멍은 초고속 담합(스테가노그래피·합성 공격 재훈련·알려진 공격 삽입·계보 분리), 합체(음모가 아니라 로드맵 — 권한·가중치·무인 운영 시간의 분리 게이트), 고무도장(결정 수 축소 + 되돌릴 수 없는 결정에만 거부권). ⑤ 담합 없이도 경쟁이 인간 통제를 침식한다(점진적 무력화). ⑥ 결론은 통제 하한의 시장 접근 조건화 — “누가 먼저 만드나”가 아니라 “누가 먼저 검증하나”의 게임으로. 1차 문헌 19건 링크 수록.
+- 칼럼 목록: https://zuvor.pages.dev/articles
+
 ## 사이트 구조
 - 메인 페이지(날짜별 아카이브): https://seochanghee113-eng.github.io/us-market-briefing/
 - 국내장 글: `/posts/YYYY-MM-DD-kr.html`
@@ -33,6 +37,7 @@
 - 강의 신청 페이지: https://zuvor.pages.dev/request.html (달력에서 희망 날짜·시간·주제를 골라 zuvor79@naver.com으로 신청)
 - 강사 소개 페이지: https://zuvor.pages.dev/about (경력·출강 실적 125건·38개 기관·220시간, 대표 강의 8종, 출강 기관, 수강 후기 3건)
 - 무한매수법 카페 가이드: https://zuvor.pages.dev/infinity (네이버 카페 '라오어 미국주식 무한매수법 & 밸류리밸런싱' 운영진 공개 글 소개·원문 링크 정리, 방법론 규칙 전문은 카페 원문)
+- 칼럼: https://zuvor.pages.dev/articles (시장 리포트와 별도로 길게 쓴 글 목록, 첫 글 「다신(多神)의 헌법」)
 - 사이트맵: https://seochanghee113-eng.github.io/us-market-briefing/sitemap.xml
 - RSS 피드: https://seochanghee113-eng.github.io/us-market-briefing/rss.xml
 

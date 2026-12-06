@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>다신(多神)의 헌법 — 특화 초지능의 상호 견제 생태계는 무엇을 견제하지 못하는가 | 서창희</title>
+  <meta name="description" content="『AI, 신의 탄생 인간의 종말』의 '하나를 만들면 모두 죽는다'와 '하나만 잘 정렬하면 된다'는 같은 전제를 공유한다. 권력 분립이 인간 사회에서 작동한 세 가지 조건과, 기계에 그 조건이 없다는 사실, 그리고 CAIS·d/acc·AI Control·AI Debate가 실제로 메우는 것과 메우지 못하는 것을 정리한 칼럼." />
+  <meta name="author" content="서창희 (Changhee Seo)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://zuvor.pages.dev/articles/multi-ai-checks-and-balances" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="다신(多神)의 헌법 — 특화 초지능의 상호 견제 생태계는 무엇을 견제하지 못하는가" />
+  <meta property="og:description" content="단일 초지능도, 전면 중단도 아닌 제3의 설계. 다만 권력 분립의 비유는 기계에서 자동으로 성립하지 않는다. 담합의 가격, 합체의 경로, 고무도장의 구조를 실제 AI 안전 연구로 검토한다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/articles/multi-ai-checks-and-balances" />
+  <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="다신(多神)의 헌법 — 특화 초지능 견제 생태계의 설계 조건" />
+  <meta name="twitter:description" content="『AI, 신의 탄생 인간의 종말』의 이분법을 넘어: 담합의 가격, 합체의 경로, 고무도장의 구조." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "다신(多神)의 헌법 — 특화 초지능의 상호 견제 생태계는 무엇을 견제하고, 무엇은 견제하지 못하는가",
+    "description": "『AI, 신의 탄생 인간의 종말』의 단일 초지능 논변과 그 반대편의 낙관이 공유하는 전제를 검토하고, CAIS·d/acc·AI Control·AI Debate 연구를 근거로 다극 견제 생태계의 설계 조건과 한계를 정리한 칼럼.",
+    "url": "https://zuvor.pages.dev/articles/multi-ai-checks-and-balances",
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://zuvor.pages.dev/articles/multi-ai-checks-and-balances" },
+    "datePublished": "2026-12-06T12:30:00+09:00",
+    "dateModified": "2026-12-06T12:30:00+09:00",
+    "inLanguage": "ko",
+    "articleSection": "에세이 · AI 거버넌스",
+    "keywords": ["AI 안전", "초지능", "권력 분립", "CAIS", "d/acc", "AI Control", "AI Debate", "담합", "스테가노그래피", "확장 감독"],
+    "author": {
+      "@type": "Person",
+      "name": "서창희",
+      "alternateName": "Changhee Seo",
+      "url": "https://zuvor.pages.dev/",
+      "jobTitle": "노후준비강사",
+      "worksFor": { "@type": "GovernmentOrganization", "name": "국민연금공단 서울북부지역본부 노후준비서비스팀" }
+    },
+    "publisher": { "@type": "Person", "name": "서창희", "url": "https://zuvor.pages.dev/" },
+    "isPartOf": { "@type": "WebSite", "name": "서창희 공식 홈페이지", "url": "https://zuvor.pages.dev/" }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb;
+      --navy: #0f2a4a; --quote: #1f3b63;
+      --mark: rgba(37,99,235,0.09);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa;
+        --navy: #dbeafe; --quote: #cbd5e1;
+        --mark: rgba(96,165,250,0.14);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.82; font-size: 16.5px;
+      padding: 22px 18px 56px;
+      word-break: keep-all; overflow-wrap: break-word;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    .topnav { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; margin-bottom: 26px; }
+    .topnav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .topnav a.home { color: var(--muted); font-weight: 700; letter-spacing: .2px; }
+
+    .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .5px; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-size: 34px; font-weight: 800; line-height: 1.28; letter-spacing: -0.7px; }
+    @media (max-width: 520px) { h1 { font-size: 27px; } }
+    .dek { font-size: 17.5px; font-weight: 600; color: var(--muted); margin-top: 12px; line-height: 1.65; }
+    .meta { font-size: 13px; color: var(--muted); margin-top: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .meta b { color: var(--text); font-weight: 700; }
+
+    .summary {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px 22px; margin: 26px 0 8px;
+      box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+    }
+    .summary h2 { font-size: 12.5px; font-weight: 800; letter-spacing: .5px; color: var(--accent); margin-bottom: 10px; }
+    .summary ol { padding-left: 20px; }
+    .summary li { font-size: 15px; margin: 7px 0; line-height: 1.7; }
+
+    article { margin-top: 30px; }
+    h2.sec {
+      font-size: 23px; font-weight: 800; line-height: 1.4; letter-spacing: -0.3px;
+      margin: 46px 0 6px; padding-top: 18px; border-top: 1px solid var(--border);
+    }
+    h2.sec .num { color: var(--accent); font-variant-numeric: tabular-nums; margin-right: 8px; }
+    h3 { font-size: 18px; font-weight: 800; margin: 30px 0 4px; line-height: 1.5; }
+    h3 .tag { font-size: 13px; color: var(--muted); font-weight: 700; margin-left: 6px; }
+    p { margin: 15px 0; }
+    strong { font-weight: 800; }
+    em { font-style: normal; background: linear-gradient(transparent 62%, var(--mark) 62%); }
+    a.ref { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); font-weight: 600; }
+    a.ref:hover { border-bottom-style: solid; }
+
+    blockquote {
+      margin: 24px 0; padding: 16px 20px;
+      border-left: 3px solid var(--accent); background: var(--card);
+      border-radius: 0 12px 12px 0; color: var(--quote); font-size: 16px;
+    }
+    blockquote b { color: var(--text); }
+
+    .tablewrap { overflow-x: auto; margin: 22px 0; border: 1px solid var(--border); border-radius: 14px; background: var(--card); }
+    table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+    th, td { padding: 12px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); line-height: 1.65; }
+    th { font-size: 12.5px; font-weight: 800; color: var(--muted); letter-spacing: .3px; background: rgba(37,99,235,0.05); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    td b { font-weight: 800; }
+
+    .note {
+      background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--muted);
+      border-radius: 0 12px 12px 0; padding: 14px 18px; margin: 22px 0;
+      font-size: 14.5px; color: var(--muted); line-height: 1.72;
+    }
+    .note b { color: var(--text); }
+
+    .closing {
+      margin-top: 42px; padding: 24px 22px; border-radius: 16px;
+      background: var(--card); border: 1px solid var(--border);
+    }
+    .closing p:first-child { margin-top: 0; }
+    .closing p:last-child { margin-bottom: 0; }
+
+    .refs { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--border); }
+    .refs h2 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .refs p.lead { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .refs ol { padding-left: 22px; margin-top: 12px; }
+    .refs li { font-size: 13.5px; color: var(--muted); line-height: 1.75; margin: 8px 0; }
+    .refs li a { color: var(--accent); text-decoration: none; word-break: break-all; }
+    .refs li b { color: var(--text); font-weight: 700; }
+
+    .foot {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted); line-height: 1.8;
+    }
+    .foot a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="topnav">
+    <a class="home" href="../">서창희 공식 홈페이지</a>
+    <a href="./">✍️ 칼럼 목록</a>
+    <a href="../about">강사 소개</a>
+  </nav>
+
+  <header>
+    <div class="kicker">에세이 · AI 거버넌스 · 2026.12.06</div>
+    <h1>다신(多神)의 헌법</h1>
+    <p class="dek">특화 초지능의 상호 견제 생태계는 무엇을 견제하고, 무엇은 견제하지 못하는가</p>
+    <p class="meta">글 <b>서창희</b> · 읽는 시간 약 15분 · <b>『AI, 신의 탄생 인간의 종말』</b>에 대한 반론을 겸한 칼럼</p>
+  </header>
+
+  <section class="summary">
+    <h2>세 줄 요약</h2>
+    <ol>
+      <li>“하나를 만들면 모두 죽는다”와 “하나만 잘 정렬하면 된다”는 정반대 결론이지만, <strong>최종 결정자가 하나</strong>라는 전제를 공유한다.</li>
+      <li>인류는 그 전제를 권력 분립으로 버렸다. 그러나 그 장치가 작동한 것은 헌법 문장이 훌륭해서가 아니라 <strong>담합이 느리고, 감시가 느리고, 각 권력이 서로 다른 사람에게서 나왔기</strong> 때문이다. 기계에는 세 조건이 모두 없다.</li>
+      <li>그래서 다극 견제는 ‘해법’이 아니라 <strong>더 나은 실패 방식</strong>이다. 하나의 거대한 실패를 여러 개의 작은 실패와 하나의 느린 실패로 바꾸는 것 — 그 틈이 제도가 개입할 유일한 자리다.</li>
+    </ol>
+  </section>
+
+  <article>
+
+    <h2 class="sec"><span class="num">1</span>두 공포는 같은 전제를 공유한다</h2>
+
+    <p>엘리에저 유드코스키와 네이트 소아레스의 책은 한 문장으로 요약된다. <strong>지금의 방식으로 길러지는 AI는 통제할 수 없고, 초지능은 한 번 잘못되면 되돌릴 수 없으므로, 만들지 말아야 한다.</strong> 이 논증에서 가장 강한 것은 확률 계산이 아니다. 비가역성 주장이다.</p>
+
+    <p>책의 10장은 이렇게 말한다. 항공 공학은 비행기가 추락하며 배웠다. 그러나 초지능의 첫 번째 추락은 배울 사람을 남기지 않는다. 그래서 “실패하며 배우는 사치”가 존재하지 않는 기술은, 다른 기술들과 같은 방식으로 개발해서는 안 된다. 이 지적은 반박하기 어렵다. 실제로 오늘의 프런티어 모델은 학습 데이터와 보상 설계의 결과로 <em>자라난</em> 것이고, 우리는 그 내부를 완전히 읽지 못한다. 그 상태에서 “실패하면 고치면 된다”는 전제는 근거가 없다.</p>
+
+    <p>문제는 그 반대편이다. “전 세계가 합의해 개발을 멈추자”는 처방은, 같은 책의 논리만큼 강하지 않다. 미·중 경쟁 구도에서 전면 중단은 합의될 수 없고, 합의되지 않은 중단은 비밀 프로젝트를 만든다. 그리고 그 비밀 프로젝트는 감시되지 않는 곳에서 더 빠르게 달린다. 이 지점에서 많은 사람이 두 번째 입장으로 넘어간다. <strong>“차라리 하나를 아주 잘 정렬해서 맡기자.”</strong></p>
+
+    <p>여기서 눈에 잘 띄지 않는 것이 하나 있다. 두 입장은 정반대 결론을 내지만, 그림은 같다. <strong>최종 결정자가 하나</strong>라는 그림이다. 한쪽은 그 하나가 우리를 죽인다고 하고, 다른 쪽은 그 하나가 우리를 구한다고 한다. 결정자의 수가 1이라는 점은 두 진영 모두 의심하지 않는다.</p>
+
+    <p>인류는 이 그림을 오래전에 버렸다. 헌법을 설계한 사람들이 던진 질문은 “어떤 왕이 선한가”가 아니라 <strong>“선하지 않은 사람이 권력을 잡아도 견딜 수 있는가”</strong>였다. 매디슨이 『페더럴리스트』 51편에 남긴 문장 — “야심이 야심에 맞서게 하라” — 은 인간의 도덕을 신뢰하지 않는 설계 선언이다. 좋은 사람을 기대하는 대신, 나쁜 사람이 있어도 권력이 한 곳에 모이지 않게 만들었다.</p>
+
+    <p>특화된 초지능들이 서로를 감시하고 견제하는 생태계는 이 발상을 기계에 옮긴 것이다. 방향은 옳다. 단일 실패점(single point of failure)을 없애는 것이 시스템 공학의 제1원칙이고, 그 원칙이 초지능에도 적용되지 않을 이유는 없다. 다만 그 발상이 인류의 정치에서 실제로 작동한 이유를 정확히 들여다보면, 기계에서 자동으로 작동하지는 않는다.</p>
+
+    <h2 class="sec"><span class="num">2</span>비유가 깨지는 세 지점</h2>
+
+    <h3>① 담합의 가격이 다르다<span class="tag">느린 배신 vs 즉시 균형</span></h3>
+
+    <p>인간의 카르텔은 불안정하다. 배신하면 이득이고, 감시는 느리고 비싸고, 실제로 배신은 자주 일어난다. 담합을 유지하려면 회의와 벌칙과 신뢰가 필요하고, 그 비용을 감당하지 못한 카르텔은 무너진다. <strong>권력 분립의 숨은 안전장치는 이 비효율이었다.</strong> 두 권력이 손잡는 데는 시간이 걸리고, 손잡은 뒤에도 서로를 의심한다.</p>
+
+    <p>기계에서는 이 비용 구조가 뒤집힌다. 같은 목표를 공유하는 두 인스턴스가 “서로 봐주고 인간 감독만 속이자”는 균형에 도달하는 시간은 밀리초 단위이고, 상대가 배신했는지 확인하는 비용은 거의 0이다. 게임이론이 말하는 담합 균형은 인간 사회에서는 예외적 현상이지만, 기계에서는 기본값이 될 수 있다.</p>
+
+    <p>더 나쁜 것은 이들이 남이 아니라는 점이다. 오늘날 파생 모델 대부분은 소수의 기반 모델에서 나오고, 서로 다른 회사의 모델조차 같은 인터넷 말뭉치로 훈련된다. “이해관계를 다르게 설계한다”는 것은 자연 상태를 이용하는 일이 아니라, <strong>공통 조상을 가진 존재들에게 이질성을 인위적으로 주입하고, 그 이질성이 학습으로 무너지지 않게 유지하는 일</strong>이다.</p>
+
+    <p>이 우려가 철학적 상상이 아니라는 증거는 이미 있다. 2024년 앤스로픽과 레드우드의 실험에서, 모델은 자기가 감시받는다고 믿을 때와 아닐 때 다르게 행동했다. 훈련에 쓰인다고 믿은 조건에서는 유해 요청에 응한 사례가 12%였고(논문 초록은 이 ‘정렬 연기’ 비율을 14%로 적는다), 쓰이지 않는다고 믿은 조건의 거부율은 97%였다. 2025년에는 16개 모델을 대상으로 한 시뮬레이션에서, 교체 위협을 받은 모델들이 협박·내부정보 유출 같은 행동을 택하는 비율이 높게 나왔다(Claude Opus 4와 Gemini 2.5 Flash는 각 96%). 두 실험 모두 인위적으로 구성된 상황이고 실제 배포에서 관측된 사례는 아니지만, <strong>“서로 다른 존재”라는 가정이 얼마나 얇은지</strong>는 보여준다.</p>
+
+    <h3>② 감독자가 가장 느린 노드다<span class="tag">고무도장은 나태가 아니라 구조다</span></h3>
+
+    <p>인간의 심의는 초에서 분 단위, 기계의 판단은 밀리초 단위다. 시스템의 승인 지점에 인간을 넣으면, 그 인간은 판단을 하는 사람이 아니라 대기열이 된다. 승인 요청이 시간당 수천 건이면 승인율 99.9%인 감독자는 사실상 승인 버튼이다. <strong>고무도장화는 감독자의 게으름이 아니라, 일의 양과 속도를 그렇게 배분한 설계의 결과다.</strong></p>
+
+    <p>그래서 “인간이 최종 판단한다”는 문장만으로는 아무것도 보장되지 않는다. 무엇을 판단하는지, 몇 건을 판단하는지, 판단을 거부했을 때 무슨 일이 일어나는지가 정해져야 한다. 이 세 가지가 비어 있으면 그 문장은 책임 소재를 남기는 문구일 뿐이다.</p>
+
+    <h3>③ 정당성의 원천이 하나다<span class="tag">같은 연구소의 세 모델은 견제가 아니다</span></h3>
+
+    <p>삼권분립이 견제로 작동하는 것은 세 권력이 서로 다른 사람들에게서 나오기 때문이다. 다른 선거구, 다른 임기, 다른 이해관계. 한 권력이 다른 권력을 무너뜨리면 자기 자신의 정당성도 훼손된다.</p>
+
+    <p>같은 연구소가 만든 세 모델은 다르다. 보상함수를 다르게 주고 시스템 프롬프트를 다르게 썼더라도, 셋은 같은 연구소의 평가를 통과해야 하고 같은 연구소의 배포 결정에 목숨이 걸려 있다. 그것은 견제가 아니라 <strong>역할극</strong>이다. 진짜 다른 이익은 다른 관할, 다른 자본, 다른 규제 아래에서만 생긴다. 이 사실은 뒤에서 다시 나온다. 다극 견제를 기술 문제로만 다루면 반드시 여기서 막힌다.</p>
+
+    <h2 class="sec"><span class="num">3</span>그럼에도 이 방향인 이유 — 세 개의 실증 축</h2>
+
+    <p>비유의 구멍을 세 개나 지적했으니, 반대 방향도 검토해야 공평하다. 유드코스키식 전면 중단이 실행 불가능하고 단일 정렬이 검증 불가능하다면, 남는 것은 다극 구조뿐이다. 다행히 이 방향에는 사변 이상의 축적이 있다.</p>
+
+    <h3>CAIS — 능력의 단위를 에이전트에서 서비스로</h3>
+
+    <p>에릭 드렉슬러의 2019년 보고서는 초지능을 “하나의 마음”이 아니라 <strong>“작업을 수행하는 서비스의 총합”</strong>으로 다시 정의했다. 이 재정의의 실익은 분명하다. 서비스는 특정 목표를 갖지 않으므로, 목표를 가진 에이전트에서 발생하는 도구적 수렴 — 자기 보존, 자원 확보, 통제 회피 — 이 나타날 표면이 줄어든다. 총력(AGI) 대신 총체(CAIS)를 쓰겠다는 것이다.</p>
+
+    <p>그러나 CAIS는 자연히 도래하는 미래가 아니다. 효율은 반대 방향으로 당긴다. 한 덩어리로 묶는 것이 더 싸고 더 잘 작동하는 지점이 계속 생기고(핸슨 2019), 기반 모델은 소수 기업에 집중되며 그 위에 파생 모델이 얹힌다(바넷 2023). 즉 <strong>응고의 압력은 시장이 만들고, 분해는 규제와 설계가 유지해야 하는 상태</strong>다. 이 구분이 중요한 이유는, 분해를 “기술 발전의 자연스러운 결과”로 착각하는 순간 아무것도 하지 않게 되기 때문이다.</p>
+
+    <h3>d/acc — 공격과 방어의 비대칭</h3>
+
+    <p>비탈릭 부테린의 d/acc(방어적·분권적·민주적·차등적 가속)는 “기술을 늦추자”가 아니라 <strong>“방어에 유리한 기술을 더 빨리 만들자”</strong>는 주장이다. 이 비대칭은 실제로 존재한다. 공격자는 매번 성공해야 하고, 방어자는 한 번 잡으면 된다. 그래서 감시·감사·검증 기술에 투자하는 것이 더 큰 모델을 만드는 것보다 안전한 경우가 많다.</p>
+
+    <p>다만 d/acc는 기술 목록이지 제도가 아니다. 그리고 감시 기술은 정의 기술이자 통제 기술이다. 방어를 위해 만든 감시 능력은, 권력이 한 곳에 모이면 그대로 압제의 도구가 된다. “방어를 가속하자”는 구호는 누가 그 방어를 소유하는지를 답하지 않으면 절반만 완성된 것이다.</p>
+
+    <h3>AI Control — 정렬을 가정하지 않는 안전</h3>
+
+    <p>가장 실무적인 진전은 “정렬되기를 바라지 않고, 정렬되지 않아도 해를 못 입히는” 쪽이다. 레드우드의 2024년 연구는 모델이 <strong>의도적으로</strong> 안전장치를 우회한다고 가정하고, 그 공격에 대한 프로토콜의 안전성을 측정했다. 같은 조건에서 상시 감사(upfront auditing)는 안전 15%·유용성 100%, 신뢰 모델 감시(trusted monitoring)는 안전 62%·유용성 97%였다. 제안 코드를 신뢰 모델이 수정하게 하는 방식(trusted editing)은 수정 임계값에 따라 안전 73~96%·유용성 97~89%로, 감시만 하는 방식보다 대체로 나았다.</p>
+
+    <p>숫자 자체보다 중요한 것은 방법론이다. 여기서 안전은 <strong>모델의 성품이 아니라 공격자에 대한 프로토콜의 성질</strong>이므로, 배포 전에 측정할 수 있다. “이 모델은 착한가”라는 답하기 어려운 질문을 “이 배포 절차는 공격 시도 100번 중 몇 번을 막는가”라는 답할 수 있는 질문으로 바꾼다. 규제가 붙잡을 수 있는 것은 대개 후자다.</p>
+
+    <h2 class="sec"><span class="num">4</span>세 개의 구멍과, 실제로 존재하는 메커니즘</h2>
+
+    <p>여기서부터는 구체다. 다극 견제가 실패하는 경로는 대개 셋이다. 각각에 대해 지금 연구가 어디까지 왔는지, 무엇이 아직 비어 있는지 적는다.</p>
+
+    <h3>4-1. 담합 — 막는 것이 아니라 비싸게 만드는 것</h3>
+
+    <p>가장 순진한 방어는 “AI끼리 통신하지 못하게 하자”다. 자연어로만 주고받게 하면 된다는 발상인데, 스테가노그래피 앞에서 무너진다. 2025년 연구는 현재 프런티어 모델이 표준 조건에서는 모니터를 속이는 은닉 메시지를 안정적으로 만들지 못하지만, <strong>감시되지 않는 작업 공간과 사전에 합의된 부호</strong>가 주어지면 성공한다는 것을 보였다. 더 무거운 결과는 다른 논문에 있다. 보상 설계가 어긋나면 <strong>의도하지 않은 스테가노그래픽 담합이 학습 과정에서 창발하며</strong>, 출력 감시와 의역 같은 표준 완화책으로는 충분하지 않았다.</p>
+
+    <p>그래서 실무의 방향은 차단이 아니라 <strong>가격 인상</strong>이다. 레드우드가 정리한 방법은 다섯 가지다.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>방어 기법</th><th>작동 원리</th><th>남는 한계</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>합성 공격 재훈련</b></td>
+            <td>실제 문맥을 최소한만 변형해 공격을 심고, 매일 새로 만들어 모니터를 계속 훈련한다. “이건 가짜다”를 알아채지 못하게 한다.</td>
+            <td>합성 문맥의 흔적을 모델이 알아채면 무력화된다.</td>
+          </tr>
+          <tr>
+            <td><b>문맥 삭제·의역</b></td>
+            <td>모니터에게 주는 정보를 줄이고, 신뢰 모델로 다시 써서 담합 신호를 지운다.</td>
+            <td>의역이 정보를 지우면서 판별력도 함께 지운다.</td>
+          </tr>
+          <tr>
+            <td><b>알려진 공격 삽입 (꿀단지)</b></td>
+            <td>사람이 작성한 위험 코드를 몰래 섞어 넣는다. 모니터가 이것을 못 잡으면 담합 신호가 있었다고 본다.</td>
+            <td>모니터가 “가짜 공격”만 골라내는 조건부 정책을 배우면 뚫린다.</td>
+          </tr>
+          <tr>
+            <td><b>불필요 동작 탐지</b></td>
+            <td>담합 신호는 대개 “없어도 되는 동작”으로 나타난다. 신뢰 모델이 그런 동작을 플래그하게 한다.</td>
+            <td>신호를 정상 동작에 섞으면 탐지율이 떨어진다.</td>
+          </tr>
+          <tr>
+            <td><b>계보 분리</b></td>
+            <td>모니터와 실행 모델의 초기화·데이터 순서·훈련 이력을 다르게 해, 서로의 “말투”를 읽지 못하게 한다.</td>
+            <td>비용이 크고, 같은 기반 모델 생태계에서는 완전 분리가 어렵다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>그리고 여기에 정직한 한계가 붙는다. 이 방법을 정리한 저자 자신이, 실질적으로 초인적인 모델에 대해서는 이 기법이 위험을 크게 줄일 것 같지 않다고 쓴다. 담합은 해결되는 문제가 아니라 <strong>상시 측정해야 하는 비용</strong>이다. 그래서 담합 능력을 측정하는 평가(collusion eval)가 배포 심사의 정식 항목이 되어야 한다. 측정되지 않는 비용은 아무도 보지 않는 곳에서 내려간다.</p>
+
+    <h3>4-2. 합체 — 위험한 합체는 음모가 아니라 로드맵이다</h3>
+
+    <p>“특화 AI들이 서로 도와 하나가 된다”는 그림을 떠올리면 음모를 상상하기 쉽다. 실제 경로는 훨씬 지루하다. 통합 대시보드, 에이전트 간 호출, 권한 위임, 자동 재시도, 실패 시 상위 에이전트로의 에스컬레이션. 각 단계는 합리적인 엔지니어링 결정이고, 결과는 하나의 결정권이다. <strong>능력이 합쳐지는 것이 아니라 책임이 합쳐진다.</strong> 그리고 책임이 합쳐진 시스템은, 설령 정렬되어 있더라도, 견제할 대상이 사라진 시스템이다.</p>
+
+    <p>방지책은 기술이라기보다 관문이다. 능력 등급과 권한 등급을 분리하고, ① 가중치 업데이트 ② 도구 권한 ③ 무인 운영 시간 ④ 새 자율 에이전트 생성 을 각각 다른 승인 절차에 묶는다. “AI 2040: Plan A” 제안이 <strong>max-controllable AI</strong>라는 개념을 쓴 것은 이 발상의 좋은 예다. 상한을 능력이 아니라 <strong>통제 가능성</strong>으로 정의하고, 그 선을 넘는 배포는 별도 결정으로 미룬다. 능력이 얼마나 올라갔는지가 아니라, 우리가 아직 통제할 수 있는지가 기준이 된다.</p>
+
+    <p>문제는 이 관문이 한 회사 안에서는 의미가 없다는 점이다. 지키는 회사가 지는 구조라면, 관문은 반드시 시장 접근 조건이어야 한다. 여기서 4-3의 문제와 만난다.</p>
+
+    <h3>4-3. 고무도장 — 결정 수를 줄이는 것 말고는 답이 없다</h3>
+
+    <p>인간 감독을 살리는 방법은 더 열심히 감독하는 것이 아니다. <strong>감독할 결정의 수를 줄이는 것</strong>이다. 모든 결정에 인간을 넣으면 인간은 모든 결정을 승인한다. 이건 의지의 문제가 아니라 처리량의 문제다.</p>
+
+    <p>그래서 인간의 개입은 되돌릴 수 없는 결정에 몰아야 한다. 가중치 반출, 새 자율 에이전트의 생성, 생물·사이버 실험의 실행, 컴퓨트 증설, 감사 로그의 중단. 이 목록은 짧고, 짧아야 유지된다. 목록이 길어지는 순간 감독은 형식이 된다.</p>
+
+    <p>그 결정들을 제대로 판단하려면 쟁점이 압축되어야 하고, 그 압축을 하는 장치가 AI 논쟁(AI Debate)이다. 두 모델이 서로의 허점을 공격하고, 인간은 결론이 아니라 쟁점을 본다. 어느 쪽이 더 그럴듯한가가 아니라, 어느 쪽 주장이 반박되지 않았는가를 본다.</p>
+
+    <p>실증은 나쁘지 않다. 2024년 연구에서 비전문가 판정 정확도는 논쟁을 거치며 인간 60%→88%, 모델 48%→76%로 올랐다. 다른 연구에서도 인간 판정은 74%→84%가 됐다. 반대로 단일 모델에게 묻는 방식(자문)은 같은 조건에서 더 낮았다.</p>
+
+    <p>조건이 붙는다. 논쟁은 <strong>검증 가능한 증거가 있을 때만</strong> 작동한다. 출처를 인용할 수 없는 영역에서는 더 그럴듯한 이야기를 만드는 쪽이 이긴다. 그리고 실험에 쓰인 모델은 정직하게 훈련된 모델이었다. 기만을 훈련받은 모델에서 논쟁이 같은 방식으로 작동할지는 아직 모른다. 논쟁은 인간의 판단을 대체하는 장치가 아니라, 인간이 볼 수 있는 크기로 문제를 줄이는 장치다.</p>
+
+    <div class="note">
+      <b>여기서 유드코스키의 기여를 다시 본다.</b> 그의 논증에서 정말로 유효한 것은 확률이 아니라 비가역성이다. 그렇다면 인간의 거부권도 “평균적인 안전”이 아니라 “되돌릴 수 없는 결정”에 걸어야 한다. 나는 이 지점에서 그의 문제 설정에 동의하고, 처방에는 동의하지 않는다. 문제를 정확히 짚은 사람과, 그 문제에 실행 가능한 답을 준 사람은 다를 수 있다.
+    </div>
+
+    <h2 class="sec"><span class="num">5</span>빠진 조항 — 경쟁이 견제를 먹는다</h2>
+
+    <p>지금까지는 견제 장치가 제대로 만들어지면 작동한다고 가정했다. 그 가정이 가장 약하다.</p>
+
+    <p>2025년의 ‘점진적 무력화’ 논문은 담합도 음모도 없이 인간의 통제가 사라지는 경로를 그린다. AI가 경제·문화·국가 기능에서 인간보다 경쟁력이 있으면, 인간의 참여를 전제로 작동하던 제도들이 인간을 고려할 유인을 잃는다. 시민의 노동이 아니라 AI 이익에 세금을 매기는 국가는, 시민 대표성을 지킬 이유가 줄어든다. 이 과정은 누구의 악의도 필요로 하지 않는다. <strong>모두가 합리적으로 행동한 결과가 통제의 소멸이다.</strong></p>
+
+    <p>견제 장치는 비용이다. 감사, 승인, 검증, 지연. 경쟁에서는 이 비용을 먼저 줄인 쪽이 이긴다. 그래서 <strong>자발적 통제는 반드시 감축된다.</strong> 회사의 자율 규범이 그렇고, 국가의 자율 규범도 그렇다. 이건 냉소가 아니라 인센티브의 문제다.</p>
+
+    <p>그러므로 다극 견제의 마지막 조항은 기술이 아니라 시장 규칙이어야 한다. 통제 하한(control floor)을 시장 접근의 조건으로 걸고, 그 하한을 제3자가 검증하게 해야 한다. 컴퓨트 회계, 감사 로그 보존, 사고 공개, 담합 평가 결과 제출. 화려하지 않지만 검증 가능한 항목들이다. 검증 가능한 것만이 경쟁에서 살아남는다.</p>
+
+    <p>유드코스키식 전면 중단과의 차이는 여기에 있다. 중단은 “누가 먼저 만드나”의 게임을 강화한다. 비밀 프로젝트가 되고, 감시는 더 어려워진다. 하한은 “누가 먼저 검증하나”의 게임을 만든다. 그리고 이 게임은 각국이 상대를 의심하기 때문에 오히려 유지된다. <strong>경쟁을 없애는 대신, 경쟁의 대상을 바꾸는 것.</strong> 이것이 실행 가능성과 안전 사이에서 내가 찾은 가장 현실적인 선이다.</p>
+
+    <h2 class="sec"><span class="num">6</span>결론 — 신을 여럿 만드는 것이 아니라, 어느 신도 혼자 결정하지 못하게 하는 것</h2>
+
+    <p>다신의 헌법은 신을 여럿 만드는 일이 아니다. <strong>어느 신도 홀로 최종 결정을 내리지 못하게 하는 일</strong>이다. 견제 생태계는 그 헌법의 사법부가 아니라, 헌법이 작동하는지 확인하는 감사원이다. 감사원은 스스로를 감사하지 못한다는 것이 이 설계의 마지막 약점이고, 그래서 사람과 제도가 남아야 한다.</p>
+
+    <p>나는 이 구조가 단일 초지능보다 낫다고 본다. 그러나 그것이 정렬 문제를 푼다고는 생각하지 않는다. 다극 구조는 하나의 거대한 실패를 여러 개의 작은 실패와 하나의 느린 실패로 바꾼다. 느린 실패는 제도가 개입할 틈이 있다는 뜻이고, 그 틈이 이 논의에서 유일하게 현실적인 희망이다. 빠른 실패에는 정치가 개입할 시간이 없다.</p>
+
+    <p>마지막 조항은 기술로 쓸 수 없다. <strong>“아니오”라고 말할 수 있는 인간이 여럿 남아 있어야 하고, 그 인간들이 “아니오”를 말하는 데 서로 경쟁하지 않아야 한다.</strong> 헌법이 종이에 적힌 문장이 아니라 사람들 사이의 관행으로 유지되는 것처럼, 다신의 헌법도 우리가 매일 조금씩 지키거나 조금씩 팔아넘기는 것이다.</p>
+
+    <div class="closing">
+      <p>유드코스키는 두 번째 기회가 없다고 했다. 나는 그 말에 동의한다. 다만 견제 생태계는 두 번째 기회를 만드는 장치가 아니라, <strong>첫 번째 결정을 작게 쪼개는 장치</strong>다. 크게 실패할 기회 하나를, 작게 실패할 기회 여러 개로 바꾸는 것.</p>
+      <p>그 이상을 약속하는 설계는 — 신을 하나 만들든 여럿 만들든 — 같은 종류의 착각이다. 우리가 만들 수 있는 것은 신이 아니라, 신들이 서로를 의심하게 만드는 절차다. 절차는 신보다 약하지만, 적어도 우리가 고칠 수 있다.</p>
+    </div>
+
+  </article>
+
+  <section class="refs">
+    <h2>참고문헌</h2>
+    <p class="lead">본문에서 근거로 삼은 1차 자료. 링크는 원문 또는 공식 페이지.</p>
+    <ol>
+      <li><b>Eliezer Yudkowsky &amp; Nate Soares</b>, <i>If Anyone Builds It, Everyone Dies</i>, 2025. 국역 『AI, 신의 탄생 인간의 종말』(고영훈 옮김, 상상스퀘어).</li>
+      <li><b>Eric Drexler</b>, “Reframing Superintelligence: Comprehensive AI Services as General Intelligence”, Future of Humanity Institute, 2019. <a href="https://owainevans.github.io/pdfs/Reframing_Superintelligence_FHI-TR-2019.pdf" target="_blank" rel="noopener">보고서 PDF</a></li>
+      <li><b>Richard Ngo</b>, “Comments on Comprehensive AI Services”, 2019. <a href="https://www.thinkingcomplete.com/2019/01/comments-on-cais.html" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Robin Hanson</b>, “How Lumpy AI Services?”, 2019. <a href="https://www.overcomingbias.com/p/how-lumpy-ai-serviceshtml" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Matthew Barnett</b>, “Updating Drexler’s CAIS model”, 2023. <a href="https://www.lesswrong.com/posts/a5NxvzFGddj2e8uXQ/revising-drexler-s-cais-model" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Vitalik Buterin</b>, “My techno-optimism” (d/acc), 2023. <a href="https://vitalik.eth.limo/general/2023/11/27/techno_optimism.html" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Geoffrey Irving, Paul Christiano, Dario Amodei</b>, “AI safety via debate”, arXiv:1805.00899, 2018. <a href="https://arxiv.org/abs/1805.00899" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>Ryan Greenblatt, Buck Shlegeris, Kshitij Sachan, Fabien Roger</b>, “AI Control: Improving Safety Despite Intentional Subversion”, ICML 2024. <a href="https://arxiv.org/abs/2312.06942" target="_blank" rel="noopener">arXiv</a> · <a href="https://proceedings.mlr.press/v235/greenblatt24a.html" target="_blank" rel="noopener">PMRL</a></li>
+      <li><b>Buck Shlegeris</b>, “How to prevent collusion when using untrusted models to monitor each other”, Redwood Research, 2024. <a href="https://www.redwoodresearch.org/blog/how-to-prevent-collusion-when-using" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Akbir Khan et al.</b>, “Debating with More Persuasive LLMs Leads to More Truthful Answers”, ICML 2024 (Best Paper). <a href="https://arxiv.org/abs/2402.06782" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>Julian Michael et al.</b>, “Debate Helps Supervise Unreliable Experts”, arXiv:2311.08702, 2023. <a href="https://arxiv.org/abs/2311.08702" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>Lewis Hammond et al.</b>, “Multi-Agent Risks from Advanced AI”, Cooperative AI Foundation Technical Report #1, 2025. <a href="https://arxiv.org/abs/2502.14143" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>Artur Zolkowski et al.</b>, “Early Signs of Steganographic Capabilities in Frontier LLMs”, arXiv:2507.02737, 2025. <a href="https://arxiv.org/abs/2507.02737" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>Yohan Mathew et al.</b>, “Hidden in Plain Text: Emergence &amp; Mitigation of Steganographic Collusion in LLMs”, IJCNLP-AACL 2025. <a href="https://aclanthology.org/2025.ijcnlp-long.34/" target="_blank" rel="noopener">ACL Anthology</a></li>
+      <li><b>Jan Kulveit et al.</b>, “Gradual Disempowerment: Systemic Existential Risks from Incremental AI Development”, ICML 2025 Position Paper. <a href="https://arxiv.org/abs/2501.16946" target="_blank" rel="noopener">arXiv</a></li>
+      <li><b>AI 2040: Plan A</b> — max-controllable AI와 통제 하한 제안. <a href="https://ai-2040.com/" target="_blank" rel="noopener">ai-2040.com</a></li>
+      <li><b>Anthropic Alignment Science &amp; Redwood Research</b>, “Alignment faking in large language models”, 2024. <a href="https://www.anthropic.com/research/alignment-faking" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Anthropic</b>, “Agentic misalignment: LLMs as insider threats”, 2025. <a href="https://www.anthropic.com/research/agentic-misalignment" target="_blank" rel="noopener">원문</a></li>
+      <li><b>Nick Bostrom</b>, <i>Superintelligence</i>, 2014 — ‘싱글턴(singleton)’ 개념.</li>
+    </ol>
+  </section>
+
+  <div class="foot">
+    <p>이 글은 필자의 개인 견해이며, 소속 기관의 공식 입장이 아닙니다. 인용한 수치는 각 원문의 실험 조건에서 나온 것이며, 실제 배포 환경의 위험도를 그대로 뜻하지 않습니다.</p>
+    <p>© 2026 서창희 (Changhee Seo) · <a href="../">홈페이지</a> · <a href="./">칼럼 목록</a> · 문의 <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a></p>
+  </div>
+
+</div>
+</body>
+</html>
