@@ -1,0 +1,125 @@
+/* ============================================================================
+   site-nav.css — 사이트 공통 상단 내비게이션 (2026-12-07)
+   사용처: 홈 · 강사 소개 · 강의 섭외 · 무료 구독 · 개인정보 · 칼럼 · 도구 6종 · 리포트 글
+   모든 스타일은 .zsn 안에서만 정의해 페이지 전역 변수와 충돌하지 않게 한다.
+   ============================================================================ */
+
+.zsn {
+  --zsn-card: #ffffff;
+  --zsn-border: #e5e8f0;
+  --zsn-text: #151924;
+  --zsn-muted: #5d677c;
+  --zsn-accent: #2563eb;
+  --zsn-navy: #0f2a4a;
+  --zsn-soft: rgba(37, 99, 235, 0.08);
+  position: sticky;
+  top: 8px;
+  z-index: 60;
+  max-width: 1040px;
+  margin: 0 auto 18px;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  text-align: left;
+}
+@media (prefers-color-scheme: dark) {
+  .zsn {
+    --zsn-card: #171d27;
+    --zsn-border: #252d3b;
+    --zsn-text: #f1f5f9;
+    --zsn-muted: #94a3b8;
+    --zsn-accent: #60a5fa;
+    --zsn-navy: #dbeafe;
+    --zsn-soft: rgba(96, 165, 250, 0.14);
+  }
+}
+.zsn-in {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 12px;
+  background: var(--zsn-card);
+  border: 1px solid var(--zsn-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 6px 18px rgba(16, 24, 40, 0.06);
+}
+.zsn-brand {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  text-decoration: none;
+  color: var(--zsn-text);
+  line-height: 1.2;
+}
+.zsn-brand b {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+.zsn-brand span {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--zsn-muted);
+  letter-spacing: 0.2px;
+}
+.zsn-menu {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.zsn-menu::-webkit-scrollbar { display: none; }
+.zsn-menu a {
+  display: block;
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--zsn-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.zsn-menu a:hover,
+.zsn-menu a:focus-visible {
+  color: var(--zsn-accent);
+  background: var(--zsn-soft);
+  outline: none;
+}
+.zsn-menu a[aria-current="page"] {
+  color: var(--zsn-accent);
+  font-weight: 800;
+  background: var(--zsn-soft);
+}
+.zsn-cta {
+  flex: 0 0 auto;
+  padding: 7px 13px;
+  border-radius: 9px;
+  background: var(--zsn-navy);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.zsn-cta:hover { filter: brightness(1.1); }
+@media (prefers-color-scheme: dark) {
+  .zsn-cta { color: #0f131a; }
+}
+@media (max-width: 720px) {
+  .zsn { top: 4px; }
+  .zsn-in { flex-wrap: wrap; gap: 8px; padding: 9px 11px; }
+  .zsn-brand span { display: none; }
+  .zsn-menu {
+    order: 3;
+    flex-basis: 100%;
+    margin: 0;
+    padding-top: 7px;
+    border-top: 1px solid var(--zsn-border);
+  }
+  .zsn-menu a { padding: 5px 8px; font-size: 12.5px; }
+  .zsn-cta { margin-left: auto; padding: 6px 11px; font-size: 12px; }
+}

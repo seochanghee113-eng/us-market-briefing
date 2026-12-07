@@ -2,70 +2,70 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>미국장·국내장 데일리 리포트</title>
-    <link>https://seochanghee113-eng.github.io/us-market-briefing/</link>
-    <description>매일 아침 미국 증시 마감·CNN 공포·탐욕 지수, 평일 장 마감 후 국내 증시(코스피·코스닥) 수급·섹터 리포트 블로그</description>
+    <link>https://zuvor.pages.dev/</link>
+    <description>월~토 아침 미국 증시 마감·CNN 공포·탐욕 지수, 평일 장 마감 후 국내 증시(코스피·코스닥) 수급·섹터 리포트 블로그</description>
     <language>ko</language>
-    <atom:link href="https://seochanghee113-eng.github.io/us-market-briefing/rss.xml" rel="self" type="application/rss+xml"/>
+    <atom:link href="https://zuvor.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>[2026.12.07] 미국 증시 월요일 아침 (12/4 마감 이후 첫 거래일 · 선물 7,280.5 · 비트코인 47,366달러 반등 · 공포지수 40 · FOMC 주간)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-07.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-07.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-07</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-07</guid>
       <category>미국장</category>
       <pubDate>Mon, 07 Dec 2026 14:40:00 +0900</pubDate>
       <description>2026년 12월 7일(월) 아침 시황. 직전 정규장은 12/4(금) — S&amp;P500 7,297.07(-1.47%), 다우 50,760.79(-0.77%), 나스닥 24,186.78(-2.37%), 러셀2000 2,772.90(-0.21%), SOX 9,362.48(-6.40%). 주말 사이 S&amp;P500 선물 7,280.5(-0.34%)·나스닥100 선물 26,784.5(-0.57%)로 반등 출발 후 하락 전환, 비트코인 47,366달러(+7.8%, 저점 40,782달러 대비 +15%), CNN 공포·탐욕지수 40(공포, 12/4 18:59 ET 값 유지), 미 10년물 5.022%, WTI 84.42달러(+1.53%), 원/달러 1,314.4원. 법무부 '엔비디아·젠슨 황 범죄 증거 없다', 트럼프 '대폭 금리 인하' 요구, 미국 5개 거래소 23시간 거래 개시(12/7 11:00 KST). 이번 주 12/9 SpaceX 락업 해제(최대 7억9,760만주), 12/10 04:00 FOMC(25bp 95.6%)·07:30 엔비디아 10-Q·22:30 CPI. 기릿의 주식노트·한경 글로벌마켓 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.06] 미국 증시 주간 리포트 (12월 첫째 주 결산 · S&amp;P500 주간 -0.01% · 공포지수 40 · FOMC 주간)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-06.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-06.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-06</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-06</guid>
       <category>미국장</category>
       <pubDate>Sun, 06 Dec 2026 07:45:00 +0900</pubDate>
       <description>12월 첫째 주(11/30~12/4) 결산. 주간 S&amp;P500 7,297.07(-0.01%), 다우 50,760.79(-0.03%), 나스닥 24,186.78(+0.24%), 러셀2000 2,772.90(+0.82%), SOX 9,362.48(+1.91%) — 월~목 +1.5%를 12/4 하루(-1.47%)에 반납. CNN 공포·탐욕지수 40(공포, 1주 전 29), VIX 21.67, 미 10년물 5.022%(주간 +9bp)·2년물 4.81%, 금 3,820.1달러(+4.96%), WTI 83.07달러, 원/달러 1,322.7원, 비트코인 주간 -18.8%. 다음 주 FOMC(12/10 04:00)·11월 CPI(12/10 22:30)·SpaceX 락업 해제(12/8). 기릿의 주식노트·한경 글로벌마켓 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.05] 미국 증시·탐욕지수 동향 보고서 (S&amp;P500 200일선 이탈 · AI 신용 경보 · 공포지수 40)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-05.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-05.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-05</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-05</guid>
       <category>미국장</category>
       <pubDate>Sat, 05 Dec 2026 07:45:00 +0900</pubDate>
       <description>12월 4일 뉴욕장 마감 다우 50,760.79(-0.77%), S&amp;P500 7,297.07(-1.47%) 200일선 이탈, 나스닥 24,186.78(-2.37%), 러셀2000 2,772.90(-0.21%), SOX 9,362.48(-6.40%). 엔비디아 -7.81%(10-Q 제출 연기·내부통제 중대 결함 인정), 오라클 -9.4%(3년 최저). CNN 공포·탐욕지수 40(공포, 전일 47), VIX 21.67, 미 10년물 5.022%·2년물 4.804%, 금 3,820.1달러, 비트코인 47,926달러(1년 최저). 기릿의 주식노트 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.04] 국내장 마감 — 코스피 5,241.55(-5.01%)·코스닥 711.39(-5.92%), '오픈AI 매출 정체'에 6연승 멈춰</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-04-kr.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-04-kr.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-04-kr</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-04-kr</guid>
       <category>국내장</category>
       <pubDate>Fri, 04 Dec 2026 16:40:00 +0900</pubDate>
       <description>코스피 5,241.55(-5.01%) 7거래일 만에 하락, 코스닥 711.39(-5.92%). 오픈AI 매출 성장 정체 보도에 AI 투자 회수 우려 재점화, 양 시장 매도 사이드카(코스닥 14:13·코스피 14:43). 외국인 -9,265억 순매도 전환, 삼성전자 -6.07%·SK하이닉스 -6.28%, 음식료·담배만 상승. 기릿의 주식노트 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.04] 미국 증시·탐욕지수 동향 보고서 (SOX 10,000선 회복 · 혼조 마감 · 공포지수 47)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-04.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-04.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-04</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-04</guid>
       <category>미국장</category>
       <pubDate>Fri, 04 Dec 2026 07:45:00 +0900</pubDate>
       <description>12월 3일 뉴욕장 마감 다우 51,156.87(-0.20%) 7일 상승 마감, S&amp;P500 7,405.98(+0.06%), 나스닥 24,773.02(+0.34%), SOX 10,002.29(+3.90%). CNN 공포·탐욕지수 47(중립), VIX 18.46, 미 10년물 5.093%, 금 3,770.9달러, 비트코인 -8.7%(2년 최저), WTI 84.36달러. 기릿의 주식노트 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.03] 국내장 마감 — 코스피 5,518.27(+3.17%)·코스닥 756.13(+3.27%), '20만 전자·130만 닉스' 복귀</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03-kr.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03-kr.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-03-kr</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-03-kr</guid>
       <category>국내장</category>
       <pubDate>Thu, 03 Dec 2026 17:27:00 +0900</pubDate>
       <description>코스피 5,518.27(+3.17%) 6거래일 연속 상승·5,500선 회복, 코스닥 756.13(+3.27%). 외국인 +7,467억·기관 +7,321억 vs 개인 -2조4,043억, 삼성전자 20만1,000원·SK하이닉스 133만7,000원, 전력기기·방산·건설 주도, 원/달러 1,321.3원. 기릿의 주식노트 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.03] 미국 증시·탐욕지수 동향 보고서 (다우 사상 최고치 · 반도체 조정 · 공포지수 32.4)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-03.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-03</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-03</guid>
       <category>미국장</category>
       <pubDate>Thu, 03 Dec 2026 07:45:00 +0900</pubDate>
       <description>12월 2일 뉴욕장 마감 다우 51,257.32(+0.63%) 사상 최고치, S&amp;P500 7,401.26(-0.04%), 나스닥 24,689.01(-0.45%), SOX -2.59%. CNN 공포·탐욕지수 32.4(공포), 미 국채 10년물 5.076%, 금 3,686달러, 금요일 고용보고서·12월 FOMC 전망. 기릿의 주식노트 팩트체크 수록.</description>
     </item>
     <item>
       <title>[2026.12.02] 미국 증시·탐욕지수 동향 보고서 (S&amp;P500 200일선 회복 · 공포지수 30.8)</title>
-      <link>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</link>
-      <guid>https://seochanghee113-eng.github.io/us-market-briefing/posts/2026-12-02.html</guid>
+      <link>https://zuvor.pages.dev/posts/2026-12-02</link>
+      <guid>https://zuvor.pages.dev/posts/2026-12-02</guid>
       <category>미국장</category>
       <pubDate>Wed, 02 Dec 2026 21:55:00 +0900</pubDate>
       <description>12월 1일 뉴욕장 마감 S&amp;P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), 다우 50,935.33(+0.22%). CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%, 12월 9일 FOMC 25bp 인상 경계.</description>
