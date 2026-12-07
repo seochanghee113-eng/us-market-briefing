@@ -839,7 +839,7 @@
   if (!input || !list) return;
   var cat = 'all';
   var LABEL = { us: '미국장', kr: '국내장', col: '칼럼', tool: '도구' };
-  var PREFIX = { us: '', kr: '🇰🇷 ', col: '✍️ ', tool: '🧰 ' };
+  var PREFIX = { us: '🇺🇸 ', kr: '🇰🇷 ', col: '✍️ ', tool: '🧰 ' };
 
   function norm(v) { return (v || '').toLowerCase().replace(/\s+/g, ' '); }
   function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
