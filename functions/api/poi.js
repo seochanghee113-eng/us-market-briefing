@@ -55,10 +55,10 @@ async function askOverpass(lat, lon) {
         },
       });
       clearTimeout(timer);
-      if (!r.ok) { lastErr = "HTTP " + r.status; continue; }
+      if (!r.ok) { const t = await r.text(); lastErr = "HTTP " + r.status + " " + t.replace(/\s+/g, " ").slice(0, 140); continue; }
       const txt = await r.text();
       let d;
-      try { d = JSON.parse(txt); } catch (e) { lastErr = "not json"; continue; }
+      try { d = JSON.parse(txt); } catch (e) { lastErr = "notjson " + txt.replace(/\s+/g, " ").slice(0, 140); continue; }
       const els = (d && d.elements) || [];
       if (!els.length) { lastErr = "empty"; continue; }
       return els;
