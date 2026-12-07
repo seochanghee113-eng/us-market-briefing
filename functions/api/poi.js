@@ -17,15 +17,21 @@ const KEEP = [
   "phone", "contact:phone",
 ];
 
-function q(lat, lon) {
-  const a = `(around:900,${lat},${lon})`;
-  return "[out:json][timeout:20];(" +
-    `nwr["amenity"~"^(restaurant|fast_food|food_court|canteen|bar|pub|biergarten|cafe|ice_cream|pharmacy|marketplace)$"]${a};` +
-    `nwr["shop"~"^(convenience|supermarket|chemist|department_store|variety_store|bakery|coffee|pastry|confectionery|butcher|greengrocer|mall|deli)$"]${a};` +
-    `nwr["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]${a};` +
-    `nwr["leisure"~"^(park|garden|nature_reserve)$"]${a};` +
-    `nwr["railway"~"^(station|halt|tram_stop)$"]${a};` +
-    ");out center 400;";
+function q(lat, lon, r) {
+  const a = `(around:${r},${lat},${lon})`;
+  // node+way만 쓰고 반경을 화면 설정에 맞춰 줄여 응답 시간을 지킨다
+  return "[out:json][timeout:14];(" +
+    `node["amenity"~"^(restaurant|fast_food|food_court|canteen|bar|pub|biergarten|cafe|ice_cream|pharmacy|marketplace)$"]${a};` +
+    `way["amenity"~"^(restaurant|fast_food|food_court|canteen|bar|pub|biergarten|cafe|ice_cream|pharmacy|marketplace)$"]${a};` +
+    `node["shop"~"^(convenience|supermarket|chemist|department_store|variety_store|bakery|coffee|pastry|confectionery|butcher|greengrocer|mall|deli)$"]${a};` +
+    `way["shop"~"^(convenience|supermarket|chemist|department_store|variety_store|bakery|coffee|pastry|confectionery|butcher|greengrocer|mall|deli)$"]${a};` +
+    `node["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]${a};` +
+    `way["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]${a};` +
+    `node["leisure"~"^(park|garden|nature_reserve)$"]${a};` +
+    `way["leisure"~"^(park|garden|nature_reserve)$"]${a};` +
+    `node["railway"~"^(station|halt|tram_stop)$"]${a};` +
+    `node["highway"="bus_station"]${a};` +
+    ");out center 320;";
 }
 
 function trim(tags) {
@@ -37,14 +43,14 @@ function trim(tags) {
   return out;
 }
 
-async function askOverpass(lat, lon) {
-  const body = "data=" + encodeURIComponent(q(lat, lon));
+async function askOverpass(lat, lon, r) {
+  const body = "data=" + encodeURIComponent(q(lat, lon, r));
   let lastErr = "no mirror";
   for (const url of MIRRORS) {
     const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 12000);
+    const timer = setTimeout(() => ctl.abort(), 15000);
     try {
-      const r = await fetch(url, {
+      const res = await fetch(url, {
         method: "POST",
         body,
         signal: ctl.signal,
@@ -55,8 +61,8 @@ async function askOverpass(lat, lon) {
         },
       });
       clearTimeout(timer);
-      if (!r.ok) { const t = await r.text(); lastErr = "HTTP " + r.status + " " + t.replace(/\s+/g, " ").slice(0, 140); continue; }
-      const txt = await r.text();
+      if (!res.ok) { const t = await res.text(); lastErr = "HTTP " + res.status + " " + t.replace(/\s+/g, " ").slice(0, 120); continue; }
+      const txt = await res.text();
       let d;
       try { d = JSON.parse(txt); } catch (e) { lastErr = "notjson " + txt.replace(/\s+/g, " ").slice(0, 140); continue; }
       const els = (d && d.elements) || [];
@@ -89,11 +95,15 @@ export async function onRequestGet(context) {
   if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
     return json({ ok: false, error: "lat, lon required" }, 400, 0);
   }
+  let rad = parseInt(url.searchParams.get("r") || "600", 10);
+  if (!isFinite(rad)) rad = 600;
+  rad = Math.max(200, Math.min(rad, 950));
 
   // 좌표를 소수 3자리(약 100m)로 묶어 캐시 키를 만든다
   const key = new URL(url.origin + "/api/poi");
   key.searchParams.set("lat", lat.toFixed(3));
   key.searchParams.set("lon", lon.toFixed(3));
+  key.searchParams.set("r", String(rad));
 
   const cache = caches.default;
   const cacheKey = new Request(key.toString(), { method: "GET" });
@@ -101,7 +111,7 @@ export async function onRequestGet(context) {
   if (hit) return hit;
 
   try {
-    const els = await askOverpass(lat, lon);
+    const els = await askOverpass(lat, lon, rad);
     const items = [];
     for (const el of els) {
       const tags = trim(el.tags);
