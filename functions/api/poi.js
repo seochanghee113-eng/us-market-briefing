@@ -21,7 +21,6 @@ const TERMS = [
 const JP_TERMS = [
   ["ドラッグストア", "shop", "chemist"],
   ["ドン・キホーテ", "shop", "variety_store"],
-  ["コンビニ", "shop", "convenience"],
 ];
 
 function isJapan(lat, lon) {
@@ -139,6 +138,7 @@ export async function onRequestGet(context) {
   let ok = 0, lastErr = "";
   const terms = TERMS.concat(isJapan(lat, lon) ? JP_TERMS : []);
   for (let i = 0; i < terms.length; i++) {
+    const startedAt = Date.now();
     const [term, cat, val] = terms[i];
     try {
       const rows = await one(term, cat, val, lat, lon, rad);
@@ -151,7 +151,10 @@ export async function onRequestGet(context) {
     } catch (e) {
       lastErr = String((e && e.message) || e);
     }
-    if (i < terms.length - 1) await new Promise((res) => setTimeout(res, 1000));
+    if (i < terms.length - 1) {
+      const wait = 1000 - (Date.now() - startedAt);
+      if (wait > 0) await new Promise((res) => setTimeout(res, wait));
+    }
   }
 
   if (!items.length) {
