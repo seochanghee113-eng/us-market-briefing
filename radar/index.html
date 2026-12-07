@@ -229,7 +229,7 @@
   var S = {
     lat:null, lon:null, label:"", region:"", radius:450, cat:"all",
     items:[], byId:{}, loading:false, done:0, total:0, failed:0, blocked:false,
-    seq:0, scanned:false
+    seq:0, scanned:false, ovpCount:0, ovpFail:false, nomOk:0, flaky:0, errs:[]
   };
   var NOMI = "https://nominatim.openstreetmap.org";
   var WALK_M_PER_MIN = 90;          /* 450m ≒ 도보 5분 */
@@ -244,13 +244,13 @@
 
   /* 카테고리별 검색어. Nominatim은 'special phrase'로 태그를 찾으므로 지역별 언어를 쓴다. */
   var TERMS = {
-    food:  [["restaurant","food"],["fast food","food"],["bar","food"]],
+    food:  [["restaurant","food"]],
     cafe:  [["cafe","cafe"],["bakery","cafe"]],
-    store: [["convenience store","store"],["pharmacy","store"],["supermarket","store"],["department store","store"]],
-    spot:  [["park","spot"],["museum","spot"],["tourist attraction","spot"]],
+    store: [["convenience store","store"],["pharmacy","store"]],
+    spot:  [["park","spot"],["museum","spot"]],
     transit:[["station","transit"]]
   };
-  var JP_EXTRA = [["ドラッグストア","store"],["ドン・キホーテ","store"],["駅","transit"],["公園","spot"]];
+  var JP_EXTRA = [["ドラッグストア","store"],["ドン・キホーテ","store"]];
 
   function esc(s){
     return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
@@ -608,7 +608,7 @@
     S.lat = lat; S.lon = lon;
     S.region = regionOf(lat, lon);
     S.items = []; S.byId = {}; S.failed = 0; S.blocked = false; S.scanned = false;
-    S.ovpCount = 0; S.ovpFail = false; S.errs = [];
+    S.ovpCount = 0; S.ovpFail = false; S.errs = []; S.nomOk = 0; S.flaky = 0;
     S.label = label || S.label;
     S.radius = S.radius || 450;
 
@@ -653,8 +653,9 @@
 
   function runQueries(seq){
     var list = planQueries();
-    S.total = list.length + 1; S.done = 0;
-    var finished = false;
+    var finished = false, nomStarted = false, ovpSettled = false;
+    S.done = 0;
+    S.total = list.length + 1;
 
     function finish(){
       if (seq !== S.seq || finished) return;
@@ -672,17 +673,18 @@
           var inR = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
           setStatus("스캔 완료! " + walkMin(S.radius) + "분권 " + inR + "곳 · 카드를 누르면 구글지도로 이어져요.");
         }
+      } else if (S.blocked){
+        setStatus("지도 서버가 잠시 요청을 막았어요. 1~2분 뒤 다시 눌러 주세요.", "warn");
       } else {
         setStatus("지도 서버 응답이 없어 장소를 못 받았어요. 잠시 후 다시 눌러 주세요.", "err");
       }
       if (DEBUG){
         setStatus("debug: osm " + S.ovpCount + (S.ovpFail ? "(실패)" : "") +
-                  " · 총 " + S.items.length + " · 검색실패 " + S.failed +
+                  " · 총 " + S.items.length + " · 검색 " + S.nomOk + "ok/" + S.failed + "fail" +
                   (S.blocked ? " · 차단" : "") + (S.errs.length ? " · " + S.errs.join(" / ") : ""));
       }
     }
 
-    /* 첫 요청은 바로, 이후는 170ms 간격으로 동시에 → 결과가 차례로 뜬다 */
     function done(){
       if (seq !== S.seq || finished) return;
       S.done++;
@@ -691,53 +693,100 @@
       if (S.done >= S.total) finish();
     }
 
-    /* 소스 1: Overpass — 한 번에 업종 전체를 가져오는 보강 소스 (응답 없으면 조용히 건너뜀) */
-    ovpFetch(S.lat, S.lon, 10000).then(function(els){
-      if (seq !== S.seq) return;
+    /* Nominatim: 한도가 1초에 1회라 950ms 간격으로 차례로 부른다 (처음 1~2개는 금방 뜬다) */
+    function nomRequest(t){
+      if (seq !== S.seq || finished || S.blocked) return;
+      jget(searchUrl(t[0], S.lat, S.lon), 9000).then(function(d){
+        if (seq !== S.seq) return;
+        S.nomOk++;
+        S.flaky = 0;
+        if (Array.isArray(d)){
+          for (var i = 0; i < d.length; i++){
+            var c = candFromNom(d[i], t[1]);
+            if (c) addCandidate(c);
+          }
+        }
+        done();
+      }).catch(function(err){
+        if (seq !== S.seq) return;
+        S.flaky = (S.flaky || 0) + 1;
+        if (S.errs.length < 4) S.errs.push(err && err.name === "AbortError" ? "timeout" : String(err && err.message || err));
+        if (err && err.rate){
+          S.blocked = true;
+          S.failed++;
+          return done();
+        }
+        /* 'Failed to fetch'는 CORS 헤더 없는 429/403일 때도 나온다 → 한 번은 쉬었다 재시도 */
+        if (S.flaky <= 2){
+          setTimeout(function(){
+            if (seq !== S.seq || finished) return;
+            jget(searchUrl(t[0], S.lat, S.lon), 9000).then(function(d){
+              if (seq !== S.seq) return;
+              S.nomOk++; S.flaky = 0;
+              if (Array.isArray(d)){
+                for (var i = 0; i < d.length; i++){
+                  var c = candFromNom(d[i], t[1]);
+                  if (c) addCandidate(c);
+                }
+              }
+              done();
+            }).catch(function(){
+              if (seq !== S.seq) return;
+              S.failed++;
+              if (S.flaky >= 3) S.blocked = true;
+              done();
+            });
+          }, 1600);
+          return;
+        }
+        S.failed++;
+        if (S.flaky >= 3) S.blocked = true;
+        done();
+      });
+    }
+
+    function startNom(){
+      if (nomStarted || finished) return;
+      nomStarted = true;
+      list.forEach(function(t, idx){
+        setTimeout(function(){
+          if (seq !== S.seq || finished) return;
+          if (S.blocked){ S.done++; if (S.done >= S.total) finish(); return; }
+          nomRequest(t);
+        }, idx * 950);
+      });
+    }
+
+    /* 1) Overpass가 살아 있으면 한 번에 끝난다 */
+    ovpFetch(S.lat, S.lon, 9000).then(function(els){
+      if (seq !== S.seq || finished) return;
+      ovpSettled = true;
       var n = 0;
       for (var i = 0; i < els.length; i++){
         var c = candFromOsm(els[i]);
         if (c && addCandidate(c)) n++;
       }
       S.ovpCount = n;
-      done();
+      if (n >= 15 && !nomStarted){
+        /* 지도 타일이 넉넉히 답했으니 검색 서버에는 부담을 주지 않는다 */
+        S.done = S.total;
+        return finish();
+      }
+      startNom();
     }).catch(function(){
-      if (seq !== S.seq) return;
+      if (seq !== S.seq || finished) return;
+      ovpSettled = true;
       S.ovpFail = true;
       done();
+      startNom();
     });
 
-    /* 소스 2: Nominatim — 지역별 키워드로 동네 장소를 넓게 (한/일 이름 포함) */
-    list.forEach(function(t, idx){
-      setTimeout(function(){
-        if (seq !== S.seq) return;
-        if (S.blocked){ S.done++; return; }
-        jget(searchUrl(t[0], S.lat, S.lon), 8000).then(function(d){
-          if (seq !== S.seq) return;
-          if (Array.isArray(d)){
-            for (var i = 0; i < d.length; i++){
-              var c = candFromNom(d[i], t[1]);
-              if (c) addCandidate(c);
-            }
-          }
-          done();
-        }).catch(function(err){
-          if (seq !== S.seq) return;
-          if (err && err.rate){
-            S.blocked = true;
-            S.failed++;
-            setStatus("지도 서버가 잠시 요청을 막았어요. " + (S.items.length ? S.items.length + "곳만 보여드릴게요." : "1~2분 뒤 다시 눌러 주세요."), "warn");
-            S.done = S.total;
-            return finish();
-          }
-          S.failed++;
-          if (S.errs.length < 5) S.errs.push((err && err.name === "AbortError" ? "timeout" : String(err && err.message || err)));
-          done();
-        });
-      }, idx * 170);
-    });
+    /* 2) Overpass가 늦어도 2.5초 뒤에는 검색을 시작한다 */
+    setTimeout(function(){
+      if (seq !== S.seq || finished || ovpSettled) return;
+      startNom();
+    }, 2500);
   }
-
   /* ───────────────────────── 위치 획득 */
   function geoOnce(opts){
     return new Promise(function(resolve, reject){
