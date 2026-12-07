@@ -660,6 +660,8 @@
           var inR = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
           setStatus("스캔 완료! " + walkMin(S.radius) + "분권 " + inR + "곳 · 카드를 누르면 구글지도로 이어져요.");
         }
+      } else if (!ovpSettled){
+        setStatus("장소 정보를 다른 경로로 다시 받아오는 중…");
       } else if (S.blocked){
         setStatus("지도 서버가 잠시 요청을 막았어요. 1~2분 뒤 다시 눌러 주세요.", "warn");
       } else {
@@ -745,8 +747,8 @@
     }
 
     /* 1) Overpass가 살아 있으면 한 번에 끝난다 */
-    poiFetch(S.lat, S.lon, S.radius + 110, 13000).then(function(els){
-      if (seq !== S.seq || finished) return;
+    poiFetch(S.lat, S.lon, S.radius + 110, 15000).then(function(els){
+      if (seq !== S.seq) return;
       ovpSettled = true;
       var n = 0;
       for (var i = 0; i < els.length; i++){
@@ -754,8 +756,18 @@
         if (c && addCandidate(c)) n++;
       }
       S.ovpCount = n;
+      if (finished){
+        /* 화면이 먼저 끝났어도 서버 답이 늦게 오면 합쳐서 다시 그린다 */
+        if (n){
+          render();
+          cachePut(S.lat, S.lon, S.items, S.label);
+          var late = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
+          setStatus("스캔 완료! " + walkMin(S.radius) + "분권 " + late + "곳 · 카드를 누르면 구글지도로 이어져요.");
+        }
+        return;
+      }
       if (n >= 12 && !nomStarted){
-        /* 지도 타일이 넉넉히 답했으니 검색 서버에는 부담을 주지 않는다 */
+        /* 넉넉히 받았으면 검색 서버에는 더 부담을 주지 않는다 */
         S.done = S.total;
         return finish();
       }
