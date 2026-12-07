@@ -395,7 +395,7 @@
     var out = [];
     for (var i = 0; i < parts.length && out.length < 3; i++){
       var v = parts[i];
-      if (!v || /^\d+$/.test(v) || /^\d{3}-\d{4}$/.test(v)) continue;
+      if (!v || /^\d+(-\d+)?$/.test(v) || /^\d{3}-\d{4}$/.test(v)) continue;
       if (/^(b?\d+f|\d+\s*(f|층|階)|[a-z]?\d+[a-z]?)$/i.test(v)) continue;
       if (/^(일본|대한민국|Japan|South Korea|韩国)$/.test(v)) continue;
       out.push(v);
@@ -418,7 +418,7 @@
     if (c.name.length < 2 && !/[가-힣]{1,}/.test(c.name)) return false;
     if (JUNK_NAME.test(c.name)) return false;
     /* '◯◯通り' 같은 도로명이 업종으로 잘못 잡히는 경우를 막는다 */
-    if ((c.cat === "food" || c.cat === "cafe") && /(通り|どおり|street|번길|대로)$/i.test(c.name)) return false;
+    if ((c.cat === "food" || c.cat === "cafe") && /(通り|どおり|street|번길|대로|로|길)$/i.test(c.name)) return false;
     var d = haversine(S.lat, S.lon, c.lat, c.lon);
     if (!isFinite(d) || d > 900) return false;
     if (S.byId[c.id]) return false;
