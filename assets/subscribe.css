@@ -152,6 +152,7 @@
 }
 .subconsent input { margin-top: 3px; width: 16px; height: 16px; flex: 0 0 auto; accent-color: var(--s-accent); }
 .subconsent a { color: var(--s-accent); text-decoration: none; font-weight: 700; }
+.subconsent a { white-space: nowrap; }
 .subconsent a:hover { text-decoration: underline; }
 
 .subsubmit {
