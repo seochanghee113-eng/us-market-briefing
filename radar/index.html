@@ -409,14 +409,22 @@
   }
 
   /* 후보 하나를 결과에 넣는다 (중복·거리 검사) */
+  var JUNK_NAME = /^(b?\d+f|\d+\s*(f|층|階|かい)|[a-z]?\d+[a-z]?|지하\s*\d+층|\d+번출구)$/i;
+
   function addCandidate(c){
     if (!c || !c.name) return false;
+    c.name = String(c.name).trim();
+    if (c.name.length < 2 && !/[가-힣]{1,}/.test(c.name)) return false;
+    if (JUNK_NAME.test(c.name)) return false;
     var d = haversine(S.lat, S.lon, c.lat, c.lon);
     if (!isFinite(d) || d > 900) return false;
     if (S.byId[c.id]) return false;
     for (var k = 0; k < S.items.length; k++){
       var it = S.items[k];
-      if (it.name === c.name && haversine(it.lat, it.lon, c.lat, c.lon) < 40) return false;
+      var near = haversine(it.lat, it.lon, c.lat, c.lon);
+      if (it.name === c.name && near < 40) return false;
+      /* 역·정류장은 승강장·출입구가 따로 등록돼 있어 같은 이름이면 400m까지 한 곳으로 본다 */
+      if (c.cat === "transit" && it.cat === "transit" && it.name === c.name && near < 400) return false;
     }
     c.dist = d;
     if (!LABEL[c.cat]) c.cat = "spot";
@@ -642,7 +650,7 @@
     var list = planQueries();
     var finished = false, nomStarted = false, ovpSettled = false;
     S.done = 0;
-    S.total = list.length + 1;
+    S.total = list.length;
 
     function finish(){
       if (seq !== S.seq || finished) return;
@@ -771,12 +779,14 @@
         S.done = S.total;
         return finish();
       }
+      if (n >= 12 && !finished && S.done >= S.total){
+        return; /* 이미 화면은 끝났고 위에서 합쳤다 */
+      }
       startNom();
     }).catch(function(){
       if (seq !== S.seq || finished) return;
       ovpSettled = true;
       S.ovpFail = true;
-      done();
       startNom();
     });
 
