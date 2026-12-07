@@ -1,4 +1,4 @@
-const CACHE = "radar-5min-v3";
+const CACHE = "radar-5min-v4";
 const ASSETS = [
   "/radar/",
   "/radar/index.html",

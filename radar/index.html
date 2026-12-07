@@ -110,6 +110,14 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px;box-shadow:var(--shadow)}
   .cardTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
   .badge{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
+  .tags{display:flex;align-items:center;gap:6px;min-width:0}
+  .rk{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:11px;font-weight:900;line-height:1}
+  .card.top{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+  .topBadge{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:800;color:var(--accent-ink);background:var(--accent);border-radius:999px;padding:3px 10px}
+  .topBadge i{font-style:normal;font-weight:700;opacity:.85}
+  .moreWrap{display:flex;justify-content:center;margin:14px 0 4px}
+  .moreWrap[hidden]{display:none!important}
+  .more{width:100%;padding:13px 12px;font-size:13.5px;border-style:dashed}
   .dist{font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap}
   .name{font-size:16px;font-weight:800;margin:7px 0 2px;line-height:1.3}
   .orig{font-size:12.5px;color:var(--sub);margin:0 0 6px;line-height:1.4}
@@ -195,6 +203,9 @@
   </div>
 
   <ul class="list" id="list"></ul>
+  <div class="moreWrap" id="moreWrap" hidden>
+    <button class="btn more" id="moreBtn" type="button" aria-expanded="false" aria-controls="list"></button>
+  </div>
   <div class="empty" id="empty">가운데 <b>내 위치 스캔</b>을 눌러 지금 계신 곳 주변 5분 거리를 탐색해 보세요. 여행지라면 위 칸에 동네·역 이름을 넣어도 돼요.</div>
 </main>
 </div>
@@ -229,14 +240,16 @@
   var S = {
     lat:null, lon:null, label:"", region:"", radius:450, cat:"all",
     items:[], byId:{}, loading:false, done:0, total:0, failed:0, blocked:false,
-    seq:0, scanned:false, ovpCount:0, ovpFail:false, nomOk:0, flaky:0, errs:[]
+    seq:0, scanned:false, ovpCount:0, ovpFail:false, nomOk:0, flaky:0, errs:[],
+    expanded:false
   };
   var NOMI = "https://nominatim.openstreetmap.org";
   var WALK_M_PER_MIN = 90;          /* 450m ≒ 도보 5분 */
   var BOX_M = 950;                  /* 800m 반경까지 담기도록 조금 넓게 조회 */
   var CACHE_TTL = 20 * 60 * 1000;   /* 같은 자리 20분은 저장본 먼저 */
-  var CACHE_KEY = "radar.cache.v6";
-  var SHOW_MAX = 40;
+  var CACHE_KEY = "radar.cache.v7";
+  var SHOW_MAX = 300;
+  var TOP_N = 5;                    /* 기본으로 보여 줄 추천 최고 5곳 */
   var DEBUG = /[?&]debug=1/.test(location.search);
 
   var LABEL = { food:"🍽️ 먹거리", cafe:"☕ 카페·디저트", store:"🛒 편의점·드럭",
@@ -458,7 +471,9 @@
       lat: lat, lon: lon,
       addr: shortAddress(p), kind: typeLabel(p), hours: openNow(tags),
       src: "nom",
-      phone: tags.phone || tags["contact:phone"] || ""
+      phone: tags.phone || tags["contact:phone"] || "",
+      website: tags.website || tags["contact:website"] || tags.url || "",
+      cuisine: tags.cuisine || ""
     };
   }
 
@@ -492,7 +507,9 @@
       kind: typeLabel({ type: typeWord }),
       hours: openNow(t),
       src: "osm",
-      phone: t.phone || t["contact:phone"] || ""
+      phone: t.phone || t["contact:phone"] || "",
+      website: t.website || t["contact:website"] || t.url || "",
+      cuisine: t.cuisine || ""
     };
   }
 
@@ -510,11 +527,12 @@
     });
     list.sort(function(a, b){ return a.dist - b.dist; });
 
-    var elList = $("list"), elEmpty = $("empty");
+    var elList = $("list"), elEmpty = $("empty"), elMore = $("moreWrap");
     var inRadius = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
 
     if (!S.items.length){
       elList.innerHTML = "";
+      elMore.hidden = true;
       if (S.scanned && !S.loading){
         elEmpty.style.display = "block";
         elEmpty.innerHTML = "이 반경에서 등록된 장소를 찾지 못했어요. <b>10분 거리</b>를 눌러 넓히거나 다른 동네를 검색해 보세요.";
@@ -523,16 +541,29 @@
     }
     if (!list.length){
       elList.innerHTML = "";
+      elMore.hidden = true;
       elEmpty.style.display = "block";
       elEmpty.innerHTML = "선택하신 반경·카테고리 안에는 장소가 없어요. <b>10분 거리</b>나 <b>전체</b>를 눌러 보세요.";
       $("summary").innerHTML = "이 반경 <b>" + inRadius + "곳</b> · 전체 <b>" + S.items.length + "곳</b>";
       return;
     }
     elEmpty.style.display = "none";
-    $("summary").innerHTML = "5분 이내 <b>" + S.items.filter(function(x){ return x.dist <= 450; }).length +
-      "곳</b> · 이 반경 <b>" + inRadius + "곳</b>";
 
-    elList.innerHTML = list.slice(0, SHOW_MAX).map(function(x){
+    /* TOP 5를 점수로 고르고, 남은 곳은 가까운 순으로 뒤에 붙인다 */
+    var total = list.length;
+    var top = pickTop(list, TOP_N);
+    var hasMore = total > top.length;
+    if (!hasMore) S.expanded = false;
+
+    var rows = [];
+    var topIds = {};
+    top.forEach(function(x, i){ topIds[x.id] = true; rows.push({ x: x, rank: i + 1 }); });
+    if (S.expanded){
+      list.forEach(function(x){ if (!topIds[x.id]) rows.push({ x: x, rank: 0 }); });
+    }
+
+    elList.innerHTML = rows.slice(0, SHOW_MAX).map(function(r){
+      var x = r.x;
       var min = walkMin(x.dist);
       /* 이름+좌표 뷰포트로 검색해야 그 동네 지점이 1번으로 뜬다.
          (좌표만 넘기면 이름 없는 핀, 이름만 넘기면 다른 나라 동명 장소로 갈 수 있음) */
@@ -540,6 +571,7 @@
                  "/@" + x.lat.toFixed(6) + "," + x.lon.toFixed(6) + ",17z";
       var sub = [];
       if (x.kind) sub.push(x.kind);
+      if (x.cuisine) sub.push(String(x.cuisine).replace(/_/g, " "));
       if (x.addr) sub.push(x.addr);
       if (x.hours) sub.push(x.hours);
       /* 원어(일본어) 이름 줄은 일본에서만 — 한국 카드에 'スターバックス'는 소음 */
@@ -552,14 +584,88 @@
         acts += '<a class="act" href="https://map.kakao.com/link/map/' + q + ',' + x.lat + ',' + x.lon + '" target="_blank" rel="noopener">카카오맵</a>';
       }
       if (x.phone) acts += '<a class="act" href="tel:' + esc(x.phone.replace(/\s+/g, "")) + '">전화</a>';
-      return '<li class="card">' +
-        '<div class="cardTop"><span class="badge">' + LABEL[x.cat] + '</span>' +
+      return '<li class="card' + (r.rank ? " top" : "") + '">' +
+        '<div class="cardTop"><span class="tags">' +
+        (r.rank ? '<span class="rk">' + r.rank + '</span>' : '') +
+        '<span class="badge">' + LABEL[x.cat] + '</span></span>' +
         '<span class="dist">도보 ' + min + '분 · ' + x.dist + 'm</span></div>' +
         '<div class="name">' + esc(x.name) + '</div>' +
         (orig ? '<p class="orig">' + esc(orig) + '</p>' : '') +
         (sub.length ? '<p class="meta">' + esc(sub.join(" · ")) + '</p>' : '<p class="meta">주변 등록 장소</p>') +
         '<div class="actions">' + acts + '</div></li>';
     }).join("");
+
+    /* 상단 안내: 지금 몇 곳이 보이는지 한눈에 */
+    var five = S.items.filter(function(x){ return x.dist <= 450; }).length;
+    var badge;
+    if (hasMore){
+      badge = S.expanded
+        ? '<span class="topBadge">전체 ' + total + '곳 보는 중</span>'
+        : '<span class="topBadge">추천 TOP ' + top.length + ' <i>(전체 ' + total + '곳 중)</i></span>';
+    } else {
+      badge = '<span class="topBadge">' + total + '곳 모두 표시</span>';
+    }
+    $("summary").innerHTML = "5분 이내 <b>" + five + "곳</b> · 이 반경 <b>" + inRadius + "곳</b>" + badge;
+
+    /* 전체 보기 / TOP 5만 보기 토글 */
+    if (hasMore){
+      elMore.hidden = false;
+      var moreBtn = $("moreBtn");
+      moreBtn.textContent = S.expanded
+        ? "▲ TOP 5만 보기"
+        : "▼ 전체 " + total + "곳 다 보기 (추천 TOP " + top.length + " + " + (total - top.length) + "곳 더)";
+      moreBtn.setAttribute("aria-expanded", S.expanded ? "true" : "false");
+    } else {
+      elMore.hidden = true;
+    }
+  }
+
+  /* ───────────────────────── TOP 5 선별 ─────────────────────────
+     점수 = 가까울수록 가점 + 정보(영업시간·전화·홈페이지·업종)가 많을수록 가점
+           − 아파트·건물·주차장 같은 '가게가 아닌 이름' 감점
+           − 같은 체인·비슷한 업종으로 한 곳에 쏠리지 않도록 다양성 감점 */
+  var NOT_A_PLACE = /(아파트|오피스텔|빌라|맨션|マンション|アパート|주차장|駐車場|파킹|빌딩|ビル|코아|상가$)/;
+
+  function brandKey(name){
+    var k = String(name || "").toLowerCase().replace(/[\s\-_.·()（）\[\]【】]/g, "");
+    for (var i = 0; i < 3; i++){
+      var next = k.replace(/(駅前店|駅前|駅ビル店|本店|支店|店|점|호점|지점)$/, "");
+      if (next === k) break;
+      k = next;
+    }
+    return k;
+  }
+
+  function baseScore(x){
+    var s = 0;
+    s += Math.max(0, 40 - (x.dist / 500) * 40);   /* 가까울수록 최대 40점 */
+    if (x.hours) s += 8;
+    if (x.phone) s += 6;
+    if (x.website) s += 6;
+    if (x.cuisine) s += 5;
+    if (x.addr) s += 3;
+    if (x.kind) s += 2;
+    if (NOT_A_PLACE.test(x.name)) s -= 25;
+    if (x.cat === "transit") s -= 4;              /* 역·출입구는 참고용으로 뒤로 */
+    return s;
+  }
+
+  function pickTop(list, n){
+    var pool = list.map(function(x){ return { x: x, base: baseScore(x), key: brandKey(x.name) }; });
+    var out = [], brand = {}, cat = {};
+    while (out.length < n && pool.length){
+      var bi = 0, bv = -1e9;
+      for (var i = 0; i < pool.length; i++){
+        var c = pool[i];
+        var v = c.base - (brand[c.key] || 0) * 30 - (cat[c.x.cat] || 0) * 4;
+        if (v > bv){ bv = v; bi = i; }
+      }
+      var win = pool.splice(bi, 1)[0];
+      out.push(win.x);
+      brand[win.key] = (brand[win.key] || 0) + 1;
+      cat[win.x.cat] = (cat[win.x.cat] || 0) + 1;
+    }
+    return out;
   }
 
   function setStatus(msg, cls){
@@ -615,6 +721,7 @@
     S.region = regionOf(lat, lon);
     S.items = []; S.byId = {}; S.failed = 0; S.blocked = false; S.scanned = false;
     S.ovpCount = 0; S.ovpFail = false; S.errs = []; S.nomOk = 0; S.flaky = 0;
+    S.expanded = false;
     S.label = label || S.label;
     S.radius = S.radius || 450;
 
@@ -887,6 +994,7 @@
     var b = e.target.closest("button[data-r]");
     if (!b) return;
     S.radius = Number(b.dataset.r);
+    S.expanded = false;
     Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
       x.setAttribute("aria-pressed", x === b ? "true" : "false");
     });
@@ -901,10 +1009,17 @@
     var b = e.target.closest("button[data-c]");
     if (!b) return;
     S.cat = b.dataset.c;
+    S.expanded = false;
     Array.prototype.forEach.call(this.querySelectorAll("button"), function(x){
       x.setAttribute("aria-pressed", x === b ? "true" : "false");
     });
     render();
+  });
+
+  $("moreBtn").addEventListener("click", function(){
+    S.expanded = !S.expanded;
+    render();
+    if (!S.expanded) $("list").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   /* ───────────────────────── 시작: URL 좌표가 있으면 바로 스캔 */
