@@ -542,8 +542,9 @@
       if (x.kind) sub.push(x.kind);
       if (x.addr) sub.push(x.addr);
       if (x.hours) sub.push(x.hours);
-      var orig = (x.nameKo && x.nameJa && x.nameKo !== x.nameJa) ? x.nameJa :
-                 (!x.nameKo && x.nameJa && x.nameJa !== x.name ? x.nameJa : "");
+      /* 원어(일본어) 이름 줄은 일본에서만 — 한국 카드에 'スターバックス'는 소음 */
+      var orig = (S.region === "JP" && x.nameJa && x.nameJa !== x.name) ?
+                 ((x.nameKo && x.nameKo !== x.name) ? x.name : x.nameJa) : "";
       var acts = '<a class="act gmap" href="' + gmap + '" target="_blank" rel="noopener">구글지도</a>';
       if (S.region === "KR"){
         var q = encodeURIComponent(x.name);
