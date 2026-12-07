@@ -886,6 +886,10 @@
     });
     updateSub();
     render();
+    if (S.scanned && S.items.length){
+      var inR = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
+      setStatus("스캔 완료! " + walkMin(S.radius) + "분권 " + inR + "곳 · 카드를 누르면 구글지도로 이어져요.");
+    }
   });
   $("catChips").addEventListener("click", function(e){
     var b = e.target.closest("button[data-c]");
