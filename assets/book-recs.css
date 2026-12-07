@@ -1,0 +1,106 @@
+/* ─────────────────────────────────────────────────────────────
+   함께 읽으면 좋은 책 (쿠팡 파트너스 제휴 도서 카드)
+   각 페이지의 :root 변수(--card/--panel, --text/--ink, --border/--line,
+   --muted/--inkSoft, --accent)를 그대로 물려받아 다크·라이트 톤을 따라갑니다.
+   ───────────────────────────────────────────────────────────── */
+
+.bookrec {
+  --br-card: var(--card, var(--panel, #ffffff));
+  --br-text: var(--text, var(--ink, #151924));
+  --br-muted: var(--muted, var(--inkSoft, #5d677c));
+  --br-border: var(--border, var(--line, #e5e8f0));
+  --br-accent: var(--accent, var(--teal, #2563eb));
+  --br-soft: var(--accent-bg, var(--navy-soft, var(--tealSoft, rgba(37, 99, 235, 0.07))));
+
+  margin: 28px 0 6px;
+  padding: 20px 20px 16px;
+  background: var(--br-card);
+  color: var(--br-text);
+  border: 1px solid var(--br-border);
+  border-radius: 18px;
+}
+
+.bookrec-head { margin-bottom: 14px; }
+
+.bookrec-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--br-text);
+}
+
+.bookrec-head p {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--br-muted);
+  word-break: keep-all;
+}
+
+.bookrec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.bookrec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 14px;
+  background: var(--br-soft);
+  border: 1px solid var(--br-border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--br-text);
+  transition: border-color .15s ease, transform .15s ease;
+}
+
+.bookrec-item:hover,
+.bookrec-item:focus-visible {
+  border-color: var(--br-accent);
+  transform: translateY(-1px);
+}
+
+.bookrec-tag {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: var(--br-accent);
+}
+
+.bookrec-title {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--br-text);
+  word-break: keep-all;
+}
+
+.bookrec-meta {
+  font-size: 12px;
+  color: var(--br-muted);
+}
+
+.bookrec-cta {
+  margin-top: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--br-accent);
+}
+
+.bookrec-disclosure {
+  margin: 14px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed var(--br-border);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--br-muted);
+  word-break: keep-all;
+}
+
+@media (max-width: 520px) {
+  .bookrec { margin: 22px 0 4px; padding: 17px 16px 13px; border-radius: 16px; }
+  .bookrec-grid { grid-template-columns: 1fr; }
+}
