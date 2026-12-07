@@ -562,6 +562,9 @@
   }
 
   /* ─────────────── API ─────────────── */
+  /* 기본 경로: 서버 프록시(/api/gongmae)가 인증키를 대신 쓴다 — 방문자는 키를 넣지 않아도 된다.
+     인증키를 직접 넣은 방문자는 예전처럼 브라우저에서 data.go.kr을 직접 호출한다(선택). */
+  var PROXY = '/api/gongmae';
   var API_ENDPOINTS = {
     onbid: 'https://apis.data.go.kr/B010003/OnbidRlstListSrvc2/getRlstCltrList2',
     apt: 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev',
@@ -613,14 +616,22 @@
       '· 회사망·광고차단 확장·보안 프로그램이 <span class="mono">apis.data.go.kr</span>을 막는 경우가 있습니다.<br>' +
       '· 아래 <b>응답 붙여넣기</b>에 포털에서 받은 원문을 넣으면 같은 파서로 판독할 수 있습니다.', 'err');
   }
-  function requireKey() {
-    if (!state.apiKey) {
-      status('먼저 공공데이터포털 인증키를 저장하세요. <a href="https://www.data.go.kr/iim/api/selectAcountList.do" target="_blank" rel="noopener">data.go.kr → 마이페이지 → 인증키</a>', 'warn');
-      $('apiKey').focus();
-      $('live').open = true;
-      return null;
-    }
-    return state.apiKey;
+  async function getJson(url) {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 25000);
+    try {
+      var res = await fetch(url, { headers: { Accept: 'application/json' } });
+      var text = await res.text();
+      try { return JSON.parse(text); }
+      catch (e) { return { ok: false, code: 'BAD_JSON', error: '서버 응답을 읽지 못했습니다(HTTP ' + res.status + ').' }; }
+    } finally { clearTimeout(timer); }
+  }
+  function proxyErr(j) {
+    var c = String((j && j.code) || '');
+    if (c === 'NO_SERVER_KEY') return '실시간 서버가 아직 연결되지 않았습니다(서버 인증키 미설정). 위 11건 실측과 응답 붙여넣기로 모든 기능을 그대로 쓸 수 있습니다.';
+    if (c === 'FORBIDDEN_ORIGIN') return '이 주소에서는 실시간 조회를 쓸 수 없습니다. zuvor.pages.dev에서 열어 주세요.';
+    if (ERR[c]) return ERR[c] + (j && j.error ? ' <span style="font-weight:600">(' + esc(j.error) + ')</span>' : '');
+    return '실시간 조회에 실패했습니다 — ' + esc((j && j.error) || '알 수 없는 오류');
   }
 
   function parseOnbidText(text, httpStatus) {
@@ -643,11 +654,12 @@
       var h = data.OpenAPI_ServiceResponse.cmmMsgHeader || {};
       return { error: errText(h.returnReasonCode || '', h.returnAuthMsg || h.errMsg || '') };
     }
-    var head = data && data.response && data.response.header;
+    var root = (data && data.response) || data || {};
+    var head = root.header;
     if (head && head.resultCode && head.resultCode !== '00') {
       return { error: errText(head.resultCode, head.resultMsg) };
     }
-    var body = data && data.response && data.response.body;
+    var body = root.body;
     if (!body) {
       if (data && data.cmmMsgHeader) return { error: errText(data.cmmMsgHeader.returnReasonCode || '', data.cmmMsgHeader.returnAuthMsg || '') };
       return { error: '예상한 응답 구조가 아닙니다. 온비드 물건목록 API 응답인지 확인하세요.' };
@@ -722,18 +734,43 @@
   }
 
   async function loadOnbid() {
-    var key = requireKey(); if (!key) return;
+    var key = state.apiKey;
     var prpts = Array.prototype.slice.call(document.querySelectorAll('#prptList input:checked')).map(function (c) { return c.value; });
     if (!prpts.length) { status('재산유형을 하나 이상 선택하세요.', 'warn'); return; }
+    var rows = Number($('obRows').value) || 50;
+    var fails = num($('obFails').value);
+    status('온비드에서 입찰 중·예정 물건을 불러오는 중…', 'info');
+
+    /* 키가 없으면 서버 프록시로 조회한다(기본 경로) */
+    if (!key) {
+      var q = new URLSearchParams({
+        op: 'list', prptDivCd: prpts.join(','), pvctTrgtYn: 'N', numOfRows: String(rows), pageNo: '1'
+      });
+      if ($('obSido').value) q.set('lctnSdnm', $('obSido').value);
+      if ($('obSgg').value.trim()) q.set('lctnSggnm', $('obSgg').value.trim());
+      if (fails) q.set('usbdNftStart', String(fails));
+      try {
+        var j = await getJson(PROXY + '?' + q.toString());
+        if (!j.ok) { status(proxyErr(j), 'err'); return; }
+        state.onbidResults = j.items || [];
+        if (!state.onbidResults.length) {
+          status('조건에 맞는 물건이 없습니다. 시도·시군구를 넓히거나 재산유형을 추가해 보세요.', 'warn');
+          renderOnbidResults();
+          return;
+        }
+        status('온비드 ' + (j.total || 0) + '건 중 ' + state.onbidResults.length + '건을 불러왔습니다. (입찰 중·예정, 수의계약 제외 · 서버 경유)', 'ok');
+        renderOnbidResults();
+      } catch (e) { netError(e); }
+      return;
+    }
+
     var params = {
-      serviceKey: key, pageNo: 1, numOfRows: Number($('obRows').value) || 50, resultType: 'json',
+      serviceKey: key, pageNo: 1, numOfRows: rows, resultType: 'json',
       prptDivCd: prpts.join(','), pvctTrgtYn: 'N', dspsMthodCd: '0001'
     };
     if ($('obSido').value) params.lctnSdnm = $('obSido').value;
     if ($('obSgg').value.trim()) params.lctnSggnm = $('obSgg').value.trim();
-    var fails = num($('obFails').value);
     if (fails) params.usbdNftStart = fails;
-    status('온비드에서 입찰 중·예정 물건을 불러오는 중…', 'info');
     try {
       var r = await getText(buildUrl(API_ENDPOINTS.onbid, params));
       var parsed = parseOnbidText(r.text, r.status);
@@ -840,16 +877,23 @@
   }
 
   async function loadMolit() {
-    var key = requireKey(); if (!key) return;
+    var key = state.apiKey;
     var lawd = $('mLawd').value.trim();
     if (!/^\d{5}$/.test(lawd)) { status('법정동코드 5자리를 입력하세요. 예: 강북구 11305, 은평구 11380', 'warn'); return; }
     var ym = ($('mMonth').value || '').replace('-', '');
     if (!/^\d{6}$/.test(ym)) { status('계약년월을 선택하세요.', 'warn'); return; }
     var kind = $('mKind').value;
-    var url = buildUrl(API_ENDPOINTS[kind], { serviceKey: key, LAWD_CD: lawd, DEAL_YMD: ym, pageNo: 1, numOfRows: 1000 });
+    var url = key
+      ? buildUrl(API_ENDPOINTS[kind], { serviceKey: key, LAWD_CD: lawd, DEAL_YMD: ym, pageNo: 1, numOfRows: 1000 })
+      : PROXY + '?op=trade&kind=' + encodeURIComponent(kind) + '&lawd=' + encodeURIComponent(lawd) + '&ym=' + encodeURIComponent(ym) + '&numOfRows=1000';
     status('국토부 실거래가를 불러오는 중… (응답이 XML이라 1~3초 걸립니다)', 'info');
     try {
       var r = await getText(url);
+      /* 프록시는 정상 XML 대신 JSON 오류를 돌려줄 수 있다 */
+      if (!key && /^\s*\{/.test(r.text)) {
+        var j = null; try { j = JSON.parse(r.text); } catch (e) { j = null; }
+        if (j && j.ok === false) { status(proxyErr(j), 'err'); return; }
+      }
       var parsed = parseMolitXml(r.text);
       if (parsed.error) { status(parsed.error, 'err'); return; }
       if (!parsed.items.length) {
@@ -1022,8 +1066,8 @@
   }
   function updateKeyBadge() {
     var b = $('keyBadge');
-    if (state.apiKey) { b.className = 'badge on'; b.textContent = '키 저장됨 · ' + state.apiKey.slice(0, 4) + '…' + state.apiKey.slice(-4); }
-    else { b.className = 'badge off'; b.textContent = '키 없음'; }
+    if (state.apiKey) { b.className = 'badge on'; b.textContent = '내 키 사용 · ' + state.apiKey.slice(0, 4) + '…' + state.apiKey.slice(-4); }
+    else { b.className = 'badge on'; b.textContent = '서버 연결 · 키 없이 조회'; }
   }
 
   function init() {

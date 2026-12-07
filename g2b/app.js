@@ -18,9 +18,11 @@
 
   var state = {
     q: '', preset: 'all', grade: '', org: '', contract: '', region: '', deadline: '', sort: 'fit',
-    apiKey: '', apiPath: 'ad', apiKeyword: '', apiDays: '14',
+    apiKey: '', apiPath: 'ad', apiKeyword: '', apiDays: '6',
     apiItems: [], apiAt: '', apiError: ''
   };
+  /* 서버 프록시(/api/g2b)가 인증키를 대신 쓴다 — 방문자는 키를 넣지 않아도 실시간 공고를 받는다. */
+  var PROXY = '/api/g2b';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) {
@@ -331,7 +333,8 @@
     try { state.apiKey = localStorage.getItem(LS.key) || ''; } catch (e) { }
     try { state.apiPath = localStorage.getItem(LS.path) || 'ad'; } catch (e) { }
     try { state.apiKeyword = localStorage.getItem(LS.kw) || ''; } catch (e) { }
-    try { state.apiDays = localStorage.getItem(LS.days) || '14'; } catch (e) { }
+    try { state.apiDays = localStorage.getItem(LS.days) || '6'; } catch (e) { }
+    if (!(Number(state.apiDays) >= 1 && Number(state.apiDays) <= 6)) state.apiDays = '6';
     $('apiKey').value = state.apiKey;
     $('apiPath').value = state.apiPath;
     $('apiKeyword').value = state.apiKeyword;
@@ -342,11 +345,13 @@
     var dot = $('apiDot'), t = $('apiStat');
     if (state.apiKey) {
       dot.className = 'dot on';
-      t.innerHTML = '키 저장됨 · ' + esc(state.apiKey.slice(0, 4)) + '…' + esc(state.apiKey.slice(-4)) +
+      t.innerHTML = '내 키 사용 · ' + esc(state.apiKey.slice(0, 4)) + '…' + esc(state.apiKey.slice(-4)) +
         (state.apiAt ? ' · 마지막 호출 ' + esc(state.apiAt) + ' (' + state.apiItems.length + '건)' : ' · 아직 호출 안 함');
     } else {
-      dot.className = 'dot';
-      t.textContent = '키 없음 — 내장 공고 ' + (DATA.items || []).length + '건으로 동작 중';
+      dot.className = 'dot on';
+      t.innerHTML = '서버 연결 — 키 없이 실시간 조회' + (state.apiAt
+        ? ' · 마지막 호출 ' + esc(state.apiAt) + ' (' + state.apiItems.length + '건)'
+        : ' · [실시간 공고 불러오기]를 누르면 조달청 최신 공고를 바로 받아옵니다');
     }
   }
   function ymdhm(d) {
@@ -354,9 +359,12 @@
       String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
   }
   function apiUrl() {
-    var base = 'https://apis.data.go.kr/1230000/' + (state.apiPath === 'old' ? '' : 'ad/') + 'BidPublicInfoService/getBidPblancListInfoServc';
+    var base = state.apiPath === 'old'
+      ? 'https://apis.data.go.kr/1230000/BidPublicInfoService/getBidPblancListInfoServc'
+      : 'https://apis.data.go.kr/1230000/ad/BidPublicInfoService02/getBidPblancListInfoServc02';
     var now = new Date();
-    var bgn = new Date(now.getTime() - Number(state.apiDays || 14) * 86400000);
+    var days = Math.min(6, Math.max(1, Number(state.apiDays) || 6));
+    var bgn = new Date(now.getTime() - days * 86400000);
     var p = [
       'serviceKey=' + encodeURIComponent(state.apiKey),
       'numOfRows=100', 'pageNo=1', 'type=json', 'inqryDiv=1',
@@ -366,15 +374,48 @@
     if (kw) p.push('bidNtceNm=' + encodeURIComponent(kw));
     return base + '?' + p.join('&');
   }
+  function proxyError(j) {
+    var c = String((j && j.code) || '');
+    if (c === 'NO_SERVER_KEY') return '실시간 서버가 아직 연결되지 않았습니다(서버 인증키 미설정). 아래 내장 공고로 계속 동작합니다.';
+    if (c === 'FORBIDDEN_ORIGIN') return '이 주소에서는 실시간 조회를 쓸 수 없습니다. zuvor.pages.dev에서 열어 주세요.';
+    if (c === '22') return '오늘 조회 한도를 넘었습니다. 잠시 뒤 다시 시도하세요.';
+    return '실시간 조회 실패 — ' + ((j && j.error) || '알 수 없는 오류') + (c ? ' (code ' + c + ')' : '');
+  }
+  /* 키 없이 서버 프록시로 조회한다(기본 경로) */
+  function proxyFetch(msg, days) {
+    var q = new URLSearchParams({ days: String(days), rows: '100', page: '1' });
+    var kw = (state.apiKeyword || '').trim();
+    if (kw) q.set('kw', kw);
+    msg.className = 'apimsg';
+    msg.textContent = '조달청 나라장터에서 최근 ' + days + '일 공고를 불러오는 중… (서버 경유)';
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    fetch(PROXY + '?' + q.toString(), { signal: ctrl.signal, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.text().then(function (t) { return { status: r.status, text: t }; }); })
+      .then(function (res) {
+        clearTimeout(timer);
+        var j = null;
+        try { j = JSON.parse(res.text); } catch (e) { j = null; }
+        if (!j) throw new Error('서버 응답을 읽지 못했습니다(HTTP ' + res.status + ').');
+        if (!j.ok) throw new Error(proxyError(j));
+        var items = Array.isArray(j.items) ? j.items : [];
+        applyApiItems(items);
+        msg.className = 'apimsg ok';
+        msg.textContent = '실시간 ' + (j.total || items.length) + '건 중 판독 가능 ' + state.apiItems.length + '건을 목록 위에 추가했습니다. (최근 ' + days + '일 · 서버 경유)';
+        renderAll();
+      })
+      .catch(function (err) {
+        clearTimeout(timer);
+        state.apiError = err.name === 'AbortError' ? '응답 시간 초과(20초). 잠시 후 다시 시도하세요.' : String(err.message || err);
+        msg.className = 'apimsg err';
+        msg.textContent = '실패: ' + state.apiError;
+        renderList();
+      });
+  }
   function apiFetch() {
     var msg = $('apiMsg');
-    if (!state.apiKey) {
-      msg.className = 'apimsg err';
-      msg.textContent = '인증키가 없습니다. data.go.kr에서 "나라장터 입찰공고정보서비스" 활용신청 후 일반 인증키(Decoding)를 붙여넣고 [키 저장]을 눌러 주세요.';
-      $('apiBox').classList.add('show');
-      $('apiKey').focus();
-      return;
-    }
+    var days = Math.min(6, Math.max(1, Number(state.apiDays) || 6));
+    if (!state.apiKey) { proxyFetch(msg, days); return; }
     msg.className = 'apimsg';
     msg.textContent = '불러오는 중… (조달청 서버 응답에 따라 최대 20초)';
     var ctrl = new AbortController();
@@ -416,7 +457,7 @@
     var seen = {};
     (DATA.items || []).forEach(function (it) { seen[it.id] = 1; });
     var mapped = [];
-    raw.forEach(function (r) {
+    (raw || []).forEach(function (r) {
       var no = String(r.bidNtceNo || '').trim();
       var ord = String(r.bidNtceOrd || '000').trim();
       var id = 'api-' + no + '-' + ord;

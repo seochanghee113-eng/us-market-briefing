@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강사·용역 나라장터 입찰 레이더 | 노후준비·은퇴설계·금융교육 공고 판독</title>
-  <meta name="description" content="나라장터 용역 공고를 노후준비·은퇴설계·재무·금융사기 예방·인문교양 강의 키워드로 걸러 적합도(🟢 강사 참여 추천 / 🟡 검토 / ⚪ 일반 / 🔴 자격 미달)를 판독합니다. 2026-12-06 실제 조회 공고 13건 내장, 공공데이터포털 인증키를 넣으면 조달청 입찰공고정보서비스(용역)를 직접 호출." />
+  <meta name="description" content="나라장터 용역 공고를 노후준비·은퇴설계·재무·금융사기 예방·인문교양 강의 키워드로 걸러 적합도(🟢 강사 참여 추천 / 🟡 검토 / ⚪ 일반 / 🔴 자격 미달)를 판독합니다. 2026-12-06 실제 조회 공고 13건 내장, 인증키 없이 조달청 입찰공고정보서비스(용역)를 실시간 조회." />
   <meta name="keywords" content="나라장터, 입찰공고, 용역, 강사, 강의용역, 노후준비, 은퇴설계, 생애설계, 금융교육, 재무설계, 평생교육, 강사섭취, 공공데이터포털, 조달청" />
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -323,21 +323,21 @@
   </section>
 
   <section class="card">
-    <h2>실시간 연동 — 공공데이터포털 인증키</h2>
-    <div class="sub">키를 넣으면 조달청 <b>나라장터 입찰공고정보서비스(용역)</b>를 브라우저에서 직접 호출해 오늘 올라온 공고까지 같은 판독 규칙으로 보여 줍니다.</div>
-    <div class="apistat"><span class="dot" id="apiDot"></span><span id="apiStat">키 없음 — 내장 공고 13건으로 동작 중</span></div>
+    <h2>실시간 연동 — 나라장터 최신 공고</h2>
+    <div class="sub">버튼 하나만 누르면 조달청 <b>나라장터 입찰공고정보서비스(용역)</b>의 최신 공고를 같은 판독 규칙으로 보여 줍니다. <b>인증키를 넣지 않아도 서버가 대신 조회</b>합니다. 내 키를 넣으면 그 브라우저에서 직접 호출합니다(선택). 조달청 정책상 조회기간은 최근 6일까지입니다.</div>
+    <div class="apistat"><span class="dot" id="apiDot"></span><span id="apiStat">서버 연결 — 키 없이 실시간 조회</span></div>
     <div class="apibox" id="apiBox">
       <div class="apigrid">
-        <input id="apiKey" type="password" placeholder="일반 인증키(Decoding) 붙여넣기" autocomplete="off" spellcheck="false" />
+        <input id="apiKey" type="password" placeholder="(선택) 내 일반 인증키(Decoding)" autocomplete="off" spellcheck="false" />
         <select id="apiPath">
-          <option value="ad">신규: /ad/BidPublicInfoService</option>
+          <option value="ad">신규: /ad/BidPublicInfoService02</option>
           <option value="old">구: /BidPublicInfoService</option>
         </select>
-        <input id="apiKeyword" type="text" placeholder="공고명 검색어 (비우면 '교육')" />
+        <input id="apiKeyword" type="text" placeholder="공고명 검색어 (선택)" />
         <select id="apiDays">
-          <option value="7">최근 7일 공고</option>
-          <option value="14" selected>최근 14일 공고</option>
-          <option value="30">최근 30일 공고</option>
+          <option value="1">최근 1일 공고</option>
+          <option value="3">최근 3일 공고</option>
+          <option value="6" selected>최근 6일 공고</option>
         </select>
       </div>
       <div class="actions">
@@ -345,7 +345,7 @@
         <button class="btn" id="apiSave" type="button">키 저장</button>
         <button class="btn" id="apiClear" type="button">키 삭제</button>
       </div>
-      <div class="apimsg" id="apiMsg">키는 이 브라우저(localStorage)에만 저장되고 어디로도 전송되지 않습니다. 공고 조회 외의 용도로 쓰지 않습니다.</div>
+      <div class="apimsg" id="apiMsg">기본은 서버 경유라 키가 필요 없습니다. 내 키를 저장하면 이 브라우저(localStorage)에만 남고 다른 곳으로 전송되지 않습니다.</div>
     </div>
   </section>
 

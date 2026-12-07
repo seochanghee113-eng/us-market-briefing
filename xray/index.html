@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>은퇴·창업용 인력·상권 X-ray | 국민연금 입퇴사 × 상가 점포 × 실거래·임대료 교차 판독</title>
-<meta name="description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. ① 국민연금 사업장가입자 월별 순증감(일자리 활력) ② 업종별 점포 수·개폐업·경쟁 밀도 ③ 임대료·공실률·상업용 실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 2026년 2분기 서울시 상권분석서비스·한국부동산원 임대동향조사·국민연금공단 빅데이터 실측값 내장, data.go.kr 인증키를 넣으면 3종 API 실시간 조회, 내 조건 입력 시뮬레이터 포함." />
+<meta name="description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. ① 국민연금 사업장가입자 월별 순증감(일자리 활력) ② 업종별 점포 수·개폐업·경쟁 밀도 ③ 임대료·공실률·상업용 실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 2026년 2분기 서울시 상권분석서비스·한국부동산원 임대동향조사·국민연금공단 빅데이터 실측값 내장, 인증키 없이 3종 API 실시간 조회, 내 조건 입력 시뮬레이터 포함." />
 <meta name="keywords" content="상권분석, 창업, 은퇴 창업, 국민연금 가입 사업장, 입사 퇴사, 소상공인 상가정보, 상권 과밀도, 임대료 부담, 공실률, 상업용 부동산 실거래가, 손익분기, 서울 상권, 공공데이터" />
 <meta name="author" content="서창희 (Changhee Seo)" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -351,12 +351,12 @@ dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
 
 <section class="card" id="apiCard">
   <h2>공공데이터 3종 실시간 연동 <span class="mono" style="font-size:12px;color:var(--faint)">data.go.kr</span></h2>
-  <p class="sub">공공데이터포털 <b>일반 인증키(Decoding)</b>를 넣으면 ① 국민연금 가입 사업장 내역 ② 소상공인 상가(상권)정보 ③ 국토부 상업·주거 실거래가를 이 브라우저에서 직접 호출합니다. 키는 이 기기에만 저장되고 서버로 보내지 않습니다.</p>
+  <p class="sub"><b>인증키를 넣지 않아도</b> 서버가 대신 조회합니다 — ① 국민연금 가입 사업장 내역 ② 소상공인 상가(상권)정보 ③ 국토부 상업·주거 실거래가. 아래 버튼을 그대로 누르세요. 내 키를 넣으면 그 브라우저에서 직접 호출합니다(선택).</p>
   <div class="keybox">
     <div class="field">
-      <label for="apiKey">일반 인증키 (Decoding)</label>
-      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="data.go.kr 마이페이지 › 일반 인증키(Decoding)">
-      <span class="hint">발급: data.go.kr › 활용신청 (국민연금 3046071 · 상가 15012005 · 상업업무용 15126463 · 아파트 15126469)</span>
+      <label for="apiKey">(선택) 내 일반 인증키 (Decoding)</label>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="비우면 서버 경유로 조회합니다">
+      <span class="hint">서버 경유가 막힐 때만 쓰는 우회로입니다. 키는 이 기기에만 저장되고 서버로 보내지 않습니다.</span>
     </div>
     <button class="btn" id="keySave">저장</button>
     <button class="btn warn" id="keyDel">삭제</button>
@@ -416,7 +416,7 @@ dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
   </div>
 
   <div class="msg info on" style="margin-top:12px">
-    <b>연동 상태</b> — 요청 경로·CORS·오류 코드 처리는 실제 호출로 검증했습니다(가짜 키 → <span class="mono">SERVICE_KEY_IS_NOT_REGISTERED_ERROR(30)</span>). 실데이터 목록은 <b>인증키가 없어 아직 받아보지 못했습니다</b>. 키를 넣으면 바로 조회됩니다.
+    <b>연동 상태</b> — 실시간 조회는 사이트 서버(Cloudflare)가 공공데이터포털 인증키를 대신 써서 처리합니다. 방문자는 키를 몰라도 되고, 응답은 15~30분 캐시해 일일 호출 한도를 지킵니다. 상업업무용 실거래는 이 계정에 활용신청이 없으면 아파트·오피스텔로 조회하세요.
   </div>
 </section>
 

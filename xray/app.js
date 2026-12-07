@@ -497,10 +497,28 @@
       }).join('') + '</tbody></table></div>';
   }
 
-  function requireKey() {
-    key = (localStorage.getItem(LS_KEY) || '').trim();
-    if (!key) { msg('먼저 일반 인증키(Decoding)를 저장하세요. 키 없이도 <b>응답 붙여넣기</b> 탭으로 표를 만들 수 있습니다.', 'err'); return false; }
-    return true;
+  /* 키가 없으면 서버 프록시(/api/xray)가 대신 조회한다 — 방문자는 키를 넣지 않아도 된다. */
+  var PROXY = '/api/xray';
+  function refreshKey() {
+    try { key = (localStorage.getItem(LS_KEY) || '').trim(); } catch (e) { key = ''; }
+    return key;
+  }
+  function px(url) {
+    return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = JSON.parse(t); } catch (e) { j = null; }
+        if (!j) return { ok: false, code: 'BAD_JSON', error: '서버 응답을 읽지 못했습니다(HTTP ' + r.status + ').' };
+        return j;
+      });
+    });
+  }
+  function pxErr(j) {
+    var c = String((j && j.code) || '');
+    if (c === 'NO_SERVER_KEY') return '실시간 서버가 아직 연결되지 않았습니다(서버 인증키 미설정). 내장 실측값과 <b>응답 붙여넣기</b> 탭으로 그대로 쓸 수 있습니다.';
+    if (c === 'FORBIDDEN_ORIGIN') return '이 주소에서는 실시간 조회를 쓸 수 없습니다. zuvor.pages.dev에서 열어 주세요.';
+    if (ERR[c]) return ERR[c];
+    return '실시간 조회 실패 — ' + esc((j && j.error) || '알 수 없는 오류') + (c ? ' <span class="mono">(code ' + esc(c) + ')</span>' : '');
   }
 
   $('keySave').onclick = function () {
@@ -525,16 +543,46 @@
 
   /* ① 국민연금 */
   var npsRows = [];
+  function showNpsSearch(items) {
+    npsRows = items;
+    msg('사업장 ' + items.length + '건을 찾았습니다. 한 곳을 고르면 월별 가입자·입퇴사 추이를 불러옵니다.', 'ok');
+    $('npsRes').innerHTML =
+      '<h4>검색 결과</h4><div style="overflow:auto"><table><thead><tr><th>사업장명</th><th>사업자번호(앞6)</th><th>가입자수</th><th>주소</th><th></th></tr></thead><tbody>' +
+      items.slice(0, 12).map(function (it, idx) {
+        var nm = it.wkplNm || it.wkplNm2 || it.jnngpNm || '—';
+        var bizno = it.bzowrRgstNo || '—';
+        var cnt = it.jnngpCnt || it.totJnngpCnt || it.gjngpCnt || '—';
+        var addr = it.wkplRoadNmDtlAddr || it.wkplRoadAddr || it.ldongAddr || it.wkplAddr || '—';
+        return '<tr><td>' + fmtCell(nm) + '</td><td>' + fmtCell(bizno) + '</td><td>' + fmtCell(cnt) + '</td><td>' + fmtCell(addr) + '</td>' +
+          '<td><button class="dmore" data-nps="' + idx + '">추이 →</button></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="sub" style="margin-top:8px">※ 표시 항목은 응답 구조에 따라 달라집니다. 상세·기간별 조회는 식별번호(seq)가 필요하며, 응답에 seq가 없으면 이 화면에서 열 수 없습니다.</p>';
+    $('npsRes').onclick = function (e) {
+      var b = e.target.closest('[data-nps]'); if (!b) return;
+      npsSeries(items[+b.getAttribute('data-nps')]);
+    };
+  }
   $('npsGo').onclick = function () {
-    if (!requireKey()) return;
+    refreshKey();
     var name = ($('npsName').value || '').trim();
     if (!name) { msg('사업장명은 필수입니다. 예: 삼성전자(주)', 'err'); return; }
+    var biz = ($('npsBiz').value || '').replace(/[^0-9]/g, '');
+    $('npsRes').innerHTML = '';
+    if (!key) {
+      msg('국민연금 사업장 내역을 조회 중… (서버 경유)', 'info');
+      px(PROXY + '?op=nps&name=' + encodeURIComponent(name) + '&rows=30' + (biz ? '&bizno=' + biz : ''))
+        .then(function (j) {
+          if (!j.ok) { msg(pxErr(j), 'err'); return; }
+          var items = j.items || [];
+          if (!items.length) { msg('검색 결과가 없습니다. 사업장명을 더 짧게(예: 삼성전자) 입력해 보세요. 공개 범위는 3인 이상 법인·10인 이상 개인사업장입니다.', 'err'); return; }
+          showNpsSearch(items);
+        }).catch(function (e) { msg('네트워크 오류: ' + e.message, 'err'); });
+      return;
+    }
     var q = 'serviceKey=' + encodeURIComponent(key) + '&wkplNm=' + encodeURIComponent(name) +
       '&pageNo=1&numOfRows=30&dataType=json';
-    var biz = ($('npsBiz').value || '').replace(/[^0-9]/g, '');
     if (biz) q += '&bzowrRgstNo=' + biz;
     msg('국민연금 사업장 내역을 조회 중…', 'info');
-    $('npsRes').innerHTML = '';
     get(API.nps + '/getBassInfoSearchV2?' + q).then(function (r) {
       var j = null; try { j = JSON.parse(r.text); } catch (e) { }
       if (!j) { msg(errText(r.text), 'err'); return; }
@@ -543,23 +591,7 @@
         msg(apiErr(j) ? errText(r.text) : '검색 결과가 없습니다. 사업장명을 더 짧게(예: 삼성전자) 입력해 보세요. 공개 범위는 3인 이상 법인·10인 이상 개인사업장입니다.', 'err');
         return;
       }
-      npsRows = items;
-      msg('사업장 ' + items.length + '건을 찾았습니다. 한 곳을 고르면 월별 가입자·입퇴사 추이를 불러옵니다.', 'ok');
-      $('npsRes').innerHTML =
-        '<h4>검색 결과</h4><div style="overflow:auto"><table><thead><tr><th>사업장명</th><th>사업자번호(앞6)</th><th>가입자수</th><th>주소</th><th></th></tr></thead><tbody>' +
-        items.slice(0, 12).map(function (it, idx) {
-          var nm = it.wkplNm || it.wkplNm2 || it.jnngpNm || '—';
-          var bizno = it.bzowrRgstNo || '—';
-          var cnt = it.jnngpCnt || it.totJnngpCnt || it.gjngpCnt || '—';
-          var addr = it.wkplRoadNmDtlAddr || it.wkplRoadAddr || it.ldongAddr || it.wkplAddr || '—';
-          return '<tr><td>' + fmtCell(nm) + '</td><td>' + fmtCell(bizno) + '</td><td>' + fmtCell(cnt) + '</td><td>' + fmtCell(addr) + '</td>' +
-            '<td><button class="dmore" data-nps="' + idx + '">추이 →</button></td></tr>';
-        }).join('') + '</tbody></table></div>' +
-        '<p class="sub" style="margin-top:8px">※ 표시 항목은 응답 구조에 따라 달라집니다. 상세·기간별 조회는 식별번호(seq)가 필요하며, 응답에 seq가 없으면 이 화면에서 열 수 없습니다.</p>';
-      $('npsRes').onclick = function (e) {
-        var b = e.target.closest('[data-nps]'); if (!b) return;
-        npsSeries(items[+b.getAttribute('data-nps')]);
-      };
+      showNpsSearch(items);
     }).catch(function (e) { msg('네트워크 오류: ' + e.message + ' — 회사망·광고차단이 apis.data.go.kr을 막는 경우가 있습니다.', 'err'); });
   };
 
@@ -581,11 +613,20 @@
     msg('월별 가입자·취득·상실을 6개월치 불러오는 중…', 'info');
     (function next(i) {
       if (i >= months.length) { drawNps(item, got); return; }
-      var url = API.nps + '/getPdAcctoSttusInfoSearchV2?serviceKey=' + encodeURIComponent(key) +
-        '&seq=' + encodeURIComponent(seq) + '&dataCrtYm=' + months[i] + '&pageNo=1&numOfRows=10&dataType=json';
-      get(url).then(function (r) {
-        var j = null; try { j = JSON.parse(r.text); } catch (e) { }
-        if (j) { var it = digItems(j); if (it.length) got.push(it[0]); }
+      var req;
+      if (key) {
+        var url = API.nps + '/getPdAcctoSttusInfoSearchV2?serviceKey=' + encodeURIComponent(key) +
+          '&seq=' + encodeURIComponent(seq) + '&dataCrtYm=' + months[i] + '&pageNo=1&numOfRows=10&dataType=json';
+        req = get(url).then(function (r) {
+          var j = null; try { j = JSON.parse(r.text); } catch (e) { }
+          return j ? digItems(j) : [];
+        });
+      } else {
+        req = px(PROXY + '?op=npsSeries&seq=' + encodeURIComponent(seq) + '&ym=' + months[i])
+          .then(function (j) { return (j && j.ok && j.items) ? j.items : []; });
+      }
+      req.then(function (it) {
+        if (it.length) got.push(it[0]);
         next(i + 1);
       }).catch(function () { next(i + 1); });
     })(0);
@@ -629,49 +670,67 @@
     document.querySelectorAll('#storePresets button').forEach(function (x) { x.classList.toggle('on', x === b); });
   };
 
+  function renderStore(items, total, name) {
+    var filtered = items;
+    if (name) filtered = items.filter(function (it) { return (it.indsMclsNm || '').indexOf(name) >= 0 || (it.indsSclsNm || '').indexOf(name) >= 0 || (it.indsLclsNm || '').indexOf(name) >= 0; });
+    if (!filtered.length) { msg('업종 필터에 맞는 점포가 없습니다. 업종을 비우고 다시 시도하세요.', 'err'); return; }
+    var byInd = {};
+    filtered.forEach(function (it) {
+      var k = it.indsMclsNm || it.indsSclsNm || '기타';
+      byInd[k] = (byInd[k] || 0) + 1;
+    });
+    var top = Object.keys(byInd).sort(function (a, b) { return byInd[b] - byInd[a]; }).slice(0, 10);
+    msg('조회 완료 — 표본 ' + n(items.length, 0) + '건' + (total ? ' / 전체 ' + n(total, 0) + '건' : '') + (name ? ' · 업종 필터 "' + name + '" ' + n(filtered.length, 0) + '건' : ''), 'ok');
+    $('storeRes').innerHTML =
+      '<h4>업종 분포(표본 상위 10)</h4>' +
+      '<div style="overflow:auto"><table><thead><tr><th>업종</th><th>점포</th><th>비중</th></tr></thead><tbody>' +
+      top.map(function (k) {
+        return '<tr><td>' + fmtCell(k) + '</td><td>' + n(byInd[k], 0) + '</td><td>' + n(byInd[k] / filtered.length * 100, 1) + '%</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="rowline"><button class="btn ghost" id="storeToSim">이 숫자를 경쟁 밀도에 넣기</button></div>' +
+      '<h4 style="margin-top:12px">표본 미리보기</h4>' + table(items, ['bizesNm', 'indsMclsNm', 'indsSclsNm', 'rdnmAdr', 'flrNo'], 8);
+    $('storeToSim').onclick = function () {
+      var same = name ? filtered.length : Math.max(1, Math.round(filtered.length * 0.11));
+      $('sSame').value = same;
+      $('sTotal').value = total || items.length;
+      runSim();
+      $('simCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+  }
+
   $('storeGo').onclick = function () {
-    if (!requireKey()) return;
+    refreshKey();
     var dong = ($('storeDong').value || '').replace(/[^0-9]/g, '');
     if (!dong) { msg('행정동 코드를 입력하세요. (예: 1138058000 = 은평구 응암1동)', 'err'); return; }
     var ind = ($('storeInd').value || '').trim();
     var code = (ind.match(/^[A-Z]\d{2,5}$/i) || [])[0];
     var name = code ? '' : ind;
+    msg('상가업소를 조회 중… (최대 1,000건)' + (key ? '' : ' · 서버 경유'), 'info');
+    $('storeRes').innerHTML = '';
+
+    /* 키가 없으면 서버 프록시로 조회한다(기본 경로) */
+    if (!key) {
+      px(PROXY + '?op=store&dong=' + encodeURIComponent(dong) + '&rows=1000' + (code ? '&ind=' + encodeURIComponent(code) : ''))
+        .then(function (j) {
+          if (!j.ok) { msg(pxErr(j), 'err'); return; }
+          var items = j.items || [];
+          if (!items.length) { msg('점포가 없습니다. 행정동 8자리(예: 11380580) 또는 시군구 5자리(예: 11380) 코드를 확인하세요.', 'err'); return; }
+          renderStore(items, j.total || 0, name);
+        }).catch(function (e) { msg('네트워크 오류: ' + e.message, 'err'); });
+      return;
+    }
+
     var q = 'serviceKey=' + encodeURIComponent(key) + '&divId=adongCd&key=' + dong +
       '&pageNo=1&numOfRows=1000&type=json';
     if (code) q += '&indsMclsCd=' + code;
-    msg('상가업소를 조회 중… (최대 1,000건)', 'info');
-    $('storeRes').innerHTML = '';
     get(API.store + '/storeListInDong?' + q).then(function (r) {
       var j = null; try { j = JSON.parse(r.text); } catch (e) { }
       if (!j) { msg(errText(r.text), 'err'); return; }
       var items = digItems(j);
       var total = 0;
       (function find(o) { if (!o || typeof o !== 'object' || total) return; if (o.totalCount) { total = +o.totalCount; return; } Object.keys(o).forEach(function (k) { find(o[k]); }); })(j);
-      if (!items.length) { msg(apiErr(j) ? errText(r.text) : '점포가 없거나 응답 구조를 읽지 못했습니다. 행정동 코드(10자리)를 확인하세요.', 'err'); return; }
-      var filtered = items;
-      if (name) filtered = items.filter(function (it) { return (it.indsMclsNm || '').indexOf(name) >= 0 || (it.indsSclsNm || '').indexOf(name) >= 0 || (it.indsLclsNm || '').indexOf(name) >= 0; });
-      var byInd = {};
-      filtered.forEach(function (it) {
-        var k = it.indsMclsNm || it.indsSclsNm || '기타';
-        byInd[k] = (byInd[k] || 0) + 1;
-      });
-      var top = Object.keys(byInd).sort(function (a, b) { return byInd[b] - byInd[a]; }).slice(0, 10);
-      msg('조회 완료 — 표본 ' + n(items.length, 0) + '건' + (total ? ' / 전체 ' + n(total, 0) + '건' : '') + (name ? ' · 업종 필터 "' + name + '" ' + n(filtered.length, 0) + '건' : ''), 'ok');
-      $('storeRes').innerHTML =
-        '<h4>업종 분포(표본 상위 10)</h4>' +
-        '<div style="overflow:auto"><table><thead><tr><th>업종</th><th>점포</th><th>비중</th></tr></thead><tbody>' +
-        top.map(function (k) {
-          return '<tr><td>' + fmtCell(k) + '</td><td>' + n(byInd[k], 0) + '</td><td>' + n(byInd[k] / filtered.length * 100, 1) + '%</td></tr>';
-        }).join('') + '</tbody></table></div>' +
-        '<div class="rowline"><button class="btn ghost" id="storeToSim">이 숫자를 경쟁 밀도에 넣기</button></div>' +
-        '<h4 style="margin-top:12px">표본 미리보기</h4>' + table(items, ['bizesNm', 'indsMclsNm', 'indsSclsNm', 'rdnmAdr', 'flrNo'], 8);
-      $('storeToSim').onclick = function () {
-        var same = name ? filtered.length : Math.max(1, Math.round(filtered.length * 0.11));
-        $('sSame').value = same;
-        $('sTotal').value = total || items.length;
-        runSim();
-        $('simCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
+      if (!items.length) { msg(apiErr(j) ? errText(r.text) : '점포가 없거나 응답 구조를 읽지 못했습니다. 행정동 코드(8자리)를 확인하세요.', 'err'); return; }
+      renderStore(items, total, name);
     }).catch(function (e) { msg('네트워크 오류: ' + e.message, 'err'); });
   };
 
@@ -681,14 +740,74 @@
     apt: '/RTMSDataSvcAptTradeDev/getRTMSDataSvcAptTradeDev',
     offi: '/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade'
   };
+  function renderMolit(items, ym) {
+    var rows = items.map(function (it) {
+      var amt = parseFloat(String(it.dealAmount || it.거래금액 || '').replace(/[^0-9.]/g, ''));
+      var ar = parseFloat(String(it.excluUseAr || it.전용면적 || it.totalFloorAr || '').replace(/[^0-9.]/g, ''));
+      return {
+        name: it.umdNm || it.법정동 || it.offiNm || '—',
+        use: it.buildingUse || it.buildingType || it.건물용도 || it.aptNm || '—',
+        area: ar, won: amt,
+        floor: it.floor || it.층 || '—',
+        year: it.buildYear || it.건축년도 || '—',
+        m2: amt && ar ? amt * 10000 / ar : 0
+      };
+    }).filter(function (x) { return x.m2 > 0; });
+    if (!rows.length) { msg('거래는 있으나 면적·금액을 읽지 못했습니다. 응답을 붙여넣기 탭에 넣어 확인해 보세요.', 'err'); return; }
+    var m2s = rows.map(function (x) { return x.m2; }).sort(function (a, b) { return a - b; });
+    var med = m2s[Math.floor(m2s.length / 2)];
+    var rentUnit = parseFloat(($('sRentUnit').value || '0'));
+    var yieldTxt = rentUnit > 0 && med > 0 ? (rentUnit * 1000 * 12 / med * 100).toFixed(2) + '%' : '—';
+    msg('거래 ' + n(rows.length, 0) + '건 — ㎡당 중위 ' + wonShort(med) + ' (표본 ' + n(rows.length, 0) + '건)', 'ok');
+    $('molitRes').innerHTML =
+      '<div class="sim-grid2" style="margin-top:6px">' +
+        '<div class="stat"><div class="k">㎡당 중위 매기가</div><div class="v" style="font-size:16px">' + wonShort(med) + '</div><div class="s">' + n(med / 10000, 0) + '만원/㎡</div></div>' +
+        '<div class="stat"><div class="k">표본 거래</div><div class="v">' + n(rows.length, 0) + '건</div><div class="s">' + ym.slice(0, 4) + '년 ' + ym.slice(4) + '월 계약</div></div>' +
+        '<div class="stat"><div class="k">표면 임대수익률</div><div class="v" style="font-size:16px">' + yieldTxt + '</div><div class="s">시뮬레이터 ㎡당 임대료 기준</div></div>' +
+        '<div class="stat"><div class="k">㎡당 임대료</div><div class="v">' + n(rentUnit, 1) + '천원</div><div class="s">연 ' + n(rentUnit * 12, 0) + '천원/㎡</div></div>' +
+      '</div>' +
+      '<h4 style="margin-top:12px">거래 표본 (㎡당가 오름차순 20건)</h4>' +
+      '<div style="overflow:auto"><table><thead><tr><th>법정동</th><th>용도</th><th>전용㎡</th><th>금액</th><th>㎡당</th><th>층</th><th>건축</th></tr></thead><tbody>' +
+      rows.sort(function (a, b) { return a.m2 - b.m2; }).slice(0, 20).map(function (x) {
+        return '<tr><td>' + fmtCell(x.name) + '</td><td>' + fmtCell(x.use) + '</td><td>' + n(x.area, 2) + '</td><td>' + n(x.won, 0) + '만</td><td>' + n(x.m2 / 10000, 1) + '만</td><td>' + fmtCell(x.floor) + '</td><td>' + fmtCell(x.year) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="sub" style="margin-top:8px">표면 임대수익률은 <b>연 임대료 ÷ 매매가</b>입니다. 공실·관리비·세금은 빼지 않았습니다.</p>';
+  }
+
   $('mGo').onclick = function () {
-    if (!requireKey()) return;
+    refreshKey();
     var lawd = ($('mLawd').value || '').replace(/[^0-9]/g, '');
     var ym = ($('mYm').value || '').replace(/[^0-9]/g, '');
     var kind = $('mKind').value;
     if (lawd.length !== 5 || ym.length !== 6) { msg('시군구 코드 5자리(예: 11380 은평구)와 계약년월 6자리(예: 202609)를 넣으세요.', 'err'); return; }
-    msg('실거래가를 조회 중…', 'info');
+    msg('실거래가를 조회 중…' + (key ? '' : ' (서버 경유)'), 'info');
     $('molitRes').innerHTML = '';
+
+    /* 키가 없으면 서버 프록시로 조회한다(기본 경로) */
+    if (!key) {
+      fetch(PROXY + '?op=trade&kind=' + encodeURIComponent(kind) + '&lawd=' + lawd + '&ym=' + ym + '&rows=200',
+        { headers: { Accept: 'application/xml, text/xml, */*' } })
+        .then(function (r) { return r.text().then(function (t) { return { status: r.status, text: t }; }); })
+        .then(function (r) {
+          if (/^\s*\{/.test(r.text)) {
+            var j = null; try { j = JSON.parse(r.text); } catch (e) { j = null; }
+            if (j && j.ok === false) { msg(pxErr(j), 'err'); return; }
+          }
+          var x = xmlParse(r.text);
+          if (!x) { msg(errText(r.text), 'err'); return; }
+          if (!x.items.length) {
+            if (x.head && x.head.returnReasonCode) {
+              msg(kind === 'nrg' ? '상업업무용 실거래 API는 이 사이트 계정에 아직 활용신청이 없어 조회할 수 없습니다. 아파트·오피스텔로 확인하거나, 응답 붙여넣기 탭을 쓰세요.' : errText(r.text), 'err');
+              return;
+            }
+            msg('해당 월에 거래가 없습니다. 계약 신고가 늦게 반영되니 계약년월을 한 달 앞당겨 보세요.', 'err');
+            return;
+          }
+          renderMolit(x.items, ym);
+        }).catch(function (e) { msg('네트워크 오류: ' + e.message, 'err'); });
+      return;
+    }
+
     var url = API.molit + MOLIT[kind] + '?serviceKey=' + encodeURIComponent(key) +
       '&LAWD_CD=' + lawd + '&DEAL_YMD=' + ym + '&pageNo=1&numOfRows=200';
     get(url).then(function (r) {
@@ -698,37 +817,7 @@
       if (parsed) { items = digItems(parsed); if (!items.length && apiErr(parsed)) { msg(errText(r.text), 'err'); return; } }
       else { var x = xmlParse(r.text); if (x) { items = x.items; if (!items.length && x.head.returnReasonCode) { msg(errText(r.text), 'err'); return; } } }
       if (!items.length) { msg('해당 월에 거래가 없거나 응답을 읽지 못했습니다. ' + (/SERVICE_KEY|LIMITED|INVALID/.test(r.text) ? errText(r.text) : '계약년월을 한 달 앞당겨 보세요.'), 'err'); return; }
-      var rows = items.map(function (it) {
-        var amt = parseFloat(String(it.dealAmount || it.거래금액 || '').replace(/[^0-9.]/g, ''));
-        var ar = parseFloat(String(it.excluUseAr || it.전용면적 || it.totalFloorAr || '').replace(/[^0-9.]/g, ''));
-        return {
-          name: it.umdNm || it.법정동 || it.offiNm || '—',
-          use: it.buildingUse || it.buildingType || it.건물용도 || it.aptNm || '—',
-          area: ar, won: amt,
-          floor: it.floor || it.층 || '—',
-          year: it.buildYear || it.건축년도 || '—',
-          m2: amt && ar ? amt * 10000 / ar : 0
-        };
-      }).filter(function (x) { return x.m2 > 0; });
-      if (!rows.length) { msg('거래는 있으나 면적·금액을 읽지 못했습니다. 응답을 붙여넣기 탭에 넣어 확인해 보세요.', 'err'); return; }
-      var m2s = rows.map(function (x) { return x.m2; }).sort(function (a, b) { return a - b; });
-      var med = m2s[Math.floor(m2s.length / 2)];
-      var rentUnit = parseFloat(($('sRentUnit').value || '0'));
-      var yieldTxt = rentUnit > 0 && med > 0 ? (rentUnit * 1000 * 12 / med * 100).toFixed(2) + '%' : '—';
-      msg('거래 ' + n(rows.length, 0) + '건 — ㎡당 중위 ' + wonShort(med) + ' (표본 ' + n(rows.length, 0) + '건)', 'ok');
-      $('molitRes').innerHTML =
-        '<div class="sim-grid2" style="margin-top:6px">' +
-          '<div class="stat"><div class="k">㎡당 중위 매기가</div><div class="v" style="font-size:16px">' + wonShort(med) + '</div><div class="s">' + n(med / 10000, 0) + '만원/㎡</div></div>' +
-          '<div class="stat"><div class="k">표본 거래</div><div class="v">' + n(rows.length, 0) + '건</div><div class="s">' + ym.slice(0, 4) + '년 ' + ym.slice(4) + '월 계약</div></div>' +
-          '<div class="stat"><div class="k">표면 임대수익률</div><div class="v" style="font-size:16px">' + yieldTxt + '</div><div class="s">시뮬레이터 ㎡당 임대료 기준</div></div>' +
-          '<div class="stat"><div class="k">㎡당 임대료</div><div class="v">' + n(rentUnit, 1) + '천원</div><div class="s">연 ' + n(rentUnit * 12, 0) + '천원/㎡</div></div>' +
-        '</div>' +
-        '<h4 style="margin-top:12px">거래 표본 (㎡당가 오름차순 20건)</h4>' +
-        '<div style="overflow:auto"><table><thead><tr><th>법정동</th><th>용도</th><th>전용㎡</th><th>금액</th><th>㎡당</th><th>층</th><th>건축</th></tr></thead><tbody>' +
-        rows.sort(function (a, b) { return a.m2 - b.m2; }).slice(0, 20).map(function (x) {
-          return '<tr><td>' + fmtCell(x.name) + '</td><td>' + fmtCell(x.use) + '</td><td>' + n(x.area, 2) + '</td><td>' + n(x.won, 0) + '만</td><td>' + n(x.m2 / 10000, 1) + '만</td><td>' + fmtCell(x.floor) + '</td><td>' + fmtCell(x.year) + '</td></tr>';
-        }).join('') + '</tbody></table></div>' +
-        '<p class="sub" style="margin-top:8px">표면 임대수익률은 <b>연 임대료 ÷ 매매가</b>입니다. 공실·관리비·세금은 빼지 않았습니다.</p>';
+      renderMolit(items, ym);
     }).catch(function (e) { msg('네트워크 오류: ' + e.message, 'err'); });
   };
 
