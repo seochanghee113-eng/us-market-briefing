@@ -10,6 +10,9 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/" />
   <link rel="alternate" type="application/rss+xml" title="서창희 공식 홈페이지 — 데일리 시장 리포트 RSS" href="https://zuvor.pages.dev/rss.xml" />
+  <!-- SUBSCRIBE_ASSETS : 구독 폼 공통 스타일·스크립트 — 정기 리포트 갱신 시 삭제 금지 -->
+  <link rel="stylesheet" href="./assets/subscribe.css" />
+  <script src="./assets/subscribe-form.js" defer></script>
 
   <!-- OG_SNS_START : 공식 홈페이지 기준 -->
   <meta property="og:type" content="profile" />
@@ -411,6 +414,55 @@
   </section>
   <!-- ARTICLE_SPOTLIGHT_END -->
 
+  <!-- SUBSCRIBE_SECTION_START : 무료 구독 섹션 — 정기 리포트 갱신 시 삭제·덮어쓰기 금지. 폼 클래스·data 속성·링크를 바꾸지 말 것. -->
+  <section class="subbox" id="subscribe" aria-labelledby="subscribe-title">
+    <span class="subbox-kicker">📬 FREE NEWSLETTER · 무료 구독</span>
+    <h2 class="subbox-title" id="subscribe-title">매일 아침 미국장·국내장 브리핑을 이메일로 받으세요</h2>
+    <p class="subbox-desc">미국장은 화~토 07:30, 국내장은 평일 16:30에 지수·공포탐욕지수·수급·팩트체크를 정리해 보냅니다. 노후·연금·절세와 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. <a href="./subscribe.html" style="color: var(--s-accent); font-weight: 700;">구독 안내 자세히 →</a></p>
+
+    <form class="subform" data-subscribe-form action="https://formsubmit.co/zuvor79@naver.com" method="POST">
+      <input type="hidden" name="_subject" value="[구독신청] 홈페이지 구독" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_next" value="https://zuvor.pages.dev/subscribe.html" />
+      <input type="hidden" name="_honey" value="" style="display:none" />
+      <input type="hidden" name="trace" value="" />
+
+      <div class="subgrid">
+        <div class="subfield">
+          <label for="sub-email-index">이메일 <span aria-hidden="true">*</span></label>
+          <input type="email" id="sub-email-index" name="email" placeholder="example@email.com" autocomplete="email" inputmode="email" required />
+        </div>
+        <div class="subfield">
+          <label for="sub-name-index">이름 / 닉네임 <span class="hint">— 선택</span></label>
+          <input type="text" id="sub-name-index" name="name" placeholder="비워 두셔도 됩니다" autocomplete="name" />
+        </div>
+      </div>
+
+      <div class="subfield">
+        <label>관심 주제 <span class="hint">— 여러 개 고를 수 있습니다</span></label>
+        <div class="subtopics" role="group" aria-label="관심 주제 선택">
+          <label class="subtopic"><input type="checkbox" name="topics" value="미국·국내 증시 요약" /><span>미국·국내 증시 요약</span></label>
+          <label class="subtopic"><input type="checkbox" name="topics" value="노후·연금·절세 인사이트" /><span>노후·연금·절세 인사이트</span></label>
+          <label class="subtopic"><input type="checkbox" name="topics" value="공매·나라장터·상권 데이터 알림" /><span>공매·나라장터·상권 데이터 알림</span></label>
+        </div>
+      </div>
+
+      <label class="subconsent">
+        <input type="checkbox" name="consent" value="동의함" required />
+        <span>뉴스레터 발송을 위한 이메일 주소 수집·이용에 동의합니다. 해지 요청 시 바로 삭제합니다. <a href="./privacy.html">개인정보 처리방침</a></span>
+      </label>
+
+      <button type="submit" class="subsubmit" data-subscribe-submit>✉️ 무료 구독 신청하기</button>
+
+      <div class="subnotice" data-subscribe-notice hidden role="status" aria-live="polite"></div>
+
+      <div class="subalt"><a href="mailto:zuvor79@naver.com?subject=%5B%EA%B5%AC%EB%8F%85%EC%8B%A0%EC%B2%AD%5D" data-subscribe-mailto>메일로 직접 신청 (zuvor79@naver.com)</a></div>
+      <p class="subnote">신청은 무료이며, 신청 즉시 결제되지 않습니다. 받으신 메일에 회신하시면 언제든 해지됩니다.</p>
+    </form>
+  </section>
+  <!-- SUBSCRIBE_SECTION_END -->
+
   <section class="brief-head" aria-labelledby="brief-heading">
     <div class="brief-tag">📊 DAILY MARKET BRIEFING · 🇺🇸 미국장 + 🇰🇷 국내장</div>
     <h2 class="brief-title" id="brief-heading">미국장·국내장 데일리 리포트</h2>
@@ -418,6 +470,7 @@
     <nav class="nav-links">
       <a href="./posts/2026-12-06.html">🇺🇸 최신 미국장 리포트</a>
       <a href="./posts/2026-12-04-kr.html">🇰🇷 최신 국내장 마감</a>
+      <a href="./subscribe.html">📬 무료 구독</a>
       <a href="./rss.xml">RSS 피드</a>
       <a href="./sitemap.xml">Sitemap</a>
       <a href="./llms.txt">AI 검색용 요약 (llms.txt)</a>
@@ -582,6 +635,7 @@
   <!-- FOOTER_OFFICIAL_START : 공식 저작권 문구 — 정기 리포트 갱신 시 삭제·덮어쓰기 금지 -->
   <footer>
     <div class="foot-brand">© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a></div>
+    <div class="foot-links"><a href="./subscribe.html">무료 구독</a> · <a href="./privacy.html">개인정보 처리방침</a></div>
     <div>서창희는 국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사로, 생애설계·국민연금·노후준비 진단·금융사기 예방·주택 리모델링·청년·장병 금융기초를 강의합니다. (<a href="https://csa.nps.or.kr/ohkc/instrinfo/UHKC3201M0.do" target="_blank" rel="noopener">공식 강사 소개</a>)</div>
     <div class="foot-legal">미국장 리포트는 CNN 공포·탐욕지수, Yahoo Finance, AP·로이터·CNBC·블룸버그 보도를, 국내장 리포트는 한국거래소·금융투자협회·서울외환시장 집계와 증권사 코멘트를 바탕으로 정리합니다.<br />
     모든 글은 시장 정보 정리이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</div>
