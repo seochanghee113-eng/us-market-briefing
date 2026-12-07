@@ -65,15 +65,16 @@
   .scanning .sweep{opacity:1;animation:spin 1.4s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .scanBtn{
-    position:absolute;inset:31%;border-radius:50%;border:0;cursor:pointer;
+    position:absolute;inset:26%;border-radius:50%;border:0;cursor:pointer;padding:4px;overflow:hidden;
     background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 88%,#fff),var(--accent));
-    color:var(--accent-ink);font-weight:800;font-size:14.5px;line-height:1.25;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:var(--accent-ink);font-weight:800;font-size:13px;line-height:1.15;letter-spacing:-.01em;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
     box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 40%,transparent);
   }
+  .scanBtn em{font-style:normal;font-size:19px;line-height:1}
   .scanBtn:disabled{opacity:.75}
   .scanBtn:active{transform:scale(.97)}
-  .scanBtn small{font-size:10.5px;font-weight:700;opacity:.88}
+  .scanBtn small{font-size:9.5px;font-weight:700;opacity:.88}
   .summary{font-size:13px;color:var(--sub);text-align:center;min-height:18px}
   .summary b{color:var(--ink)}
   .locbar{display:flex;gap:8px;margin:12px 0 0}
@@ -157,7 +158,7 @@
       <div class="ring r3"></div>
       <div class="sweep"></div>
       <button class="scanBtn" id="scanBtn" type="button">
-        <span style="font-size:22px">📍</span>
+        <em>📍</em>
         <span>내 위치 스캔</span>
         <small>5분 거리부터</small>
       </button>
@@ -236,6 +237,7 @@
   var CACHE_TTL = 20 * 60 * 1000;   /* 같은 자리 20분은 저장본 먼저 */
   var CACHE_KEY = "radar.cache.v3";
   var SHOW_MAX = 40;
+  var DEBUG = /[?&]debug=1/.test(location.search);
 
   var LABEL = { food:"🍽️ 먹거리", cafe:"☕ 카페·디저트", store:"🛒 편의점·드럭",
                 spot:"🎪 명소·놀거리", transit:"🚉 역·교통" };
@@ -297,8 +299,37 @@
       .map(function(v){ return v.toFixed(6); }).join(",");
   }
 
-  function searchUrl(term, lat, lon){
-    return NOMI + "/search?" + [
+  /* ───────────────────────── Overpass (한 번에 모든 업종·태그를 받아오는 보강 소스) */
+  function ovpQuery(lat, lon){
+    var around = "(around:900," + lat.toFixed(6) + "," + lon.toFixed(6) + ")";
+    return "data=" + encodeURIComponent(
+      "[out:json][timeout:15];(" +
+      'nwr["amenity"~"^(restaurant|fast_food|food_court|canteen|bar|pub|biergarten|cafe|ice_cream|pharmacy|marketplace)$"]' + around + ";" +
+      'nwr["shop"~"^(convenience|supermarket|chemist|department_store|variety_store|bakery|coffee|pastry|confectionery|butcher|greengrocer|mall|deli)$"]' + around + ";" +
+      'nwr["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]' + around + ";" +
+      'nwr["leisure"~"^(park|garden|nature_reserve)$"]' + around + ";" +
+      'nwr["railway"~"^(station|halt|tram_stop)$"]' + around + ";" +
+      ");out center 400;");
+  }
+
+  function ovpFetch(lat, lon, ms){
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function(){ if (ctl) ctl.abort(); }, ms || 9000);
+    var opt = { method: "POST", body: ovpQuery(lat, lon),
+                headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" } };
+    if (ctl) opt.signal = ctl.signal;
+    return fetch("https://overpass-api.de/api/interpreter", opt).then(function(r){
+      clearTimeout(timer);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(txt){
+      var d;
+      try { d = JSON.parse(txt); } catch (e){ throw new Error("not json"); }
+      return (d && d.elements) || [];
+    }, function(err){ clearTimeout(timer); throw err; });
+  }
+
+  function searchUrl(term, lat, lon){    return NOMI + "/search?" + [
       "format=jsonv2",
       "q=" + encodeURIComponent(term),
       "viewbox=" + viewbox(lat, lon, BOX_M),
@@ -390,48 +421,76 @@
     return oh.length > 42 ? oh.slice(0, 42) + "…" : oh;
   }
 
-  function merge(list, hint){
-    var added = 0;
-    for (var i = 0; i < list.length; i++){
-      var p = list[i];
-      var lat = parseFloat(p.lat), lon = parseFloat(p.lon);
-      if (!isFinite(lat) || !isFinite(lon)) continue;
-      var d = haversine(S.lat, S.lon, lat, lon);
-      if (d > 900) continue;
-      var nd = p.namedetails || {};
-      var tags = p.extratags || {};
-      var name = nd["name:ko"] || p.name || nd["name:ja"] || nd["name:en"] ||
-                 String(p.display_name || "").split(",")[0] || "";
-      name = String(name).trim();
-      if (!name) continue;
-      var id = p.osm_type && p.osm_id ? (p.osm_type + p.osm_id) : (name + "@" + lat.toFixed(4) + "," + lon.toFixed(4));
-      if (S.byId[id]) continue;
-      /* 같은 이름이 40m 안에 또 있으면 중복으로 본다 */
-      var dup = false;
-      for (var k = 0; k < S.items.length; k++){
-        var it = S.items[k];
-        if (it.name === name && haversine(it.lat, it.lon, lat, lon) < 40){ dup = true; break; }
-      }
-      if (dup) continue;
-      var item = {
-        id: id, name: name,
-        nameKo: nd["name:ko"] || "",
-        nameJa: nd["name:ja"] || (hasJa(p.name) ? p.name : ""),
-        cat: catOf(p, hint),
-        type: p.type || "",
-        dist: d,
-        lat: lat, lon: lon,
-        addr: shortAddress(p),
-        kind: typeLabel(p),
-        hours: openNow(tags),
-        website: (tags.website || tags["contact:website"] || "").slice(0, 300),
-        phone: tags.phone || tags["contact:phone"] || ""
-      };
-      S.byId[id] = true;
-      S.items.push(item);
-      added++;
+  /* 후보 하나를 결과에 넣는다 (중복·거리 검사) */
+  function addCandidate(c){
+    if (!c || !c.name) return false;
+    var d = haversine(S.lat, S.lon, c.lat, c.lon);
+    if (!isFinite(d) || d > 900) return false;
+    if (S.byId[c.id]) return false;
+    for (var k = 0; k < S.items.length; k++){
+      var it = S.items[k];
+      if (it.name === c.name && haversine(it.lat, it.lon, c.lat, c.lon) < 40) return false;
     }
-    return added;
+    c.dist = d;
+    if (!LABEL[c.cat]) c.cat = "spot";
+    S.byId[c.id] = true;
+    S.items.push(c);
+    return true;
+  }
+
+  /* Nominatim 결과 → 후보 */
+  function candFromNom(p, hint){
+    var lat = parseFloat(p.lat), lon = parseFloat(p.lon);
+    if (!isFinite(lat) || !isFinite(lon)) return null;
+    var nd = p.namedetails || {}, tags = p.extratags || {};
+    var name = String(nd["name:ko"] || p.name || nd["name:ja"] || nd["name:en"] ||
+                      String(p.display_name || "").split(",")[0] || "").trim();
+    return {
+      id: (p.osm_type && p.osm_id) ? (p.osm_type + p.osm_id)
+          : (name + "@" + lat.toFixed(4) + "," + lon.toFixed(4)),
+      name: name,
+      nameKo: nd["name:ko"] || "",
+      nameJa: nd["name:ja"] || (hasJa(p.name) ? p.name : ""),
+      cat: catOf(p, hint), type: p.type || "",
+      lat: lat, lon: lon,
+      addr: shortAddress(p), kind: typeLabel(p), hours: openNow(tags),
+      src: "nom",
+      phone: tags.phone || tags["contact:phone"] || ""
+    };
+  }
+
+  /* Overpass 요소 → 후보 */
+  function candFromOsm(el){
+    var t = el.tags || {};
+    var lat = el.lat != null ? el.lat : (el.center && el.center.lat);
+    var lon = el.lon != null ? el.lon : (el.center && el.center.lon);
+    if (!isFinite(lat) || !isFinite(lon)) return null;
+    var name = String(t["name:ko"] || t.name || t["name:ja"] || t["name:en"] || "").trim();
+    if (!name) return null;
+    var cat = "store";
+    if (t.amenity === "cafe" || t.amenity === "ice_cream" || /bakery|coffee|pastry|confectionery|tea/.test(t.shop || "")) cat = "cafe";
+    else if (/restaurant|fast_food|food_court|canteen|bar|pub|biergarten/.test(t.amenity || "")) cat = "food";
+    else if (t.railway || t.public_transport || t.highway === "bus_station" || t.amenity === "bus_station") cat = "transit";
+    else if (t.tourism || t.leisure || t.historic || /arts_centre|cinema|theatre/.test(t.amenity || "")) cat = "spot";
+    var addrBits = [];
+    if (t["addr:street"]) addrBits.push(t["addr:street"] + (t["addr:housenumber"] ? " " + t["addr:housenumber"] : ""));
+    if (t["addr:district"] || t["addr:suburb"]) addrBits.push(t["addr:district"] || t["addr:suburb"]);
+    if (t["addr:city"]) addrBits.push(t["addr:city"]);
+    var typeWord = t.amenity || t.shop || t.tourism || t.leisure || t.railway || "";
+    return {
+      id: (el.type === "way" ? "w" : "n") + el.id,
+      name: name,
+      nameKo: t["name:ko"] || "",
+      nameJa: t["name:ja"] || (hasJa(t.name) ? t.name : ""),
+      cat: cat,
+      type: typeWord,
+      lat: parseFloat(lat), lon: parseFloat(lon),
+      addr: addrBits.join(" · "),
+      kind: typeLabel({ type: typeWord }),
+      hours: openNow(t),
+      src: "osm",
+      phone: t.phone || t["contact:phone"] || ""
+    };
   }
 
   /* ───────────────────────── 렌더 */
@@ -468,7 +527,7 @@
     }
     elEmpty.style.display = "none";
     $("summary").innerHTML = "5분 이내 <b>" + S.items.filter(function(x){ return x.dist <= 450; }).length +
-      "곳</b> · 10분 이내 <b>" + inRadius + "곳</b>";
+      "곳</b> · 이 반경 <b>" + inRadius + "곳</b>";
 
     elList.innerHTML = list.slice(0, SHOW_MAX).map(function(x){
       var min = walkMin(x.dist);
@@ -549,6 +608,7 @@
     S.lat = lat; S.lon = lon;
     S.region = regionOf(lat, lon);
     S.items = []; S.byId = {}; S.failed = 0; S.blocked = false; S.scanned = false;
+    S.ovpCount = 0; S.ovpFail = false;
     S.label = label || S.label;
     S.radius = S.radius || 450;
 
@@ -578,7 +638,7 @@
       updateSub();
     }).catch(function(){ updateSub(); }).then(function(){
       if (seq !== S.seq) return;
-      return runQueries(seq, cached);
+      return runQueries(seq);
     });
   }
 
@@ -591,9 +651,9 @@
       "도보 " + walkMin(S.radius) + "분(" + S.radius + "m) 레이더";
   }
 
-  function runQueries(seq, silent){
+  function runQueries(seq){
     var list = planQueries();
-    S.total = list.length; S.done = 0;
+    S.total = list.length + 1; S.done = 0;
     var finished = false;
 
     function finish(){
@@ -606,13 +666,19 @@
       render();
       if (S.items.length){
         cachePut(S.lat, S.lon, S.items, S.label);
-        if (S.failed){
-          setStatus("장소 " + S.items.length + "곳을 찾았어요. 일부 검색은 응답이 없어 건너뛰었어요.", "warn");
+        if (S.failed && S.items.length < 10){
+          setStatus("장소 " + S.items.length + "곳을 찾았어요. 일부 검색은 응답이 없어 건너뛰었어요. 다시 눌러 보세요.", "warn");
         } else {
-          setStatus("스캔 완료! 카드의 구글지도를 누르면 바로 길 안내로 이어져요.");
+          var inR = S.items.filter(function(x){ return x.dist <= S.radius; }).length;
+          setStatus("스캔 완료! " + walkMin(S.radius) + "분권 " + inR + "곳 · 카드를 누르면 구글지도로 이어져요.");
         }
       } else {
         setStatus("지도 서버 응답이 없어 장소를 못 받았어요. 잠시 후 다시 눌러 주세요.", "err");
+      }
+      if (DEBUG){
+        setStatus("debug: osm " + S.ovpCount + (S.ovpFail ? "(실패)" : "") +
+                  " · 총 " + S.items.length + " · 검색실패 " + S.failed +
+                  (S.blocked ? " · 차단" : ""));
       }
     }
 
@@ -625,13 +691,35 @@
       if (S.done >= S.total) finish();
     }
 
+    /* 소스 1: Overpass — 한 번에 업종 전체를 가져오는 보강 소스 (응답 없으면 조용히 건너뜀) */
+    ovpFetch(S.lat, S.lon, 10000).then(function(els){
+      if (seq !== S.seq) return;
+      var n = 0;
+      for (var i = 0; i < els.length; i++){
+        var c = candFromOsm(els[i]);
+        if (c && addCandidate(c)) n++;
+      }
+      S.ovpCount = n;
+      done();
+    }).catch(function(){
+      if (seq !== S.seq) return;
+      S.ovpFail = true;
+      done();
+    });
+
+    /* 소스 2: Nominatim — 지역별 키워드로 동네 장소를 넓게 (한/일 이름 포함) */
     list.forEach(function(t, idx){
       setTimeout(function(){
         if (seq !== S.seq) return;
         if (S.blocked){ S.done++; return; }
         jget(searchUrl(t[0], S.lat, S.lon), 8000).then(function(d){
           if (seq !== S.seq) return;
-          merge(Array.isArray(d) ? d : [], t[1]);
+          if (Array.isArray(d)){
+            for (var i = 0; i < d.length; i++){
+              var c = candFromNom(d[i], t[1]);
+              if (c) addCandidate(c);
+            }
+          }
           done();
         }).catch(function(err){
           if (seq !== S.seq) return;
