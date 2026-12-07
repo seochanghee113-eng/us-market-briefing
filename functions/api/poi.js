@@ -1,0 +1,126 @@
+// 5분 레이더용 주변 장소 API — OpenStreetMap Overpass를 서버에서 대신 불러 온다.
+// · 브라우저 CORS·IP 차단 문제를 없애고, Cloudflare 엣지 캐시로 같은 동네 반복 조회를 줄인다.
+// · 응답은 카드에 필요한 필드만 추려 작게 돌려준다.
+//   GET /api/poi?lat=35.6522&lon=139.7222
+
+const MIRRORS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
+];
+
+const KEEP = [
+  "name", "name:ko", "name:ja", "name:en",
+  "amenity", "shop", "tourism", "leisure", "railway", "highway", "public_transport",
+  "historic", "opening_hours", "cuisine",
+  "addr:street", "addr:housenumber", "addr:city", "addr:district", "addr:suburb",
+  "phone", "contact:phone",
+];
+
+function q(lat, lon) {
+  const a = `(around:900,${lat},${lon})`;
+  return "[out:json][timeout:20];(" +
+    `nwr["amenity"~"^(restaurant|fast_food|food_court|canteen|bar|pub|biergarten|cafe|ice_cream|pharmacy|marketplace)$"]${a};` +
+    `nwr["shop"~"^(convenience|supermarket|chemist|department_store|variety_store|bakery|coffee|pastry|confectionery|butcher|greengrocer|mall|deli)$"]${a};` +
+    `nwr["tourism"~"^(attraction|museum|gallery|viewpoint|zoo|theme_park)$"]${a};` +
+    `nwr["leisure"~"^(park|garden|nature_reserve)$"]${a};` +
+    `nwr["railway"~"^(station|halt|tram_stop)$"]${a};` +
+    ");out center 400;";
+}
+
+function trim(tags) {
+  if (!tags) return null;
+  const out = {};
+  for (const k of KEEP) if (tags[k] != null) out[k] = tags[k];
+  // 이름이 하나도 없으면 지도에 표시할 게 없다
+  if (!out.name && !out["name:ko"] && !out["name:ja"] && !out["name:en"]) return null;
+  return out;
+}
+
+async function askOverpass(lat, lon) {
+  const body = "data=" + encodeURIComponent(q(lat, lon));
+  let lastErr = "no mirror";
+  for (const url of MIRRORS) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(url, {
+        method: "POST",
+        body,
+        signal: ctl.signal,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Accept": "application/json",
+          "User-Agent": "zuvor-radar/2.0 (personal 5-min radar; https://zuvor.pages.dev/radar/)",
+        },
+      });
+      clearTimeout(timer);
+      if (!r.ok) { lastErr = "HTTP " + r.status; continue; }
+      const txt = await r.text();
+      let d;
+      try { d = JSON.parse(txt); } catch (e) { lastErr = "not json"; continue; }
+      const els = (d && d.elements) || [];
+      if (!els.length) { lastErr = "empty"; continue; }
+      return els;
+    } catch (e) {
+      clearTimeout(timer);
+      lastErr = String((e && e.name) || e);
+    }
+  }
+  throw new Error(lastErr);
+}
+
+function json(obj, status, cacheSec) {
+  return new Response(JSON.stringify(obj), {
+    status: status || 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "public, max-age=" + (cacheSec == null ? 600 : cacheSec) + ", s-maxage=" + (cacheSec == null ? 600 : cacheSec),
+      "access-control-allow-origin": "*",
+    },
+  });
+}
+
+export async function onRequestGet(context) {
+  const { request } = context;
+  const url = new URL(request.url);
+  const lat = parseFloat(url.searchParams.get("lat"));
+  const lon = parseFloat(url.searchParams.get("lon"));
+  if (!isFinite(lat) || !isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) {
+    return json({ ok: false, error: "lat, lon required" }, 400, 0);
+  }
+
+  // 좌표를 소수 3자리(약 100m)로 묶어 캐시 키를 만든다
+  const key = new URL(url.origin + "/api/poi");
+  key.searchParams.set("lat", lat.toFixed(3));
+  key.searchParams.set("lon", lon.toFixed(3));
+
+  const cache = caches.default;
+  const cacheKey = new Request(key.toString(), { method: "GET" });
+  const hit = await cache.match(cacheKey);
+  if (hit) return hit;
+
+  try {
+    const els = await askOverpass(lat, lon);
+    const items = [];
+    for (const el of els) {
+      const tags = trim(el.tags);
+      if (!tags) continue;
+      const la = el.lat != null ? el.lat : (el.center && el.center.lat);
+      const lo = el.lon != null ? el.lon : (el.center && el.center.lon);
+      if (!isFinite(la) || !isFinite(lo)) continue;
+      items.push({ id: (el.type === "way" ? "w" : "n") + el.id, lat: la, lon: lo, tags });
+    }
+    const res = json({ ok: true, src: "overpass", count: items.length, items }, 200, 900);
+    context.waitUntil(cache.put(cacheKey, res.clone()));
+    return res;
+  } catch (e) {
+    // 실패는 짧게만 기억해 두고, 화면은 자기 폴백(Nominatim)으로 넘어간다
+    return json({ ok: false, error: String(e && e.message || e) }, 503, 60);
+  }
+}
+
+export async function onRequest(context) {
+  if (context.request.method === "GET") return onRequestGet(context);
+  return json({ ok: false, error: "GET only" }, 405, 0);
+}
