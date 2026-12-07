@@ -420,12 +420,9 @@
     <h2 class="subbox-title" id="subscribe-title">매일 아침 미국장·국내장 브리핑을 이메일로 받으세요</h2>
     <p class="subbox-desc">미국장은 화~토 07:30, 국내장은 평일 16:30에 지수·공포탐욕지수·수급·팩트체크를 정리해 보냅니다. 노후·연금·절세와 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. <a href="./subscribe.html" style="color: var(--s-accent); font-weight: 700;">구독 안내 자세히 →</a></p>
 
-    <form class="subform" data-subscribe-form action="https://formsubmit.co/zuvor79@naver.com" method="POST">
-      <input type="hidden" name="_subject" value="[구독신청] 홈페이지 구독" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
-      <input type="hidden" name="_next" value="https://zuvor.pages.dev/subscribe" />
-      <input type="hidden" name="_honey" value="" style="display:none" />
+    <!-- 접수: Google Forms(formResponse) 자동 전송 — assets/subscribe-form.js.
+         스크립트가 없으면 이 action으로 구글 설문이 열린다. -->
+    <form class="subform" data-subscribe-form action="https://docs.google.com/forms/d/e/1FAIpQLSf4eUSp3X4CtIZGpjYFgKoSa3qmJscUAJmyWJLUTizRic5Kkg/viewform" method="get" target="_blank" rel="noopener">
       <input type="hidden" name="trace" value="" />
 
       <div class="subgrid">

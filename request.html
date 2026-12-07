@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>강의 신청 | 서창희 공식 홈페이지 — 국민연금공단 노후준비강사</title>
-  <meta name="description" content="서창희(국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사) 강의 신청 페이지. 달력에서 희망 날짜를 고르고 시간·주제·소속·연락처를 남기면 zuvor79@naver.com으로 접수됩니다." />
+  <meta name="description" content="서창희(국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사) 강의 신청 페이지. 달력에서 희망 날짜를 고르고 시간·주제·소속·연락처를 남기면 구글 설문으로 접수되고 확인 후 회신드립니다." />
   <meta name="keywords" content="서창희 강사, 강의 신청, 노후준비강의, 국민연금 강의, 생애설계 강의, 금융사기 예방 강의, 노후준비 진단, 주택 리모델링 강의, 청년 금융기초, 장병 금융기초" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/request.html" />
@@ -400,13 +400,14 @@
     <!-- 5. 전송 -->
     <section class="step submit-area" aria-labelledby="step-send">
       <div class="step-head"><span class="step-num">5</span><h2 class="step-title" id="step-send">신청서 보내기</h2></div>
-      <p class="step-desc">아래 버튼을 누르면 신청 내용이 <strong>zuvor79@naver.com</strong> 으로 전송됩니다.</p>
+      <p class="step-desc">아래 버튼을 누르면 신청 내용이 <strong>구글 설문(응답 시트)</strong>으로 접수되고, 남겨 주신 연락처로 확인 후 회신드립니다.</p>
 
       <button type="submit" class="submit-btn" id="submitBtn">📧 강의 신청서 보내기</button>
 
       <div class="notice" id="notice" hidden role="status" aria-live="polite"></div>
 
       <div class="alt-row">
+        <a id="formLink" href="https://docs.google.com/forms/d/e/1FAIpQLSfzNqDshPhhvQ1sDuixScJ4jN0UyCrOoSKlSDeIpINY49uWFw/viewform" target="_blank" rel="noopener">구글 설문으로 직접 보내기</a>
         <a id="mailtoLink" href="mailto:zuvor79@naver.com">내 메일 앱으로 직접 보내기 (zuvor79@naver.com)</a>
       </div>
       <p class="privacy">입력하신 정보는 강의 일정 조율 목적으로만 사용합니다.</p>
@@ -442,7 +443,76 @@
   'use strict';
 
   var RECIPIENT = 'zuvor79@naver.com';
-  var ENDPOINT = 'https://formsubmit.co/ajax/' + RECIPIENT;
+
+  /* ── Google Forms 접수처 ──────────────────────────────────────────────
+     설문: https://docs.google.com/forms/d/e/1FAIpQLSfzNqDshPhhvQ1sDuixScJ4jN0UyCrOoSKlSDeIpINY49uWFw/viewform
+     응답 시트: https://docs.google.com/spreadsheets/d/1TQ3OmMAe6HHlWYnihOMSawhKJgcnBdxuFvqByADeXAc/edit
+     문항을 고치면 아래 entry 값을 설문 미리보기 소스에서 다시 확인한다. */
+  var GF = {
+    id: '1FAIpQLSfzNqDshPhhvQ1sDuixScJ4jN0UyCrOoSKlSDeIpINY49uWFw',
+    entry: {
+      date: 'entry.289764657',
+      time: 'entry.1978028675',
+      timeCustom: 'entry.805409418',
+      topics: 'entry.1075459629',
+      topicOther: 'entry.1702184606',
+      org: 'entry.942698922',
+      manager: 'entry.1429851928',
+      contact: 'entry.853890868',
+      memo: 'entry.915884550'
+    },
+    timeOptions: {
+      am: '오전 10:00~12:00',
+      pm: '오후 14:00~16:00',
+      custom: '직접 입력 (아래 칸에 시작~종료 시간)'
+    },
+    frame: 'gf-sink-request'
+  };
+  var GF_VIEW = 'https://docs.google.com/forms/d/e/' + GF.id + '/viewform';
+  var GF_POST = 'https://docs.google.com/forms/d/e/' + GF.id + '/formResponse';
+
+  /* 숨은 iframe으로 formResponse에 POST한다(교차 출처 응답을 읽지 않아도 됨) */
+  function sinkFrame() {
+    var f = document.getElementById(GF.frame);
+    if (!f) {
+      f = document.createElement('iframe');
+      f.id = GF.frame;
+      f.name = GF.frame;
+      f.title = '구글 설문 접수';
+      f.style.cssText = 'display:none;width:0;height:0;border:0;';
+      document.body.appendChild(f);
+    }
+    return f;
+  }
+
+  function postToGoogle(pairs, onDone) {
+    var frame = sinkFrame();
+    var gf = document.createElement('form');
+    gf.action = GF_POST;
+    gf.method = 'POST';
+    gf.target = GF.frame;
+    gf.style.display = 'none';
+    gf.setAttribute('accept-charset', 'UTF-8');
+    for (var i = 0; i < pairs.length; i++) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = pairs[i][0];
+      input.value = pairs[i][1];
+      gf.appendChild(input);
+    }
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      frame.removeEventListener('load', finish);
+      onDone();
+    }
+    frame.addEventListener('load', finish);
+    document.body.appendChild(gf);
+    gf.submit();
+    document.body.removeChild(gf);
+    setTimeout(finish, 9000);
+  }
 
   /* 공휴일(관공서 공휴일 기준, 참고용) */
   var HOLIDAYS = {
@@ -490,6 +560,7 @@
   var form = document.getElementById('requestForm');
   var submitBtn = document.getElementById('submitBtn');
   var mailtoLink = document.getElementById('mailtoLink');
+  var formLink = document.getElementById('formLink');
 
   function renderCalendar() {
     calTitle.textContent = viewY + '년 ' + (viewM + 1) + '월';
@@ -663,6 +734,7 @@
     mailtoLink.href = 'mailto:' + RECIPIENT +
       '?subject=' + encodeURIComponent(buildSubject()) +
       '&body=' + encodeURIComponent(buildBody());
+    if (formLink) formLink.href = formLinkUrl();
   }
 
   /* ── 검증 ─────────────────────────────── */
@@ -689,10 +761,36 @@
     noticeEl.textContent = '';
   }
 
+  function formLinkUrl() {
+    var params = [['usp', 'pp_url']];
+    if (selected) params.push([GF.entry.date, selected]);
+    params.push([GF.entry.time, GF.timeOptions[checkedTime()]]);
+    if (checkedTime() === 'custom') params.push([GF.entry.timeCustom, (timeStart.value || '') + '~' + (timeEnd.value || '')]);
+    var topics = selectedTopics();
+    for (var i = 0; i < topics.length; i++) {
+      var name = topics[i];
+      if (name.indexOf('기타') === 0) {
+        params.push([GF.entry.topics, '기타']);
+        var extra = otherTopic.value.trim();
+        if (extra) params.push([GF.entry.topicOther, extra]);
+      } else {
+        params.push([GF.entry.topics, name]);
+      }
+    }
+    if (val('org')) params.push([GF.entry.org, val('org')]);
+    if (val('manager')) params.push([GF.entry.manager, val('manager')]);
+    if (val('contact')) params.push([GF.entry.contact, val('contact')]);
+    if (val('memo')) params.push([GF.entry.memo, val('memo')]);
+    return GF_VIEW + '?' + params.map(function (p) {
+      return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
+    }).join('&');
+  }
+
   function failNotice() {
     showNotice('err',
-      '자동 전송이 되지 않았습니다. 잠시 뒤 다시 보내시거나, 아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>를 눌러 같은 내용을 보내 주세요. ' +
-      '(<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)');
+      '자동 전송이 확인되지 않았습니다. 아래 <strong>‘구글 설문으로 직접 보내기’</strong>를 눌러 같은 내용을 한 번 더 보내 주시거나, ' +
+      '<strong>‘내 메일 앱으로 직접 보내기’</strong>를 눌러 주세요. ' +
+      '(<a href="' + formLinkUrl() + '" target="_blank" rel="noopener">구글 설문</a> · <a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)');
   }
 
   form.addEventListener('submit', function (e) {
@@ -700,51 +798,53 @@
     var problem = validate();
     if (problem) { showNotice('err', problem); return; }
 
-    var payload = {
-      _subject: buildSubject(),
-      _template: 'table',
-      _captcha: 'false',
-      _honey: '',
-      '희망 날짜': dateLabel(),
-      '희망 시간': timeLabel(),
-      '강의 주제': selectedTopics().join(', '),
-      '소속/단체명': val('org'),
-      '신청자/담당자': val('manager'),
-      '회신 연락처': val('contact'),
-      '상세 메모': val('memo'),
-      name: val('manager') || val('org'),
-      email: val('contact').indexOf('@') > -1 ? val('contact') : '',
-      message: buildBody()
-    };
+    var pairs = [
+      [GF.entry.date, selected],
+      [GF.entry.time, GF.timeOptions[checkedTime()]]
+    ];
+    if (checkedTime() === 'custom') {
+      pairs.push([GF.entry.timeCustom, (timeStart.value || '') + '~' + (timeEnd.value || '')]);
+    }
+    var topicList = selectedTopics();
+    for (var i = 0; i < topicList.length; i++) {
+      var name = topicList[i];
+      if (name.indexOf('기타') === 0) {
+        pairs.push([GF.entry.topics, '기타']);
+        var extra = otherTopic.value.trim();
+        if (extra) pairs.push([GF.entry.topicOther, extra]);
+      } else {
+        pairs.push([GF.entry.topics, name]);
+      }
+    }
+    if (val('org')) pairs.push([GF.entry.org, val('org')]);
+    if (val('manager')) pairs.push([GF.entry.manager, val('manager')]);
+    if (val('contact')) pairs.push([GF.entry.contact, val('contact')]);
+    if (val('memo')) pairs.push([GF.entry.memo, val('memo')]);
 
     var oldLabel = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = '전송 중…';
     noticeEl.hidden = true;
 
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (json) {
-        var ok = res.ok && (json && (json.success === true || json.success === 'true'));
-        if (!ok) throw new Error((json && json.message) || ('HTTP ' + res.status));
-        return json;
-      });
-    }).then(function () {
+    postToGoogle(pairs, function () {
+      /* formResponse는 교차 출처라 성공 여부를 읽을 수 없다.
+         접수가 확인되지 않는 경우를 대비해 직접 보낼 수 있는 길을 같이 남긴다. */
       showNotice('ok',
         '✅ 강의 신청서가 접수되었습니다. 남겨 주신 연락처로 확인 후 회신드립니다.<br />' +
-        '메일이 보이지 않으면 아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>로 한 번 더 보내 주세요.');
-      submitBtn.textContent = '신청서 전송 완료';
+        '확인이 어려우시면 <a href="' + formLinkUrl() + '" target="_blank" rel="noopener"><strong>구글 설문에서 한 번 더 보내기</strong></a> 또는 ' +
+        '아래 <strong>‘내 메일 앱으로 직접 보내기’</strong>를 이용해 주세요.');
+      submitBtn.textContent = '신청서 접수됨';
       submitBtn.disabled = true;
-      return;
-    }).catch(function () {
-      failNotice();
-      submitBtn.disabled = false;
-    }).then(function () {
-      if (submitBtn.textContent === '전송 중…') submitBtn.textContent = oldLabel;
     });
+
+    /* 전송 자체가 막힌 경우(스크립트 오류·차단)를 위한 안전망 */
+    setTimeout(function () {
+      if (submitBtn.textContent === '전송 중…') {
+        failNotice();
+        submitBtn.disabled = false;
+        submitBtn.textContent = oldLabel;
+      }
+    }, 12000);
   });
 
   var inputs = form.querySelectorAll('#org, #manager, #contact, #memo');

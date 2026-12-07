@@ -1,21 +1,85 @@
 /* ============================================================================
    subscribe-form.js — 무료 구독 폼 공통 처리
    대상: <form data-subscribe-form> (index.html #subscribe, subscribe.html)
-   전송: FormSubmit AJAX — 강의 신청 페이지(request.html)에서 이미 인증을 마친
-         zuvor79@naver.com 주소를 그대로 쓴다. 새 주소로 FormSubmit을 걸지 않는다.
-   메일 제목은 반드시 [구독신청] 으로 시작해 받은편지함에서 구독자 DB를 구분한다.
+   접수: Google Forms(formResponse) 우선 — 응답은 구글 시트에 자동 저장되고
+         새 응답은 seochanghee113@gmail.com 으로 메일 알림이 간다.
+         구글 설문이 막히면 ① 구글 설문 직접 작성 링크 ② 메일(mailto) 순서로 안내.
+   폼 ID·entry 값은 subscribe.html 머리말의 A11Y 주석과 함께 관리한다.
    ============================================================================ */
 (function () {
   'use strict';
 
   var RECIPIENT = 'zuvor79@naver.com';
-  var AJAX_ENDPOINT = 'https://formsubmit.co/ajax/' + RECIPIENT;
+
+  /* ── Google Forms 접수처 ────────────────────────────────────────────────
+     설문: https://docs.google.com/forms/d/e/1FAIpQLSf4eUSp3X4CtIZGpjYFgKoSa3qmJscUAJmyWJLUTizRic5Kkg/viewform
+     응답 시트: https://docs.google.com/spreadsheets/d/1IjKnXtVmoV8s5-3qxkxvRb6RVfI31J-YbypElGdOQz0/edit
+     문항을 고치면 아래 entry 값을 설문 미리보기 소스에서 다시 확인한다. */
+  var GF = {
+    id: '1FAIpQLSf4eUSp3X4CtIZGpjYFgKoSa3qmJscUAJmyWJLUTizRic5Kkg',
+    entry: {
+      email: 'entry.1707560106',
+      name: 'entry.2026429879',
+      topics: 'entry.411005793',
+      trace: 'entry.2022419161',
+      consent: 'entry.1484033081'
+    },
+    consentValue: '동의합니다 (뉴스레터 발송 목적, 해지 요청 시 즉시 삭제)',
+    frame: 'gf-sink-subscribe'
+  };
+  var GF_VIEW = 'https://docs.google.com/forms/d/e/' + GF.id + '/viewform';
+  var GF_POST = 'https://docs.google.com/forms/d/e/' + GF.id + '/formResponse';
+
   var SHORT = {
     '미국·국내 증시 요약': '증시',
     '노후·연금·절세 인사이트': '노후',
     '공매·나라장터·상권 데이터 알림': '데이터'
   };
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  /* 숨은 iframe으로 formResponse에 POST한다(교차 출처 응답을 읽지 않아도 됨) */
+  function sinkFrame() {
+    var f = document.getElementById(GF.frame);
+    if (!f) {
+      f = document.createElement('iframe');
+      f.id = GF.frame;
+      f.name = GF.frame;
+      f.title = '구글 설문 접수';
+      f.style.cssText = 'display:none;width:0;height:0;border:0;';
+      document.body.appendChild(f);
+    }
+    return f;
+  }
+
+  function postToGoogle(pairs, onDone) {
+    var frame = sinkFrame();
+    var form = document.createElement('form');
+    form.action = GF_POST;
+    form.method = 'POST';
+    form.target = GF.frame;
+    form.style.display = 'none';
+    form.setAttribute('accept-charset', 'UTF-8');
+    for (var i = 0; i < pairs.length; i++) {
+      var input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = pairs[i][0];
+      input.value = pairs[i][1];
+      form.appendChild(input);
+    }
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      frame.removeEventListener('load', finish);
+      onDone();
+    }
+    frame.addEventListener('load', finish);
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+    /* 응답 화면이 늦게 떠도 사용자를 기다리게 하지 않는다 */
+    setTimeout(finish, 9000);
+  }
 
   function init(form) {
     var notice = form.querySelector('[data-subscribe-notice]');
@@ -80,6 +144,21 @@
       ].join('\n');
     }
 
+    /* 구글 설문 미리 채움 링크(자동 접수가 막혔을 때 사용자가 한 번에 보낼 수 있게) */
+    function prefillUrl() {
+      var params = [];
+      params.push(['usp', 'pp_url']);
+      params.push([GF.entry.email, value(emailEl)]);
+      if (value(nameEl)) params.push([GF.entry.name, value(nameEl)]);
+      var t = chosenTopics();
+      for (var i = 0; i < t.length; i++) params.push([GF.entry.topics, t[i]]);
+      if (value(traceEl)) params.push([GF.entry.trace, value(traceEl)]);
+      params.push([GF.entry.consent, GF.consentValue]);
+      return GF_VIEW + '?' + params.map(function (p) {
+        return encodeURIComponent(p[0]) + '=' + encodeURIComponent(p[1]);
+      }).join('&');
+    }
+
     function syncMailto() {
       if (!mailLink) return;
       mailLink.href = 'mailto:' + RECIPIENT +
@@ -123,58 +202,42 @@
       if (!chosenTopics().length) { showNotice('err', '관심 주제를 하나 이상 골라 주세요. (전체를 받으시려면 세 개 모두 선택)'); return; }
       if (!consentEl || !consentEl.checked) { showNotice('err', '개인정보 수집·이용에 동의해 주셔야 구독 신청이 됩니다.'); return; }
 
-      var payload = {
-        _subject: buildSubject(),
-        _template: 'table',
-        _captcha: 'false',
-        _honey: '',
-        '구독 이메일': email,
-        '이름/닉네임': value(nameEl),
-        '관심 주제': chosenTopics().join(', '),
-        '유입 경로': value(traceEl),
-        '신청 시각': stamp() + ' (KST)',
-        name: value(nameEl) || email,
-        email: email,
-        message: buildBody()
-      };
+      var pairs = [
+        [GF.entry.email, email],
+        [GF.entry.name, value(nameEl)],
+        [GF.entry.trace, value(traceEl) || '직접 방문'],
+        [GF.entry.consent, GF.consentValue]
+      ];
+      var t = chosenTopics();
+      for (var k = 0; k < t.length; k++) pairs.push([GF.entry.topics, t[k]]);
 
       var oldLabel = button.textContent;
       button.disabled = true;
       button.textContent = '신청 중…';
       clearNotice();
 
-      fetch(AJAX_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload)
-      }).then(function (res) {
-        return res.json().catch(function () { return {}; }).then(function (json) {
-          var ok = res.ok && json && (json.success === true || json.success === 'true');
-          if (!ok) throw new Error((json && json.message) || ('HTTP ' + res.status));
-          return json;
-        });
-      }).then(function () {
+      var direct = prefillUrl();
+      postToGoogle(pairs, function () {
+        /* formResponse는 교차 출처라 성공 여부를 읽을 수 없다.
+           접수가 확인되지 않는 경우를 대비해 직접 보낼 수 있는 길을 같이 남긴다. */
         showNotice('ok',
           '✅ 구독 신청이 접수되었습니다. 확인 후 다음 발송분부터 보내드립니다.<br />' +
-          '받은편지함에 아무것도 보이지 않으면 스팸함을 한 번 확인해 주세요. 언제든 메일 회신으로 해지하실 수 있습니다.');
-        button.textContent = '구독 신청 완료';
+          '잠시 뒤에도 확인 메일이 보이지 않으면 <a href="' + direct + '" target="_blank" rel="noopener">구글 설문에서 한 번 더 보내기</a> 또는 ' +
+          '<a href="mailto:' + RECIPIENT + '">메일로 직접 신청</a>을 눌러 주세요. 해지는 언제든 메일 회신으로 하실 수 있습니다.');
+        button.textContent = '구독 신청 접수됨';
         button.disabled = true;
-      }).catch(function () {
-        showNotice('err',
-          '자동 접수가 되지 않았습니다. 잠시 뒤 다시 눌러 보시거나, 아래 <strong>메일로 직접 신청</strong>을 눌러 같은 내용을 보내 주세요. (' +
-          '<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)<br />' +
-          '<a href="#" data-native-submit style="text-decoration:underline">또는 접수 페이지로 직접 보내기 →</a>');
-        var alt = notice.querySelector('[data-native-submit]');
-        if (alt) {
-          alt.addEventListener('click', function (ev) {
-            ev.preventDefault();
-            // 자동 접수가 막힌 경우 FormSubmit 접수 페이지로 폼을 그대로 넘긴다
-            HTMLFormElement.prototype.submit.call(form);
-          });
-        }
-        button.disabled = false;
-        button.textContent = oldLabel;
       });
+      /* 전송 자체가 막힌 경우(스크립트 오류·차단)를 위한 안전망 */
+      setTimeout(function () {
+        if (button.textContent === '신청 중…') {
+          showNotice('err',
+            '자동 접수가 되지 않았습니다. 아래 <strong>구글 설문으로 직접 보내기</strong>를 눌러 같은 내용을 보내 주시거나, ' +
+            '<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a> 로 메일을 보내 주세요.<br />' +
+            '<a href="' + direct + '" target="_blank" rel="noopener" style="text-decoration:underline">구글 설문으로 직접 보내기 →</a>');
+          button.disabled = false;
+          button.textContent = oldLabel;
+        }
+      }, 12000);
     });
 
     syncTopics();
