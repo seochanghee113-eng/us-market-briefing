@@ -353,16 +353,10 @@
     }
 
     /* ── 히어로: 주 CTA·실적 띠 ─────────────────────────── */
-    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
-    @media (min-width: 560px) { .hero-stats { grid-template-columns: repeat(4, 1fr); } }
-    .hero-stat { background: rgba(37,99,235,0.05); border: 1px solid rgba(37,99,235,0.14); border-radius: 10px; padding: 7px 10px; }
-    .hero-stat b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
-    .hero-stat span { font-size: 11px; color: var(--muted); font-weight: 600; }
     .hero-note { font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
     .hero-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; font-size: 12.5px; }
     .hero-links a { color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 1px dashed var(--border); }
     .hero-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-    @media (prefers-color-scheme: dark) { .hero-stat { background: rgba(96,165,250,0.10); border-color: rgba(96,165,250,0.22); } }
 
     section[id], h2[id] { scroll-margin-top: 96px; }
     @media (max-width: 720px) { section[id], h2[id] { scroll-margin-top: 122px; } }
@@ -427,7 +421,7 @@
       <li><a href="./#latest">리포트</a></li>
       <li><a href="./articles/">칼럼</a></li>
       <li><a href="./#tools">도구</a></li>
-      <li><a href="./lecture/">강의 섭외</a></li>
+      <li><a href="./request.html">강의 신청</a></li>
       <li><a href="./about">강사 소개</a></li>
     </ul>
     <a class="zsn-cta" href="./subscribe">무료 구독</a>
@@ -460,22 +454,15 @@
         </ul>
 
         <div class="hero-actions">
-          <a class="btn btn-primary" href="./lecture/">🎤 기관 강의 문의 (30초)</a>
+          <a class="btn btn-primary" href="./request.html">📅 강의 신청하기</a>
           <a class="btn btn-ghost" href="#latest">📊 지난 리포트 보기</a>
           <a class="btn btn-ghost" href="#tools">🧰 실전 도구 6종</a>
         </div>
-        <div class="hero-stats" aria-label="출강 실적 요약">
-          <div class="hero-stat"><b>125건</b><span>2026년 강의</span></div>
-          <div class="hero-stat"><b>38곳</b><span>출강 기관</span></div>
-          <div class="hero-stat"><b>220시간</b><span>누적 강의시간</span></div>
-          <div class="hero-stat"><b>6종</b><span>무료 금융·데이터 도구</span></div>
-        </div>
-        <p class="hero-note">실적은 2026년 11월 기준입니다. 기관 담당자는 <a href="./lecture/" style="color:var(--accent);font-weight:700">강의 섭외 허브</a>에서 과정·절차·견적 안내를 먼저 확인하실 수 있습니다.</p>
+        <p class="hero-note">국민연금공단 노후준비서비스 강의는 무료입니다. 기관 담당자는 ‘강의 신청’에서 희망 날짜·시간·주제를 남겨 주세요.</p>
         <div class="hero-links">
           <a href="https://csa.nps.or.kr/ohkc/instrinfo/UHKC3201M0.do" target="_blank" rel="noopener">공식 강사 소개 ↗</a>
           <a href="mailto:zuvor79@naver.com">강연·협업 문의</a>
           <a href="./about">강사 소개</a>
-          <a href="./request.html">날짜 지정 상세 신청</a>
           <a href="./infinity">나스닥 레버리지 투자법</a>
           <a href="./simulator/">국민연금 추납 시뮬레이터</a>
         </div>

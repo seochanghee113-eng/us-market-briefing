@@ -23,7 +23,7 @@
   {
     "@context": "https://schema.org",
     "@type": "ContactPage",
-    "url": "https://zuvor.pages.dev/request.html",
+    "url": "https://zuvor.pages.dev/request",
     "name": "서창희 강의 신청",
     "inLanguage": "ko",
     "isPartOf": { "@type": "WebSite", "name": "서창희 공식 홈페이지", "url": "https://zuvor.pages.dev/" },
@@ -261,15 +261,6 @@
       .mini-head img { width: 46px; height: 62px; }
       .mini-name span { display: block; margin-left: 0; }
     }
-    .undecided { margin: 12px 0 4px; padding: 11px 13px; border: 1px dashed var(--border); border-radius: 12px; background: rgba(37,99,235,0.03); }
-    .undecided-btn {
-      font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-      padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--card); color: var(--accent);
-    }
-    .undecided-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    @media (prefers-color-scheme: dark) { .undecided-btn[aria-pressed="true"] { color: #0f131a; } }
-    .undecided-note { font-size: 11.5px; color: var(--muted); margin-top: 7px; line-height: 1.6; }
   </style>
   <link rel="stylesheet" href="./assets/subscribe.css" />
 <link rel="stylesheet" href="./assets/site-nav.css" />
@@ -283,7 +274,7 @@
       <li><a href="./#latest">리포트</a></li>
       <li><a href="./articles/">칼럼</a></li>
       <li><a href="./#tools">도구</a></li>
-      <li><a href="./lecture/" aria-current="page">강의 섭외</a></li>
+      <li><a href="./request.html" aria-current="page">강의 신청</a></li>
       <li><a href="./about">강사 소개</a></li>
     </ul>
     <a class="zsn-cta" href="./subscribe">무료 구독</a>
@@ -306,7 +297,7 @@
 
   <div class="page-head">
     <h1>📅 강의 신청</h1>
-    <p>희망 날짜와 시간, 강의 주제를 아래에서 골라 주세요. 남겨 주신 내용은 <strong>구글 설문</strong>(날짜가 미정이면 <strong>메일</strong>)으로 접수되며, 확인 후 회신드립니다.</p>
+    <p>희망 날짜와 시간, 강의 주제를 아래에서 골라 주세요. 남겨 주신 내용은 구글 설문으로 접수되며, 확인 후 회신드립니다.</p>
   </div>
 
   <form id="requestForm" novalidate>
@@ -314,7 +305,7 @@
     <!-- 1. 달력 -->
     <section class="step" aria-labelledby="step-date">
       <div class="step-head"><span class="step-num">1</span><h2 class="step-title" id="step-date">희망 날짜 선택</h2></div>
-      <p class="step-desc">달력에서 강의를 받으실 날짜를 눌러 주세요. 오늘 이전 날짜는 선택할 수 없습니다. <strong>날짜가 아직 정해지지 않았다면 아래 ‘날짜 미정’을 눌러 주세요.</strong></p>
+      <p class="step-desc">달력에서 강의를 받으실 날짜를 눌러 주세요. 오늘 이전 날짜는 선택할 수 없습니다.</p>
 
       <div class="cal-top">
         <div class="cal-title" id="calTitle">—</div>
@@ -341,11 +332,6 @@
         <span><i class="today"></i>오늘</span>
       </div>
       <p class="cal-note">주말·공휴일에는 강의가 어려울 수 있습니다. 공휴일 표시는 참고용이며, 최종 일정은 회신으로 확정합니다.</p>
-
-      <div class="undecided">
-        <button type="button" class="undecided-btn" id="undecidedBtn" aria-pressed="false">날짜는 아직 미정 — 협의 후 결정</button>
-        <p class="undecided-note">날짜를 고르지 않아도 문의하실 수 있습니다. 날짜가 없으면 신청서 내용이 <strong>메일(zuvor79@naver.com)로 접수</strong>되고, 확인 후 회신드립니다.</p>
-      </div>
 
       <div class="date-summary" id="dateSummary" role="status" aria-live="polite">아직 날짜를 선택하지 않았습니다.</div>
     </section>
@@ -429,7 +415,7 @@
     <!-- 5. 전송 -->
     <section class="step submit-area" aria-labelledby="step-send">
       <div class="step-head"><span class="step-num">5</span><h2 class="step-title" id="step-send">신청서 보내기</h2></div>
-      <p class="step-desc">날짜를 고르셨다면 신청 내용이 <strong>구글 설문(응답 시트)</strong>으로 접수됩니다. 날짜가 미정이면 <strong>메일(zuvor79@naver.com)로 접수</strong>되며, 어느 쪽이든 남겨 주신 연락처로 확인 후 회신드립니다.</p>
+      <p class="step-desc">아래 버튼을 누르면 신청 내용이 <strong>구글 설문(응답 시트)</strong>으로 접수되고, 남겨 주신 연락처로 확인 후 회신드립니다.</p>
 
       <button type="submit" class="submit-btn" id="submitBtn">📧 강의 신청서 보내기</button>
 
@@ -579,14 +565,12 @@
   var minIndex = monthIndex(today.getFullYear(), today.getMonth());
   var maxIndex = minIndex + 18;
   var selected = '';
-  var undecided = false;
 
   var calGrid = document.getElementById('calGrid');
   var calTitle = document.getElementById('calTitle');
   var calPrev = document.getElementById('calPrev');
   var calNext = document.getElementById('calNext');
   var dateSummary = document.getElementById('dateSummary');
-  var undecidedBtn = document.getElementById('undecidedBtn');
   var noticeEl = document.getElementById('notice');
   var form = document.getElementById('requestForm');
   var submitBtn = document.getElementById('submitBtn');
@@ -627,11 +611,6 @@
   }
 
   function updateDateSummary() {
-    if (undecided) {
-      dateSummary.textContent = '날짜 미정 — 협의 후 결정';
-      dateSummary.classList.add('on');
-      return;
-    }
     if (!selected) {
       dateSummary.textContent = '아직 날짜를 선택하지 않았습니다.';
       dateSummary.classList.remove('on');
@@ -643,25 +622,6 @@
     dateSummary.textContent = '선택한 날짜: ' + dt.getFullYear() + '년 ' + (dt.getMonth() + 1) + '월 ' + dt.getDate() +
       '일 (' + DOW[dt.getDay()] + ')' + hol;
     dateSummary.classList.add('on');
-  }
-
-  function syncSubmitLabel() {
-    if (!submitBtn) return;
-    if (submitBtn.disabled) return;
-    submitBtn.textContent = selected ? '📧 강의 신청서 보내기' : '✉️ 메일로 문의 보내기 (날짜 미정)';
-  }
-
-  if (undecidedBtn) {
-    undecidedBtn.addEventListener('click', function () {
-      undecided = !undecided;
-      if (undecided) selected = '';
-      undecidedBtn.setAttribute('aria-pressed', undecided ? 'true' : 'false');
-      renderCalendar();
-      updateDateSummary();
-      clearNotice();
-      syncMailto();
-      syncSubmitLabel();
-    });
   }
 
   calPrev.addEventListener('click', function () {
@@ -680,13 +640,10 @@
     var btn = e.target.closest ? e.target.closest('button[data-date]') : null;
     if (!btn || btn.disabled) return;
     selected = btn.getAttribute('data-date');
-    undecided = false;
-    if (undecidedBtn) { undecidedBtn.setAttribute('aria-pressed', 'false'); }
     renderCalendar();
     updateDateSummary();
     clearNotice();
     syncMailto();
-    syncSubmitLabel();
   });
 
   /* ── 시간 ─────────────────────────────── */
@@ -765,7 +722,7 @@
   function buildSubject() {
     var topics = selectedTopics();
     var org = val('org');
-    var datePart = selected || '날짜미정';
+    var datePart = selected || '날짜 미선택';
     var timePart = timeLabel();
     var tail = (org || '소속 미기재') + '/' + (topics.length ? topics.join('·') : '주제 미정');
     return '[서창희 공식홈페이지 강의신청] ' + datePart + ' ' + timePart + ' - ' + tail;
@@ -774,7 +731,7 @@
   function buildBody() {
     var topics = selectedTopics();
     return [
-      '■ 희망 날짜: ' + (dateLabel() || '미정 (협의 후 결정)'),
+      '■ 희망 날짜: ' + (dateLabel() || '미선택'),
       '■ 희망 시간: ' + timeLabel(),
       '■ 강의 주제: ' + (topics.length ? topics.join(', ') : '미정'),
       '■ 소속/단체명: ' + (val('org') || '-'),
@@ -797,6 +754,7 @@
 
   /* ── 검증 ─────────────────────────────── */
   function validate() {
+    if (!selected) return '달력에서 희망 날짜를 먼저 선택해 주세요.';
     if (!val('org')) return '소속 또는 단체명을 입력해 주세요. 개인이면 “개인”이라고 적어 주세요.';
     var contact = val('contact');
     if (!contact) return '회신받으실 연락처(이메일 또는 휴대폰)를 입력해 주세요.';
@@ -855,16 +813,6 @@
     var problem = validate();
     if (problem) { showNotice('err', problem); return; }
 
-    /* 구글 설문의 ‘희망 날짜’는 필수 문항이라, 날짜가 없으면 메일 접수로 넘긴다. */
-    if (!selected) {
-      window.location.href = mailtoLink.href;
-      showNotice('ok',
-        '날짜가 정해지지 않아 <strong>메일로 접수</strong>합니다. 열린 메일 앱에서 <strong>보내기</strong>만 눌러 주세요.<br />' +
-        '메일 앱이 열리지 않으면 <a href="' + mailtoLink.href + '"><strong>여기를 눌러 메일 작성</strong></a>하거나 ' +
-        '<a href="' + RECIPIENT + '">' + RECIPIENT + '</a> 로 보내 주세요. 날짜가 정해지면 위 달력에서 날짜를 골라 신청서로 보내실 수 있습니다.');
-      return;
-    }
-
     var pairs = [
       [GF.entry.date, selected],
       [GF.entry.time, GF.timeOptions[checkedTime()]]
@@ -921,7 +869,6 @@
   updateDateSummary();
   syncTime();
   syncMailto();
-  syncSubmitLabel();
 })();
 </script>
 </body>
