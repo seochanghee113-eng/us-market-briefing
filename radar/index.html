@@ -608,7 +608,7 @@
     S.lat = lat; S.lon = lon;
     S.region = regionOf(lat, lon);
     S.items = []; S.byId = {}; S.failed = 0; S.blocked = false; S.scanned = false;
-    S.ovpCount = 0; S.ovpFail = false;
+    S.ovpCount = 0; S.ovpFail = false; S.errs = [];
     S.label = label || S.label;
     S.radius = S.radius || 450;
 
@@ -678,13 +678,13 @@
       if (DEBUG){
         setStatus("debug: osm " + S.ovpCount + (S.ovpFail ? "(실패)" : "") +
                   " · 총 " + S.items.length + " · 검색실패 " + S.failed +
-                  (S.blocked ? " · 차단" : ""));
+                  (S.blocked ? " · 차단" : "") + (S.errs.length ? " · " + S.errs.join(" / ") : ""));
       }
     }
 
     /* 첫 요청은 바로, 이후는 170ms 간격으로 동시에 → 결과가 차례로 뜬다 */
     function done(){
-      if (seq !== S.seq) return;
+      if (seq !== S.seq || finished) return;
       S.done++;
       scheduleRender();
       if (S.items.length) setStatus("찾는 중… " + S.items.length + "곳 (" + Math.min(S.done, S.total) + "/" + S.total + ")");
@@ -731,6 +731,7 @@
             return finish();
           }
           S.failed++;
+          if (S.errs.length < 5) S.errs.push((err && err.name === "AbortError" ? "timeout" : String(err && err.message || err)));
           done();
         });
       }, idx * 170);
