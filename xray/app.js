@@ -744,7 +744,8 @@
   function renderMolit(items, ym) {
     var rows = items.map(function (it) {
       var amt = parseFloat(String(it.dealAmount || it.거래금액 || '').replace(/[^0-9.]/g, ''));
-      var ar = parseFloat(String(it.excluUseAr || it.전용면적 || it.totalFloorAr || '').replace(/[^0-9.]/g, ''));
+      /* 아파트·오피스텔은 전용면적, 상업업무용은 건물면적(buildingAr)/대지면적(landAr)을 쓴다 */
+      var ar = parseFloat(String(it.excluUseAr || it.buildingAr || it.totalFloorAr || it.전용면적 || it.landAr || it.platArea || '').replace(/[^0-9.]/g, ''));
       return {
         name: it.umdNm || it.법정동 || it.offiNm || '—',
         use: it.buildingUse || it.buildingType || it.건물용도 || it.aptNm || '—',
