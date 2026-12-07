@@ -3,3 +3,8 @@
 /aticles /articles 301
 /aticles/ /articles 301
 /aticles/* /articles/:splat 301
+
+# 2026-12-07 강의 섭외 허브를 라이브에서 빼고 이전 강의 신청(/request)으로 돌렸다. 예전 링크로 들어온 방문자는 신청 페이지로 보낸다.
+/lecture /request 301
+/lecture/ /request 301
+/lecture/* /request 301
