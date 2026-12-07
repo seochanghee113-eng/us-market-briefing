@@ -162,7 +162,16 @@
       }).catch(function () {
         showNotice('err',
           '자동 접수가 되지 않았습니다. 잠시 뒤 다시 눌러 보시거나, 아래 <strong>메일로 직접 신청</strong>을 눌러 같은 내용을 보내 주세요. (' +
-          '<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)');
+          '<a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a>)<br />' +
+          '<a href="#" data-native-submit style="text-decoration:underline">또는 접수 페이지로 직접 보내기 →</a>');
+        var alt = notice.querySelector('[data-native-submit]');
+        if (alt) {
+          alt.addEventListener('click', function (ev) {
+            ev.preventDefault();
+            // 자동 접수가 막힌 경우 FormSubmit 접수 페이지로 폼을 그대로 넘긴다
+            HTMLFormElement.prototype.submit.call(form);
+          });
+        }
         button.disabled = false;
         button.textContent = oldLabel;
       });
