@@ -197,6 +197,23 @@ export async function onRequestGet(context) {
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
+  if (url.searchParams.get("dbg") === "1") {
+    const put = [];
+    for (const m of MIRRORS) {
+      try {
+        const ctl = new AbortController();
+        const t = setTimeout(() => ctl.abort(), 8000);
+        const res = await fetch(m, { method: "POST", signal: ctl.signal,
+          body: "data=" + encodeURIComponent(overpassQuery(lat, lon, rad)),
+          headers: { "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json" } });
+        clearTimeout(t);
+        const txt = await res.text();
+        put.push(m + " => " + res.status + " " + txt.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").slice(0, 120));
+      } catch (e) { put.push(m + " => ERR " + String(e && e.name || e)); }
+    }
+    return json({ ok: true, dbg: put }, 200, 0);
+  }
+
   // Overpass와 Nominatim을 동시에 시작하고, 먼저 쓸 만한 답을 준 쪽을 쓴다.
   let ovpErr = "", nomErr = "";
   const ovpP = askOverpass(lat, lon, rad).then((x) => x, (e) => { ovpErr = String((e && e.message) || e); return null; });
