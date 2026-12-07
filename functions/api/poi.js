@@ -15,6 +15,7 @@ const TERMS = [
   ["bakery", "shop", "bakery"],
   ["station", "railway", "station"],
   ["park", "leisure", "park"],
+  ["museum", "tourism", "museum"],
 ];
 
 // 일본에서는 드럭스토어(마쓰모토키요시 등)·돈키호테가 영문 검색어로 잘 안 잡힌다
