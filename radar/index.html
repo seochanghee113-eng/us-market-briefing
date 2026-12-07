@@ -267,10 +267,11 @@
   function walkMin(m){ return Math.max(1, Math.round(m / WALK_M_PER_MIN)); }
 
   /* ───────────────────────── 지역 판별 */
+  /* 한국을 먼저 본다 — 일본 상자(24~46.6N, 122~154E)가 한반도를 통째로 포함하기 때문 */
   function regionOf(lat, lon){
-    if (lat >= 24 && lat <= 46.6 && lon >= 122 && lon <= 154) return "JP";
-    if (lat >= 33 && lat <= 39 && lon >= 124 && lon <= 132) return "KR";
-    if (lat >= 33 && lat <= 43 && lon >= 124 && lon <= 132) return "KR";
+    if (lat >= 33 && lat <= 38.65 && lon >= 124.4 && lon <= 129.7) return "KR";
+    if (lat >= 37.2 && lat <= 37.8 && lon >= 130.6 && lon <= 132.0) return "KR"; /* 울릉도·독도 */
+    if (lat >= 24 && lat <= 46.6 && lon >= 126.5 && lon <= 154) return "JP";
     return "INTL";
   }
   function hasJa(s){ return /[\u3040-\u30ff\u4e00-\u9fff]/.test(s || ""); }
@@ -334,6 +335,10 @@
             lat.toFixed(6) + "&lon=" + lon.toFixed(6);
     return jget(u, 5000).then(function(d){
       var a = d.address || {};
+      var cc = String(a.country_code || "").toLowerCase();
+      if (cc === "kr") S.region = "KR";
+      else if (cc === "jp") S.region = "JP";
+      else if (cc) S.region = "INTL";
       var ko = a.quarter || a.neighbourhood || a.suburb || a.city_district || a.town || a.village || a.city || "";
       var ja = a["quarter"] || "";
       var city = a.city || a.town || a.village || "";
