@@ -17,6 +17,17 @@ const TERMS = [
   ["park", "leisure", "park"],
 ];
 
+// 일본에서는 드럭스토어(마쓰모토키요시 등)·돈키호테가 영문 검색어로 잘 안 잡힌다
+const JP_TERMS = [
+  ["ドラッグストア", "shop", "chemist"],
+  ["ドン・キホーテ", "shop", "variety_store"],
+  ["コンビニ", "shop", "convenience"],
+];
+
+function isJapan(lat, lon) {
+  return lat >= 24 && lat <= 46.6 && lon >= 122 && lon <= 154;
+}
+
 const KEEP = [
   "name", "name:ko", "name:ja", "name:en",
   "amenity", "shop", "tourism", "leisure", "railway", "highway",
@@ -126,8 +137,9 @@ export async function onRequestGet(context) {
   const items = [];
   const seen = new Set();
   let ok = 0, lastErr = "";
-  for (let i = 0; i < TERMS.length; i++) {
-    const [term, cat, val] = TERMS[i];
+  const terms = TERMS.concat(isJapan(lat, lon) ? JP_TERMS : []);
+  for (let i = 0; i < terms.length; i++) {
+    const [term, cat, val] = terms[i];
     try {
       const rows = await one(term, cat, val, lat, lon, rad);
       ok++;
@@ -139,7 +151,7 @@ export async function onRequestGet(context) {
     } catch (e) {
       lastErr = String((e && e.message) || e);
     }
-    if (i < TERMS.length - 1) await new Promise((res) => setTimeout(res, 1000));
+    if (i < terms.length - 1) await new Promise((res) => setTimeout(res, 1000));
   }
 
   if (!items.length) {

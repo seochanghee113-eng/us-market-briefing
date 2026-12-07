@@ -247,7 +247,7 @@
     food:  [["restaurant","food"]],
     cafe:  [["cafe","cafe"],["bakery","cafe"]],
     store: [["convenience store","store"],["pharmacy","store"]],
-    spot:  [["park","spot"],["museum","spot"]],
+    spot:  [["park","spot"]],
     transit:[["station","transit"]]
   };
   var JP_EXTRA = [["ドラッグストア","store"],["ドン・キホーテ","store"]];
@@ -795,11 +795,11 @@
       startNom();
     });
 
-    /* 2) Overpass가 늦어도 2.5초 뒤에는 검색을 시작한다 */
+    /* 2) 서버 응답이 늦으면 4.5초 뒤부터 직접 검색도 함께 돌린다 */
     setTimeout(function(){
       if (seq !== S.seq || finished || ovpSettled) return;
       startNom();
-    }, 2500);
+    }, 4500);
   }
   /* ───────────────────────── 위치 획득 */
   function geoOnce(opts){
