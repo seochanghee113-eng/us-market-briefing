@@ -103,12 +103,17 @@ export async function onRequestGet(context) {
   const key = "https://proxy.internal/g2b/svc?" + days + "?" + rows + "?" + page + "?" + kw;
   try {
     return await cached(context, key, 600, async () => {
-      const res = await fetch(G2B_SERV + "?" + params.toString(), { headers: { Accept: "application/json" } });
+      const res = await fetch(G2B_SERV + "?" + params.toString(), {
+        headers: {
+          Accept: "application/json",
+          "User-Agent": "zuvor-pages-proxy/1.0 (+https://zuvor.pages.dev/g2b/)",
+        },
+      });
       const raw = await res.text();
       let d = null;
       try { d = JSON.parse(raw); } catch (e) { d = null; }
       if (!d) {
-        return json({ ok: false, code: "UPSTREAM", error: "조달청 응답을 읽지 못했습니다(HTTP " + res.status + ")." }, 502, 60);
+        return json({ ok: false, code: "UPSTREAM", error: "조달청 응답을 읽지 못했습니다(HTTP " + res.status + ")." }, 502, 0);
       }
       const err = d["nkoneps.com.response.ResponseError"] || d.OpenAPI_ServiceResponse;
       if (err) {
@@ -117,7 +122,7 @@ export async function onRequestGet(context) {
           ok: false,
           code: String(h.returnReasonCode || h.resultCode || ""),
           error: String(h.returnAuthMsg || h.resultMsg || h.errMsg || "조달청 API 오류"),
-        }, 502, 60);
+        }, 502, 0);
       }
       const head = (d.response && d.response.header) || {};
       if (head.resultCode && head.resultCode !== "00") {
@@ -125,7 +130,7 @@ export async function onRequestGet(context) {
           ok: false,
           code: String(head.resultCode),
           error: String(head.resultMsg || "조달청 API 오류"),
-        }, 502, 60);
+        }, 502, 0);
       }
       const body = (d.response && d.response.body) || {};
       let items = body.items;

@@ -22,6 +22,17 @@ const MOLIT = {
   offi: "https://apis.data.go.kr/1613000/RTMSDataSvcOffiTrade/getRTMSDataSvcOffiTrade",
 };
 
+// 공공데이터포털 게이트웨이는 User-Agent 없는 요청을 05(서비스 연결실패)로 돌려주는 경우가 있다.
+const UA_JSON = {
+  "Accept": "application/json",
+  "User-Agent": "zuvor-pages-proxy/1.0 (+https://zuvor.pages.dev/xray/)",
+};
+const UA_XML = {
+  "Accept": "application/xml, text/xml, */*",
+  "User-Agent": "zuvor-pages-proxy/1.0 (+https://zuvor.pages.dev/xray/)",
+};
+
+
 function json(obj, status, cacheSec) {
   const c = cacheSec == null ? 0 : cacheSec;
   return new Response(JSON.stringify(obj), {
@@ -90,13 +101,38 @@ async function cached(context, keyStr, ttl, loader) {
   return out;
 }
 
-// 국민연금·상가 API 공통 응답(JSON)을 items 배열로 정리한다.
-async function jsonItems(res, service, ttl, extra) {
-  const raw = await res.text();
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+
+// 국민연금·상가 API 공통: 요청 → 응답(JSON)을 items 배열로 정리한다.
+// 게이트웨이가 간헐적으로 05(서비스 연결실패)를 돌려주므로 한 번만 다시 시도한다.
+async function jsonItems(url, headers, service, ttl, extra) {
+  let raw = "";
+  let status = 0;
+  let d = null;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let res;
+    try {
+      res = await fetch(url, { headers: headers });
+    } catch (e) {
+      if (attempt === 0) { await sleep(400); continue; }
+      return json({ ok: false, code: "NETWORK", error: "공공데이터 API에 연결하지 못했습니다." }, 502, 0);
+    }
+    status = res.status;
+    try { raw = await res.text(); } catch (e) { raw = ""; }
+    d = null;
+    try { d = JSON.parse(raw); } catch (e) { d = null; }
+    if (d) {
+      const h = d.header || (d.OpenAPI_ServiceResponse && d.OpenAPI_ServiceResponse.cmmMsgHeader) ||
+        (d.response && d.response.header) || {};
+      const c = textOf(h.resultCode || h.returnReasonCode);
+      if (c !== "05") break;
+    }
+    if (attempt === 0) { await sleep(500); continue; }
+  }
   let d = null;
   try { d = JSON.parse(raw); } catch (e) { d = null; }
   if (!d) {
-    return json({ ok: false, code: "UPSTREAM", error: "응답을 읽지 못했습니다(HTTP " + res.status + ")." }, 502, 60);
+    return json({ ok: false, code: "UPSTREAM", error: "응답을 읽지 못했습니다(HTTP " + status + ")." }, 502, 0);
   }
   const head = d.header || (d.OpenAPI_ServiceResponse && d.OpenAPI_ServiceResponse.cmmMsgHeader) ||
     (d.response && d.response.header) || {};
@@ -106,7 +142,7 @@ async function jsonItems(res, service, ttl, extra) {
       ok: false,
       code: code,
       error: textOf(head.resultMsg || head.returnAuthMsg || head.errMsg) || "공공데이터 API 오류",
-    }, 502, 60);
+    }, 502, 0);
   }
   const body = d.body || (d.response && d.response.body) || {};
   let items = body.items !== undefined ? body.items : body.rows;
@@ -132,8 +168,7 @@ async function nps(context, url) {
   if (biz) params.set("bzowrRgstNo", biz);
   const key = "https://proxy.internal/xray/nps?" + params.toString();
   return cached(context, key, 1800, async () => {
-    const res = await fetch(NPS_BASS + "?" + params.toString(), { headers: { Accept: "application/json" } });
-    return jsonItems(res, "nps-bass", 1800);
+    return jsonItems(NPS_BASS + "?" + params.toString(), UA_JSON, "nps-bass", 1800);
   });
 }
 
@@ -152,8 +187,7 @@ async function npsSeries(context, url) {
   });
   const key = "https://proxy.internal/xray/npsSeries?" + params.toString();
   return cached(context, key, 1800, async () => {
-    const res = await fetch(NPS_SERIES + "?" + params.toString(), { headers: { Accept: "application/json" } });
-    return jsonItems(res, "nps-series", 1800, { seq: seq, ym: ym });
+    return jsonItems(NPS_SERIES + "?" + params.toString(), UA_JSON, "nps-series", 1800, { seq: seq, ym: ym });
   });
 }
 
@@ -186,8 +220,7 @@ async function store(context, url) {
   }
   const key = "https://proxy.internal/xray/store?" + params.toString();
   return cached(context, key, 1800, async () => {
-    const res = await fetch(STORE_DONG + "?" + params.toString(), { headers: { Accept: "application/json" } });
-    return jsonItems(res, "store-" + divId, 1800, { divId: divId, key: dong });
+    return jsonItems(STORE_DONG + "?" + params.toString(), UA_JSON, "store-" + divId, 1800, { divId: divId, key: dong });
   });
 }
 
@@ -209,11 +242,11 @@ async function trade(context, url) {
   });
   const key = "https://proxy.internal/xray/trade?" + kind + "?" + params.toString();
   return cached(context, key, 1800, async () => {
-    const res = await fetch(base + "?" + params.toString(), { headers: { Accept: "application/xml, text/xml, */*" } });
+    const res = await fetch(base + "?" + params.toString(), { headers: UA_XML });
     let body = "";
     try { body = await res.text(); } catch (e) { body = ""; }
     if (!body) {
-      return json({ ok: false, code: "UPSTREAM", error: "국토부 응답이 비었습니다(HTTP " + res.status + ")." }, 502, 60);
+      return json({ ok: false, code: "UPSTREAM", error: "국토부 응답이 비었습니다(HTTP " + res.status + ")." }, 502, 0);
     }
     return xml(body, 200, res.ok ? 1800 : 0);
   });

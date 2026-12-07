@@ -123,13 +123,16 @@ async function onbidList(context, url) {
   const key = "https://proxy.internal/gongmae/onbid?" + params.toString();
   return cached(context, key, 1200, async () => {
     const res = await fetch(ONBID_LIST + "?" + params.toString(), {
-      headers: { Accept: "application/json" },
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "zuvor-pages-proxy/1.0 (+https://zuvor.pages.dev/gongmae/)",
+      },
     });
     const raw = await res.text();
     let d = null;
     try { d = JSON.parse(raw); } catch (e) { d = null; }
     if (!d) {
-      return json({ ok: false, code: "UPSTREAM", error: "온비드 응답을 읽지 못했습니다(HTTP " + res.status + ")." }, 502, 60);
+      return json({ ok: false, code: "UPSTREAM", error: "온비드 응답을 읽지 못했습니다(HTTP " + res.status + ")." }, 502, 0);
     }
     const head = d.header || (d.OpenAPI_ServiceResponse && d.OpenAPI_ServiceResponse.cmmMsgHeader) ||
       (d.response && d.response.header) || {};
@@ -140,7 +143,7 @@ async function onbidList(context, url) {
         ok: false,
         code: code,
         error: textOf(head.resultMsg || head.returnAuthMsg || head.errMsg) || "온비드 API 오류",
-      }, 502, 60);
+      }, 502, 0);
     }
     let items = body.items ? (body.items.item || body.items) : [];
     if (!items) items = [];
@@ -177,11 +180,16 @@ async function trade(context, url) {
   });
   const key = "https://proxy.internal/gongmae/trade?" + kind + "?" + params.toString();
   return cached(context, key, 1800, async () => {
-    const res = await fetch(base + "?" + params.toString(), { headers: { Accept: "application/xml, text/xml, */*" } });
+    const res = await fetch(base + "?" + params.toString(), {
+      headers: {
+        Accept: "application/xml, text/xml, */*",
+        "User-Agent": "zuvor-pages-proxy/1.0 (+https://zuvor.pages.dev/gongmae/)",
+      },
+    });
     let body = "";
     try { body = await res.text(); } catch (e) { body = ""; }
     if (!body) {
-      return json({ ok: false, code: "UPSTREAM", error: "국토부 응답이 비었습니다(HTTP " + res.status + ")." }, 502, 60);
+      return json({ ok: false, code: "UPSTREAM", error: "국토부 응답이 비었습니다(HTTP " + res.status + ")." }, 502, 0);
     }
     // 정상 XML·오류 XML 모두 그대로 넘겨 프론트의 기존 파서가 읽게 한다.
     return xml(body, 200, res.ok ? 1800 : 0);
