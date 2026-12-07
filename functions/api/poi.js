@@ -4,10 +4,10 @@
 // · Cloudflare 엣지 캐시로 같은 동네 반복 조회는 즉시 응답
 //   GET /api/poi?lat=35.6522&lon=139.7222&r=560
 
+// 실제 데이터가 있는 곳만. (kumi·private.coffee는 DB가 비어 있거나 자주 죽는다)
 const MIRRORS = [
   "https://overpass-api.de/api/interpreter",
-  "https://overpass.kumi.systems/api/interpreter",
-  "https://overpass.private.coffee/api/interpreter",
+  "https://overpass.osm.ch/api/interpreter",
 ];
 
 const KEEP = [
@@ -81,20 +81,13 @@ async function askOverpass(lat, lon, r) {
   };
   let lastErr = "no mirror";
   for (const url of MIRRORS) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const d = await fetchJson(url, opt, 13000);
-        const els = (d && d.elements) || [];
-        if (els.length) return els;
-        lastErr = "empty";
-        break;
-      } catch (e) {
-        lastErr = String((e && e.message) || e);
-        // 용량 초과·게이트웨이 오류는 잠깐 쉬었다 한 번 더
-        const retryable = /HTTP (429|502|503|504)|aborted|Abort/.test(lastErr);
-        if (!retryable || attempt === 1) break;
-        await new Promise((res) => setTimeout(res, 800));
-      }
+    try {
+      const d = await fetchJson(url, opt, 7000);
+      const els = (d && d.elements) || [];
+      if (els.length) return els;
+      lastErr = "empty";
+    } catch (e) {
+      lastErr = String((e && e.message) || e);
     }
   }
   throw new Error(lastErr);
@@ -204,20 +197,29 @@ export async function onRequestGet(context) {
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
-  let items = null, src = "overpass", err = "";
-  try {
-    items = await askOverpass(lat, lon, rad);
-  } catch (e) {
-    err = String((e && e.message) || e);
-    src = "nominatim";
-    try {
-      items = await askNominatim(lat, lon, rad);
-    } catch (e2) {
-      return json({ ok: false, error: err + " / " + String((e2 && e2.message) || e2) }, 503, 30);
-    }
-  }
+  // Overpass와 Nominatim을 동시에 시작하고, 먼저 쓸 만한 답을 준 쪽을 쓴다.
+  let ovpErr = "", nomErr = "";
+  const ovpP = askOverpass(lat, lon, rad).then((x) => x, (e) => { ovpErr = String((e && e.message) || e); return null; });
+  const nomP = askNominatim(lat, lon, rad).then((x) => x, (e) => { nomErr = String((e && e.message) || e); return null; });
 
-  if (!items || !items.length) return json({ ok: false, error: "empty" }, 404, 60);
+  const withTimeout = (p, ms) => Promise.race([
+    p,
+    new Promise((res) => setTimeout(() => res(null), ms)),
+  ]);
+
+  let items = await withTimeout(ovpP, 8500);
+  let src = "overpass";
+  if (!items || items.length < 5) {
+    const nom = await withTimeout(nomP, 12000);
+    if (nom && nom.length) { items = nom; src = "nominatim"; }
+  }
+  if (!items || !items.length) {
+    const nom = await nomP;
+    if (nom && nom.length) { items = nom; src = "nominatim"; }
+  }
+  if (!items || !items.length) {
+    return json({ ok: false, error: "ovp:" + ovpErr + " / nom:" + nomErr }, 503, 30);
+  }
 
   const out = [];
   for (const el of items) {
