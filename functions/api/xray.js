@@ -129,8 +129,6 @@ async function jsonItems(url, headers, service, ttl, extra) {
     }
     if (attempt === 0) { await sleep(500); continue; }
   }
-  let d = null;
-  try { d = JSON.parse(raw); } catch (e) { d = null; }
   if (!d) {
     return json({ ok: false, code: "UPSTREAM", error: "응답을 읽지 못했습니다(HTTP " + status + ")." }, 502, 0);
   }
