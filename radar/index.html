@@ -396,6 +396,7 @@
     for (var i = 0; i < parts.length && out.length < 3; i++){
       var v = parts[i];
       if (!v || /^\d+$/.test(v) || /^\d{3}-\d{4}$/.test(v)) continue;
+      if (/^(b?\d+f|\d+\s*(f|층|階)|[a-z]?\d+[a-z]?)$/i.test(v)) continue;
       if (/^(일본|대한민국|Japan|South Korea|韩国)$/.test(v)) continue;
       out.push(v);
     }
@@ -526,8 +527,10 @@
 
     elList.innerHTML = list.slice(0, SHOW_MAX).map(function(x){
       var min = walkMin(x.dist);
-      var gmap = "https://www.google.com/maps/search/?api=1&query=" +
-                 encodeURIComponent(x.lat.toFixed(6) + "," + x.lon.toFixed(6));
+      /* 이름+좌표 뷰포트로 검색해야 그 동네 지점이 1번으로 뜬다.
+         (좌표만 넘기면 이름 없는 핀, 이름만 넘기면 다른 나라 동명 장소로 갈 수 있음) */
+      var gmap = "https://www.google.com/maps/search/" + encodeURIComponent(x.name) +
+                 "/@" + x.lat.toFixed(6) + "," + x.lon.toFixed(6) + ",17z";
       var sub = [];
       if (x.kind) sub.push(x.kind);
       if (x.addr) sub.push(x.addr);
