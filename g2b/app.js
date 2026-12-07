@@ -553,7 +553,13 @@
     $('apiBtn').addEventListener('click', function () {
       var box = $('apiBox');
       box.classList.toggle('show');
-      if (box.classList.contains('show')) $('apiKey').focus();
+      /* 키가 없으면 "API 연동"을 누르는 것만으로 서버 경유 실시간 조회를 바로 시작한다 */
+      if (box.classList.contains('show') && !state.apiKey) {
+        state.apiPath = $('apiPath').value;
+        state.apiKeyword = $('apiKeyword').value.trim();
+        state.apiDays = $('apiDays').value;
+        apiFetch();
+      }
     });
     $('apiSave').addEventListener('click', function () {
       state.apiKey = $('apiKey').value.trim();

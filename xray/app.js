@@ -517,6 +517,7 @@
     var c = String((j && j.code) || '');
     if (c === 'NO_SERVER_KEY') return '실시간 서버가 아직 연결되지 않았습니다(서버 인증키 미설정). 내장 실측값과 <b>응답 붙여넣기</b> 탭으로 그대로 쓸 수 있습니다.';
     if (c === 'FORBIDDEN_ORIGIN') return '이 주소에서는 실시간 조회를 쓸 수 없습니다. zuvor.pages.dev에서 열어 주세요.';
+    if (c === '05') return '국민연금 API가 서버 경유 요청에 응답하지 않습니다(05 서비스 연결실패). <b>위에 내 인증키를 저장하면 브라우저에서 직접 조회</b>됩니다. (상가·실거래·내장 실측값은 그대로 동작합니다.)';
     if (ERR[c]) return ERR[c];
     return '실시간 조회 실패 — ' + esc((j && j.error) || '알 수 없는 오류') + (c ? ' <span class="mono">(code ' + esc(c) + ')</span>' : '');
   }
