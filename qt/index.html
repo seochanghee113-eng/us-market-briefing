@@ -184,6 +184,10 @@
       font-size: 12.4px; line-height: 1.65; color: var(--text); word-break: keep-all;
     }
     .os .callout b { font-weight: 800; }
+    .iosblock { margin-top: 10px; }
+    .ios-lead { font-size: 13.4px; line-height: 1.7; word-break: keep-all; }
+    .ios-lead b { font-weight: 800; }
+    .ios-sub { font-size: 12.6px; color: var(--muted); line-height: 1.65; margin-top: 5px; word-break: keep-all; }
 
     /* ── 권한 표 ────────────────────────────── */
     .tbl-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: var(--card); box-shadow: var(--shadow); }
@@ -379,13 +383,13 @@
         <h3>🍎 아이폰 (iOS)</h3>
         <span class="pill warn">설치 불가</span>
       </div>
-      <ol class="steps">
-        <li>
+      <div class="iosblock">
+        <p class="ios-lead">
           <b>아이폰은 <code>.apk</code> 파일을 설치할 수 없습니다.</b>
           애플 보안 정책상 아이폰에서는 앱스토어를 거치지 않은 앱 설치가 막혀 있어, 이 앱은 <b>현재 안드로이드 전용</b>입니다.
-          <span class="path">아이폰에서 내려받으셔도 실행·설치가 되지 않습니다. 안드로이드 폰이나 태블릿에서 이용해 주세요.</span>
-        </li>
-      </ol>
+        </p>
+        <p class="ios-sub">아이폰에서 내려받으셔도 실행·설치가 되지 않습니다. 안드로이드 폰이나 태블릿에서 이용해 주세요.</p>
+      </div>
       <div class="callout">
         🍎 아이폰을 쓰신다면, 안드로이드 태블릿(갤럭시 탭 등)에 설치해 두고 보시는 방법이 가장 간단합니다.
       </div>
