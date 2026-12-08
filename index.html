@@ -42,7 +42,7 @@
         "url": "https://zuvor.pages.dev/",
         "name": "서창희 공식 홈페이지",
         "inLanguage": "ko",
-        "dateModified": "2026-12-07",
+        "dateModified": "2026-12-08",
         "isPartOf": { "@id": "https://zuvor.pages.dev/#website" },
         "mainEntity": { "@id": "https://zuvor.pages.dev/#person" },
         "about": { "@id": "https://zuvor.pages.dev/#person" }
@@ -398,33 +398,12 @@
     .tool-go { margin-top: auto; padding-top: 4px; font-size: 12.5px; font-weight: 800; color: var(--accent); }
     .tools-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
 
-    /* ── 아카이브 검색·필터 ─────────────────────────────── */
-    .arcbox { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px 18px 10px; margin-bottom: 12px; }
-    .arc-field input { width: 100%; font: inherit; font-size: 14px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); }
-    .arc-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .arc-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    .arc-chip { font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
-    .arc-chip:hover { border-color: var(--accent); color: var(--accent); }
-    .arc-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-    @media (prefers-color-scheme: dark) { .arc-chip[aria-pressed="true"] { color: #0f131a; } }
-    .arc-count { font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
-    .arc-list { display: grid; gap: 2px; }
-    .arow { display: flex; gap: 10px; align-items: flex-start; padding: 9px 2px; border-bottom: 1px dashed var(--border); text-decoration: none; color: inherit; }
-    .arow:last-child { border-bottom: none; }
-    .arow:hover .arow-t { color: var(--accent); text-decoration: underline; }
-    .arow .cat { flex: 0 0 auto; margin-top: 2px; }
-    .arow-b { flex: 1; min-width: 0; }
-    .arow-t { display: block; font-size: 14px; font-weight: 700; line-height: 1.5; }
-    .arow-d { display: block; font-size: 12.2px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
-    .arow-date { flex: 0 0 auto; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 3px; }
-    @media (max-width: 520px) { .arow-date { display: none; } }
-    .cat.col { color: #6d28d9; background: rgba(109,40,217,0.10); }
-    .cat.tool { color: #0f766e; background: rgba(15,118,110,0.10); }
-    @media (prefers-color-scheme: dark) {
-      .cat.col { color: #c4b5fd; background: rgba(196,181,253,0.14); }
-      .cat.tool { color: #5eead4; background: rgba(94,234,212,0.14); }
-    }
-    .arc-empty { font-size: 13px; color: var(--muted); padding: 16px 2px; }
+    /* ── 아카이브 바로가기 ─────────────────────────────── */
+    .teaser { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; justify-content: space-between; }
+    .teaser-txt { flex: 1 1 320px; min-width: 230px; }
+    .teaser-t { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .teaser-d { font-size: 12.8px; color: var(--muted); margin-top: 4px; line-height: 1.65; word-break: keep-all; }
+    .teaser-actions { display: flex; flex-wrap: wrap; gap: 8px; }
   </style>
 <link rel="stylesheet" href="./assets/site-nav.css" />
 </head>
@@ -474,7 +453,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="./request.html">📅 강의 신청하기</a>
           <a class="btn btn-ghost" href="#latest">📊 지난 리포트 보기</a>
-          <a class="btn btn-ghost" href="#tools">🧰 실전 도구 8종</a>
+          <a class="btn btn-ghost" href="#tools">🧰 생활·금융 도구 8종</a>
         </div>
         <p class="hero-note">국민연금공단 노후준비서비스 강의는 무료입니다. 기관 담당자는 ‘강의 신청’에서 희망 날짜·시간·주제를 남겨 주세요.</p>
         <div class="hero-links">
@@ -496,6 +475,7 @@
     <nav class="nav-links">
       <a href="./posts/2026-12-08.html">🇺🇸 최신 미국장 리포트</a>
       <a href="./posts/2026-12-07-kr.html">🇰🇷 최신 국내장 마감</a>
+      <a href="./archive/">📚 아카이브 전체</a>
       <a href="./subscribe.html">📬 무료 구독</a>
       <a href="./rss.xml">RSS 피드</a>
       <a href="./sitemap.xml">Sitemap</a>
@@ -554,11 +534,11 @@
       </div>
     </a>
 
-    <a class="post-card post-card--all" href="#archive">
+    <a class="post-card post-card--all" href="./archive/">
       <div class="post-body">
         <div class="post-title">지난 리포트 전체 보기 · 키워드 검색</div>
-        <div class="post-sum">10편의 데일리 리포트(미국장 7 · 국내장 3)와 칼럼·도구를 제목과 키워드로 찾을 수 있습니다.</div>
-        <span class="more">아카이브 검색으로 이동 ↓</span>
+        <div class="post-sum">지난 데일리 리포트 전체와 칼럼·도구 8종을 제목과 키워드로 찾습니다. 카테고리(미국장·국내장·칼럼·도구)와 날짜별 아카이브도 함께 있습니다.</div>
+        <span class="more">아카이브 페이지로 이동 →</span>
       </div>
     </a>
   </div>
@@ -593,8 +573,8 @@
   <!-- ARTICLE_SPOTLIGHT_END -->
 
   <section class="tools" id="tools" aria-labelledby="tools-title">
-    <span class="tools-kicker">🧰 FREE TOOLS · 실전 금융·데이터 도구</span>
-    <h2 class="tools-title" id="tools-title">실전 금융·데이터 도구 8종</h2>
+    <span class="tools-kicker">🧰 FREE TOOLS · 생활·금융·데이터 도구</span>
+    <h2 class="tools-title" id="tools-title">생활·금융·데이터 도구 8종</h2>
     <p class="tools-sub">계산 한 번, 판독 한 번이 결정을 바꿉니다. 웹 도구 7종은 로그인 없이 바로 쓰고, 산식과 실측값을 화면에 그대로 공개합니다. 결과를 링크로 저장하면 강의·상담에서 함께 볼 수 있습니다. 여기에 카톡큐티(안드로이드 앱·아이폰 웹앱)를 더했습니다.</p>
     <div class="tool-grid">
       <a class="tool" href="./gongmae/">
@@ -711,114 +691,19 @@
   </section>
   <!-- SUBSCRIBE_SECTION_END -->
 
-  <h2 class="section-title" id="archive">🔎 아카이브 검색 · 카테고리</h2>
-  <div class="arcbox">
-    <div class="arc-field">
-      <label for="arc-q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">아카이브 검색어</label>
-      <input type="search" id="arc-q" placeholder="제목·키워드로 찾기 (예: FOMC, 코스피, 공매, 연말정산)" autocomplete="off" aria-controls="arc-results" />
+  <section class="arc-teaser" id="archive" aria-labelledby="archive-title">
+    <h2 class="section-title" id="archive-title">📚 아카이브</h2>
+    <div class="teaser">
+      <div class="teaser-txt">
+        <div class="teaser-t">지난 데일리 리포트 전체와 칼럼·도구 8종을 한곳에서</div>
+        <p class="teaser-d">제목·키워드 검색과 카테고리(미국장·국내장·칼럼·도구) 필터, 날짜별 목록은 전용 아카이브 페이지에 모았습니다. 홈에는 최신 리포트만 둡니다.</p>
+      </div>
+      <div class="teaser-actions">
+        <a class="btn btn-primary" href="./archive/">🔎 키워드 검색</a>
+        <a class="btn btn-ghost" href="./archive/#by-date">📅 날짜별 아카이브</a>
+      </div>
     </div>
-    <div class="arc-filters" role="group" aria-label="카테고리 필터">
-      <button type="button" class="arc-chip" data-cat="all" aria-pressed="true">전체 19</button>
-      <button type="button" class="arc-chip" data-cat="us" aria-pressed="false">🇺🇸 미국장 7</button>
-      <button type="button" class="arc-chip" data-cat="kr" aria-pressed="false">🇰🇷 국내장 3</button>
-      <button type="button" class="arc-chip" data-cat="col" aria-pressed="false">✍️ 칼럼 1</button>
-      <button type="button" class="arc-chip" data-cat="tool" aria-pressed="false">🧰 도구 8</button>
-    </div>
-    <p class="arc-count" id="arc-count" role="status" aria-live="polite">19건</p>
-    <div class="arc-list" id="arc-results"></div>
-  </div>
-
-  <h2 class="section-title">📚 날짜별 아카이브</h2>
-  <div class="archive">
-    <div class="day">
-      <div class="day-title">2026.12.07 (월)</div>
-      <a class="entry" href="./posts/2026-12-07-kr.html">
-        <span class="cat kr">국내장</span>
-        <div>
-          <div class="entry-title">1.9% 갭업 반납 — 코스피 5,223.94(-0.34%)·코스닥 707.27(-0.58%), 지수는 반도체·돈은 보안주</div>
-          <div class="entry-desc">외국인 -5,891억 vs 기타법인 +8,917억 · 상승 625 vs 하락 243 · 보안주 3종 상한가 · 기릿·한경 핵심 포인트 · 17:00</div>
-        </div>
-      </a>
-      <a class="entry" href="./posts/2026-12-07.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">월요일 아침 — 선물 7,280.5(-0.34%)·비트코인 47,366달러(+7.8%) 반등 · 공포·탐욕 40</div>
-          <div class="entry-desc">법무부 '엔비디아 범죄 증거 없다' · 23시간 거래 개시 · 12/9 SpaceX 락업·12/10 FOMC·CPI · 기릿·한경 팩트체크 · 14:40</div>
-        </div>
-      </a>
-    </div>
-    <div class="day">
-      <div class="day-title">2026.12.06 (일)</div>
-      <a class="entry" href="./posts/2026-12-06.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">주간 결산 — S&amp;P500 7,297.07(-0.01%), 금요일 하루에 주간 상승 반납 · 공포·탐욕 40</div>
-          <div class="entry-desc">러셀 +0.82%·SOX +1.91% vs 금요일 -6.40% · FOMC·CPI·SpaceX 락업 일정 · 기릿·한경 팩트체크</div>
-        </div>
-      </a>
-    </div>
-    <div class="day">
-      <div class="day-title">2026.12.05 (토)</div>
-      <a class="entry" href="./posts/2026-12-05.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">S&amp;P500 7,297.07(-1.47%) 200일선 이탈 · SOX -6.40% — CNN 공포·탐욕지수 40</div>
-          <div class="entry-desc">엔비디아 -7.81% · 비트코인 47,926달러(1년 최저) · 기릿 팩트체크 · 07:45</div>
-        </div>
-      </a>
-    </div>
-    <div class="day">
-      <div class="day-title">2026.12.04 (금)</div>
-      <a class="entry" href="./posts/2026-12-04-kr.html">
-        <span class="cat kr">국내장</span>
-        <div>
-          <div class="entry-title">코스피 5,241.55(-5.01%)·코스닥 711.39(-5.92%) — 오픈AI 매출 정체에 6연승 마감</div>
-          <div class="entry-desc">외국인 -9,265억 순매도 · 양 시장 매도 사이드카 · 기릿 팩트체크 · 16:40</div>
-        </div>
-      </a>
-      <a class="entry" href="./posts/2026-12-04.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">SOX +3.90% 10,000선 회복 · 혼조 마감 — CNN 공포·탐욕지수 47</div>
-          <div class="entry-desc">S&amp;P500 7,405.98(+0.06%) · 미 10년물 5.093% · 비트코인 -8.7% · 기릿 팩트체크 · 07:45</div>
-        </div>
-      </a>
-    </div>
-    <div class="day">
-      <div class="day-title">2026.12.03 (목)</div>
-      <a class="entry" href="./posts/2026-12-03-kr.html">
-        <span class="cat kr">국내장</span>
-        <div>
-          <div class="entry-title">코스피 5,518.27(+3.17%)·코스닥 756.13(+3.27%) — 5,500선 회복, 전력기기·방산 주도</div>
-          <div class="entry-desc">외국인·기관 동반 순매수, '20만 전자·130만 닉스' 복귀 · 기릿 팩트체크 · 17:27</div>
-        </div>
-      </a>
-      <a class="entry" href="./posts/2026-12-03.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">다우 사상 최고치 · 반도체 조정 — CNN 공포·탐욕지수 32.4</div>
-          <div class="entry-desc">S&amp;P500 7,401.26(-0.04%) · 미 10년물 5.076% · 기릿 팩트체크 · 07:45</div>
-        </div>
-      </a>
-    </div>
-    <div class="day">
-      <div class="day-title">2026.12.02 (수)</div>
-      <a class="entry" href="./posts/2026-12-02.html">
-        <span class="cat us">미국장</span>
-        <div>
-          <div class="entry-title">S&amp;P500 200일선 회복 · 공포지수 30.8 — AI·반도체 랠리</div>
-          <div class="entry-desc">S&amp;P500 7,404.20(+0.81%) · 나스닥 +1.31% · 미 10년물 5.066% · 21:55</div>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <div class="legend">
-    <span><i class="dot kr"></i> 🇰🇷 국내장 — 평일 장 마감 후 16:30</span>
-    <span><i class="dot us"></i> 🇺🇸 미국장 — 월~토 아침 07:30</span>
-  </div>
-
-
+  </section>
 
   <!-- VISITOR_WIDGET_START : 방문자 위젯 — 페이지 최하단 고정. 정기 리포트 갱신 시 삭제·위치 변경 금지 -->
   <section class="visit-widget" id="visitors" aria-label="방문자 수" hidden>
@@ -841,77 +726,6 @@
   <!-- FOOTER_OFFICIAL_END -->
 </div>
 
-<script>
-/* ARCHIVE_SEARCH_START : 아카이브 검색·카테고리 필터 — 새 글을 발행하면 DATA 맨 위에 한 줄을 추가한다. */
-(function () {
-  var DATA = [
-      { d: "2026-12-08", c: "us", t: "테슬라와 엔비디아가 같이 무너졌다 — AI에서 빠진 돈은 금리 앞에서 멈췄다", s: "S&P500 -1.02%·SOX -3.96% · 테슬라 -10.36%(합병 결렬)·엔비디아 -5.72% · 공포탐욕 32", k: "미국장 S&P500 나스닥 반도체 테슬라 스페이스X 엔비디아 FOMC CPI 공포탐욕지수 핵심포인트", u: "./posts/2026-12-08" },
-      { d: "2026-12-07", c: "kr", t: "1.9% 갭업을 반납한 하루 — 지수는 반도체가 눌렀고, 돈은 보안주로 갔다", s: "코스피 -0.34%·코스닥 -0.58% · 외국인 -5,891억 vs 기타법인 +8,917억 · 보안주 3종 상한가", k: "국내장 코스피 코스닥 수급 외국인 반도체 보안주 양자암호 지주사 FOMC 팩트체크", u: "./posts/2026-12-07-kr" },
-      { d: "2026-12-07", c: "us", t: "주말에 바뀐 세 가지 — 수사 우려는 걷혔고, 코인은 돌아섰고, 거래는 23시간이 됐다", s: "선물 -0.34%·비트코인 +7.8%·공포탐욕 40 · 법무부 '엔비디아 범죄 증거 없음' · 23시간 거래 개시", k: "미국장 S&P500 나스닥 비트코인 FOMC CPI 23시간거래 엔비디아 팩트체크", u: "./posts/2026-12-07" },
-      { d: "2026-12-06", c: "us", t: "일주일을 돌아 같은 자리… 금요일 하루에 +1.5%를 반납 (12월 첫째 주 결산)", s: "주간 S&P500 -0.01% · SOX +1.91% vs 금요일 -6.40% · 다음 주 FOMC·CPI·SpaceX 락업", k: "미국장 주간결산 S&P500 나스닥 다우 러셀 SOX 금리 팩트체크", u: "./posts/2026-12-06" },
-      { d: "2026-12-05", c: "us", t: "AI 신용 경보… S&P500 200일선 이탈, 공포지수 47→40", s: "엔비디아 -7.81% · 비트코인 1년 최저 · SOX -6.40% · 공포탐욕 40", k: "미국장 공포탐욕지수 VIX 엔비디아 반도체 AI 신용", u: "./posts/2026-12-05" },
-      { d: "2026-12-04", c: "kr", t: "5,682까지 올랐다가 5,241… '오픈AI 매출 정체' 한 줄에 6연승이 멈췄다", s: "코스피 -5.01%·코스닥 -5.92% · 외국인 -9,265억 · 양 시장 매도 사이드카", k: "국내장 코스피 코스닥 수급 외국인 삼성전자 SK하이닉스 사이드카", u: "./posts/2026-12-04-kr" },
-      { d: "2026-12-04", c: "us", t: "SOX 10,000선 회복… 지수는 혼조, 공포지수는 하루에 32→47", s: "다우 7일 상승 마감 · S&P500 +0.06% · 미 10년물 5.093%", k: "미국장 반도체 SOX 다우 공포탐욕지수 금리", u: "./posts/2026-12-04" },
-      { d: "2026-12-03", c: "kr", t: "코스피 3.17% 급등 5,518선…'20만 전자·130만 닉스' 복귀, 전력기기·방산이 끌었다", s: "코스피 +3.17%·코스닥 +3.27% · 외국인 +7,467억 · 전력기기·방산·건설 주도", k: "국내장 코스피 코스닥 수급 전력기기 방산", u: "./posts/2026-12-03-kr" },
-      { d: "2026-12-03", c: "us", t: "다우 사상 최고치 vs 나스닥·반도체 약세… 200일선 지킨 S&P500, 관건은 금요일 고용보고서", s: "다우 +0.63% 사상 최고 · 나스닥 -0.45% · SOX -2.59% · 공포탐욕 32.4", k: "미국장 다우 나스닥 반도체 고용보고서 공포탐욕지수", u: "./posts/2026-12-03" },
-      { d: "2026-12-02", c: "us", t: "S&P500 200일선 회복 · 공포지수 30.8 — AI·반도체 랠리", s: "S&P500 +0.81%·나스닥 +1.31% · 미 10년물 5.066%", k: "미국장 S&P500 나스닥 AI 반도체 공포탐욕지수", u: "./posts/2026-12-02" },
-      { d: "2026-12-06", c: "col", t: "다신(多神)의 헌법 — 특화 초지능의 상호 견제 생태계는 무엇을 견제하지 못하는가", s: "AI 거버넌스 칼럼. 권력 분립이 기계에서 자동으로 작동하지 않는 이유와 설계 조건", k: "칼럼 AI 초지능 정렬 거버넌스 권력분립 에세이", u: "./articles/multi-ai-checks-and-balances" },
-      { d: "", c: "tool", t: "온비드 공매 '진짜 할인율' 판독기", s: "보증금·체납관리비·명도비까지 넣은 실질 취득원가로 진짜 할인율과 권리함정을 판독", k: "도구 공매 온비드 부동산 감정가 할인율 체납관리비 임차인", u: "./gongmae/" },
-      { d: "", c: "tool", t: "강사·용역 나라장터 입찰 레이더", s: "노후준비·은퇴설계·금융교육 용역 공고만 골라 적합도·D-day·회당 단가·자격 요건을 판독", k: "도구 나라장터 입찰 용역 강사 강의 공고 예산", u: "./g2b/" },
-      { d: "", c: "tool", t: "은퇴·창업용 인력·상권 X-ray", s: "국민연금 입퇴사·상가 점포·임대료를 교차해 임대부담·경쟁 과밀과 손익분기를 판독", k: "도구 상권 창업 임대료 폐업 점포 국민연금 손익분기", u: "./xray/" },
-      { d: "", c: "tool", t: "국민연금 추납 시뮬레이터", s: "지금 낼까, 퇴직 후에 낼까 — 총 납부액·월 연금 증가·회수 기간·절세를 한 화면에서", k: "도구 국민연금 추납 추후납부 연금 보험료율 소득공제 절세", u: "./simulator/" },
-      { d: "", c: "tool", t: "2026 연말정산 시뮬레이터", s: "홈택스 미리보기 숫자 몇 칸으로 예상 환급액과 연금저축·IRP 추가 납입 최적액", k: "도구 연말정산 환급 세액공제 연금저축 IRP 의료비 월세", u: "./tax/" },
-      { d: "", c: "tool", t: "나스닥 레버리지 투자법 가이드", s: "QLD·TQQQ 구조와 변동성 끌림, 분할 진입·기계적 청산 규칙, 동적 리밸런싱 밴드", k: "도구 레버리지 TQQQ QLD SOXL 무한매수 리밸런싱 ETF", u: "./infinity" },
-      { d: "", c: "tool", t: "내 주변 5분 레이더", s: "지금 여기서 걸어서 5분, 어디로 갈까 — 현재 위치나 동네·역 이름으로 도보 3·5·10분 먹거리·카페·편의점·명소·역을 점수로 골라 TOP 5 추천", k: "도구 위치 산책 맛집 카페 편의점 명소 역 도보 5분 추천 여행", u: "./radar/" },
-      { d: "", c: "tool", t: "카톡큐티 — QT 말씀 팝업 앱 (안드로이드 APK · 아이폰 웹앱)", s: "정한 시각에 QT 묵상 중 하루 한 편을 팝업으로 — 3일 보관, 남성 음성 읽기, 카톡 공유, 북마크·묵상 메모. 안드로이드 APK 무료 다운로드·설치 안내, 아이폰은 웹앱", k: "도구 앱 카톡큐티 QT 큐티 묵상 말씀 팝업 알람 APK 안드로이드 다운로드 설치 TTS 아이폰 iOS 웹앱", u: "./qt/" }
-  ];
-  var input = document.getElementById('arc-q');
-  var list = document.getElementById('arc-results');
-  var count = document.getElementById('arc-count');
-  var chips = document.querySelectorAll('.arc-chip');
-  if (!input || !list) return;
-  var cat = 'all';
-  var LABEL = { us: '미국장', kr: '국내장', col: '칼럼', tool: '도구' };
-  var PREFIX = { us: '🇺🇸 ', kr: '🇰🇷 ', col: '✍️ ', tool: '🧰 ' };
-
-  function norm(v) { return (v || '').toLowerCase().replace(/\s+/g, ' '); }
-  function esc(v) { return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
-  function render() {
-    var terms = norm(input.value).split(' ').filter(Boolean);
-    var out = DATA.filter(function (it) {
-      if (cat !== 'all' && it.c !== cat) return false;
-      var hay = norm(it.t + ' ' + it.s + ' ' + it.k);
-      for (var i = 0; i < terms.length; i++) if (hay.indexOf(terms[i]) === -1) return false;
-      return true;
-    });
-    count.textContent = out.length ? out.length + '건' : '결과 없음';
-    if (!out.length) {
-      list.innerHTML = '<div class="arc-empty">해당하는 글이 없습니다. 검색어를 줄이거나 카테고리를 “전체”로 바꿔 보세요.</div>';
-      return;
-    }
-    list.innerHTML = out.map(function (it) {
-      return '<a class="arow" href="' + it.u + '">' +
-        '<span class="cat ' + it.c + '">' + PREFIX[it.c] + LABEL[it.c] + '</span>' +
-        '<span class="arow-b"><span class="arow-t">' + esc(it.t) + '</span>' +
-        '<span class="arow-d">' + esc(it.s) + '</span></span>' +
-        (it.d ? '<span class="arow-date">' + it.d + '</span>' : '') +
-        '</a>';
-    }).join('');
-  }
-
-  input.addEventListener('input', render);
-  for (var i = 0; i < chips.length; i++) {
-    chips[i].addEventListener('click', function () {
-      cat = this.getAttribute('data-cat');
-      for (var j = 0; j < chips.length; j++) chips[j].setAttribute('aria-pressed', chips[j] === this ? 'true' : 'false');
-      render();
-    });
-  }
-  render();
-})();
-/* ARCHIVE_SEARCH_END */
-</script>
 <script>
 (function () {
   var NS = 'zuvor-usmarket';

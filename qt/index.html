@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>카톡큐티 v1.10 다운로드 · 설치 안내 (안드로이드 APK · 아이폰 웹앱) | 서창희 공식 홈페이지</title>
-  <meta name="description" content="매일 정한 시각에 QT 묵상 말씀을 팝업으로 띄우는 앱 '카톡큐티' v1.10 안드로이드 무료 다운로드. 묵상 말씀 내장, 3일 보관, 한국어 남성 음성 읽기(속도·피치 조절), 카톡 공유, 북마크·묵상 메모. APK 직접 설치 4단계와 권한 안내, 아이폰(iOS)은 웹앱으로 바로 사용." />
+  <meta name="description" content="매일 정한 시각에 QT 묵상 말씀을 팝업으로 띄우는 앱 '카톡큐티' v1.10 안드로이드 무료 다운로드. 묵상 말씀 내장, 3일 보관, 한국어 남성 음성 읽기(속도·피치 조절), 카톡 공유, 북마크·묵상 메모. APK 직접 설치 4단계와 권한 안내. 2026-12-08 아이폰(iOS) 사파리 웹앱(/qt/app/)을 추가해 아이폰에서도 설치 없이 같은 기능을 바로 사용합니다." />
   <meta name="keywords" content="카톡큐티, QT, 큐티, 묵상, 말씀 팝업, 안드로이드 앱, APK 다운로드, APK 설치, 출처를 알 수 없는 앱, Play 프로텍트, TTS 말씀 듣기, 아이폰 웹앱, PWA" />
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -111,6 +111,33 @@
     .fact .k { font-size: 10.5px; font-weight: 800; color: var(--faint); letter-spacing: .2px; }
     .fact .v { font-size: 12.8px; font-weight: 700; margin-top: 1px; }
     .dl-note { font-size: 11.8px; color: var(--faint); margin-top: 11px; line-height: 1.6; word-break: keep-all; }
+    .dlbtn-alt {
+      background: transparent; color: var(--accent); border: 1.5px solid var(--accent);
+      box-shadow: none; margin-top: 8px;
+    }
+    .dlbtn-alt:hover { background: var(--accent-bg); }
+
+    /* ── 최신 업데이트 안내 ─────────────────── */
+    .upd {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px;
+      margin-top: 14px; padding: 12px 14px; border-radius: 14px;
+      background: var(--green-bg); border: 1px solid rgba(4,120,87,0.28);
+    }
+    @media (prefers-color-scheme: dark) { .upd { border-color: rgba(52,211,153,0.34); } }
+    .upd-k { flex: 0 0 auto; font-size: 11px; font-weight: 900; letter-spacing: .3px; color: var(--green); background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; }
+    .upd-t { flex: 1 1 250px; min-width: 210px; font-size: 12.8px; line-height: 1.6; color: var(--text); word-break: keep-all; }
+    .upd-t b { font-weight: 800; }
+    .upd-btn {
+      display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+      background: var(--accent); color: var(--accent-ink); border-radius: 10px;
+      padding: 9px 13px; font-size: 13px; font-weight: 800;
+    }
+    .upd-btn:hover { text-decoration: none; filter: brightness(1.06); }
+    .changelog { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .changelog li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; font-size: 13px; line-height: 1.65; color: var(--muted); word-break: keep-all; box-shadow: var(--shadow); }
+    .changelog li b { color: var(--text); font-weight: 800; }
+    .changelog .cl-date { display: inline-block; font-size: 11.5px; font-weight: 900; color: var(--green); background: var(--green-bg); border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
+    .changelog li.new { border-left: 3px solid var(--green); }
 
     /* ── 섹션 공통 ──────────────────────────── */
     section { margin-top: 30px; }
@@ -248,7 +275,7 @@
     <div class="appid">
       <img src="icon.png" alt="카톡큐티 앱 아이콘" width="62" height="62" />
       <div>
-        <div class="tag">📱 카톡큐티 v1.10 · 안드로이드 앱 (APK) · 아이폰은 웹앱</div>
+        <div class="tag">📱 카톡큐티 v1.10 · 🤖 안드로이드 APK + 🍎 아이폰(iOS) 웹앱 지원</div>
         <h1>정한 시각에, QT 말씀 한 편이 <span>팝업</span>으로</h1>
       </div>
     </div>
@@ -259,27 +286,46 @@
       안드로이드 앱은 <b>무료</b>이고 광고가 없습니다. 아이폰은 같은 기능의 <b>웹앱</b>으로 쓰실 수 있습니다.
     </p>
     <div class="meta">버전 1.10 (versionCode 11) · 2026-12-04 빌드 · Android 7.0 이상 · 파일 약 274KB</div>
+    <div class="upd">
+      <span class="upd-k">🆕 2026-12-08 업데이트</span>
+      <span class="upd-t">🍎 <b>아이폰(iOS) 사파리 웹앱 지원 추가</b> — 설치 파일 없이 아이폰에서도 같은 기능(오늘의 말씀 · 3일 보관함 · 음성 듣기 · 북마크·묵상 메모)을 그대로 씁니다.</span>
+      <a class="upd-btn" href="app/">🍎 아이폰 웹앱 열기</a>
+    </div>
   </header>
 
   <!-- ── 다운로드 ───────────────────────────── -->
   <section class="dl" id="download" aria-labelledby="dl-title">
     <div class="dl-title" id="dl-title">⬇️ 내려받기</div>
-    <div class="dl-sub">아래 버튼을 누르면 설치 파일(APK)이 바로 저장됩니다. 설치 방법은 아래 4단계를 따라 하세요.</div>
+    <div class="dl-sub">🤖 <b>안드로이드</b>는 설치 파일(APK)을 바로 받고, 🍎 <b>아이폰(iOS)</b>은 앱 설치 없이 <b>웹앱</b>으로 바로 쓰실 수 있습니다.</div>
     <a class="dlbtn" href="katok-qt-v1.10.apk" download="katok-qt-v1.10.apk" rel="nofollow">
       <span>⬇️ katok-qt-v1.10.apk 내려받기</span>
       <small>Android 7.0 이상 · 약 274KB · 무료</small>
     </a>
+    <a class="dlbtn dlbtn-alt" href="app/">
+      <span>🍎 아이폰(iOS) 웹앱 열기</span>
+      <small>설치 없이 사파리에서 바로 · 홈 화면에 추가하면 앱처럼</small>
+    </a>
     <div class="dlfacts">
       <div class="fact"><div class="k">버전</div><div class="v">1.10 (코드 11)</div></div>
-      <div class="fact"><div class="k">크기</div><div class="v">약 274KB (280,208B)</div></div>
-      <div class="fact"><div class="k">운영체제</div><div class="v">안드로이드 7.0+</div></div>
+      <div class="fact"><div class="k">APK 크기</div><div class="v">약 274KB (280,208B)</div></div>
+      <div class="fact"><div class="k">운영체제</div><div class="v">Android 7.0+ · iOS 웹앱</div></div>
       <div class="fact"><div class="k">가격</div><div class="v">무료 · 광고 없음</div></div>
     </div>
     <p class="dl-note">
       설치 파일을 직접 받는 방식이라 앱스토어(Play 스토어)를 거치지 않습니다. 그래서 설치할 때 <b>“출처를 알 수 없는 앱”</b>과
       <b>Play 프로텍트</b> 안내가 한 번 뜨는데, 정상이며 아래 순서대로 허용하면 됩니다.
-      아이폰(iOS)은 이 파일을 설치할 수 없습니다 — <a href="#ios">아이폰은 웹앱으로 쓰는 방법 보기</a>
+      아이폰(iOS)은 이 파일을 설치할 수 없습니다 — 대신 <a href="app/">아이폰 웹앱</a>을 열면 되고, 방법은 <a href="#ios">아이폰은 웹앱으로 쓰는 방법</a>에 정리했습니다.
     </p>
+  </section>
+
+  <!-- ── 최신 업데이트 ──────────────────────── -->
+  <section id="updates" aria-labelledby="upd-title">
+    <h2 id="upd-title">🆕 최신 업데이트</h2>
+    <p class="sec-sub">최근에 바뀐 내용입니다. 안드로이드는 새 APK를 덮어 설치하고, 아이폰 웹앱은 열 때 자동으로 최신으로 바뀝니다.</p>
+    <ul class="changelog">
+      <li class="new"><span class="cl-date">2026-12-08</span>🍎 <b>아이폰(iOS) 사파리 웹앱 지원 추가</b> — 앱스토어·APK 설치 없이 <code>/qt/app/</code>에서 <b>오늘의 말씀 · 다른 말씀 보기 · 최근 3일 보관함 · 음성 듣기 · 북마크 · 묵상 메모</b>를 그대로 씁니다. 사파리 <code>공유 → 홈 화면에 추가</code>로 앱처럼 실행되고, 한 번 열어 두면 말씀이 기기에 저장되어 오프라인에서도 열립니다. → <a href="app/">아이폰 웹앱 열기</a></li>
+      <li><span class="cl-date">2026-12-04</span>🤖 <b>안드로이드 v1.10</b> — 파일 크기 표기 통일(약 274KB = 280,208바이트), 닫힌 시트 접근성(inert)·음성 종료 감지·오프라인 준비 표시 개선, 날짜와 제목 사이 빈 줄이 있는 편도 제목을 뽑도록 보정.</li>
+    </ul>
   </section>
 
   <!-- ── 미리보기 ───────────────────────────── -->
@@ -459,7 +505,7 @@
       </details>
       <details>
         <summary>업데이트는 어떻게 하나요?</summary>
-        <p>이 페이지에서 새 버전 파일을 받아 위 설치 순서대로 덮어 설치하면 됩니다. <b>현재 최신은 v1.10</b>입니다.</p>
+        <p>안드로이드는 이 페이지에서 새 버전 파일을 받아 위 설치 순서대로 <b>덮어 설치</b>하면 됩니다. <b>현재 최신은 v1.10</b>입니다. 아이폰은 설치할 것이 없고 <a href="app/">웹앱</a>을 열 때 최신 화면으로 자동 반영되며, 홈 화면에 추가해 둔 아이콘도 그대로 쓰시면 됩니다.</p>
       </details>
     </div>
   </section>
@@ -498,6 +544,7 @@
 
   <footer>
     <p><b>앱</b> · 카톡큐티 v1.10 (2026-12-04 빌드, 패키지 <code class="code">dev.pages.zuvor.kakaotalkqt</code>). 묵상 본문은 ‘카톡큐티’ 묵상 자료를 정제해 앱 안에 내장했습니다. 설치 파일은 이 페이지에서만 받으실 수 있습니다.</p>
+    <p><b>아이폰</b> · 2026-12-08 추가된 <a href="app/">웹앱(/qt/app/)</a>으로 설치 없이 같은 기능을 씁니다. 사파리 공유 → 홈 화면에 추가로 앱처럼 실행됩니다.</p>
     <p><b>주의</b> · APK는 안드로이드 전용이며 아이폰(iOS)에서는 설치되지 않습니다(아이폰은 <a href="app/">웹앱</a>으로 사용). 앱 삭제 시 북마크·메모가 함께 지워지고, 팝업 시각은 폰의 절전 설정에 영향을 받습니다. 설치는 본인 판단으로 진행해 주세요.</p>
     <p>© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의: zuvor79@naver.com · <a href="/">홈</a> · <a href="/#tools">도구 전체</a> · <a href="/radar/">내 주변 5분 레이더</a></p>
   </footer>
