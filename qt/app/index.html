@@ -470,10 +470,15 @@ function setTab(name) {
   $('#main').scrollTop = 0;
 }
 
+let speakWatch = null;
+function setSpeakUi(on) {
+  speaking = on;
+  $('#btnSpeak').setAttribute('aria-pressed', on ? 'true' : 'false');
+}
 function clearSpeak() {
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  speaking = false;
-  $('#btnSpeak').setAttribute('aria-pressed', 'false');
+  if (speakWatch) { clearInterval(speakWatch); speakWatch = null; }
+  setSpeakUi(false);
 }
 
 function paint(id, labelText, k, mode) {
@@ -662,8 +667,7 @@ function speak() {
   clearSpeak();
   const voice = pickVoice();
   const chunks = chunkText(text);
-  speaking = true;
-  $('#btnSpeak').setAttribute('aria-pressed', 'true');
+  setSpeakUi(true);
 
   chunks.forEach((c, i) => {
     const u = new SpeechSynthesisUtterance(c);
@@ -671,11 +675,19 @@ function speak() {
     if (voice) u.voice = voice;
     u.rate = S.rate;
     u.pitch = 0.9;
-    u.onend = () => { if (i === chunks.length - 1) { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); } };
-    u.onerror = () => { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); };
+    u.onend = () => { if (i === chunks.length - 1) setSpeakUi(false); };
+    u.onerror = () => { setSpeakUi(false); };
     window.speechSynthesis.speak(u);
   });
-  if (!chunks.length) { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); }
+  if (!chunks.length) { setSpeakUi(false); return; }
+
+  // 음성이 끝났는지 알려 오지 않는 환경을 위한 확인
+  const t0 = Date.now();
+  speakWatch = setInterval(() => {
+    const ss = window.speechSynthesis;
+    if (Date.now() - t0 < 2500) return;
+    if (!ss.speaking && !ss.pending) { clearInterval(speakWatch); speakWatch = null; setSpeakUi(false); }
+  }, 900);
 }
 
 /* ---------- 북마크·메모 ---------- */
@@ -755,11 +767,18 @@ function applyFont() {
 function openSheet(id) {
   closeSheets();
   $('#backdrop').classList.add('on');
-  $('#' + id).classList.add('on');
+  const el = $('#' + id);
+  el.classList.add('on');
+  el.removeAttribute('aria-hidden');
+  el.inert = false;
 }
 function closeSheets() {
   $('#backdrop').classList.remove('on');
-  document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on'));
+  document.querySelectorAll('.sheet').forEach(s => {
+    s.classList.remove('on');
+    s.setAttribute('aria-hidden', 'true');
+    s.inert = true;
+  });
 }
 
 /* ---------- 홈 화면 안내 (아이폰) ---------- */
@@ -826,6 +845,7 @@ window.addEventListener('offline', () => toast('오프라인 — 저장된 말�
   applyFont();
   $('#rateRange').value = String(S.rate);
   $('#rateVal').textContent = S.rate.toFixed(2) + '×';
+  closeSheets();
 
   try {
     await loadData();
@@ -837,7 +857,10 @@ window.addEventListener('offline', () => toast('오프라인 — 저장된 말�
   }
 
   if ('serviceWorker' in navigator) {
-    const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+    const reg = () => navigator.serviceWorker.register('sw.js')
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => { $('#brandSub').textContent = '웹앱 · 오프라인으로도 열립니다'; })
+      .catch(() => {});
     if (document.readyState === 'complete') reg();
     else window.addEventListener('load', reg, { once: true });
   }
