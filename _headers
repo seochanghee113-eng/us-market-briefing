@@ -4,3 +4,16 @@
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment; filename="katok-qt-v1.10.apk"
   Cache-Control: public, max-age=3600
+
+# 2026-12-08 카톡큐티 웹앱(/qt/app/): 매니페스트·서비스워커·말씀 데이터 응답 형식
+/qt/app/manifest.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/qt/app/sw.js
+  Cache-Control: no-cache
+  Service-Worker-Allowed: /qt/app/
+
+/qt/app/qt_data.json
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=86400

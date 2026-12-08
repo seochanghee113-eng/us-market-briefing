@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>카톡큐티 — 오늘의 묵상</title>
+<meta name="description" content="정한 때에 큐티 묵상 말씀을 펼쳐 보는 웹앱. 오늘의 말씀, 다른 말씀 보기, 최근 3일 보관함, 음성 듣기(속도 조절), 북마크·묵상 메모, 글자 크기 조절, 공유. 아이폰 사파리·안드로이드 브라우저에서 바로 열고 홈 화면에 추가해 앱처럼 사용하세요." />
+<meta name="theme-color" content="#f4f6f2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="카톡큐티" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<style>
+  :root {
+    --bg: #f4f6f2; --card: #ffffff; --paper: #fbfaf5; --border: #e2e7dc; --border-strong: #cdd5c6;
+    --ink: #16201a; --muted: #5c6a60; --faint: #8a978d;
+    --accent: #3a6347; --accent-ink: #ffffff; --accent-soft: rgba(58,99,71,0.09);
+    --verse-bg: rgba(58,99,71,0.06); --shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
+    --read: 17px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1311; --card: #171d19; --paper: #1a211c; --border: #28322b; --border-strong: #3a473d;
+      --ink: #eef3ee; --muted: #a1b0a5; --faint: #74836f;
+      --accent: #9cc8a8; --accent-ink: #10241a; --accent-soft: rgba(156,200,168,0.13);
+      --verse-bg: rgba(156,200,168,0.08); --shadow: 0 1px 2px rgba(0,0,0,.3), 0 10px 28px rgba(0,0,0,.28);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.6;
+    -webkit-text-size-adjust: 100%; overscroll-behavior-y: none;
+  }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  #app { display: flex; flex-direction: column; height: 100dvh; height: 100vh; }
+
+  /* ── 상단 ───────────────────────────── */
+  header.top {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 10px;
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: var(--bg); border-bottom: 1px solid transparent;
+  }
+  .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: var(--shadow); flex: 0 0 auto; }
+  .brand b { display: block; font-size: 15.5px; font-weight: 800; letter-spacing: -.2px; line-height: 1.2; }
+  .brand span { display: block; font-size: 10.5px; color: var(--faint); font-weight: 700; letter-spacing: .2px; }
+  .top-actions { margin-left: auto; display: flex; gap: 6px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--border); font-size: 16px; color: var(--muted);
+  }
+  .icon-btn:active { transform: scale(.96); }
+
+  /* ── 본문 스크롤 ─────────────────────── */
+  main { flex: 1 1 auto; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 14px 18px; }
+  .view { max-width: 640px; margin: 0 auto; }
+
+  .kicker { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .kicker .label { font-size: 12.5px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
+  .chip { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+  .title-main { font-size: 21px; font-weight: 800; letter-spacing: -.4px; line-height: 1.35; margin-top: 10px; word-break: keep-all; }
+  .title-sub { font-size: 12.5px; font-weight: 700; color: var(--faint); margin-top: 2px; letter-spacing: .3px; }
+
+  article {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px 16px 20px; margin-top: 12px; box-shadow: var(--shadow);
+  }
+  .para { font-size: var(--read); line-height: 1.95; white-space: pre-wrap; word-break: keep-all; }
+  .para + .para { margin-top: 14px; }
+  .verse {
+    margin: 16px 0; padding: 12px 14px; border-left: 3px solid var(--accent);
+    background: var(--verse-bg); border-radius: 0 10px 10px 0;
+    font-size: calc(var(--read) - 1px); line-height: 1.85; color: var(--muted);
+    white-space: pre-wrap; word-break: keep-all;
+  }
+  .verse + .para { margin-top: 0; }
+
+  .memo-card {
+    margin-top: 12px; background: var(--card); border: 1px dashed var(--border-strong);
+    border-radius: 14px; padding: 12px 14px;
+  }
+  .memo-card .mh { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: .3px; display: flex; justify-content: space-between; }
+  .memo-card .mt { font-size: 13.5px; line-height: 1.7; color: var(--ink); margin-top: 6px; white-space: pre-wrap; word-break: keep-all; }
+
+  .other-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .linkbtn {
+    font-size: 13px; font-weight: 800; color: var(--accent); background: var(--card);
+    border: 1px solid var(--border); border-radius: 11px; padding: 9px 13px;
+  }
+  .linkbtn:active { transform: scale(.98); }
+
+  /* ── 보관함·북마크 목록 ──────────────── */
+  .list-head { margin: 8px 0 12px; }
+  .list-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -.3px; }
+  .list-head p { font-size: 12.5px; color: var(--muted); margin-top: 4px; word-break: keep-all; }
+  .item {
+    width: 100%; text-align: left; display: block; background: var(--card);
+    border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; margin-bottom: 9px;
+    box-shadow: var(--shadow);
+  }
+  .item:active { transform: scale(.995); }
+  .item .ih { display: flex; align-items: center; gap: 7px; }
+  .item .ih b { font-size: 13px; font-weight: 800; color: var(--accent); }
+  .item .ih .ago { font-size: 10.5px; font-weight: 800; color: var(--faint); margin-left: auto; }
+  .item .it { font-size: 14.5px; font-weight: 800; margin-top: 4px; letter-spacing: -.2px; word-break: keep-all; }
+  .item .ip { font-size: 12.8px; color: var(--muted); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6; }
+  .item .im { font-size: 12px; color: var(--accent); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border); white-space: pre-wrap; }
+  .empty { background: var(--card); border: 1px dashed var(--border-strong); border-radius: 14px; padding: 22px 16px; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+  /* ── 하단 액션 ───────────────────────── */
+  .actions {
+    flex: 0 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    padding: 8px 10px 6px; background: var(--bg); border-top: 1px solid var(--border);
+  }
+  .act { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; border-radius: 11px; color: var(--muted); }
+  .act .ai { font-size: 19px; line-height: 1; filter: saturate(.9); }
+  .act .al { font-size: 10.5px; font-weight: 800; letter-spacing: -.1px; }
+  .act[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); }
+  .act:active { transform: scale(.95); }
+
+  .tabs {
+    flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr);
+    background: var(--card); border-top: 1px solid var(--border);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+  .tab { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 0; border-radius: 10px; color: var(--faint); font-size: 10.5px; font-weight: 800; }
+  .tab .ti { font-size: 17px; line-height: 1; }
+  .tab[aria-selected="true"] { color: var(--accent); }
+
+  /* ── 안내 배너 ───────────────────────── */
+  .hint {
+    max-width: 640px; margin: 0 auto 10px; display: flex; gap: 9px; align-items: flex-start;
+    background: var(--accent-soft); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
+    font-size: 12.2px; line-height: 1.65; color: var(--ink); word-break: keep-all;
+  }
+  .hint button { color: var(--faint); font-size: 15px; line-height: 1; padding: 0 2px; margin-left: auto; flex: 0 0 auto; }
+
+  /* ── 시트·토스트 ─────────────────────── */
+  .backdrop { position: fixed; inset: 0; background: rgba(8,14,10,.42); opacity: 0; pointer-events: none; transition: opacity .18s; z-index: 40; }
+  .backdrop.on { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    background: var(--card); border-radius: 20px 20px 0 0; box-shadow: 0 -10px 40px rgba(0,0,0,.22);
+    padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+    transform: translateY(102%); transition: transform .22s ease; max-height: 86dvh; overflow-y: auto;
+  }
+  .sheet.on { transform: translateY(0); }
+  .sheet .grab { width: 38px; height: 4px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 12px; }
+  .sheet h3 { font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
+  .sheet .close { position: absolute; right: 14px; top: 14px; font-size: 20px; color: var(--faint); width: 32px; height: 32px; }
+  .srow { margin-top: 18px; }
+  .srow .sh { font-size: 12px; font-weight: 800; color: var(--muted); display: flex; justify-content: space-between; align-items: baseline; }
+  .srow .sh .val { font-size: 12px; color: var(--accent); font-weight: 800; }
+  .stepper { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .stepper button { width: 42px; height: 40px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); font-size: 17px; font-weight: 800; }
+  .stepper .demo { flex: 1; text-align: center; font-weight: 700; color: var(--muted); font-size: 14px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin-top: 10px; }
+  select { width: 100%; margin-top: 8px; padding: 10px 11px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg); color: var(--ink); font-size: 13.5px; }
+  textarea {
+    width: 100%; min-height: 120px; margin-top: 10px; padding: 12px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 14px; line-height: 1.7; resize: vertical;
+  }
+  .sheet-note { font-size: 11.5px; color: var(--faint); margin-top: 8px; line-height: 1.6; word-break: keep-all; }
+  .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .btn { padding: 13px; border-radius: 12px; font-size: 14px; font-weight: 800; text-align: center; }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
+  .btn:active { transform: scale(.99); }
+
+  #toast {
+    position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(10px);
+    background: #16201a; color: #f4f6f2; font-size: 12.8px; font-weight: 700; padding: 10px 16px; border-radius: 999px;
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 60; max-width: 86vw; text-align: center;
+    word-break: keep-all;
+  }
+  #toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .loading { text-align: center; color: var(--faint); font-size: 13px; padding: 60px 0; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <img src="../icon.png" alt="" width="34" height="34" />
+      <div>
+        <b>카톡큐티</b>
+        <span id="brandSub">웹앱 · 오늘의 묵상</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSettings" aria-label="설정 — 글자 크기와 읽기 속도" title="설정">⚙️</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="view" id="viewRead">
+      <div class="kicker"><span class="label" id="dayLabel">오늘의 말씀</span><span class="chip" id="modeChip" hidden></span></div>
+      <div class="title-main" id="qtTitle" hidden></div>
+      <div class="title-sub" id="qtTitleSub" hidden></div>
+
+      <article id="qtArticle">
+        <div class="loading" id="loading">말씀을 불러오는 중…</div>
+      </article>
+
+      <div class="memo-card" id="memoCard" hidden>
+        <div class="mh"><span>📝 나의 묵상 메모</span></div>
+        <div class="mt" id="memoText"></div>
+      </div>
+
+      <div class="other-row">
+        <button class="linkbtn" id="btnOther">🔀 다른 말씀 보기</button>
+        <button class="linkbtn" id="btnToday" hidden>↩︎ 오늘의 말씀으로</button>
+        <button class="linkbtn" id="btnPast">🗓 지난 날</button>
+      </div>
+    </div>
+
+    <div class="view" id="viewDays" hidden>
+      <div class="list-head">
+        <h2>지난 날 말씀</h2>
+        <p>최근 3일까지 다시 볼 수 있습니다. 3일이 지난 기록은 이 기기에서 지워집니다.</p>
+      </div>
+      <div id="daysList"></div>
+    </div>
+
+    <div class="view" id="viewMarks" hidden>
+      <div class="list-head">
+        <h2>북마크 · 묵상 메모</h2>
+        <p>별표한 말씀과 남긴 메모는 이 기기의 브라우저에만 저장됩니다.</p>
+      </div>
+      <div id="marksList"></div>
+    </div>
+  </main>
+
+  <div class="actions" role="toolbar" aria-label="말씀 도구">
+    <button class="act" id="btnSpeak" aria-pressed="false"><span class="ai">🔊</span><span class="al">듣기</span></button>
+    <button class="act" id="btnMark" aria-pressed="false"><span class="ai" id="markIcon">☆</span><span class="al">북마크</span></button>
+    <button class="act" id="btnMemo"><span class="ai">📝</span><span class="al">메모</span></button>
+    <button class="act" id="btnShare"><span class="ai">↗️</span><span class="al">공유</span></button>
+    <button class="act" id="btnFont"><span class="ai">🅰️</span><span class="al">글자</span></button>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="화면">
+    <button class="tab" role="tab" id="tabToday" aria-selected="true"><span class="ti">📖</span><span>오늘</span></button>
+    <button class="tab" role="tab" id="tabDays" aria-selected="false"><span class="ti">🗓</span><span>보관함</span></button>
+    <button class="tab" role="tab" id="tabMarks" aria-selected="false"><span class="ti">⭐</span><span>북마크</span></button>
+  </nav>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+
+<div class="sheet" id="sheetSettings" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="grab"></div>
+  <button class="close" id="setClose" aria-label="닫기">×</button>
+  <h3 id="setTitle">설정</h3>
+  <div class="srow">
+    <div class="sh"><span>글자 크기</span><span class="val" id="fontVal">17px</span></div>
+    <div class="stepper">
+      <button id="fontDown" aria-label="글자 작게">가−</button>
+      <div class="demo" id="fontDemo">말씀을 읽는 크기</div>
+      <button id="fontUp" aria-label="글자 크게">가＋</button>
+    </div>
+  </div>
+  <div class="srow">
+    <div class="sh"><span>읽기 속도</span><span class="val" id="rateVal">0.90×</span></div>
+    <input type="range" id="rateRange" min="0.7" max="1.4" step="0.05" value="0.9" aria-label="읽기 속도" />
+  </div>
+  <div class="srow">
+    <div class="sh"><span>읽어 주는 목소리</span></div>
+    <select id="voiceSelect" aria-label="읽어 주는 목소리"><option value="">기본 한국어 음성</option></select>
+    <p class="sheet-note">폰에 설치된 한국어 음성만 목록에 나옵니다. 아이폰은 설정 → 손쉬운 사용 → 콘텐츠 말하기 → 음성에서 한국어 음성을 추가할 수 있습니다.</p>
+  </div>
+  <p class="sheet-note">북마크·묵상 메모·오늘의 말씀 배정은 이 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</p>
+</div>
+
+<div class="sheet" id="sheetMemo" role="dialog" aria-modal="true" aria-labelledby="memoTitle">
+  <div class="grab"></div>
+  <button class="close" id="memoClose" aria-label="닫기">×</button>
+  <h3 id="memoTitle">묵상 메모</h3>
+  <textarea id="memoInput" placeholder="마음에 남은 한 줄을 적어 두세요."></textarea>
+  <div class="sheet-actions">
+    <button class="btn ghost" id="memoDelete">메모 삭제</button>
+    <button class="btn primary" id="memoSave">저장</button>
+  </div>
+  <p class="sheet-note">메모를 남긴 말씀은 북마크에 함께 보관됩니다.</p>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+
+/* ────────────────────────────────────────────────────────────────
+   카톡큐티 웹앱
+   - 안드로이드 앱(v1.10)의 핵심 경험을 브라우저에서 재현합니다.
+   - 오늘의 말씀은 하루 한 편, 같은 날에는 바뀌지 않습니다.
+   - 기록은 이 기기의 localStorage에만 저장합니다.
+   ──────────────────────────────────────────────────────────────── */
+
+const STORE = 'katokqt_web_v1';
+const KEEP_PAST = 3;              // 오늘 + 3일 전까지 보관
+const MIN_FONT = 15, MAX_FONT = 26, DEF_FONT = 17;
+
+const $ = (s, r = document) => r.querySelector(s);
+
+/* ---------- 상태 ---------- */
+const defState = () => ({ days: {}, seen: [], marks: {}, memos: {}, font: DEF_FONT, rate: 0.9, voice: '', iosHint: false });
+let S = loadState();
+
+function loadState() {
+  try {
+    const o = JSON.parse(localStorage.getItem(STORE) || '{}');
+    return Object.assign(defState(), o, {
+      days: o.days || {}, marks: o.marks || {}, memos: o.memos || {},
+      seen: Array.isArray(o.seen) ? o.seen : []
+    });
+  } catch (e) { return defState(); }
+}
+function save() {
+  try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { /* 저장 공간이 막힌 경우 화면은 그대로 동작 */ }
+}
+
+/* ---------- 날짜 ---------- */
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+function ymd(d) {
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+}
+function keyOf(ago) {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - ago);
+  return ymd(d);
+}
+function parseKey(k) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(k || '');
+  return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : null;
+}
+function monthDay(k) {
+  const d = parseKey(k); if (!d) return '';
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+}
+function monthDayDow(k) {
+  const d = parseKey(k); if (!d) return '';
+  return monthDay(k) + '(' + DOW[d.getDay()] + ')';
+}
+function label(k) {
+  const today = keyOf(0);
+  if (k === today) return '오늘의 말씀 · ' + monthDay(k);
+  for (let i = 1; i <= KEEP_PAST; i++) if (keyOf(i) === k) return i + '일 전 말씀 · ' + monthDay(k);
+  return '말씀 · ' + monthDay(k);
+}
+function agoText(k) {
+  const today = keyOf(0);
+  if (k === today) return '오늘';
+  for (let i = 1; i <= KEEP_PAST; i++) if (keyOf(i) === k) return i + '일 전';
+  return '';
+}
+/** 본문 안의 옛 날짜 줄(예: 4월 19일(화))을 발행 날짜로 바꾼다. */
+function formatWithDate(text, k) {
+  const issued = monthDayDow(k);
+  if (!issued) return text;
+  return text.replace(/^[ \t]*\d{1,2}월\s*\d{1,2}일?[ \t]*(?:\([월화수목금토일]\))?[ \t]*$/m, issued);
+}
+
+/* ---------- 데이터 ---------- */
+let DATA = [];
+let byId = new Map();
+
+async function loadData() {
+  const res = await fetch('qt_data.json', { cache: 'no-cache' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const arr = await res.json();
+  DATA = arr.map((o, i) => ({ id: +(o && o.id) || i + 1, text: String((o && o.text) || '') }))
+            .filter(e => e.text.trim());
+  byId = new Map(DATA.map(e => [e.id, e]));
+  if (!DATA.length) throw new Error('empty');
+}
+
+/* ---------- 오늘의 배정 ---------- */
+function prune() {
+  const keep = new Set();
+  for (let i = 0; i <= KEEP_PAST; i++) keep.add(keyOf(i));
+  let changed = false;
+  for (const k of Object.keys(S.days)) if (!keep.has(k)) { delete S.days[k]; changed = true; }
+  if (changed) save();
+}
+function ensureToday() {
+  prune();
+  const t = keyOf(0);
+  const have = +S.days[t];
+  if (have && byId.has(have)) return have;
+
+  const seen = new Set(S.seen);
+  let pool = DATA.filter(e => !seen.has(e.id)).map(e => e.id);
+  if (!pool.length) { S.seen = []; pool = DATA.map(e => e.id); }
+
+  const id = pool[Math.floor(Math.random() * pool.length)];
+  S.seen.push(id);
+  S.days[t] = id;
+  save();
+  return id;
+}
+
+/* ---------- 본문 해석 ---------- */
+function parseEntry(text, k) {
+  const full = formatWithDate(text.replace(/\r\n/g, '\n').trim(), k);
+  const lines = full.split('\n');
+  const dateRe = /^[ \t]*\d{1,2}월\s*\d{1,2}일?[ \t]*(?:\([월화수목금토일]\))?[ \t]*$/;
+  let body = lines, titleMain = '', titleSub = '';
+
+  const di = lines.findIndex(l => dateRe.test(l));
+  if (di >= 0) {
+    let j = di + 1; const tl = [];
+    while (j < lines.length && lines[j].trim() !== '') { tl.push(lines[j].trim()); j++; }
+    const joined = tl.join(' ');
+    const parts = joined.split(/\s*\/\s*/);
+    titleMain = (parts[0] || '').trim();
+    titleSub = parts.slice(1).join(' / ').trim();
+    body = lines.slice(0, di).concat([''], lines.slice(j));
+  }
+
+  // 성경 구절 블록: '[' 로 시작해 '책 장:절]'을 담은 줄부터 빈 줄 전까지
+  const vi = body.findIndex(l => /^\[[^\]]{0,40}\d+:\d+\]/.test(l.trim()));
+  let pre = body, verse = [], post = [];
+  if (vi >= 0) {
+    let end = vi + 1;
+    while (end < body.length && body[end].trim() !== '') end++;
+    pre = body.slice(0, vi);
+    verse = body.slice(vi, end);
+    post = body.slice(end);
+  }
+  const toParas = ls => {
+    const out = []; let buf = [];
+    for (const l of ls) {
+      if (l.trim() === '') { if (buf.length) { out.push(buf.join('\n')); buf = []; } }
+      else buf.push(l.replace(/\s+$/, ''));
+    }
+    if (buf.length) out.push(buf.join('\n'));
+    return out;
+  };
+  return {
+    full,
+    titleMain, titleSub,
+    pre: toParas(pre),
+    verse: verse.map(l => l.trim()).filter(Boolean).join('\n').replace(/\s*\n\s*/g, '\n'),
+    post: toParas(post)
+  };
+}
+
+/* ---------- 화면 상태 ---------- */
+let cur = { id: 0, key: null, mode: 'today' };  // mode: today | day | other | book
+let speaking = false;
+
+function setTab(name) {
+  const tabs = { today: $('#tabToday'), days: $('#tabDays'), marks: $('#tabMarks') };
+  for (const k in tabs) tabs[k].setAttribute('aria-selected', String(k === name));
+  $('#viewRead').hidden = name !== 'today';
+  $('#viewDays').hidden = name !== 'days';
+  $('#viewMarks').hidden = name !== 'marks';
+  $('#main').scrollTop = 0;
+}
+
+function clearSpeak() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  speaking = false;
+  $('#btnSpeak').setAttribute('aria-pressed', 'false');
+}
+
+function paint(id, labelText, k, mode) {
+  clearSpeak();
+  const entry = byId.get(id);
+  if (!entry) return;
+  cur = { id, key: k || null, mode };
+
+  const p = parseEntry(entry.text, k || keyOf(0));
+  $('#loading')?.remove();
+
+  $('#dayLabel').textContent = labelText;
+  const chip = $('#modeChip');
+  if (mode === 'other') { chip.hidden = false; chip.textContent = '지금 둘러보는 중'; }
+  else if (mode === 'book') { chip.hidden = false; chip.textContent = '북마크'; }
+  else chip.hidden = true;
+
+  const t = $('#qtTitle'), ts = $('#qtTitleSub');
+  if (p.titleMain) { t.hidden = false; t.textContent = p.titleMain; }
+  else { t.hidden = true; t.textContent = ''; }
+  if (p.titleSub) { ts.hidden = false; ts.textContent = p.titleSub; }
+  else { ts.hidden = true; ts.textContent = ''; }
+
+  const art = $('#qtArticle');
+  art.textContent = '';
+  const addP = txt => { const d = document.createElement('div'); d.className = 'para'; d.textContent = txt; art.appendChild(d); };
+  p.pre.forEach(addP);
+  if (p.verse) { const v = document.createElement('blockquote'); v.className = 'verse'; v.textContent = p.verse; art.appendChild(v); }
+  p.post.forEach(addP);
+  if (!p.pre.length && !p.verse && !p.post.length) addP(p.full);
+
+  // 메모
+  const memo = (S.memos[id] || '').trim();
+  const mc = $('#memoCard');
+  if (memo) { mc.hidden = false; $('#memoText').textContent = memo; } else { mc.hidden = true; }
+
+  // 북마크 상태
+  const marked = !!S.marks[id];
+  $('#btnMark').setAttribute('aria-pressed', String(marked));
+  $('#markIcon').textContent = marked ? '★' : '☆';
+
+  // 오늘로 돌아가기
+  const isToday = mode === 'today' || (mode === 'day' && k === keyOf(0));
+  $('#btnToday').hidden = isToday;
+
+  $('#main').scrollTop = 0;
+  document.title = (p.titleMain ? p.titleMain + ' — ' : '') + '카톡큐티';
+}
+
+function openToday() { const k = keyOf(0); paint(ensureToday(), label(k), k, 'today'); setTab('today'); }
+function openDay(k) {
+  const id = +S.days[k];
+  if (!id || !byId.has(id)) { toast('그날 기록이 없어요.'); return; }
+  paint(id, label(k), k, 'day'); setTab('today');
+}
+function openOther() {
+  if (!DATA.length) return;
+  let id = cur.id;
+  for (let i = 0; i < 12 && id === cur.id; i++) id = DATA[Math.floor(Math.random() * DATA.length)].id;
+  paint(id, '다른 말씀 · ' + monthDay(keyOf(0)), keyOf(0), 'other');
+}
+function openBook(id) {
+  const rec = S.marks[id];
+  paint(id, rec ? '북마크한 말씀 · ' + monthDay(rec.date || '') : '북마크한 말씀', (rec && rec.date) || keyOf(0), 'book');
+  setTab('today');
+}
+
+/* ---------- 목록 그리기 ---------- */
+function renderDays() {
+  ensureToday();
+  const box = $('#daysList'); box.textContent = '';
+  const keys = [];
+  for (let i = 0; i <= KEEP_PAST; i++) { const k = keyOf(i); if (S.days[k] && byId.has(+S.days[k])) keys.push(k); }
+  if (!keys.length) {
+    const d = document.createElement('div'); d.className = 'empty'; d.textContent = '아직 기록이 없어요. 오늘의 말씀을 열면 여기에 하루씩 쌓입니다.';
+    box.appendChild(d); return;
+  }
+  for (const k of keys) {
+    const id = +S.days[k];
+    const p = parseEntry(byId.get(id).text, k);
+    const b = document.createElement('button');
+    b.className = 'item'; b.type = 'button';
+    b.innerHTML = '<div class="ih"><b></b><span class="ago"></span></div><div class="it"></div><div class="ip"></div>';
+    b.querySelector('.ih b').textContent = label(k);
+    b.querySelector('.ago').textContent = agoText(k);
+    b.querySelector('.it').textContent = p.titleMain || '오늘의 묵상';
+    b.querySelector('.ip').textContent = (p.pre[0] || p.verse || '').replace(/\s+/g, ' ').slice(0, 90);
+    b.addEventListener('click', () => openDay(k));
+    box.appendChild(b);
+  }
+}
+
+function renderMarks() {
+  const box = $('#marksList'); box.textContent = '';
+  const ids = Object.keys(S.marks).map(Number).filter(id => byId.has(id));
+  ids.sort((a, b) => String(S.marks[b].date || '').localeCompare(String(S.marks[a].date || '')));
+  if (!ids.length) {
+    const d = document.createElement('div'); d.className = 'empty';
+    d.textContent = '아직 북마크한 말씀이 없어요. 읽던 화면에서 ☆를 누르면 여기에 모입니다.';
+    box.appendChild(d); return;
+  }
+  for (const id of ids) {
+    const rec = S.marks[id] || {};
+    const p = parseEntry(byId.get(id).text, rec.date || keyOf(0));
+    const memo = (S.memos[id] || '').trim();
+    const b = document.createElement('button');
+    b.className = 'item'; b.type = 'button';
+    b.innerHTML = '<div class="ih"><b></b><span class="ago"></span></div><div class="it"></div><div class="ip"></div>';
+    b.querySelector('.ih b').textContent = '⭐ 북마크';
+    b.querySelector('.ago').textContent = rec.date ? monthDay(rec.date) : '';
+    b.querySelector('.it').textContent = p.titleMain || '묵상 말씀';
+    b.querySelector('.ip').textContent = (p.pre[0] || p.verse || '').replace(/\s+/g, ' ').slice(0, 90);
+    if (memo) {
+      const m = document.createElement('div'); m.className = 'im'; m.textContent = '📝 ' + memo;
+      b.appendChild(m);
+    }
+    b.addEventListener('click', () => openBook(id));
+    box.appendChild(b);
+  }
+}
+
+/* ---------- 토스트 ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), 2200);
+}
+
+/* ---------- 음성 듣기 ---------- */
+let koVoices = [];
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices() || [];
+  koVoices = all.filter(v => (v.lang || '').toLowerCase().startsWith('ko'));
+  const sel = $('#voiceSelect');
+  const keep = S.voice;
+  sel.textContent = '';
+  const opt0 = document.createElement('option'); opt0.value = ''; opt0.textContent = '기본 한국어 음성';
+  sel.appendChild(opt0);
+  koVoices.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v.voiceURI || v.name;
+    o.textContent = v.name + (v.localService ? '' : ' (네트워크)');
+    sel.appendChild(o);
+  });
+  if (keep && koVoices.some(v => (v.voiceURI || v.name) === keep)) sel.value = keep;
+}
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+function pickVoice() {
+  if (!koVoices.length) return null;
+  const hit = koVoices.find(v => (v.voiceURI || v.name) === S.voice);
+  if (hit) return hit;
+  // 남성 음성을 우선 (이름에 male / 남성 표기가 있는 경우)
+  return koVoices.find(v => /male|남성|M1|M2/i.test(v.name)) || koVoices[0];
+}
+function chunkText(text, max = 180) {
+  const out = []; let buf = '';
+  const flush = () => { const s = buf.trim(); if (s) out.push(s); buf = ''; };
+  for (const ch of text) {
+    buf += ch;
+    if (buf.length >= max) {
+      const cut = Math.max(buf.lastIndexOf(' '), buf.lastIndexOf('\n'));
+      if (cut > max * 0.5) { out.push(buf.slice(0, cut).trim()); buf = buf.slice(cut + 1); }
+      else { flush(); }
+    } else if (ch === '.' || ch === '?' || ch === '!') {
+      flush();
+    } else if (ch === '\n') {
+      flush();
+    }
+  }
+  flush();
+  return out;
+}
+function speak() {
+  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요.'); return; }
+  if (speaking) { clearSpeak(); return; }
+
+  const entry = byId.get(cur.id); if (!entry) return;
+  const p = parseEntry(entry.text, cur.key || keyOf(0));
+  const text = [p.titleMain, ...p.pre, p.verse, ...p.post].filter(Boolean).join('\n').trim();
+  if (!text) { toast('읽을 말씀이 없어요.'); return; }
+
+  clearSpeak();
+  const voice = pickVoice();
+  const chunks = chunkText(text);
+  speaking = true;
+  $('#btnSpeak').setAttribute('aria-pressed', 'true');
+
+  chunks.forEach((c, i) => {
+    const u = new SpeechSynthesisUtterance(c);
+    u.lang = 'ko-KR';
+    if (voice) u.voice = voice;
+    u.rate = S.rate;
+    u.pitch = 0.9;
+    u.onend = () => { if (i === chunks.length - 1) { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); } };
+    u.onerror = () => { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); };
+    window.speechSynthesis.speak(u);
+  });
+  if (!chunks.length) { speaking = false; $('#btnSpeak').setAttribute('aria-pressed', 'false'); }
+}
+
+/* ---------- 북마크·메모 ---------- */
+function toggleMark() {
+  if (!cur.id) return;
+  if (S.marks[cur.id]) {
+    delete S.marks[cur.id];
+    save();
+    $('#btnMark').setAttribute('aria-pressed', 'false');
+    $('#markIcon').textContent = '☆';
+    toast('북마크를 해제했습니다.');
+  } else {
+    S.marks[cur.id] = { date: cur.key || keyOf(0) };
+    save();
+    $('#btnMark').setAttribute('aria-pressed', 'true');
+    $('#markIcon').textContent = '★';
+    toast('북마크에 담았습니다.');
+  }
+  if (!$('#viewMarks').hidden) renderMarks();
+}
+
+function openMemo() {
+  if (!cur.id) return;
+  $('#memoInput').value = S.memos[cur.id] || '';
+  openSheet('sheetMemo');
+  setTimeout(() => $('#memoInput').focus(), 250);
+}
+function saveMemo() {
+  if (!cur.id) return;
+  const v = $('#memoInput').value.trim();
+  if (v) S.memos[cur.id] = v; else delete S.memos[cur.id];
+  if (v && !S.marks[cur.id]) S.marks[cur.id] = { date: cur.key || keyOf(0) };
+  save();
+  closeSheets();
+  if (v) { $('#memoCard').hidden = false; $('#memoText').textContent = v; }
+  else $('#memoCard').hidden = true;
+  $('#btnMark').setAttribute('aria-pressed', String(!!S.marks[cur.id]));
+  $('#markIcon').textContent = S.marks[cur.id] ? '★' : '☆';
+  if (!$('#viewMarks').hidden) renderMarks();
+  toast(v ? '메모를 저장했습니다.' : '메모를 지웠습니다.');
+}
+
+/* ---------- 공유 ---------- */
+async function share() {
+  const entry = byId.get(cur.id); if (!entry) return;
+  const k = cur.key || keyOf(0);
+  const p = parseEntry(entry.text, k);
+  const header = '[카톡큐티 · ' + monthDay(k) + ']';
+  const text = header + '\n\n' + p.full;
+  try {
+    if (navigator.share) {
+      await navigator.share({ title: '카톡큐티 · ' + monthDay(k), text });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('말씀을 복사했습니다. 카톡에 붙여 넣으세요.');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('말씀을 복사했습니다.'); }
+    catch (e2) { toast('공유를 지원하지 않는 브라우저예요.'); }
+    ta.remove();
+  }
+}
+
+/* ---------- 설정 ---------- */
+function applyFont() {
+  document.documentElement.style.setProperty('--read', S.font + 'px');
+  $('#fontVal').textContent = S.font + 'px';
+  $('#fontDemo').style.fontSize = S.font + 'px';
+}
+function openSheet(id) {
+  closeSheets();
+  $('#backdrop').classList.add('on');
+  $('#' + id).classList.add('on');
+}
+function closeSheets() {
+  $('#backdrop').classList.remove('on');
+  document.querySelectorAll('.sheet.on').forEach(s => s.classList.remove('on'));
+}
+
+/* ---------- 홈 화면 안내 (아이폰) ---------- */
+function maybeIosHint() {
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+                (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = window.navigator.standalone === true ||
+                     window.matchMedia('(display-mode: standalone)').matches;
+  if (!isIOS || standalone || S.iosHint) return;
+  const d = document.createElement('div');
+  d.className = 'hint';
+  d.innerHTML = '<span>🍎 아이폰은 사파리에서 <b>공유(□↑) → 홈 화면에 추가</b>를 하면 앱처럼 열 수 있어요. 잠금화면 자동 팝업 대신 아이콘을 눌러 묵상합니다.</span><button aria-label="안내 닫기">×</button>';
+  d.querySelector('button').addEventListener('click', () => {
+    S.iosHint = true; save(); d.remove();
+  });
+  const main = $('#main'); main.insertBefore(d, main.firstChild);
+}
+
+/* ---------- 이벤트 ---------- */
+$('#tabToday').addEventListener('click', () => { openToday(); });
+$('#tabDays').addEventListener('click', () => { renderDays(); setTab('days'); });
+$('#tabMarks').addEventListener('click', () => { renderMarks(); setTab('marks'); });
+
+$('#btnSpeak').addEventListener('click', speak);
+$('#btnMark').addEventListener('click', toggleMark);
+$('#btnMemo').addEventListener('click', openMemo);
+$('#btnShare').addEventListener('click', share);
+$('#btnFont').addEventListener('click', () => { openSheet('sheetSettings'); });
+$('#btnSettings').addEventListener('click', () => { openSheet('sheetSettings'); refreshVoices(); });
+$('#btnOther').addEventListener('click', openOther);
+$('#btnPast').addEventListener('click', () => { renderDays(); setTab('days'); });
+$('#btnToday').addEventListener('click', openToday);
+
+$('#backdrop').addEventListener('click', closeSheets);
+$('#setClose').addEventListener('click', closeSheets);
+$('#memoClose').addEventListener('click', closeSheets);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+
+$('#fontDown').addEventListener('click', () => { S.font = Math.max(MIN_FONT, S.font - 1); applyFont(); save(); });
+$('#fontUp').addEventListener('click', () => { S.font = Math.min(MAX_FONT, S.font + 1); applyFont(); save(); });
+
+$('#rateRange').addEventListener('input', e => {
+  S.rate = Math.round(parseFloat(e.target.value) * 100) / 100;
+  $('#rateVal').textContent = S.rate.toFixed(2) + '×';
+  save();
+});
+$('#voiceSelect').addEventListener('change', e => {
+  S.voice = e.target.value; save();
+  if (speaking) { clearSpeak(); toast('목소리를 바꿨습니다. 듣기를 다시 눌러 주세요.'); }
+});
+
+$('#memoSave').addEventListener('click', saveMemo);
+$('#memoDelete').addEventListener('click', () => { $('#memoInput').value = ''; saveMemo(); });
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) clearSpeak();
+});
+
+window.addEventListener('online', () => toast('다시 연결되었습니다.'));
+window.addEventListener('offline', () => toast('오프라인 — 저장된 말씀으로 계속 볼 수 있어요.'));
+
+/* ---------- 시작 ---------- */
+(async function init() {
+  applyFont();
+  $('#rateRange').value = String(S.rate);
+  $('#rateVal').textContent = S.rate.toFixed(2) + '×';
+
+  try {
+    await loadData();
+    openToday();
+    maybeIosHint();
+  } catch (e) {
+    $('#loading').textContent = '말씀을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고침해 주세요.';
+    $('#loading').style.color = 'var(--muted)';
+  }
+
+  if ('serviceWorker' in navigator) {
+    const reg = () => navigator.serviceWorker.register('sw.js').catch(() => {});
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg, { once: true });
+  }
+})();
+</script>
+</body>
+</html>

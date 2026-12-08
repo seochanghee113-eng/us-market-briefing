@@ -1,0 +1,20 @@
+{
+  "name": "카톡큐티 — 오늘의 묵상",
+  "short_name": "카톡큐티",
+  "description": "큐티 묵상 말씀을 하루 한 편씩 펼쳐 보는 웹앱. 다른 말씀 보기, 최근 3일 보관함, 음성 듣기(속도 조절), 북마크·묵상 메모, 글자 크기 조절, 공유.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/qt/app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f2",
+  "theme_color": "#3a6347",
+  "categories": ["lifestyle", "books", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
