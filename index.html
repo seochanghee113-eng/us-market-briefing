@@ -710,13 +710,13 @@
       <input type="search" id="arc-q" placeholder="제목·키워드로 찾기 (예: FOMC, 코스피, 공매, 연말정산)" autocomplete="off" aria-controls="arc-results" />
     </div>
     <div class="arc-filters" role="group" aria-label="카테고리 필터">
-      <button type="button" class="arc-chip" data-cat="all" aria-pressed="true">전체 16</button>
-      <button type="button" class="arc-chip" data-cat="us" aria-pressed="false">🇺🇸 미국장 6</button>
+      <button type="button" class="arc-chip" data-cat="all" aria-pressed="true">전체 18</button>
+      <button type="button" class="arc-chip" data-cat="us" aria-pressed="false">🇺🇸 미국장 7</button>
       <button type="button" class="arc-chip" data-cat="kr" aria-pressed="false">🇰🇷 국내장 3</button>
       <button type="button" class="arc-chip" data-cat="col" aria-pressed="false">✍️ 칼럼 1</button>
-      <button type="button" class="arc-chip" data-cat="tool" aria-pressed="false">🧰 도구 6</button>
+      <button type="button" class="arc-chip" data-cat="tool" aria-pressed="false">🧰 도구 7</button>
     </div>
-    <p class="arc-count" id="arc-count" role="status" aria-live="polite">16건</p>
+    <p class="arc-count" id="arc-count" role="status" aria-live="polite">18건</p>
     <div class="arc-list" id="arc-results"></div>
   </div>
 
@@ -853,7 +853,8 @@
       { d: "", c: "tool", t: "은퇴·창업용 인력·상권 X-ray", s: "국민연금 입퇴사·상가 점포·임대료를 교차해 임대부담·경쟁 과밀과 손익분기를 판독", k: "도구 상권 창업 임대료 폐업 점포 국민연금 손익분기", u: "./xray/" },
       { d: "", c: "tool", t: "국민연금 추납 시뮬레이터", s: "지금 낼까, 퇴직 후에 낼까 — 총 납부액·월 연금 증가·회수 기간·절세를 한 화면에서", k: "도구 국민연금 추납 추후납부 연금 보험료율 소득공제 절세", u: "./simulator/" },
       { d: "", c: "tool", t: "2026 연말정산 시뮬레이터", s: "홈택스 미리보기 숫자 몇 칸으로 예상 환급액과 연금저축·IRP 추가 납입 최적액", k: "도구 연말정산 환급 세액공제 연금저축 IRP 의료비 월세", u: "./tax/" },
-      { d: "", c: "tool", t: "나스닥 레버리지 투자법 가이드", s: "QLD·TQQQ 구조와 변동성 끌림, 분할 진입·기계적 청산 규칙, 동적 리밸런싱 밴드", k: "도구 레버리지 TQQQ QLD SOXL 무한매수 리밸런싱 ETF", u: "./infinity" }
+      { d: "", c: "tool", t: "나스닥 레버리지 투자법 가이드", s: "QLD·TQQQ 구조와 변동성 끌림, 분할 진입·기계적 청산 규칙, 동적 리밸런싱 밴드", k: "도구 레버리지 TQQQ QLD SOXL 무한매수 리밸런싱 ETF", u: "./infinity" },
+      { d: "", c: "tool", t: "내 주변 5분 레이더", s: "지금 여기서 걸어서 5분, 어디로 갈까 — 현재 위치나 동네·역 이름으로 도보 3·5·10분 먹거리·카페·편의점·명소·역을 점수로 골라 TOP 5 추천", k: "도구 위치 산책 맛집 카페 편의점 명소 역 도보 5분 추천 여행", u: "./radar/" }
   ];
   var input = document.getElementById('arc-q');
   var list = document.getElementById('arc-results');
