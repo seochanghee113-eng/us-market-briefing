@@ -1,0 +1,6 @@
+# Cloudflare Pages headers
+# 2026-12-08 카톡큐티 APK 직접 다운로드: 안드로이드 패키지로 인식시켜 저장되게 한다.
+/qt/katok-qt-v1.10.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="katok-qt-v1.10.apk"
+  Cache-Control: public, max-age=3600
