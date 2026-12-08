@@ -420,7 +420,9 @@ function parseEntry(text, k) {
 
   const di = lines.findIndex(l => dateRe.test(l));
   if (di >= 0) {
-    let j = di + 1; const tl = [];
+    let j = di + 1;
+    while (j < lines.length && lines[j].trim() === '') j++;  // 날짜와 제목 사이 빈 줄 건너뛰기
+    const tl = [];
     while (j < lines.length && lines[j].trim() !== '') { tl.push(lines[j].trim()); j++; }
     const joined = tl.join(' ');
     const parts = joined.split(/\s*\/\s*/);
