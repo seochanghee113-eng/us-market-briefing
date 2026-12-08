@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>카톡큐티 — 오늘의 묵상</title>
-<meta name="description" content="정한 때에 큐티 묵상 말씀을 펼쳐 보는 웹앱. 오늘의 말씀, 다른 말씀 보기, 최근 3일 보관함, 음성 듣기(속도 조절), 북마크·묵상 메모, 글자 크기 조절, 공유. 아이폰 사파리·안드로이드 브라우저에서 바로 열고 홈 화면에 추가해 앱처럼 사용하세요." />
+<meta name="description" content="정한 때에 큐티 묵상 말씀을 펼쳐 보는 웹앱. 오늘의 말씀, 최근 3일 보관함, 음성 듣기(속도 조절), 북마크·묵상 메모, 글자 크기 조절(기본 22px), 공유. 아이폰 사파리·안드로이드 브라우저에서 바로 열고 홈 화면에 추가해 앱처럼 사용하세요." />
 <meta name="theme-color" content="#f4f6f2" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#0f1311" media="(prefers-color-scheme: dark)" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -21,7 +21,7 @@
     --ink: #16201a; --muted: #5c6a60; --faint: #8a978d;
     --accent: #3a6347; --accent-ink: #ffffff; --accent-soft: rgba(58,99,71,0.09);
     --verse-bg: rgba(58,99,71,0.06); --shadow: 0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.06);
-    --read: 17px;
+    --read: 22px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -220,8 +220,6 @@
       </div>
 
       <div class="other-row">
-        <button class="linkbtn" id="btnOther">🔀 다른 말씀 보기</button>
-        <button class="linkbtn" id="btnToday" hidden>↩︎ 오늘의 말씀으로</button>
         <button class="linkbtn" id="btnPast">🗓 지난 날</button>
       </div>
     </div>
@@ -265,7 +263,7 @@
   <button class="close" id="setClose" aria-label="닫기">×</button>
   <h3 id="setTitle">설정</h3>
   <div class="srow">
-    <div class="sh"><span>글자 크기</span><span class="val" id="fontVal">17px</span></div>
+    <div class="sh"><span>글자 크기</span><span class="val" id="fontVal">22px</span></div>
     <div class="stepper">
       <button id="fontDown" aria-label="글자 작게">가−</button>
       <div class="demo" id="fontDemo">말씀을 읽는 크기</div>
@@ -310,13 +308,15 @@
 
 const STORE = 'katokqt_web_v1';
 const KEEP_PAST = 3;              // 오늘 + 3일 전까지 보관
-const MIN_FONT = 15, MAX_FONT = 26, DEF_FONT = 17;
+const MIN_FONT = 15, MAX_FONT = 30, DEF_FONT = 22;
 
 const $ = (s, r = document) => r.querySelector(s);
 
 /* ---------- 상태 ---------- */
-const defState = () => ({ days: {}, seen: [], marks: {}, memos: {}, font: DEF_FONT, rate: 0.9, voice: '', iosHint: false });
+const defState = () => ({ days: {}, seen: [], marks: {}, memos: {}, font: DEF_FONT, fontSet: false, rate: 0.9, voice: '', iosHint: false });
 let S = loadState();
+/* 이전 버전의 기본 글자 크기(17px)를 쓰던 기기는 새 기본값(22px)으로 올린다. 직접 바꾼 값(fontSet)은 그대로 둔다. */
+if (!S.fontSet) S.font = DEF_FONT;
 
 function loadState() {
   try {
@@ -494,8 +494,7 @@ function paint(id, labelText, k, mode) {
 
   $('#dayLabel').textContent = labelText;
   const chip = $('#modeChip');
-  if (mode === 'other') { chip.hidden = false; chip.textContent = '지금 둘러보는 중'; }
-  else if (mode === 'book') { chip.hidden = false; chip.textContent = '북마크'; }
+  if (mode === 'book') { chip.hidden = false; chip.textContent = '북마크'; }
   else chip.hidden = true;
 
   const t = $('#qtTitle'), ts = $('#qtTitleSub');
@@ -522,10 +521,6 @@ function paint(id, labelText, k, mode) {
   $('#btnMark').setAttribute('aria-pressed', String(marked));
   $('#markIcon').textContent = marked ? '★' : '☆';
 
-  // 오늘로 돌아가기
-  const isToday = mode === 'today' || (mode === 'day' && k === keyOf(0));
-  $('#btnToday').hidden = isToday;
-
   $('#main').scrollTop = 0;
   document.title = (p.titleMain ? p.titleMain + ' — ' : '') + '카톡큐티';
 }
@@ -535,12 +530,6 @@ function openDay(k) {
   const id = +S.days[k];
   if (!id || !byId.has(id)) { toast('그날 기록이 없어요.'); return; }
   paint(id, label(k), k, 'day'); setTab('today');
-}
-function openOther() {
-  if (!DATA.length) return;
-  let id = cur.id;
-  for (let i = 0; i < 12 && id === cur.id; i++) id = DATA[Math.floor(Math.random() * DATA.length)].id;
-  paint(id, '다른 말씀 · ' + monthDay(keyOf(0)), keyOf(0), 'other');
 }
 function openBook(id) {
   const rec = S.marks[id];
@@ -810,17 +799,15 @@ $('#btnMemo').addEventListener('click', openMemo);
 $('#btnShare').addEventListener('click', share);
 $('#btnFont').addEventListener('click', () => { openSheet('sheetSettings'); });
 $('#btnSettings').addEventListener('click', () => { openSheet('sheetSettings'); refreshVoices(); });
-$('#btnOther').addEventListener('click', openOther);
 $('#btnPast').addEventListener('click', () => { renderDays(); setTab('days'); });
-$('#btnToday').addEventListener('click', openToday);
 
 $('#backdrop').addEventListener('click', closeSheets);
 $('#setClose').addEventListener('click', closeSheets);
 $('#memoClose').addEventListener('click', closeSheets);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
 
-$('#fontDown').addEventListener('click', () => { S.font = Math.max(MIN_FONT, S.font - 1); applyFont(); save(); });
-$('#fontUp').addEventListener('click', () => { S.font = Math.min(MAX_FONT, S.font + 1); applyFont(); save(); });
+$('#fontDown').addEventListener('click', () => { S.font = Math.max(MIN_FONT, S.font - 1); S.fontSet = true; applyFont(); save(); });
+$('#fontUp').addEventListener('click', () => { S.font = Math.min(MAX_FONT, S.font + 1); S.fontSet = true; applyFont(); save(); });
 
 $('#rateRange').addEventListener('input', e => {
   S.rate = Math.round(parseFloat(e.target.value) * 100) / 100;
