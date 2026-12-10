@@ -41,7 +41,18 @@
     .topnav a.home { color: var(--muted); font-weight: 700; }
     .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .5px; color: var(--accent); margin-bottom: 10px; }
     h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.6px; line-height: 1.3; }
-    .lead { font-size: 15.5px; color: var(--muted); margin-top: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+    .lead { font-size: 15.5px; color: var(--muted); margin-top: 12px; }
+
+    /* 칼럼 / 데일리 이동 탭 */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .tab {
+      display: inline-block; padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; text-decoration: none;
+      color: var(--muted); background: var(--card); border: 1px solid var(--border);
+    }
+    .tab[aria-current="page"] { color: #fff; background: var(--navy); border-color: var(--navy); }
+    @media (prefers-color-scheme: dark) { .tab[aria-current="page"] { color: #0f131a; } }
+    .tab .n { font-weight: 700; opacity: .7; margin-left: 4px; }
 
     .list { display: grid; gap: 16px; margin-top: 26px; }
     .post {
@@ -94,6 +105,11 @@
     <div class="kicker">WRITING · 서창희</div>
     <h1>칼럼</h1>
     <p class="lead">시장 데일리 리포트와 별도로, 시간을 두고 쓴 글을 모읍니다. 주제는 AI 거버넌스, 노후준비, 경제 읽기입니다.</p>
+
+    <div class="tabs">
+      <a class="tab" href="../articles/" aria-current="page">칼럼<span class="n">길게 쓴 글</span></a>
+      <a class="tab" href="../daily/">데일리<span class="n">매일 원고</span></a>
+    </div>
   </header>
 
   <div class="list">
