@@ -610,6 +610,51 @@
   </section>
   <!-- ARTICLE_SPOTLIGHT_END -->
 
+  <!-- DAILY_SPOTLIGHT_START : 최신 데일리 원고 상시 노출 + 바로 아래 최근 데일리 원고 제목 목록. 새 데일리 글이 올라오면 카드를 교체하고 직전 원고는 목록 맨 위로 내림. 정기 리포트 갱신 시 삭제·변형 금지. -->
+  <style>
+    .dailyspot { margin: 14px 0 4px; }
+    .dailyspot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .dailyspot-label { font-size: 12px; font-weight: 800; letter-spacing: .4px; color: var(--muted); }
+    .dailyspot-card {
+      display: block; text-decoration: none; color: inherit;
+      background: var(--card); border: 1px solid var(--border); border-left: 3px solid #0ea5e9;
+      border-radius: 14px; padding: 16px 18px 15px;
+      transition: border-color .15s ease;
+    }
+    .dailyspot-card:hover { border-color: var(--accent); }
+    .dailyspot-kicker { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .5px; color: #0284c7; margin-bottom: 6px; }
+    .dailyspot-title { display: block; font-size: 18px; font-weight: 800; line-height: 1.4; letter-spacing: -0.2px; }
+    .dailyspot-sub { display: block; font-size: 13.5px; color: var(--muted); margin-top: 4px; line-height: 1.65; }
+    .dailyspot-more { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+    .dailyspot-list { list-style: none; margin: 10px 0 0; padding: 0; }
+    .dailyspot-list li { margin: 0; padding: 7px 2px; border-bottom: 1px dashed var(--border); font-size: 13.5px; line-height: 1.5; }
+    .dailyspot-list li:last-child { border-bottom: none; }
+    .dailyspot-list a { color: inherit; text-decoration: none; font-weight: 600; }
+    .dailyspot-list a:hover { color: var(--accent); }
+    .dailyspot-list .d { display: inline-block; min-width: 74px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .dailyspot-foot { margin-top: 7px; text-align: right; font-size: 12px; }
+    .dailyspot-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .dailyspot-foot a:hover { color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .dailyspot-kicker { color: #7dd3fc; } }
+  </style>
+  <section class="dailyspot" aria-label="데일리 원고">
+    <div class="dailyspot-head"><span class="dailyspot-label">📰 매일 쓰는 원고 · 데일리</span></div>
+    <a class="dailyspot-card" href="./daily/2026-12-10-fed-warsh-neutral-rate">
+      <span class="dailyspot-kicker">📰 데일리 원고 · 2026.12.10</span>
+      <span class="dailyspot-title">기준금리 4.25%와 3.4% 중립금리: 연준과 케빈 워시가 시장에 던진 매파적 경고</span>
+      <span class="dailyspot-sub">25bp 인상(4.00~4.25%)보다 무서웠던 것은 점도표의 변심이다. 2027년 말 금리 중간값 4.6%, 장기 중립금리 3.4%로 긴축 격차는 0.925%p에서 0.725%p로 줄었고 한·미 금리차는 1.00%p가 됐다. 세 숫자가 말하는 것은 ‘고금리 장기화’.</span>
+      <span class="dailyspot-more">읽기 →</span>
+    </a>
+    <ul class="dailyspot-list">
+      <li><span class="d">2026.12.10</span><a href="./daily/2026-12-10-pension-funds">한·미 퇴직연금 대이동의 서막: 15조 달러와 501조 원이 움직인다</a></li>
+      <li><span class="d">2026.12.09</span><a href="./daily/2026-12-09-treasury-10y-auction">4.977%에 완판된 미 10년물 국채 입찰…한 달 만에 달라진 채권시장의 속내</a></li>
+      <li><span class="d">2026.12.09</span><a href="./daily/2026-12-09-mounjaro-japan-price">대마도 냉장 택배까지 멈춰 세운 '스시자로' 열풍, 한·일 약값 5배 격차의 경제학</a></li>
+      <li><span class="d">2026.12.08</span><a href="./daily/2026-12-08-tesla-spacex-merger">테슬라·스페이스X 합병 결렬, 하루 만에 10% 급락한 진짜 이유 3가지</a></li>
+    </ul>
+    <div class="dailyspot-foot"><a href="./daily/">데일리 원고 전체 보기 →</a></div>
+  </section>
+  <!-- DAILY_SPOTLIGHT_END -->
+
   <section class="tools" id="tools" aria-labelledby="tools-title">
     <span class="tools-kicker">🧰 FREE TOOLS · 생활·금융·데이터 도구</span>
     <h2 class="tools-title" id="tools-title">생활·금융·데이터 도구 8종</h2>
