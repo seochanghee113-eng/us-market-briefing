@@ -160,7 +160,12 @@
     <ul class="zsn-menu">
       <li><a href="../">홈</a></li>
       <li><a href="../#latest">리포트</a></li>
-      <li><a href="../articles/" aria-current="page">칼럼</a></li>
+      <li class="zsn-has-sub">
+        <a href="../articles/" aria-current="page" class="zsn-drop-toggle">칼럼<span class="zsn-caret" aria-hidden="true">▾</span></a>
+        <ul class="zsn-sub" aria-label="칼럼 하위 메뉴">
+          <li><a href="../daily/">데일리</a></li>
+        </ul>
+      </li>
       <li><a href="../#tools">도구</a></li>
       <li><a href="../request.html">강의 신청</a></li>
       <li><a href="../about">강사 소개</a></li>

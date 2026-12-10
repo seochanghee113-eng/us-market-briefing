@@ -94,6 +94,52 @@
   font-weight: 800;
   background: var(--zsn-soft);
 }
+/* ── 칼럼 ▾ 하위 메뉴: 데일리 (2026-12-10) ─────────────────────────────
+   데스크톱은 hover·키보드 포커스로 열리는 드롭다운,
+   모바일은 메뉴 줄 안에 항상 보이는 서브링크 칩으로 표시한다. */
+.zsn-menu > li.zsn-has-sub {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.zsn-drop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.zsn-caret {
+  font-size: 9px;
+  line-height: 1;
+  opacity: 0.65;
+  transform: translateY(1px);
+}
+.zsn-sub {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 2px);
+  z-index: 70;
+  display: none;
+  min-width: 116px;
+  margin: 0;
+  padding: 5px;
+  list-style: none;
+  background: var(--zsn-card);
+  border: 1px solid var(--zsn-border);
+  border-radius: 10px;
+  box-shadow: 0 8px 22px rgba(16, 24, 40, 0.14);
+}
+.zsn-sub li { display: block; }
+.zsn-sub a {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+@media (min-width: 721px) {
+  .zsn-menu { overflow: visible; }
+  .zsn-menu > li.zsn-has-sub:hover > .zsn-sub,
+  .zsn-menu > li.zsn-has-sub:focus-within > .zsn-sub { display: block; }
+}
 .zsn-cta {
   flex: 0 0 auto;
   padding: 7px 13px;
@@ -121,5 +167,26 @@
     border-top: 1px solid var(--zsn-border);
   }
   .zsn-menu a { padding: 5px 8px; font-size: 12.5px; }
+  .zsn-menu > li.zsn-has-sub { gap: 3px; }
+  .zsn-caret { display: none; }
+  .zsn-sub {
+    position: static;
+    display: inline-flex;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .zsn-sub a {
+    padding: 4px 9px;
+    font-size: 12px;
+    color: var(--zsn-accent);
+    background: var(--zsn-soft);
+    border: 1px solid var(--zsn-border);
+    border-radius: 999px;
+  }
   .zsn-cta { margin-left: auto; padding: 6px 11px; font-size: 12px; }
 }
