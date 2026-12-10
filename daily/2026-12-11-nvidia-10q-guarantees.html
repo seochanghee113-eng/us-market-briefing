@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엔비디아 10-Q의 이면: 1,180억 달러 지급보증과 느려진 현금 회수 | 데일리</title>
+  <meta name="description" content="2026년 12월 9일 지연 제출된 엔비디아 3분기 Form 10-Q는 젠슨 황 관련 내부통제 취약점 외에 1,180억 달러 데이터센터 지급보증(오하이오 SB에너지·오픈AI 1,050억 달러), 5,180억 달러 미래지출 약정, 매출채권 810억 달러(DSO 45일→64일), 네오클라우드 자금조달 지연 현실화를 드러냈다." />
+  <meta name="keywords" content="엔비디아, 엔비디아10Q, 지급보증, 오픈AI, SB에너지, 매출채권, DSO, 네오클라우드, AI반도체, 데이터센터, 미국주식, 재무제표분석" />
+  <meta name="author" content="서창희 (Changhee Seo)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-11-nvidia-10q-guarantees" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="엔비디아 10-Q의 이면: 1,180억 달러 지급보증과 느려진 현금 회수" />
+  <meta property="og:description" content="1,180억 달러 지급보증, 5,180억 달러 공급망 약정, DSO 45일→64일. 칩 판매를 넘어 고객 신용까지 떠안기 시작한 엔비디아 10-Q의 숫자를 정리했다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/daily/2026-12-11-nvidia-10q-guarantees" />
+  <meta property="og:image" content="https://zuvor.pages.dev/daily/images/nvidia-10q-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "엔비디아 10-Q의 이면: 1,180억 달러 지급보증과 느려진 현금 회수",
+    "datePublished": "2026-12-11T04:10:00+09:00",
+    "dateModified": "2026-12-11T04:10:00+09:00",
+    "author": { "@type": "Person", "name": "서창희 (Nathan)", "url": "https://zuvor.pages.dev/" },
+    "publisher": { "@type": "Organization", "name": "서창희 공식 홈페이지" },
+    "mainEntityOfPage": "https://zuvor.pages.dev/daily/2026-12-11-nvidia-10q-guarantees",
+    "image": [
+      "https://zuvor.pages.dev/daily/images/nvidia-10q-1.png",
+      "https://zuvor.pages.dev/daily/images/nvidia-10q-2.png",
+      "https://zuvor.pages.dev/daily/images/nvidia-10q-3.png"
+    ],
+    "articleSection": "데일리"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb; --navy: #0f2a4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --navy: #dbeafe;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85;
+      padding: 22px 18px 56px; word-break: keep-all;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    a { color: var(--accent); }
+    .path { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .path a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .cat { display: inline-block; font-size: 12.5px; font-weight: 800; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 999px; }
+    @media (prefers-color-scheme: dark) { .cat { color: #dbeafe; background: rgba(96,165,250,0.16); } }
+    h1 { font-size: 26px; line-height: 1.42; letter-spacing: -0.4px; font-weight: 800; }
+    .meta { font-size: 13.5px; color: var(--muted); margin: 10px 0 26px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .lead { font-size: 16px; color: #334155; }
+    @media (prefers-color-scheme: dark) { .lead { color: #cbd5e1; } }
+
+    /* ── 띄워쓰기 규칙(2026-12-10): 소제목 위 2칸 · 아래 1칸 · 문단 사이 1칸 ── */
+    p { margin: 0 0 1.05em; }
+    h2 {
+      font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.5;
+      margin: 2.1em 0 0.95em; padding-left: 11px; border-left: 4px solid var(--accent);
+    }
+    h3 { font-size: 15.5px; font-weight: 800; margin: 1.6em 0 0.8em; }
+
+    figure { margin: 0.4em 0 1.6em; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.65; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0.4em 0 1.3em; background: var(--card); }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 800; background: rgba(148,163,184,0.10); font-size: 13px; }
+    td.num { text-align: right; font-weight: 700; white-space: nowrap; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 0 0 1.4em; }
+    .box p:last-child { margin-bottom: 0; }
+    .box .lab { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; color: var(--accent); margin-bottom: 6px; }
+    ul { margin: 0 0 1.05em; padding-left: 20px; }
+    li { margin: 3px 0; }
+    .tags { margin: 2em 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
+    .note { font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px dashed #cbd5e1; border-radius: 12px; padding: 14px 16px; margin: 1.4em 0 0; line-height: 1.75; }
+    .next { margin-top: 1.6em; font-size: 14px; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <link rel="stylesheet" href="../assets/subscribe.css" />
+  <link rel="stylesheet" href="../assets/site-nav.css" />
+  <link rel="stylesheet" href="../assets/book-recs.css" />
+</head>
+<body>
+<nav class="zsn" aria-label="주요 메뉴">
+  <div class="zsn-in">
+    <a class="zsn-brand" href="../"><b>서창희</b><span>공식 홈페이지</span></a>
+    <ul class="zsn-menu">
+      <li><a href="../">홈</a></li>
+      <li><a href="../#latest">리포트</a></li>
+      <li class="zsn-has-sub">
+        <a href="../articles/" class="zsn-drop-toggle">칼럼<span class="zsn-caret" aria-hidden="true">▾</span></a>
+        <ul class="zsn-sub" aria-label="칼럼 하위 메뉴">
+          <li><a href="../daily/" aria-current="page">데일리</a></li>
+        </ul>
+      </li>
+      <li><a href="../#tools">도구</a></li>
+      <li><a href="../request.html">강의 신청</a></li>
+      <li><a href="../about">강사 소개</a></li>
+    </ul>
+    <a class="zsn-cta" href="../subscribe">무료 구독</a>
+  </div>
+</nav>
+<div class="wrap">
+
+  <div class="path"><a href="../">홈</a> · <a href="../daily/">데일리</a> · AI·반도체</div>
+
+  <article>
+    <div class="cats"><span class="cat">📬 데일리</span><span class="cat">AI · 반도체</span></div>
+    <h1>엔비디아 10-Q의 이면: 1,180억 달러 지급보증과 느려진 현금 회수</h1>
+    <p class="meta">2026년 12월 11일 · 서창희 · 약 5분</p>
+
+    <p class="lead">엔비디아가 기한을 넘겨 12월 9일 미국 증권거래위원회(SEC)에 3분기 분기보고서(Form 10-Q)를 제출했다. 11월 17일 실적 발표 당시 함께 나오지 못했던 보고서가 5일 연장(Form 12b-25) 끝자락에야 공개된 것이다. 시장의 시선은 경영진 이해충돌 미보고와 내부통제 중대 취약점에 쏠렸지만, 재무제표 주석과 위험요인을 한 꺼풀 더 들여다보면 AI 반도체 제국의 사업 구조가 어떻게 달라지고 있는지를 보여 주는 더 묵직한 숫자들이 자리하고 있다.</p>
+
+    <div class="box">
+      <span class="lab">한눈에 보는 숫자</span>
+      <table>
+        <tr><th>핵심 지표</th><th>이전 기준</th><th>최근(10월 말·3분기)</th></tr>
+        <tr><td>데이터센터 지급보증 최대 노출액</td><td class="num">-</td><td class="num">1,180억 달러 (오하이오 1,050억)</td></tr>
+        <tr><td>미래지출 약정금액</td><td class="num">3,660억 달러 (7월 말)</td><td class="num">5,180억 달러 (+41.5%)</td></tr>
+        <tr><td>매출채권 잔액</td><td class="num">385억 달러 (1월 말)</td><td class="num">810억 달러 (2.1배)</td></tr>
+        <tr><td>매출채권 회수일수(DSO)</td><td class="num">45일 (1분기)</td><td class="num">64일 (+19일)</td></tr>
+      </table>
+    </div>
+
+    <h2>지연 제출과 내부통제 경고, 그 너머의 재무제표</h2>
+    <p>이번 10-Q가 늦어진 직접적인 계기는 최고경영자(CEO) 젠슨 황과 관련한 내부조사 과정에서 재무보고 내부통제에 중대한 취약점(Material Weakness)이 확인됐기 때문이다. 경영진이 이해충돌 가능성이 있는 관계를 회사에 제때 알리지 않았고, 이로 인해 기존 내부통제가 정상 작동한다는 경영진 평가와 외부감사인의 감사의견을 더는 신뢰하기 어렵다는 문구가 실렸다.</p>
+    <p>물론 과거에 공시한 매출이나 이익 숫자 자체가 틀렸다는 뜻은 아니다. 다만 재무제표에 중요한 오류가 생기더라도 현행 통제 체계가 이를 적시에 걸러내지 못할 수 있다는 경고를 회사 스스로 남긴 셈이다. 지배구조 이슈와 별개로, 정작 투자자가 더 유심히 따져봐야 할 대목은 엔비디아가 반도체를 팔기 위해 어디까지 재무적 위험을 떠안고 있느냐다.</p>
+
+    <h2>1,180억 달러 지급보증, 칩 팔려고 신용까지 빌려주는 구조</h2>
+    <p>이번 보고서에 담긴 데이터센터 관련 지급보증 최대 노출액은 총 <strong>1,180억 달러</strong>에 달한다. 이 가운데 무려 89%인 <strong>1,050억 달러</strong>가 미국 오하이오주 파이크 카운티에 들어서는 SB에너지(소프트뱅크 계열)의 PORTS 캠퍼스(4.25GW 규모)와 연결돼 있다. 여기에 전력·GPU 시스템 특수목적법인(VIE) 보증 95억 달러, 네오클라우드 파트너의 토지·전력·건물(Shell) 보증 35억 달러(별도 에스크로 7억 1,200만 달러 예치)가 더해진다.</p>
+    <figure>
+      <img src="./images/nvidia-10q-1.png" alt="엔비디아 1,180억 달러 데이터센터 지급보증 내역과 SB에너지·오픈AI·엔비디아 3자 순환 구조" width="1200" height="750" loading="lazy" decoding="async" />
+      <figcaption>지급보증 최대 노출액 1,180억 달러의 구성과 오하이오 1,050억 달러 계약의 3자 구조. 완공·임차 개시 후 효력이 발생한다.</figcaption>
+    </figure>
+    <p>오하이오 프로젝트의 구조를 보면 엔비디아의 역할이 선명해진다. SB에너지가 자금을 조달해 데이터센터를 짓고, 오픈AI 계열사가 이를 20년간 임차해 엔비디아 AI 인프라를 독점 사용하는 방식이다. 프로젝트에 돈을 대는 금융기관 입장에서는 막대한 초기 건설비를 회수하려면 임차인인 오픈AI가 20년 동안 임대료를 꼬박꼬박 낼 수 있어야 한다. 엔비디아는 바로 이 지점에서 오픈AI 측이 계약을 이행하지 못할 때 일정 부분을 대신 책임지겠다는 신용보증을 서 줬다.</p>
+    <p>엔비디아 역시 안전장치를 걸어 두긴 했다. 보증 효력은 데이터센터가 완공돼 실제 임대차가 개시(첫 단계 FY2029 예정)된 뒤에야 발생하고, 임차인이 임대료를 낼수록 보증 한도도 줄어든다. 부도가 나더라도 엔비디아가 임대 계약을 넘겨받아 새 임차인을 구하거나 매각할 수 있다. 하지만 지금처럼 AI 인프라 수요가 넘칠 때는 재임대가 수월해도, 데이터센터 공급과잉 국면에서는 새 임차인을 찾거나 제값에 처분하기가 만만치 않을 수 있다.</p>
+
+    <h2>늘어난 공급망 약정 5,180억 달러와 느려진 현금 회수</h2>
+    <p>지급보증뿐만 아니라 앞으로 지출하기로 묶어 둔 약정 규모도 가파르게 불어났다. 엔비디아의 미래지출 약정금액은 2026년 7월 말 <strong>3,660억 달러</strong>에서 10월 말 <strong>5,180억 달러</strong>로 석 달 만에 41.5%(+1,520억 달러) 급증했다. 이 중 3,900억 달러가 공급망과 생산능력 확보용으로, 삼성전자·SK하이닉스·마이크론의 메모리 반도체 장기공급 계약과 TSMC 파운드리 물량 선점에 막대한 자금이 약정돼 있음을 시사한다.</p>
+    <figure>
+      <img src="./images/nvidia-10q-2.png" alt="엔비디아 미래지출 약정금액(3,660억→5,180억 달러), 매출채권(385억→810억 달러), DSO(45일→64일) 비교 차트" width="1200" height="750" loading="lazy" decoding="async" />
+      <figcaption>공급망 약정은 석 달 새 41.5% 늘어난 반면, 매출채권은 9개월 만에 2.1배로 불어나고 회수일수(DSO)도 64일로 길어졌다.</figcaption>
+    </figure>
+    <p>반면 고객으로부터 판매대금을 받아 오는 속도는 눈에 띄게 느려졌다. 과거 제품을 넘기고 곧바로 현금을 쥐던 엔비디아는 최근 대형 데이터센터 고객에게 결제 기한을 90일에서 최대 1년까지 터 주고 있다. 그 결과 매출채권 잔액은 2026년 1월 말 <strong>385억 달러</strong>에서 10월 말 <strong>810억 달러</strong>로 9개월 만에 2.1배로 불어났다.</p>
+    <p>단순히 매출이 커져서 채권이 늘어난 것인지 보려면 매출채권 회수일수(DSO)를 따져봐야 한다. 엔비디아의 DSO는 올해 1분기 <strong>45일</strong>에서 3분기 <strong>64일</strong>로 19일이나 길어졌다. 완성차 업체가 차를 더 팔기 위해 할부금융을 붙이는 것처럼, 엔비디아도 칩 출하를 유지하기 위해 고객에게 사실상 장기 외상과 금융 지원을 제공하는 셈이다.</p>
+
+    <h2>‘가능성’에서 ‘이미 겪었다’로 바뀐 위험요인과 동조 리스크</h2>
+    <p>위험요인(Risk Factors) 항목에서는 문장의 시제가 바뀐 점에 주목해야 한다. 직전 분기 보고서만 해도 데이터센터 건설 지연은 앞으로 생길 수 있는 잠재적 변수 수준으로 적혀 있었다. 그러나 이번 보고서는 네오클라우드 파트너들이 계획했던 자금 조달에서 지연이나 변경을 이미 경험했으며(have experienced), 부지와 전력을 확보하고 예정된 일정에 맞춰 완공하는 데 실제 어려움을 겪고 있다고 명시했다. 앞으로 자금 조달이 더 빡빡해지면 건설 지연이 추가로 확대될 수 있다는 경고도 빠지지 않았다.</p>
+    <figure>
+      <img src="./images/nvidia-10q-3.png" alt="엔비디아 10-Q 위험요인 시제 변화와 AI 성장 둔화 시 4대 동조 리스크 구조" width="1200" height="750" loading="lazy" decoding="async" />
+      <figcaption>네오클라우드 자금조달 지연은 ‘가능성’에서 ‘이미 겪은 일’로 바뀌었고, 본업·매출채권·지급보증·약정이 AI 경기라는 하나의 변수에 묶여 있다.</figcaption>
+    </figure>
+    <p>더 큰 그림에서 보면 위험의 동조화 문제가 남는다. 엔비디아는 피투자 기업들이 AI 분야에 집중돼 있어 본업과 투자자산이 같은 위험에 동시에 노출될 수 있다고 적었다. AI 인프라 투자가 계속 가속할 때는 공급망 선점과 고객 신용공여가 성장을 밀어 올리는 지렛대가 되지만, AI 산업 성장세가 꺾이는 순간에는 신규 칩 매출 둔화, 810억 달러 매출채권 회수 지연, 1,180억 달러 지급보증 부담, 5,180억 달러 장기 약정 부담이 한꺼번에 겹칠 수 있다.</p>
+
+    <h2>정리 — 매출 성장률 너머로 확인할 지표 세 가지</h2>
+    <ul>
+      <li><strong>현금 전환 속도</strong>: 분기 매출이 늘더라도 DSO(64일)가 계속 올라가고 영업현금흐름이 매출채권 증가분을 따라가지 못하면 외상 매출의 질을 의심해야 한다.</li>
+      <li><strong>네오클라우드·SB에너지 자금조달</strong>: 데이터센터 부지·전력 인허가와 프로젝트 파이낸싱 일정이 실제로 밀리는지 여부가 2027~2029년 GPU 인도 속도를 좌우한다.</li>
+      <li><strong>내부통제 보완 경과</strong>: 이번 지연 제출의 원인이었던 이해충돌 관리와 내부통제 취약점이 다음 감사 전까지 어떻게 해소되는지도 함께 지켜볼 필요가 있다.</li>
+    </ul>
+
+    <p class="tags">#엔비디아 #엔비디아10Q #AI반도체 #데이터센터 #오픈AI #SB에너지 #지급보증 #매출채권 #DSO #네오클라우드 #미국주식 #반도체투자 #재무제표분석 #서창희데일리</p>
+
+    <p class="note">자료: NVIDIA Form 10-Q (2026.12.09 제출, 2026.10.25 분기 종료 기준), SEC EDGAR 공시. 모든 글은 공개 자료 정리이며 투자 권유가 아닙니다. 투자 판단과 책임은 본인에게 있습니다.</p>
+
+    <p class="next">전날 데일리: <a href="./2026-12-10-fed-warsh-neutral-rate">기준금리 4.25%와 3.4% 중립금리 — 연준과 케빈 워시가 시장에 던진 매파적 경고</a> · 국내장 흐름은 <a href="../posts/2026-12-10-kr">12월 10일 국내장 마감 리포트</a>에 정리했습니다.</p>
+  </article>
+
+  <!-- BOOK_RECS_START : 쿠팡 파트너스 제휴 도서 카드 — 링크·문구 수정은 이 블록 안에서만 -->
+  <section class="bookrec" id="book-recs" aria-labelledby="bookrec-title-daily-nvidia">
+    <div class="bookrec-head">
+      <h2 id="bookrec-title-daily-nvidia">📚 함께 읽으면 좋은 책</h2>
+      <p>기업의 재무제표와 자본 흐름을 읽는 눈을 키우는 책입니다.</p>
+    </div>
+    <div class="bookrec-grid">
+        <a class="bookrec-item" href="https://link.coupang.com/a/jiaglPWCbI" target="_blank" rel="sponsored noopener">
+          <span class="bookrec-tag">투자 원칙</span>
+          <span class="bookrec-title">돈의 심리학 (50만 부 기념 뉴 에디션)</span>
+          <span class="bookrec-meta">모건 하우절 · 인플루엔셜</span>
+          <span class="bookrec-cta">쿠팡에서 보기 ↗</span>
+        </a>
+        <a class="bookrec-item" href="https://link.coupang.com/a/jh984JJxy8" target="_blank" rel="sponsored noopener">
+          <span class="bookrec-tag">무한매수</span>
+          <span class="bookrec-title">라오어의 미국주식 무한매수법</span>
+          <span class="bookrec-meta">라오어 · 알키</span>
+          <span class="bookrec-cta">쿠팡에서 보기 ↗</span>
+        </a>
+    </div>
+    <p class="bookrec-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+  <!-- BOOK_RECS_END -->
+
+  <!-- SUBSCRIBE_CTA_START : 무료 구독 유입 배너 — 페이지·정기 리포트 갱신 시 삭제·변형 금지 -->
+  <section class="subcta subcta--light" aria-label="무료 구독 안내">
+    <div class="subcta-inner">
+      <div class="subcta-text">
+        <span class="subcta-kicker">📬 FREE NEWSLETTER · 무료 구독</span>
+        <strong class="subcta-title">매일 아침 미국장·국내장 브리핑을 이메일로 받아 보세요</strong>
+        <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
+      </div>
+      <div class="subcta-actions">
+        <a class="subcta-btn" href="../subscribe.html?from=daily-nvidia-10q">✉️ 무료 구독 신청</a>
+        <a class="subcta-btn-ghost" href="../request.html">🎤 강의·상담 문의</a>
+      </div>
+    </div>
+    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+  </section>
+  <!-- SUBSCRIBE_CTA_END -->
+
+  <footer>
+    <p>© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의 <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a> · <a href="../daily/">데일리 전체</a> · <a href="../subscribe.html">무료 구독</a></p>
+  </footer>
+
+</div>
+</body>
+</html>

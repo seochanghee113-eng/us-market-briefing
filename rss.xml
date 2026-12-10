@@ -7,6 +7,14 @@
     <language>ko</language>
     <atom:link href="https://zuvor.pages.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>엔비디아 10-Q의 이면: 1,180억 달러 지급보증과 느려진 현금 회수</title>
+      <link>https://zuvor.pages.dev/daily/2026-12-11-nvidia-10q-guarantees</link>
+      <guid>https://zuvor.pages.dev/daily/2026-12-11-nvidia-10q-guarantees</guid>
+      <category>데일리</category>
+      <pubDate>Fri, 11 Dec 2026 04:10:00 +0900</pubDate>
+      <description>12월 9일 지연 제출된 엔비디아 3분기 Form 10-Q는 젠슨 황 관련 내부통제 취약점 외에 1,180억 달러 데이터센터 지급보증(SB에너지·오픈AI 오하이오 캠퍼스 1,050억 달러, VIE 95억, 네오클라우드 35억), 5,180억 달러 미래지출 약정(7월 3,660억→10월 5,180억, 공급망 3,900억), 매출채권 810억 달러(1월 385억 대비 2.1배)·DSO 45일→64일, 네오클라우드 파트너 자금조달 지연 현실화('이미 겪었다')와 AI 경기 동조 리스크를 드러냈다.</description>
+    </item>
+    <item>
       <title>[2026.12.10] 국내장 마감 (코스피 5,351.09 +1.71% · 코스닥 733.78 +1.26% · 3% 갭을 1.71%로 되돌린 동시만기)</title>
       <link>https://zuvor.pages.dev/posts/2026-12-10-kr</link>
       <guid>https://zuvor.pages.dev/posts/2026-12-10-kr</guid>
