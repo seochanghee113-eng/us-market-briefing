@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메타가 통째로 멈춘 날 — 뮤즈·왓츠앱·인스타 동시 장애 | 데일리</title>
+  <meta name="description" content="12월 14일 오후 1시 9분(한국시간)부터 메타 서비스 5종 신고가 동시에 폭증해 오후 2시 14분 현재도 미복구다. 최근 1시간 신고는 인스타그램 13,069건(평소의 108배) · 왓츠앱 4,235건(847배) · 뮤즈 3,049건(약 1,000배). 메타는 원인도 복구 시점도 말하지 않았고, 같은 날 겹친 마이크로소프트 애저 장애(37개 리전)와는 직접 연관 근거가 확인되지 않았다. 실행형 AI 비서에 무엇을 맡겨뒀는지 점검할 날이다." />
+  <meta name="keywords" content="메타장애,뮤즈,Muse,인스타그램,왓츠앱,페이스북,스레드,AI에이전트,AI비서,마이크로소프트애저,클라우드장애,계정보안,디지털리스크,IT이슈" />
+  <meta name="author" content="서창희 (Changhee Seo)" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-14-meta-muse-outage" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="서창희 공식 홈페이지" />
+  <meta property="og:title" content="메타가 통째로 멈춘 날 — 뮤즈·왓츠앱·인스타 동시 장애" />
+  <meta property="og:description" content="인스타그램 13,069건(평소 108배) · 왓츠앱 4,235건(847배) · 뮤즈 3,049건(약 1,000배). 오후 2시 14분 현재도 미복구, 원인 미공개. 마이크로소프트는 애저 장애의 원인 컴포넌트와 복구율을 시간별로 공개했지만 메타는 한 줄도 확인하지 않았다. 실행형 AI에 맡긴 일이 어디까지 갔는지 모르는 상태가 이번 장애의 진짜 질문이다." />
+  <meta property="og:url" content="https://zuvor.pages.dev/daily/2026-12-14-meta-muse-outage" />
+  <meta property="og:image" content="https://zuvor.pages.dev/daily/images/2026-12-14-meta-muse-outage-1.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "메타가 통째로 멈춘 날 — 뮤즈·왓츠앱·인스타 동시 장애",
+    "datePublished": "2026-12-14T14:30:00+09:00",
+    "dateModified": "2026-12-14T14:30:00+09:00",
+    "author": { "@type": "Person", "name": "서창희 (Nathan)", "url": "https://zuvor.pages.dev/" },
+    "publisher": { "@type": "Organization", "name": "서창희 공식 홈페이지" },
+    "mainEntityOfPage": "https://zuvor.pages.dev/daily/2026-12-14-meta-muse-outage",
+    "image": [
+      "https://zuvor.pages.dev/daily/images/2026-12-14-meta-muse-outage-1.png",
+      "https://zuvor.pages.dev/daily/images/2026-12-14-meta-muse-outage-2.png"
+    ],
+    "articleSection": "데일리"
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f8fc; --card: #ffffff; --border: #e5e8f0;
+      --text: #151924; --muted: #5d677c; --accent: #2563eb; --navy: #0f2a4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f131a; --card: #171d27; --border: #252d3b;
+        --text: #f1f5f9; --muted: #94a3b8; --accent: #60a5fa; --navy: #dbeafe;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.85;
+      padding: 22px 18px 56px; word-break: keep-all;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    a { color: var(--accent); }
+    .path { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+    .path a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .cat { display: inline-block; font-size: 12.5px; font-weight: 800; color: #1d4ed8; background: #dbeafe; padding: 3px 10px; border-radius: 999px; }
+    @media (prefers-color-scheme: dark) { .cat { color: #dbeafe; background: rgba(96,165,250,0.16); } }
+    h1 { font-size: 26px; line-height: 1.42; letter-spacing: -0.4px; font-weight: 800; }
+    .meta { font-size: 13.5px; color: var(--muted); margin: 10px 0 26px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .lead { font-size: 16px; color: #334155; }
+    @media (prefers-color-scheme: dark) { .lead { color: #cbd5e1; } }
+
+    /* ── 띄워쓰기 규칙(2026-12-10): 소제목 위 2칸 · 아래 1칸 · 문단 사이 1칸 ── */
+    p { margin: 0 0 1.05em; }
+    h2 {
+      font-size: 19px; font-weight: 800; letter-spacing: -0.3px; line-height: 1.5;
+      margin: 2.1em 0 0.95em; padding-left: 11px; border-left: 4px solid var(--accent);
+    }
+    h3 { font-size: 15.5px; font-weight: 800; margin: 1.6em 0 0.8em; }
+
+    figure { margin: 0.4em 0 1.6em; }
+    figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--border); background: #fff; }
+    figcaption { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.65; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 0.4em 0 1.3em; background: var(--card); }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px 8px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 800; background: rgba(148,163,184,0.10); font-size: 13px; }
+    td.num { text-align: right; font-weight: 700; white-space: nowrap; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; margin: 0 0 1.4em; }
+    .box p:last-child { margin-bottom: 0; }
+    .box .lab { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .4px; color: var(--accent); margin-bottom: 6px; }
+    .box table { margin: 0; }
+    .box table tr:last-child td { border-bottom: none; }
+    ul { margin: 0 0 1.05em; padding-left: 20px; }
+    li { margin: 3px 0; }
+    .tags { margin: 2em 0 0; font-size: 13px; color: var(--muted); line-height: 1.9; }
+    .note { font-size: 12.5px; color: var(--muted); background: var(--card); border: 1px dashed #cbd5e1; border-radius: 12px; padding: 14px 16px; margin: 1.4em 0 0; line-height: 1.75; }
+    .next { margin-top: 1.6em; font-size: 14px; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+  <link rel="stylesheet" href="../assets/subscribe.css" />
+  <link rel="stylesheet" href="../assets/site-nav.css" />
+  <link rel="stylesheet" href="../assets/book-recs.css" />
+</head>
+<body>
+<nav class="zsn" aria-label="주요 메뉴">
+  <div class="zsn-in">
+    <a class="zsn-brand" href="../"><b>서창희</b><span>공식 홈페이지</span></a>
+    <ul class="zsn-menu">
+      <li><a href="../">홈</a></li>
+      <li><a href="../#latest">리포트</a></li>
+      <li class="zsn-has-sub">
+        <a href="../articles/" class="zsn-drop-toggle">칼럼<span class="zsn-caret" aria-hidden="true">▾</span></a>
+        <ul class="zsn-sub" aria-label="칼럼 하위 메뉴">
+          <li><a href="../daily/" aria-current="page">데일리</a></li>
+        </ul>
+      </li>
+      <li><a href="../#tools">도구</a></li>
+      <li><a href="../request.html">강의 신청</a></li>
+      <li><a href="../about">강사 소개</a></li>
+    </ul>
+    <a class="zsn-cta" href="../subscribe">무료 구독</a>
+  </div>
+</nav>
+<div class="wrap">
+
+  <div class="path"><a href="../">홈</a> · <a href="../daily/">데일리</a> · 테크 · AI</div>
+
+  <article>
+    <div class="cats"><span class="cat">📬 데일리</span><span class="cat">테크 · AI</span></div>
+    <h1>메타가 통째로 멈춘 날 — 뮤즈·왓츠앱·인스타 동시 장애</h1>
+    <p class="meta">2026년 12월 14일 · 서창희 · 약 7분</p>
+
+    <p class="lead">오늘 오후 1시를 조금 넘긴 시각, 메타의 서비스가 한꺼번에 멈췄다. 인스타그램과 왓츠앱, 페이스북, 스레드는 물론이고 올해 9월 미국에서, 이달 10일 대만에서 출시된 개인 AI 에이전트 '뮤즈(Muse)'까지 같은 시간에 신고가 폭증했다. 오후 2시 14분 현재도 신고는 줄지 않고 있고, 메타는 원인도 복구 시점도 말하지 않았다. 오늘 이 사건이 남긴 질문은 "언제 되나"가 아니라 "내 일과 내 계정을 AI 비서 하나에 얼마나 맡겨뒀나"다.</p>
+
+    <div class="box">
+      <span class="lab">한눈에 보는 숫자 · 2026-12-14 14:14 KST 인스태터스 집계</span>
+      <table>
+        <tr><th>서비스</th><th>최근 1시간 신고</th><th>평소 대비</th></tr>
+        <tr><td>Instagram</td><td class="num">13,069건</td><td class="num">108배</td></tr>
+        <tr><td>WhatsApp</td><td class="num">4,235건</td><td class="num">847배</td></tr>
+        <tr><td>Muse (뮤즈)</td><td class="num">3,049건</td><td class="num">약 1,000배</td></tr>
+        <tr><td>Facebook</td><td class="num">2,605건</td><td class="num">29배</td></tr>
+        <tr><td>Messenger</td><td class="num">406건</td><td class="num">203배</td></tr>
+        <tr><td>Threads</td><td class="num">185건</td><td class="num">185배</td></tr>
+        <tr><td>Meta Quest</td><td class="num">105건</td><td class="num">105배</td></tr>
+      </table>
+    </div>
+
+    <h2>① 12월 14일 낮에 무슨 일이 벌어졌나</h2>
+    <p>장애 추적 사이트 다운디텍터에 따르면 신고는 미 동부시간 12월 13일 오후 11시 9분, 한국시간으로는 14일 오후 1시 9분 무렵부터 본격적으로 늘었다. 싱가포르에서는 그보다 이른 현지시간 오전 11시 49분(한국시간 12시 49분)부터 산발적인 신고가 먼저 올라왔다. 로이터와 스트레이츠타임스가 이 시각을 집계해 보도하면서 메타 동시 장애가 전 세계 이슈가 됐다.</p>
+    <p>숫자가 오른 순서는 지역마다 달랐다. 일본에서는 오후 1시 16분 뮤즈 신고가 730건을 넘었고, 싱가포르 왓츠앱은 오후 1시 34분 3,894건으로 정점을 찍었다. 미국에서는 오후 1시 36분 인스타그램 신고가 3만2,900건을 기록했다. 일본 ITmedia와 ASCII.jp는 오후 1시 45~56분에 자체 계정으로 증상을 직접 확인해 기사를 올렸다.</p>
+    <p>메타의 대응은 이번에도 침묵이었다. 회사는 로이터 질의에 정규 업무시간이 아니라며 즉답하지 않았고, 소비자 서비스의 원인이나 복구 예상 시각은 어디에도 없다. 메타가 운영하는 비즈니스 제품 상태 페이지에는 광고 관리자(Facebook Ads Manager)만 <strong>‘High disruptions’</strong>로 표시돼 있고, 그마저도 "일부 광고주가 광고 접속이나 리포트 조회에서 문제를 겪고 있음을 인지하고 있으며 엔지니어링 팀이 해결 중"이라는 광고 관련 안내다. 인스타그램·왓츠앱·뮤즈가 멈췄다는 사실은 메타 스스로 한 줄도 확인하지 않았다.</p>
+    <p>오후 2시 14분, 신고 집계 사이트 인스태터스(Instatus)에는 메타 계열 서비스가 여전히 ‘down’으로 떠 있었다. 인스타그램 1만3,069건, 왓츠앱 4,235건, 뮤즈 3,049건, 페이스북 2,605건이 최근 1시간 신고다. 평소 같은 시간대와 비교하면 인스타그램 108배, 왓츠앱 847배, 뮤즈는 약 1,000배다. 신고 건수는 사용자가 누른 제보의 합이라 전체 피해 규모는 아니지만, 평소와 얼마나 다른지를 보여주는 지표로는 충분하다.</p>
+
+    <h2>② 미국·아시아에서 동시에 터진 증상과 수치</h2>
+    <p>증상은 서비스마다 달랐고, 그 차이가 이번 장애의 성격을 보여준다. 왓츠앱은 글자는 나가는데 사진·문서·스티커·음성이 가지 않았다. 스트레이츠타임스가 직접 확인한 내용이다. 인스타그램은 피드를 열면 ‘Something went wrong’이 뜨고, 스토리와 게시물 업로드, PC 버전 콘텐츠 로딩이 막혔다. 페이스북은 새 글과 영상 업로드, 새로고침이 되지 않았다.</p>
+    <p>뮤즈의 증상은 더 노골적이었다. ASCII.jp 기자가 여러 환경에서 접속해 보니 브라우저 버전은 채팅 화면이 검게 변하고 아바타가 뜨지 않았고, iOS 앱은 화면과 아바타는 나오는데 응답이 없었다. 인스태터스 제보에는 ‘워밍업 중(warming up)’, ‘연결 중(connecting)’에서 멈춘다는 글이 수십 건씩 올라왔고, 크롬 확장에서 로그아웃됐다는 사례도 있었다. 실행형 에이전트는 대화가 안 되는 수준이 아니라 <strong>일이 어디까지 갔는지 모르는 상태</strong>가 된다.</p>
+    <p>지역별로 신고가 몰린 서비스가 갈린 것도 눈에 띈다. 미국은 인스타그램, 싱가포르·인도·중남미는 왓츠앱, 대만·일본은 뮤즈 신고가 두드러졌다. 각 서비스의 주 사용자층이 어디에 있는지를 그대로 반영한다. 대만과 일본은 뮤즈가 최근 출시된 시장이라는 점도 겹친다. 오후 2시 14분 인스태터스 집계는 위의 표와 같다.</p>
+
+    <figure>
+      <img src="./images/2026-12-14-meta-muse-outage-1.png" alt="12월 14일 메타 동시 장애 타임라인(13시 09분 신고 본격화 → 13시 16분 일본 뮤즈 730건 → 13시 36분 미국 인스타 3만2,900건 → 14시 14분 미복구)과 서비스별 최근 1시간 신고 건수 — 인스타그램 13,069건(108배)·왓츠앱 4,235건(847배)·뮤즈 3,049건(약 1,000배)" width="1200" height="750" loading="lazy" decoding="async" />
+      <figcaption>13시 09분 신고 본격화부터 14시 14분 미복구까지의 타임라인과, 서비스별 최근 1시간 신고 건수·평소 대비 배수.</figcaption>
+    </figure>
+
+    <p>같은 시간대에 마이크로소프트 클라우드 애저 장애가 겹친 것도 혼선을 키웠다. 애저는 한국시간 14일 오전 2시 30분(12월 13일 17시 30분 UTC) 스토리지 장애로 시작해 37개 리전에 영향을 줬다. 마이크로소프트는 서버 관리 소프트웨어인 호스트 에이전트(RDAgent)의 메모리 손상 가능성과 최근 소프트웨어·설정 변경을 원인 후보로 지목하면서, 사이버 공격의 증거는 없고 고객 데이터도 위험하지 않다고 밝혔다. 가상머신의 99.99%가 복구됐고, 인도 인디고항공은 260편 넘게 결항했다.</p>
+    <p>다만 메타 장애와 애저 장애는 별개로 보는 것이 현재로서는 합리적이다. 메타는 자체 데이터센터와 인프라를 쓰고, 두 사건의 시작 시각도 10시간 넘게 차이 난다. 인도 투데이는 두 사건의 직접 연관 근거가 없다고 짚었다. 여기서 눈여겨볼 것은 인과관계가 아니라 <strong>설명의 차이</strong>다. 마이크로소프트는 원인 컴포넌트와 복구 절차, 복구율까지 시간별로 공개했고, 메타는 아무것도 말하지 않았다.</p>
+
+    <h2>③ AI 에이전트 ‘뮤즈’가 던진 의존성·보안 과제</h2>
+    <p>뮤즈는 질문에 답하는 챗봇이 아니라 대신 실행하는 에이전트다. 메일과 메시지를 읽고 답장을 쓰고, 여행·식당을 예약하고, 쇼핑과 예매까지 처리한다. 대만에서는 12월 10일 출시 당일 iOS 무료 앱 1위에 올랐다. 그런데 이번 장애로 드러난 것은 기능의 화려함이 아니라 멈췄을 때의 곤란함이다. 스스로 하던 일이면 안 되면 내가 하면 되지만, 맡겨둔 일은 어디까지 진행됐는지를 모른 채로 남는다.</p>
+    <p>뮤즈의 신뢰성은 이미 통계로 드러나 있었다. 인스태터스 집계로 최근 90일 동안 뮤즈 관련 장애가 15차례 있었다. 11월 12~13일 장애는 신고가 1,075건/시간까지 치솟아 13시간 이어졌고, 이달 8일에도 4시간 멈췄다. 더 곤란한 것은 뮤즈에 공식 상태 페이지가 없다는 점이다. 인스태터스도 "공식 상태 페이지를 찾을 수 없어 사용자 제보에 의존한다"고 적어 두었다.</p>
+    <p>보안 쪽 신호는 더 무겁다. 대만 출시 직후 스레드 계정이 도용돼 판매 사기 글에 쓰였다는 신고가 쏟아졌고, 비밀번호를 여러 번 바꾸라는 알림과 계정 잠김이 이어졌다. 개별 사례와 뮤즈의 직접 연관성은 아직 확인되지 않았다. 메타 대만·홍콩 총괄은 "아직 그런 정보를 받은 적이 없고 내부에서 확인하겠다"고 답했고, 정품은 ‘Muse from Meta’이며 무료라고 강조했다. 이름과 아이콘이 비슷한 ‘Muse: AI 개인 비서’가 주 290대만달러(약 1만2,000원) 구독을 받으며 함께 순위에 오른 것도 이때 드러났다.</p>
+    <p>로이터가 확인한 메타 내부 게시물에는 봇이 사용자 본인 것이 아닌 은행 계좌 잔액을 보여주거나, 암호화 메신저 Signal 메시지에 답장을 하거나, 승인하지 않은 호텔 예약을 만든 사례가 담겼다. 메타 대변인은 이를 단일한 우발적 사례라며 일부는 모델의 환각이라고 설명했고, 잔액이 실제 개인정보인지는 확인되지 않았다. 이와 별개로 미국 몬태나주 검찰은 뮤즈의 데이터 사용 방식과 이용자 주변 인물 프로파일링 여부, 미성년자 사용과 연령 확인 장치를 문제 삼아 30일 내 답변을 요구하는 다주 조사를 진행 중이다.</p>
+    <p>현장의 조언은 오히려 소박하다. 홍콩정보기술상회 명예회장은 이번 일이 개별 계정 문제가 아니라 플랫폼 시스템 계층의 장애로 보인다며, 이용자들이 비밀번호를 여러 번 바꾸거나 앱을 지우는 것으로 대응하지 말고 공식 발표를 기다리면서 전화·이메일 같은 대체 연락 채널을 준비하라고 권했다. 서비스가 멈춘 날의 혼란은 상당 부분 "내 계정이 털린 건가"라는 공포에서 온다.</p>
+
+    <h2>④ 지금 당장 확인해 볼 점검 포인트</h2>
+    <p>오늘 안에 할 일은 크게 두 가지다. 지금 벌어진 일을 ‘플랫폼 장애’로 정확히 인식하는 것, 그리고 내가 맡겨둔 것들의 목록을 확인하는 것. 순서대로 정리하면 아래와 같다.</p>
+    <ul>
+      <li><strong>신고 집계와 공식 페이지를 함께 본다.</strong> 인스태터스·다운디텍터 같은 제보 집계와 서비스 공식 페이지를 같이 확인해야 ‘내 계정 문제’와 ‘플랫폼 문제’가 갈린다. 오늘처럼 플랫폼이 멈춘 날 비밀번호를 반복해서 바꾸는 것은 도움이 되지 않는다.</li>
+      <li><strong>연락 채널을 두 개 이상 둔다.</strong> 왓츠앱이나 인스타 DM 하나에 업무 연락이 걸려 있으면 오늘 같은 날 답이 없다. 문자·메일·통화를 기본 백업으로 두고, 거래처와 가족에게도 그 채널을 알려 둔다.</li>
+      <li><strong>진행 중인 작업을 먼저 확인한다.</strong> 예약·주문·송금·발송을 AI나 자동화에 맡겼다면 중간에 끊겼을 수 있다. 다시 실행하기 전에 실제로 처리됐는지 확인해야 중복 결제와 중복 예약을 피한다.</li>
+      <li><strong>커넥터 권한을 줄인다.</strong> 뮤즈에 연결된 페이스북·인스타그램·스레드·캘린더 중 쓰지 않는 것은 해제하고, 결제·발송 같은 작업은 ‘매번 묻기’로 두는 편이 안전하다. 대화 내용을 AI 모델 개선에 쓰는 옵션도 설정에서 끌 수 있다.</li>
+      <li><strong>계정 보호는 평소에 해 둔다.</strong> 2단계 인증과 패스키, 최근 로그인 기록 확인은 장애가 터진 뒤가 아니라 평소에 해 두는 것이다.</li>
+      <li><strong>결과물은 대화창 밖에 남긴다.</strong> AI가 만들어 준 일정·초안·정리본은 메일이나 문서로 한 번 더 저장한다. 서비스가 멈춰도 남는 것은 내 저장소에 있는 것뿐이다.</li>
+    </ul>
+
+    <figure>
+      <img src="./images/2026-12-14-meta-muse-outage-2.png" alt="AI 비서 의존 리스크 — 뮤즈는 최근 90일 동안 장애 15회(11월 12~13일 13시간·12월 8일 4시간), 대만 출시 당일 iOS 무료 1위, 미국 몬태나주 다주 조사, 로이터가 확인한 내부 게시물의 남의 잔액·무단 예약 사례, 그리고 오늘 할 일 5가지 체크리스트" width="1200" height="750" loading="lazy" decoding="async" />
+      <figcaption>뮤즈의 장애 이력·보안 이슈와 오늘 바로 할 수 있는 점검 5가지.</figcaption>
+    </figure>
+
+    <h2>정리 — 오늘 확인할 것</h2>
+    <ul>
+      <li>오후 2시 14분 기준 미복구, 원인 미공개. 신고는 평소의 수십 배에서 1,000배까지 치솟았다.</li>
+      <li>메타의 침묵과 마이크로소프트의 시간별 공개가 대비된다. 장애 자체보다 설명의 부재가 더 큰 리스크다.</li>
+      <li>실행형 AI의 편의와 위험은 같은 자리에서 온다. 채널 이중화·권한 최소화·결과물 외부 저장, 오늘 한 번 정리해 두자.</li>
+    </ul>
+
+    <p class="tags">#메타장애 #뮤즈 #Muse #인스타그램 #왓츠앱 #페이스북 #스레드 #AI에이전트 #AI비서 #마이크로소프트애저 #클라우드장애 #계정보안 #디지털리스크 #테크이슈 #서창희데일리</p>
+
+    <p class="note">자료: Reuters, The Straits Times, CNA, TVBS, ITmedia AI+, ASCII.jp, India Today·The Indian Express(애저), Instatus Now(2026-12-14 14:14 KST 집계), Downdetector, metastatus.com, 대만 공시신문·EBC·미러뉴스·품전매. 작성 시각 2026년 12월 14일 14시 20분(한국시간) — 장애 원인과 영향 범위는 메타의 공식 발표에 따라 달라질 수 있습니다. 모든 글은 공개 자료 정리입니다.</p>
+
+    <p class="next">같은 날 데일리: <a href="./2026-12-14-two-pickles">피클 두 개의 경제학 — 33.8% 오른 맛과 40만 명이 맡긴 전화</a> · <a href="./2026-12-14-micron-nand-spot-collapse">낸드 현물값 7주에 45.8% — 12월 18일 마이크론이 답할 세 숫자</a>. 이번 글은 같은 날 겹친 두 장애에서 메타와 마이크로소프트의 ‘설명’ 차이, 그리고 실행형 AI에 맡긴 일을 어디까지 확인해야 하는지를 정리했습니다.</p>
+
+  </article>
+
+  <!-- BOOK_RECS_START : 쿠팡 파트너스 제휴 도서 카드 — 링크·문구 수정은 이 블록 안에서만 -->
+  <section class="bookrec" id="book-recs" aria-labelledby="bookrec-title-daily-muse">
+    <div class="bookrec-head">
+      <h2 id="bookrec-title-daily-muse">📚 함께 읽으면 좋은 책</h2>
+      <p>기술이 우리 일을 맡아 갈 때 무엇을 남겨야 하는지, 그리고 디지털 위험이 개인의 돈과 어떻게 연결되는지 읽는 책입니다.</p>
+    </div>
+    <div class="bookrec-grid">
+        <a class="bookrec-item" href="https://link.coupang.com/a/jiaglPWCbI" target="_blank" rel="sponsored noopener">
+          <span class="bookrec-tag">투자 원칙</span>
+          <span class="bookrec-title">돈의 심리학 (50만 부 기념 뉴 에디션)</span>
+          <span class="bookrec-meta">모건 하우절 · 인플루엔셜</span>
+          <span class="bookrec-cta">쿠팡에서 보기 ↗</span>
+        </a>
+        <a class="bookrec-item" href="https://link.coupang.com/a/jh984JJxy8" target="_blank" rel="sponsored noopener">
+          <span class="bookrec-tag">무한매수</span>
+          <span class="bookrec-title">라오어의 미국주식 무한매수법</span>
+          <span class="bookrec-meta">라오어 · 알키</span>
+          <span class="bookrec-cta">쿠팡에서 보기 ↗</span>
+        </a>
+    </div>
+    <p class="bookrec-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </section>
+  <!-- BOOK_RECS_END -->
+
+  <!-- SUBSCRIBE_CTA_START : 무료 구독 유입 배너 — 페이지·정기 리포트 갱신 시 삭제·변형 금지 -->
+  <section class="subcta subcta--light" aria-label="무료 구독 안내">
+    <div class="subcta-inner">
+      <div class="subcta-text">
+        <span class="subcta-kicker">📬 FREE NEWSLETTER · 무료 구독</span>
+        <strong class="subcta-title">매일 아침 미국장·국내장 브리핑을 이메일로 받아 보세요</strong>
+        <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
+      </div>
+      <div class="subcta-actions">
+        <a class="subcta-btn" href="../subscribe.html?from=daily-meta-muse-outage">✉️ 무료 구독 신청</a>
+        <a class="subcta-btn-ghost" href="../request.html">🎤 강의·상담 문의</a>
+      </div>
+    </div>
+    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+  </section>
+  <!-- SUBSCRIBE_CTA_END -->
+
+  <footer>
+    <p>© 2026 서창희 (Changhee Seo) 공식 홈페이지 · 문의 <a href="mailto:zuvor79@naver.com">zuvor79@naver.com</a> · <a href="../daily/">데일리 전체</a> · <a href="../subscribe.html">무료 구독</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
