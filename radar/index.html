@@ -709,7 +709,7 @@ footer a{color:var(--water);text-decoration:none}
      데이터 층 — 정적 호스팅용
      미니앱은 Flask(/api/load·/api/scan)가 maps CLI로 찾아 주지만, 홈페이지에는
      그 백엔드가 없다. 사이트의 Cloudflare Pages Function 두 개로 대신한다.
-       GET /api/poi?lat&lon&r   반경 안 장소(OpenStreetMap, 30분 엣지 캐시)
+       GET /api/poi?lat&lon&r   반경 안 장소(OpenStreetMap, 30분 엣지 캐시) — /radar/ 아래가 아니라 사이트 루트 기준
        GET /api/geo?q           동네·역 이름 → 좌표 (1시간 엣지 캐시)
      거리·방위각·도보 시간·중복 제거는 브라우저에서 계산한다.
      ============================================================ */
@@ -862,7 +862,7 @@ footer a{color:var(--water);text-decoration:none}
   }
 
   function geocode(q){
-    return fetchJSON("api/geo?q=" + encodeURIComponent(q), 12000).then(function(d){
+    return fetchJSON("/api/geo?q=" + encodeURIComponent(q), 12000).then(function(d){
       if (!d || !d.ok) throw new Error((d && d.error) || "geocode");
       return d;
     });
@@ -945,7 +945,7 @@ footer a{color:var(--water);text-decoration:none}
     $("areaLabel").textContent = area.label;
     $("areaSub").textContent = area.sub || "";
     if (!S.results.length) setMap(lat, lng, area.label, "");
-    var url = "api/poi?lat=" + Number(lat).toFixed(6) + "&lon=" + Number(lng).toFixed(6) + "&r=" + MAX_M;
+    var url = "/api/poi?lat=" + Number(lat).toFixed(6) + "&lon=" + Number(lng).toFixed(6) + "&r=" + MAX_M;
     fetchJSON(url, 24000).then(function(d){
       if (!d || !d.ok || !d.items || !d.items.length) throw new Error((d && d.error) || "empty");
       var results = buildResults(d.items, lat, lng);
