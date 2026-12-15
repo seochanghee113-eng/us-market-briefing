@@ -261,6 +261,7 @@
         <label class="field"><div class="row"><span class="label">소득대체율 (40년 가입 기준)</span><span class="hint">2026년부터 43%</span></div><div class="box"><input type="text" id="replaceRate" inputmode="decimal" autocomplete="off"><span class="suffix">%</span></div></label>
         <label class="field"><div class="row"><span class="label">현재까지 가입월수</span><span class="hint" id="monthsSoFarHint"></span></div><div class="box"><input type="text" id="monthsSoFar" inputmode="numeric" autocomplete="off"><span class="suffix">개월</span></div></label>
         <label class="field"><div class="row"><span class="label">연금 수급 가정 기간</span><span class="hint">순이익 비교 기준</span></div><div class="box"><input type="text" id="horizonYears" inputmode="numeric" autocomplete="off"><span class="suffix">년</span></div></label>
+        <label class="field"><div class="row"><span class="label">출생연도</span><span class="hint" id="birthYearHint">수급 시점 확인용</span></div><div class="box"><input type="text" id="birthYear" inputmode="numeric" autocomplete="off"><span class="suffix">년</span></div></label>
         <label class="field"><div class="row"><span class="label">노령연금 수급 개시 연령</span><span class="hint">1969년 이후 출생 65세</span></div><div class="box"><input type="text" id="payoutAge" inputmode="numeric" autocomplete="off"><span class="suffix">세</span></div></label>
         <label class="field"><div class="row"><span class="label">연금 수령 시 연금소득세</span><span class="hint">3.3~5.5%</span></div><div class="box"><input type="text" id="pensionTaxRate" inputmode="decimal" autocomplete="off"><span class="suffix">%</span></div></label>
         <label class="field"><div class="row"><span class="label">현재 예상 월 연금액</span><span class="hint">공단 조회값</span></div><div class="box"><input type="text" id="pensionBaseline" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
@@ -489,7 +490,7 @@ function laborIncomeDeduction(salary){
 
 const state = {
   aValue: 3193511, replaceRate: 43, monthsSoFar: 360, horizonYears: 20,
-  payoutAge: 65, pensionTaxRate: 0, pensionBaseline: 1600000,
+  payoutAge: 65, birthYear: 1979, pensionTaxRate: 0, pensionBaseline: 1600000,
   incomeNow: 3500000, monthsNow: 24, decSpecialPay: true,
   waitYears: 2, incomeFuture: 1100000, monthsFuture: 24, futureVoluntary: true,
   taxScenario: "now", dependents: 1, insuredType: "employed",
@@ -513,8 +514,8 @@ function bindNumberInput(id, opts){
     if(!isFinite(v)) v = 0;
     v = max !== undefined ? clamp(v, min, max) : Math.max(min, v);
     state[id] = v;
-    if(id === "incomeNow") state.salaryNow = v*12;
-    if(id === "incomeFuture") state.salaryFuture = v*12;
+    if(id === "incomeNow") state.salaryNow = clamp(v, CAP_MIN, CAP_MAX)*12;
+    if(id === "incomeFuture") state.salaryFuture = clamp(v, CAP_MIN, CAP_MAX)*12;
     render();
   });
   el.addEventListener("blur", setDisplay);
@@ -527,6 +528,7 @@ const fields = {};
   ["replaceRate",{min:1,max:70}],
   ["monthsSoFar",{min:0,max:600}],
   ["horizonYears",{min:5,max:50}],
+  ["birthYear",{min:1930,max:2015}],
   ["payoutAge",{min:60,max:70}],
   ["pensionTaxRate",{min:0,max:10}],
   ["pensionBaseline",{min:0}],
@@ -797,7 +799,14 @@ function render(){
   if(resNow.capApplied || resFuture.capApplied){
     const who = resNow.capApplied ? `지금(입력 ${won(state.incomeNow)})` : "";
     const who2 = resFuture.capApplied ? `${state.waitYears}년 후(입력 ${won(state.incomeFuture)})` : "";
-    warns.push(`${[who,who2].filter(Boolean).join(", ")} 기준소득월액이 상한을 넘어 <b>${won(resNow.capApplied ? resNow.capHigh : resFuture.capHigh)}</b>으로 계산했습니다.` + (state.futureVoluntary ? " (퇴직 후 임의가입은 A값이 상한)" : ""));
+    const capNote = resFuture.capApplied && state.futureVoluntary ? " (퇴직 후 임의가입은 A값이 상한)" : "";
+    warns.push(`${[who,who2].filter(Boolean).join(", ")} 기준소득월액이 상한을 넘어 <b>${won(resNow.capApplied ? resNow.capHigh : resFuture.capHigh)}</b>으로 계산했습니다.` + capNote);
+  }
+  const ageNow = NOW_YEAR - state.birthYear;
+  document.getElementById("birthYearHint").textContent = ageNow >= 0 && ageNow < 110 ? `현재 약 ${ageNow}세` : "수급 시점 확인용";
+  const applyYearB = yearFuture, ageAtApply = applyYearB - state.birthYear;
+  if(okFuture && ageAtApply > state.payoutAge - 1){
+    warns.push(`${applyYearB}년 추납 신청 시점에 약 <b>${ageAtApply}세</b>로, 수급 개시(${state.payoutAge}세)를 이미 지났습니다. 연금을 받기 시작한 뒤에는 추납할 수 없으니 대기 기간을 줄이거나 그 전에 신청해야 합니다.`);
   }
   const totalMonthsNow = state.monthsSoFar + state.monthsNow;
   const totalMonthsFut = state.monthsSoFar + state.monthsFuture;
