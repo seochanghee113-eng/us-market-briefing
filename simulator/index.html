@@ -211,7 +211,12 @@
     .bescale { margin:0 106px 0 66px; }
     .tlrate { font-size:9.5px; }
     .tlyear { font-size:9.5px; }
-    table.cmp th, table.cmp td { padding:8px 8px; font-size:11.5px; }
+    /* 좁은 화면에서는 '차이' 칸을 접고 두 시나리오를 나란히 보여 준다 */
+    table.cmp { min-width:0; }
+    table.cmp th:last-child, table.cmp td:last-child { display:none; }
+    table.cmp th, table.cmp td { padding:7px 6px; font-size:11.5px; }
+    table.cmp th:first-child, table.cmp td:first-child { width:34%; white-space:normal; line-height:1.3; }
+    table.cmp tr.key td { font-size:12.5px; }
   }
 </style>
 <link rel="stylesheet" href="../assets/subscribe.css" />
