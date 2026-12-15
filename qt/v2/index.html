@@ -9,8 +9,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>카톡큐티 v2</title>
-<meta name="description" content="종이 묵상집 같은 QT 말씀 503편. 오늘의 말씀 카드, 3일 보관함, 키워드·성경 구절 전체 검색, 글자 크기 조절, 한국어 낭독(속도 조절), 책갈피와 묵상 메모, 카톡 붙여넣기용 복사까지 인터넷 없이." />
+<title>카톡큐티 v2 — 종이 묵상집 · QT 말씀 503편 웹앱 | 서창희 공식 홈페이지</title>
+<meta name="description" content="종이 묵상집 같은 QT 말씀 503편을 웹에서 바로. 오늘의 말씀 카드, 3일 보관함, 키워드·성경 구절 전체 검색, 글자 크기 조절, 한국어 낭독(속도 조절), 책갈피와 묵상 메모, 카톡 붙여넣기용 복사까지 — 설치 없이 인터넷 없이도 열립니다." />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <meta name="theme-color" content="#E9DFCB" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#131009" media="(prefers-color-scheme: dark)" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -511,8 +512,51 @@ body.sheet-open #toast{
   .view{ animation:none !important; }
 }
 </style>
+<link rel="stylesheet" href="../../assets/subscribe.css" />
+<link rel="stylesheet" href="../../assets/site-nav.css" />
+<style>
+/* ── 홈페이지 공통 틀 안에 얹기 (2026-12-15) ──────────────────
+   앱 안에서는 전체 화면이지만, 홈페이지에서는 위에 공통 내비가 있고
+   아래에 구독 배너·사이트 푸터가 붙는다. 내비는 스크롤을 따라가지 않고
+   (앱 자체 상단바가 sticky), 앱 높이에서 내비 높이만큼만 덜어 낸다. */
+.zsnwrap{ padding:8px 12px 0; }
+.zsn{ position:relative; top:auto; margin-bottom:0; }
+.app{ min-height: calc(100dvh - 70px); }
+@media (min-width:920px){ .app{ min-height: calc(100dvh - 72px); } }
+.subcta--qt{ max-width:1040px; margin:24px auto 0; }
+@media (max-width:720px){ .subcta--qt{ margin-left:12px; margin-right:12px; } }
+.qtsite{
+  max-width:1040px; margin:0 auto 94px; padding:14px 16px 0;
+  border-top:1px solid var(--rule); font-family:var(--sans); font-size:11.5px;
+  color:var(--muted); line-height:1.8; text-align:center; word-break:keep-all;
+}
+.qtsite a{ color:var(--accent); text-decoration:none; font-weight:600; }
+.qtsite a:hover{ text-decoration:underline; }
+@media (min-width:920px){ .qtsite{ margin-bottom:28px; } }
+</style>
 </head>
 <body>
+<div class="zsnwrap">
+<nav class="zsn" aria-label="주요 메뉴">
+  <div class="zsn-in">
+    <a class="zsn-brand" href="../../"><b>서창희</b><span>공식 홈페이지</span></a>
+    <ul class="zsn-menu">
+      <li><a href="../../">홈</a></li>
+      <li><a href="../../#latest">리포트</a></li>
+      <li class="zsn-has-sub">
+        <a href="../../articles/" class="zsn-drop-toggle">칼럼<span class="zsn-caret" aria-hidden="true">▾</span></a>
+        <ul class="zsn-sub" aria-label="칼럼 하위 메뉴">
+          <li><a href="../../daily/">데일리</a></li>
+        </ul>
+      </li>
+      <li><a href="../../#tools" aria-current="page">도구</a></li>
+      <li><a href="../../request.html">강의 신청</a></li>
+      <li><a href="../../about">강사 소개</a></li>
+    </ul>
+    <a class="zsn-cta" href="../../subscribe">무료 구독</a>
+  </div>
+</nav>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
@@ -662,6 +706,30 @@ body.sheet-open #toast{
     </button>
   </nav>
 </div>
+
+<!-- SUBSCRIBE_CTA_START : 무료 구독 유입 배너 — 페이지·정기 리포트 갱신 시 삭제·변형 금지 -->
+<section class="subcta subcta--light subcta--qt" aria-label="무료 구독 안내">
+  <div class="subcta-inner">
+    <div class="subcta-text">
+      <span class="subcta-kicker">📬 FREE NEWSLETTER · 무료 구독</span>
+      <strong class="subcta-title">매일 아침 미국장·국내장 브리핑을 이메일로 받아 보세요</strong>
+      <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
+    </div>
+    <div class="subcta-actions">
+      <a class="subcta-btn" href="../../subscribe.html?from=qt2">✉️ 무료 구독 신청</a>
+      <a class="subcta-btn-ghost" href="../../request.html">🎤 강의·상담 문의</a>
+    </div>
+  </div>
+  <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+</section>
+<!-- SUBSCRIBE_CTA_END -->
+
+<footer class="qtsite">
+  말씀 503편은 이 기기에 저장되어 인터넷 없이도 열립니다. 화면에 남긴 책갈피·묵상 메모도 서버로 보내지 않습니다.<br />
+  안드로이드 앱(APK)과 설치 안내는 <a href="../">카톡큐티 다운로드·설치 페이지</a>에 있습니다. ·
+  © 2026 서창희 (Changhee Seo) 공식 홈페이지 ·
+  <a href="../../">홈</a> · <a href="../../#tools">도구 8종</a> · <a href="../../articles/">칼럼</a>
+</footer>
 
 <div class="backdrop" id="backdrop"></div>
 

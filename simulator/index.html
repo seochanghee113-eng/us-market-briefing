@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="color-scheme" content="light dark" />
 <title>국민연금 추납 시뮬레이터 | 지금 낼까, 나중에 낼까 — 보험료율 인상·소득공제 반영</title>
 <meta name="description" content="국민연금 추납(추후납부)을 지금 할지, N년 후 퇴직 후에 할지 총 납부액·월 연금 증가액·원금 회수 기간·순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율 스케줄을 자동 반영하고, 추납보험료 소득공제·절세 효과까지 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." />
 <meta name="keywords" content="국민연금, 추납, 추후납부, 추납 시뮬레이터, 보험료율 인상, 연금보험료공제, 소득공제, 절세, 노후준비" />
@@ -24,6 +25,16 @@
     --bg:#F6F5F1; --panel:#FFFFFF; --ink:#1B2A26; --inkSoft:#5B6A64; --line:#DDE2DE;
     --navy:#1F3D3A; --teal:#2F6E62; --tealSoft:#E4EEEA; --gold:#B98A3D; --goldSoft:#F3E7D2;
     --red:#A6483A; --redSoft:#F3E3DF;
+    --field:#FCFCFA; --chip:#FCFCFA; --chipNavy:#EDEFED;
+  }
+  /* 다크 모드 — 다른 도구 7종과 같은 prefers-color-scheme 규칙 (2026-12-15) */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#101614; --panel:#171F1C; --ink:#E8EFEB; --inkSoft:#9FAFA8; --line:#2A3531;
+      --navy:#CFE3DC; --teal:#6FBFAE; --tealSoft:rgba(111,191,174,.14); --gold:#D9B36C; --goldSoft:rgba(217,179,108,.15);
+      --red:#E58C7C; --redSoft:rgba(229,140,124,.15);
+      --field:#1D2622; --chip:#1D2622; --chipNavy:#233029;
+    }
   }
   * { box-sizing: border-box; }
   body { margin:0; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:var(--bg); color:var(--ink); }
@@ -37,7 +48,7 @@
   .field .row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
   .field .label { font-size:13px; color:var(--inkSoft); font-weight:600; }
   .field .hint { font-size:11px; color:var(--inkSoft); opacity:.75; }
-  .field .box { display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; background:#FCFCFA; }
+  .field .box { display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; background:var(--field); }
   .field input[type=text] { width:100%; padding:9px 10px; border:none; outline:none; background:transparent; font-size:14px; font-family:inherit; color:var(--ink); font-weight:600; }
   .field .suffix { padding:0 12px; font-size:12.5px; color:var(--inkSoft); white-space:nowrap; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0 16px; }
@@ -56,10 +67,10 @@
   .resrow.strong .l { color:var(--inkSoft); font-weight:700; }
   .resrow .v { color:var(--ink); font-weight:700; }
   .resrow.strong .v { font-weight:800; }
-  .toggle-btn { flex:1; padding:8px 4px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:#FCFCFA; border:1px solid var(--line); color:var(--inkSoft); }
+  .toggle-btn { flex:1; padding:8px 4px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:var(--chip); border:1px solid var(--line); color:var(--inkSoft); }
   .toggle-btn.active-teal { border-color:var(--teal); background:var(--tealSoft); color:var(--teal); }
   .toggle-btn.active-gold { border-color:var(--gold); background:var(--goldSoft); color:var(--gold); }
-  .toggle-btn.active-navy { border-color:var(--navy); background:#EDEFED; color:var(--ink); }
+  .toggle-btn.active-navy { border-color:var(--navy); background:var(--chipNavy); color:var(--ink); }
   .banner { flex:1; min-width:280px; border-radius:14px; padding:16px 20px; }
   .banner .t { font-weight:800; font-size:14px; margin-bottom:4px; }
   .banner .d { font-size:12.5px; color:var(--inkSoft); line-height:1.6; }

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>5년 후의 미래 — 27개 분야 아틀라스 (2031~2032) | 서창희 공식 홈페이지</title>
+<meta name="description" content="학술 논문 100여 편과 실측 데이터로 짚은 2031~2032년의 실제 풍경. AI·로보틱스·바이오·에너지·도시·경제·국방·우주까지 27개 분야를 3단계 판정(이미 왔음·부분 도입·아직 먼)으로 나눠 검증하고, 하나로 합쳐진 하이브리드 미래 시나리오로 정리했습니다." />
+<meta name="keywords" content="2031 미래, 5년 후의 미래, 27개 분야, 미래 아틀라스, AI 전망, 로보택시, 전고체 배터리, 솔리드 스테이트, 스마트팜, C2PA, D2C 위성, 팩트체크" />
+<meta name="author" content="서창희 (Changhee Seo)" />
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+<link rel="canonical" href="https://zuvor.pages.dev/future/" />
+<meta name="theme-color" content="#f6f5f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0b111e" media="(prefers-color-scheme: dark)" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:site_name" content="서창희 공식 홈페이지" />
+<meta property="og:title" content="5년 후의 미래 — 27개 분야 아틀라스 (2031~2032)" />
+<meta property="og:description" content="논문 100여 편으로 검증한 2031~2032년의 실제 풍경. 27개 분야를 3단계 판정으로 나누고 5대 섹션 통합 시나리오로 정리했습니다." />
+<meta property="og:url" content="https://zuvor.pages.dev/future/" />
+<meta property="og:image" content="https://zuvor.pages.dev/future/scene-converged.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="5년 후의 미래 — 27개 분야 아틀라스" />
+<meta name="twitter:description" content="논문 100여 편으로 검증한 2031~2032년의 실제 풍경 — 27개 분야 3단계 판정과 통합 시나리오." />
+<meta name="twitter:image" content="https://zuvor.pages.dev/future/scene-converged.png" />
+<style>
+  :root {
+    --bg: #f6f5f0;
+    --surface: #ffffff;
+    --surface-2: #efede6;
+    --ink: #131926;
+    --muted: #5a6478;
+    --line: rgba(19, 25, 38, 0.1);
+    --accent: #1d4ed8;
+    --accent-soft: rgba(29, 78, 216, 0.1);
+    --green: #0f766e;
+    --green-bg: rgba(15, 118, 110, 0.1);
+    --amber: #b45309;
+    --amber-bg: rgba(180, 83, 9, 0.11);
+    --red: #b91c1c;
+    --red-bg: rgba(185, 28, 28, 0.1);
+    --hero-bg: #0f172a;
+    --hero-ink: #f8fafc;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b111e;
+      --surface: #131c2e;
+      --surface-2: #1b273d;
+      --ink: #edf2f7;
+      --muted: #94a3b8;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --green: #34d399;
+      --green-bg: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --amber-bg: rgba(251, 191, 36, 0.13);
+      --red: #f87171;
+      --red-bg: rgba(248, 113, 113, 0.13);
+      --hero-bg: #070b14;
+      --hero-ink: #f8fafc;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    background: var(--hero-bg);
+    color: var(--hero-ink);
+    border-radius: 20px;
+    padding: 18px 18px 16px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .hero-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.04em;
+    padding: 3px 9px; border-radius: 999px;
+    background: rgba(96, 165, 250, 0.18); color: #93c5fd;
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 24px; line-height: 1.2; margin: 4px 0 6px; font-weight: 400;
+  }
+  .hero p { margin: 0; font-size: 13px; color: #cbd5e1; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 8px 10px;
+  }
+  .stat-num {
+    font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #fff;
+  }
+  .stat-lbl { font-size: 11px; color: #94a3b8; }
+
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    background: var(--surface-2); padding: 4px; border-radius: 14px;
+    margin-bottom: 14px; position: sticky; top: 8px; z-index: 20;
+    border: 1px solid var(--line);
+  }
+  .tab-btn {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .tab-btn.active {
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+
+  .enso-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+  .enso-table th, .enso-table td { padding: 7px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+  .enso-table th:first-child, .enso-table td:first-child { text-align: left; }
+  .chk-row {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 0;
+    border-bottom: 1px solid var(--line); cursor: pointer; font-size: 13px;
+  }
+  .chk-row:last-child { border-bottom: 0; }
+  .chk-row input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--accent); flex: 0 0 auto; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .search-bar {
+    display: flex; gap: 8px; margin-bottom: 10px;
+  }
+  .search-bar input {
+    flex: 1; min-width: 0;
+    padding: 10px 14px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    font-size: 14px; outline: none;
+  }
+  .sec-pills {
+    display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+  .sec-pills::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); border-radius: 999px; padding: 6px 12px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+
+  .sec-banner {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 12px;
+  }
+  .sec-banner img {
+    width: 100%; max-height: 240px; object-fit: cover; display: block;
+  }
+  .sec-banner-cap {
+    padding: 10px 14px; font-size: 13px; color: var(--muted);
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .sec-banner-cap strong { color: var(--ink); }
+
+  .grid {
+    display: grid; grid-template-columns: 1fr; gap: 10px;
+  }
+  @media (min-width: 700px) {
+    .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; cursor: pointer;
+    transition: transform 0.12s, border-color 0.12s;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card:active { transform: scale(0.99); }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+  }
+  .ch-code {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .fav-btn {
+    border: 0; background: transparent; font-size: 16px; cursor: pointer; padding: 0 2px;
+    line-height: 1;
+  }
+  .card h3 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+  .kw { font-size: 12px; color: var(--muted); }
+  .hook-line {
+    font-size: 13px; color: var(--ink); background: var(--surface-2);
+    padding: 8px 10px; border-radius: 10px;
+  }
+  .mini-verdict {
+    font-size: 12px; color: var(--green); font-weight: 600;
+  }
+
+  /* Converged Tab */
+  .hero-img-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden; margin-bottom: 14px;
+  }
+  .hero-img-card img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
+  .hero-img-body { padding: 14px; }
+  .hero-img-body h2 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    margin: 0 0 6px; font-size: 20px; font-weight: 400;
+  }
+  .hero-img-body p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+  .timeline { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .tl-item {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 14px; padding: 12px 14px;
+    display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: start;
+  }
+  .tl-time {
+    font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+    color: var(--accent); padding-top: 2px;
+  }
+  .tl-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+  .tl-desc { font-size: 13px; color: var(--muted); margin: 0; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .tl-tag {
+    font-size: 11px; padding: 2px 7px; border-radius: 999px;
+    background: var(--surface-2); color: var(--ink); font-weight: 600;
+  }
+
+  .synergy-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  }
+  .synergy-card h3 { margin: 0 0 6px; font-size: 15px; }
+  .synergy-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* Verify Tab */
+  .v-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  }
+  .v-card h3 { margin: 0 0 8px; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .v-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+  .v-list li { margin-bottom: 6px; }
+  .v-list strong { color: var(--ink); }
+
+  /* Modal */
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(7, 11, 20, 0.7);
+    display: none; align-items: flex-end; justify-content: center;
+    z-index: 50; padding: 0;
+  }
+  @media (min-width: 700px) {
+    .modal-bg { align-items: center; padding: 20px; }
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: var(--surface); color: var(--ink);
+    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+    border-radius: 22px 22px 0 0;
+    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+  }
+  @media (min-width: 700px) {
+    .modal { border-radius: 22px; padding: 22px; }
+  }
+  .modal-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 10px; position: sticky; top: 0; background: var(--surface); padding: 4px 0 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .close-btn {
+    border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
+    border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .tier {
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
+  }
+  .tier-lbl { font-weight: 700; font-size: 12px; margin-bottom: 3px; }
+  .tier.high { background: var(--green-bg); }
+  .tier.high .tier-lbl { color: var(--green); }
+  .tier.part { background: var(--amber-bg); }
+  .tier.part .tier-lbl { color: var(--amber); }
+  .tier.over { background: var(--red-bg); }
+  .tier.over .tier-lbl { color: var(--red); }
+
+  .beat {
+    background: var(--surface-2); border-radius: 12px; padding: 10px 12px;
+    margin-bottom: 8px; font-size: 13px;
+  }
+  .beat-lbl { font-weight: 700; font-size: 12px; color: var(--accent); margin-bottom: 3px; }
+  .cit-list { font-size: 12px; color: var(--muted); padding-left: 16px; margin: 6px 0 0; }
+  .cit-list li { margin-bottom: 4px; word-break: break-all; }
+</style>
+<link rel="stylesheet" href="../assets/subscribe.css" />
+<link rel="stylesheet" href="../assets/site-nav.css" />
+<style>
+  /* ── 홈페이지 공통 틀 (2026-12-15) ──────────────────── */
+  .zsnwrap { padding: 10px 12px 0; }
+  .zsn { margin-bottom: 10px; }
+  .subcta--future { margin: 22px 0 6px; }
+  .fut-tail { max-width: 980px; margin: 0 auto; padding: 0 14px; }
+  .fut-foot {
+    margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--muted); line-height: 1.8; text-align: center;
+  }
+  .fut-foot a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .fut-foot a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="zsnwrap">
+<nav class="zsn" aria-label="주요 메뉴">
+  <div class="zsn-in">
+    <a class="zsn-brand" href="../"><b>서창희</b><span>공식 홈페이지</span></a>
+    <ul class="zsn-menu">
+      <li><a href="../">홈</a></li>
+      <li><a href="../#latest">리포트</a></li>
+      <li class="zsn-has-sub">
+        <a href="../articles/" class="zsn-drop-toggle">칼럼<span class="zsn-caret" aria-hidden="true">▾</span></a>
+        <ul class="zsn-sub" aria-label="칼럼 하위 메뉴">
+          <li><a href="../daily/">데일리</a></li>
+        </ul>
+      </li>
+      <li><a href="../#tools" aria-current="page">도구</a></li>
+      <li><a href="../request.html">강의 신청</a></li>
+      <li><a href="../about">강사 소개</a></li>
+    </ul>
+    <a class="zsn-cta" href="../subscribe">무료 구독</a>
+  </div>
+</nav>
+</div>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="badge">2031–2032 FUTURE ATLAS · 27 FIELDS</span>
+      <span class="badge" id="favCountBadge">★ 0 저장</span>
+    </div>
+    <h1>5년 후의 미래, 27개 분야 아틀라스</h1>
+    <p>학술 논문 100여 편 기반 냉정한 팩트체크와 5대 섹션이 맞물려 돌아가는 2031~2032년의 실제 풍경</p>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-num">27개</div><div class="stat-lbl">미래 핵심 분야</div></div>
+      <div class="stat-box"><div class="stat-num">40/40</div><div class="stat-lbl">arXiv 실존 검증</div></div>
+      <div class="stat-box"><div class="stat-num">2031</div><div class="stat-lbl">교차 통합 시나리오</div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="explore">🗺️ 분야별</button>
+    <button class="tab-btn" data-tab="converge">🌐 합쳐진미래</button>
+    <button class="tab-btn" data-tab="climate">🌊 기후·대응</button>
+    <button class="tab-btn" data-tab="verify">🔍 검증</button>
+  </div>
+
+  <!-- TAB 1: EXPLORE -->
+  <div class="panel active" id="tab-explore">
+    <div class="search-bar">
+      <input type="search" id="searchInput" placeholder="분야, 키워드, 논문 검색 (예: 전고체, 로보택시, C2PA)" />
+    </div>
+    <div class="sec-pills" id="secPills">
+      <button class="pill active" data-sec="all">전체 27</button>
+      <button class="pill" data-sec="sec1">S1 AI·로봇·컴퓨팅</button>
+      <button class="pill" data-sec="sec2">S2 바이오·의료·식량</button>
+      <button class="pill" data-sec="sec3">S3 에너지·도시·이동</button>
+      <button class="pill" data-sec="sec4">S4 경제·사회·콘텐츠</button>
+      <button class="pill" data-sec="sec5">S5 국방·보안·법·우주</button>
+      <button class="pill" data-sec="fav">★ 저장한 분야</button>
+    </div>
+
+    <div class="sec-banner" id="secBanner">
+      <img id="secImg" src="scene-converged.png" alt="2031 미래 장면" />
+      <div class="sec-banner-cap">
+        <strong id="secBannerTitle">전체 27개 분야 (2031~2032)</strong>
+        <span id="secBannerSub">카드를 누르면 3단계 판정·논문·결론을 봅니다</span>
+      </div>
+    </div>
+
+    <div class="grid" id="cardsGrid"></div>
+  </div>
+
+  <!-- TAB 2: CONVERGED FUTURE -->
+  <div class="panel" id="tab-converge">
+    <div class="hero-img-card">
+      <img src="scene-converged.png" alt="2031 통합 미래 도시" />
+      <div class="hero-img-body">
+        <h2>27개 미래가 하나로 합쳐진 2031년</h2>
+        <p>SF 영화 같은 '완전 자율 로봇 세상'이 아니라, <strong>인간이 최종 서명·승인을 쥐고 AI·로봇·저궤도·에너지 인프라가 톱니바퀴처럼 맞물린 하이브리드 현실</strong>이 됩니다.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-time">07:30</div>
+        <div>
+          <div class="tl-title">기상 · 웨어러블 생체 지표 &amp; D2C 위성망</div>
+          <p class="tl-desc">손목 웨어러블·스마트링이 야간 HRV·수면 이상을 걸러내고, 산간·해상 음영지역에서도 스마트폰이 저궤도 D2C 위성으로 바로 연결됩니다. 원격의료는 '단독 AI 진단'이 아니라 주치의 사전 선별(Triage)로 작동합니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.06 헬스케어</span><span class="tl-tag">Ch.07 의료</span><span class="tl-tag">Ch.27 우주 D2C</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">08:30</div>
+        <div>
+          <div class="tl-title">출근 · 압축도시 거점 &amp; 무인메트로 · SDV</div>
+          <p class="tl-desc">인구 감소·고령화로 도심 역세권·돌봄 거점으로 인구가 모이고, 도심은 운전실 없는 GoA4 무인 지하철과 400km/h 고속철, 고속도로 허브 간 자율트럭·지정구역 로보택시가 분업합니다. 공항은 15분 eVTOL 셔틀이 잇습니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.12 도시</span><span class="tl-tag">Ch.15 모빌리티</span><span class="tl-tag">Ch.16 교통</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">10:30</div>
+        <div>
+          <div class="tl-title">업무 · AI 워크슬롭 방어 &amp; 시니어 서명 책임</div>
+          <p class="tl-desc">직장인은 온디바이스 4비트 SLM으로 초안을 요약하고 클라우드 추론을 부릅니다. 다만 '워크슬롭'과 환각 때문에 시니어가 검증·감독을 떠안고, 법정·계약 문서는 인증 유료 AI + 인간 최종 서명 없이는 효력이 없습니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.01 AI</span><span class="tl-tag">Ch.18 일자리</span><span class="tl-tag">Ch.25 법</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">14:00</div>
+        <div>
+          <div class="tl-title">인프라 · AI-BEMS 제로에너지 &amp; 유연부하 전력망</div>
+          <p class="tl-desc">LC3 저탄소 콘크리트·AI 공조 빌딩(에너지 -10~30%)이 쿨루프·스펀지 거리로 1.5도 폭염을 버팁니다. AI 데이터센터는 연 35시간 피크만 연산을 줄여 5년 대기열을 뚫고, LFP·나트륨이온 ESS가 전력망을 받칩니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.10 에너지</span><span class="tl-tag">Ch.11 기후</span><span class="tl-tag">Ch.13 건축</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">19:00</div>
+        <div>
+          <div class="tl-title">교육·사회 · 구술 방어 &amp; 인간 디지털 조력자</div>
+          <p class="tl-desc">대학과 학교는 AI 탐지기를 버리고 인클래스 작성·구술 면접으로 돌아갔습니다. 동네 시니어 거점에는 키오스크·음성 AI 사이에서 고령층을 돕는 '인간 디지털 조력자'가 필수 인력으로 자리 잡았습니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.19 사회</span><span class="tl-tag">Ch.20 교육</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-time">22:00</div>
+        <div>
+          <div class="tl-title">보안·미디어·금융 · 신원지갑 &amp; 24시간 정산</div>
+          <p class="tl-desc">딥페이크 탐지기가 무력해진 대신 정부 디지털 신원지갑(EUDI)의 영지식 토큰과 C2PA 출처 영수증, 기자의 현장 서명만 '신뢰 등급'을 받습니다. 백그라운드에서는 스테이블코인과 토큰 국채가 24시간 정산됩니다.</p>
+          <div class="tl-tags"><span class="tl-tag">Ch.17 경제</span><span class="tl-tag">Ch.21 미디어</span><span class="tl-tag">Ch.24 보안</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="synergy-card">
+      <h3>⚡ 5대 분야가 합쳐질 때 생기는 진짜 충돌 3가지</h3>
+      <p><strong>1. AI 폭발 vs 전력·송전 병목:</strong> Ch.01(AI)과 Ch.03(컴퓨팅)이 가속할수록 Ch.10(미국 송전망 2,061GW 5년 대기)과 부딪혀, 결국 데이터센터가 피크 시간 연산을 깎는 '유연 부하' 타협을 강제합니다.</p>
+    </div>
+    <div class="synergy-card">
+      <h3>🛡️ 탐지기 붕괴 → 화이트리스트 사회</h3>
+      <p><strong>2. 미디어·교육·보안·법의 동시 전환:</strong> Ch.20(탐지기 오탐 61.3%), Ch.21(야생 딥페이크 AUC 0.58), Ch.24(탐지기 8종 붕괴)가 동시에 일어나면서, 2031년 사회는 '가짜를 걸러내는 보안'에서 <strong>'신원지갑·C2PA·구술시험·인간 서명만 통과시키는 화이트리스트'</strong>로 넘어갑니다.</p>
+    </div>
+    <div class="synergy-card">
+      <h3>🪜 주니어 사다리 붕괴 vs 현장 숙련직 몸값 상승</h3>
+      <p><strong>3. 노동·로보틱스·건축의 역설:</strong> Ch.02(휴머노이드 촉각·안전 한계)와 Ch.13(건축 오차 12mm) 때문에 전기·배관·돌봄 현장직은 5년 내 대체되지 않아 몸값이 오르는 반면, Ch.18(사무·코딩 주니어 채용 축소)로 신입 사다리가 좁아집니다.</p>
+    </div>
+  </div>
+
+  <!-- TAB 3: CLIMATE & PERSONAL ACTION -->
+  <div class="panel" id="tab-climate">
+    <div class="v-card">
+      <h3>🌊 2026~2027 슈퍼 엘니뇨 현황 (NOAA 2026.12.10)</h3>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--muted);">현재 Niño-3.4 <strong style="color:var(--ink);">+2.3°C</strong>(동태평양 +5.0°C)의 초강력 엘니뇨 정점 구간입니다. 내년 봄 약화돼 하반기엔 라니냐 반전 가능성이 높지만, <strong style="color:var(--ink);">기온·폭염 후폭풍은 2027년 여름</strong>에 피크를 찍을 수 있습니다.</p>
+      <table class="enso-table">
+        <thead><tr><th>2027년 시기</th><th>엘니뇨</th><th>중립</th><th>라니냐</th></tr></thead>
+        <tbody>
+          <tr><td>1~3월 (겨울~초봄)</td><td><strong>100%</strong></td><td>0%</td><td>0%</td></tr>
+          <tr><td>3~5월 (봄)</td><td><strong>85%</strong></td><td>15%</td><td>0%</td></tr>
+          <tr><td>5~7월 (초여름)</td><td>16%</td><td><strong>72%</strong></td><td>12%</td></tr>
+          <tr><td>7~9월 (여름~초가을)</td><td>5%</td><td>44%</td><td><strong>51%</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="v-card">
+      <h3>📈 10~20년 뒤(2036~2046) 실제로 벌어지는 일</h3>
+      <ul class="v-list">
+        <li><strong>슈퍼 엘니뇨 비중 2배(21%→42%):</strong> 총 횟수는 비슷해도 초강력 비중이 늘고 지속기간이 길어집니다(Climate Dynamics 2026).</li>
+        <li><strong>기후 채찍질(Whiplash):</strong> 슈퍼 엘니뇨 직후 라니냐로 꺾이며 가뭄·산불과 시간당 100mm 극한 호우가 번갈아 옵니다.</li>
+        <li><strong>전력 역설 &amp; 기후 할증:</strong> 폭염 냉방·AI 전력 피크는 치솟는데 발전소 냉각 효율은 떨어져 전기료·식비·침수지역 보험료가 상시 할증됩니다.</li>
+      </ul>
+    </div>
+
+    <div class="v-card">
+      <h3>🧭 개인 실전 대응 체크리스트 (저장됨)</h3>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.1" /><span><strong>고지대 이사 불필요 — 침수 구조만 회피:</strong> 산 위가 아니라 반지하·하천변 노후 지하주차장만 피하기 (차수판·배수펌프·침수흔적도 확인)</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.2" /><span><strong>모델 Y 자동차보험 특약 확인:</strong> 극한 호우 대비 '차량단독사고(침수) 보상' 특약 가입 여부 체크</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.3" /><span><strong>식료품 사재기·원자재 선물 X:</strong> 보관 손실·변동성 큰 농산물 대신 전력망·ESS·냉각(HVAC)·S&amp;P500 인플레 방어 자산 유지</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.4" /><span><strong>2027년 여름 후폭풍 대비:</strong> 내년 봄 전 에어컨 필터·단열·누수 점검으로 피크 전기료 방어</span></label>
+    </div>
+  </div>
+
+  <!-- TAB 4: VERIFICATION -->
+  <div class="panel" id="tab-verify">
+    <div class="v-card">
+      <h3>✅ 1. 출처 실존성 검증 — arXiv 40/40 전수 일치</h3>
+      <ul class="v-list">
+        <li>문서 내 인용된 <strong>고유 arXiv 논문 ID 40건을 공식 API로 전수 조회</strong>한 결과, <strong>40건 모두 실존</strong>하며 저자명·제목이 본문 인용과 정확히 일치했습니다.</li>
+        <li><strong>주요 비-arXiv 1차 출처도 실재:</strong> NBER w34836(Yotzov·Bloom 2026 기업 AI 설문), Thiele 등 CRASH Clock(164일→5.5일, IEEE Spectrum·UNOOSA 발표), Damien Charlotin 법률 AI 환각 트래커(2026.10 기준 2,202건) 모두 실제 데이터로 교차 확인됐습니다.</li>
+      </ul>
+    </div>
+
+    <div class="v-card">
+      <h3>🔎 2. 날카로운 팩트체크 — 수정·주의가 필요한 3가지</h3>
+      <ul class="v-list">
+        <li><strong>[Ch.25 법] "2,202건이 모두 정직·벌금 징계"는 과장·오독:</strong> Charlotin DB의 2,202건(2026.12.12 최신 2,420건)은 '법원이 AI 환각 인용을 적시한 전체 결정 건수'이며, 절반 이상(1,267건)이 소송 당사자 본인(pro se)이고 경고·기각 등이 포함됩니다. 전부가 정직·벌금 징계는 아닙니다.</li>
+        <li><strong>[Ch.17 경제] NBER w34836 기대치의 한쪽만 강조:</strong> "지난 3년 생산성 변화 0(80%+)"은 사실이지만, 같은 조사에서 기업 경영진은 <strong>향후 3년간 연 +0.6%p(누적 +1.4~2.3%)</strong> 상승을 전망했습니다. 대본집은 과거 실측만 부각하고 미래 기대치는 보수적으로만 다뤘습니다.</li>
+        <li><strong>[전 27장 구조] '2025~2026 병목의 선형 연장' 편향:</strong> 모든 챕터가 <code>Hook → 논문 반박 → 안티-하이프 결론</code>의 동일 공식으로 쓰여, 2026년 시점의 초기 병목(예: WBench 19.39%, 원격관제 1:6)이 5년 뒤까지 비선형 돌파구 없이 이어진다고 전제하는 경향이 있습니다.</li>
+      </ul>
+    </div>
+
+    <div class="v-card">
+      <h3>🎯 3. 영상 기획·활용 평가</h3>
+      <ul class="v-list">
+        <li>단순 장밋빛 SF 예측을 깨고 <strong>구체적 수치·반전 Hook</strong>을 앞에 배치해 유튜브·틱톡 숏폼/롱폼 기획안으로 완성도가 매우 높습니다.</li>
+        <li>다만 <strong>Ch.25 '2,202건 징계'</strong> 문구만 <code>"법원 적발·적시 사례 2,202건"</code>으로 고쳐 읽으시면 팩트 오류 없이 그대로 제작에 쓰실 수 있습니다.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="fut-tail">
+  <!-- SUBSCRIBE_CTA_START : 무료 구독 유입 배너 — 페이지·정기 리포트 갱신 시 삭제·변형 금지 -->
+  <section class="subcta subcta--light subcta--future" aria-label="무료 구독 안내">
+    <div class="subcta-inner">
+      <div class="subcta-text">
+        <span class="subcta-kicker">📬 FREE NEWSLETTER · 무료 구독</span>
+        <strong class="subcta-title">매일 아침 미국장·국내장 브리핑을 이메일로 받아 보세요</strong>
+        <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
+      </div>
+      <div class="subcta-actions">
+        <a class="subcta-btn" href="../subscribe.html?from=future">✉️ 무료 구독 신청</a>
+        <a class="subcta-btn-ghost" href="../request.html">🎤 강의·상담 문의</a>
+      </div>
+    </div>
+    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+  </section>
+  <!-- SUBSCRIBE_CTA_END -->
+
+  <footer class="fut-foot">
+    수치·인용은 각 카드의 원문 링크에서 확인할 수 있습니다. 이 아틀라스는 전망 정리이며 투자·사업 판단의 근거로 쓰기 전에 원문을 함께 보세요.<br />
+    © 2026 서창희 (Changhee Seo) 공식 홈페이지 ·
+    <a href="../">홈</a> · <a href="../#tools">도구 8종</a> ·
+    <a href="../articles/realistic-2030-future-analysis">칼럼 「현실적인 2030 미래 분석」</a> ·
+    <a href="../articles/">칼럼 전체</a>
+  </footer>
+</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-top">
+      <div>
+        <span class="ch-code" id="mCode">Ch.01</span>
+        <strong id="mTitle" style="margin-left:6px;font-size:17px;"></strong>
+      </div>
+      <button class="close-btn" id="closeModal">닫기</button>
+    </div>
+    <div class="kw" id="mKw" style="margin-bottom:10px;"></div>
+    <div class="tier high"><div class="tier-lbl">🟢 높음 (2031~2032 확산 유력)</div><div id="mHigh"></div></div>
+    <div class="tier part"><div class="tier-lbl">🟡 부분 · 조건부 실현</div><div id="mPart"></div></div>
+    <div class="tier over"><div class="tier-lbl">🔴 과장 · 시기상조</div><div id="mOver"></div></div>
+    <div class="beat"><div class="beat-lbl">🎬 도입 Hook</div><div id="mHook"></div></div>
+    <div class="beat"><div class="beat-lbl">📚 핵심 논문 전개</div><div id="mPapers"></div></div>
+    <div class="beat"><div class="beat-lbl">⚡ 반전 팩트체크</div><div id="mTwist"></div></div>
+    <div class="beat"><div class="beat-lbl">🧭 2031~2032 최종 결론</div><div id="mConclusion"></div></div>
+    <div style="margin-top:10px;">
+      <div style="font-size:12px;font-weight:700;color:var(--muted);">참고 논문 및 출처</div>
+      <ol class="cit-list" id="mCits"></ol>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  var data = window.FUTURE27_DATA || [];
+  var secInfo = {
+    all: { img: 'scene-converged.png', title: '전체 27개 분야 (2031~2032)', sub: '5대 섹션 통합 시나리오 · 카드를 눌러 상세 확인' },
+    sec1: { img: 'scene-sec1.png', title: 'Section 1. AI · 로보틱스 · 컴퓨팅 · 인터페이스', sub: 'Ch.01~04 · 하이브리드 AI와 촉각·뉴로모픽·스마트안경' },
+    sec2: { img: 'scene-sec2.png', title: 'Section 2. 바이오 · 헬스케어 · 의료 · 식량 · 농업', sub: 'Ch.05~09 · 정밀의료 코파일럿과 스마트팜·대체단백' },
+    sec3: { img: 'scene-sec3.png', title: 'Section 3. 에너지 · 기후 · 도시 · 인프라 · 모빌리티', sub: 'Ch.10~16 · 송전망 병목, 쿨루프 스펀지, 무인메트로' },
+    sec4: { img: 'scene-sec4.png', title: 'Section 4. 경제 · 일자리 · 사회 · 교육 · 미디어 · 콘텐츠', sub: 'Ch.17~22 · 스테이블코인, 주니어 사다리, 구술평가' },
+    sec5: { img: 'scene-sec5.png', title: 'Section 5. 국방 · 보안 · 법 · 거버넌스 · 우주', sub: 'Ch.23~27 · C2PA·신원지갑, 인간 서명, D2C 위성' },
+    fav: { img: 'scene-converged.png', title: '★ 내가 저장한 관심 분야', sub: '영상 제작·깊게 볼 분야만 모아보기' }
+  };
+
+  var curSec = 'all';
+  var query = '';
+  var favs = {};
+  data.forEach(function (d) {
+    if (localStorage.getItem('f31.fav.' + d.num) === '1') favs[d.num] = true;
+  });
+
+  function updateFavCount() {
+    var cnt = Object.keys(favs).filter(function (k) { return favs[k]; }).length;
+    document.getElementById('favCountBadge').textContent = '★ ' + cnt + ' 저장';
+  }
+
+  function render() {
+    var info = secInfo[curSec] || secInfo.all;
+    document.getElementById('secImg').src = info.img;
+    document.getElementById('secBannerTitle').textContent = info.title;
+    document.getElementById('secBannerSub').textContent = info.sub;
+
+    var grid = document.getElementById('cardsGrid');
+    grid.innerHTML = '';
+    var q = query.trim().toLowerCase();
+
+    var filtered = data.filter(function (d) {
+      if (curSec === 'fav' && !favs[d.num]) return false;
+      if (curSec !== 'all' && curSec !== 'fav' && d.sec !== curSec) return false;
+      if (!q) return true;
+      return (d.code + ' ' + d.name + ' ' + d.keywords + ' ' + d.high + ' ' + d.hook + ' ' + d.conclusion).toLowerCase().indexOf(q) >= 0;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);">조건에 맞는 분야가 없어요.</div>';
+      return;
+    }
+
+    filtered.forEach(function (d) {
+      var card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML =
+        '<div class="card-head">' +
+          '<span class="ch-code">' + d.code + '</span>' +
+          '<button class="fav-btn" aria-label="저장">' + (favs[d.num] ? '★' : '☆') + '</button>' +
+        '</div>' +
+        '<div><h3>' + d.name + '</h3><div class="kw">' + d.keywords + '</div></div>' +
+        '<div class="hook-line">' + d.hook + '</div>' +
+        '<div class="mini-verdict">→ ' + d.conclusion + '</div>';
+
+      card.querySelector('.fav-btn').addEventListener('click', function (ev) {
+        ev.stopPropagation();
+        favs[d.num] = !favs[d.num];
+        if (favs[d.num]) localStorage.setItem('f31.fav.' + d.num, '1');
+        else localStorage.removeItem('f31.fav.' + d.num);
+        updateFavCount();
+        render();
+      });
+
+      card.addEventListener('click', function () { openModal(d); });
+      grid.appendChild(card);
+    });
+  }
+
+  function openModal(d) {
+    document.getElementById('mCode').textContent = d.code;
+    document.getElementById('mTitle').textContent = d.name;
+    document.getElementById('mKw').textContent = d.secName + ' · ' + d.keywords;
+    document.getElementById('mHigh').textContent = d.high;
+    document.getElementById('mPart').textContent = d.part;
+    document.getElementById('mOver').textContent = d.over;
+    document.getElementById('mHook').textContent = d.hook;
+    document.getElementById('mPapers').textContent = d.papers;
+    document.getElementById('mTwist').textContent = d.twist;
+    document.getElementById('mConclusion').textContent = d.conclusion;
+    var ol = document.getElementById('mCits');
+    ol.innerHTML = '';
+    (d.citations || []).forEach(function (c) {
+      var li = document.createElement('li');
+      li.textContent = c;
+      ol.appendChild(li);
+    });
+    document.getElementById('modalBg').classList.add('open');
+  }
+
+  document.getElementById('closeModal').addEventListener('click', function () {
+    document.getElementById('modalBg').classList.remove('open');
+  });
+  document.getElementById('modalBg').addEventListener('click', function (ev) {
+    if (ev.target === this) this.classList.remove('open');
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function (ev) {
+    query = ev.target.value;
+    render();
+  });
+
+  document.querySelectorAll('#secPills .pill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#secPills .pill').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      curSec = btn.getAttribute('data-sec');
+      render();
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  document.querySelectorAll('[data-ckey]').forEach(function (el) {
+    var k = el.getAttribute('data-ckey');
+    el.checked = localStorage.getItem(k) === '1';
+    el.addEventListener('change', function () {
+      if (el.checked) localStorage.setItem(k, '1');
+      else localStorage.removeItem(k);
+    });
+  });
+
+  updateFavCount();
+  render();
+})();
+</script>
+</body>
+</html>

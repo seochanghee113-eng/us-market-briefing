@@ -523,6 +523,7 @@
           <a class="btn btn-primary" href="./request.html">📅 강의 신청하기</a>
           <a class="btn btn-ghost" href="#latest">📊 지난 리포트 보기</a>
           <a class="btn btn-ghost" href="#tools">🧰 생활·금융 도구 8종</a>
+          <a class="btn btn-ghost" href="./future/">🌐 5년 후의 미래</a>
         </div>
         <p class="hero-note">국민연금공단 노후준비서비스 강의는 무료입니다. 기관 담당자는 ‘강의 신청’에서 희망 날짜·시간·주제를 남겨 주세요.</p>
         <div class="hero-links">
@@ -625,14 +626,23 @@
     .artspot-foot { margin-top: 7px; text-align: right; font-size: 12px; }
     .artspot-foot a { color: var(--muted); text-decoration: none; font-weight: 600; }
     .artspot-foot a:hover { color: var(--accent); }
+    .artspot-past { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; margin-top: 10px; padding: 0 2px; font-size: 12.5px; }
+    .artspot-past .lbl { font-size: 11px; font-weight: 800; letter-spacing: .4px; color: var(--faint, var(--muted)); }
+    .artspot-past a { color: var(--muted); text-decoration: none; font-weight: 600; border-bottom: 1px dotted var(--border); }
+    .artspot-past a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    .artspot-past .d { color: var(--faint, var(--muted)); font-size: 11.5px; }
   </style>
   <section class="artspot" aria-label="새 칼럼">
-    <a class="artspot-card" href="./articles/multi-ai-checks-and-balances">
-      <span class="artspot-kicker">✍️ 새 칼럼 · 2026.12.06</span>
-      <span class="artspot-title">다신(多神)의 헌법</span>
-      <span class="artspot-sub">“하나를 만들면 모두 죽는다”도 “하나만 잘 정렬하면 된다”도 같은 전제를 공유한다. 권력 분립은 왜 기계에서 자동으로 작동하지 않는가 — 특화 초지능 견제 생태계의 설계 조건.</span>
+    <a class="artspot-card" href="./articles/realistic-2030-future-analysis">
+      <span class="artspot-kicker">✍️ 새 칼럼 · 2026.12.14</span>
+      <span class="artspot-title">현실적인 2030 미래 분석</span>
+      <span class="artspot-sub">SF가 그린 무인 자율주행과 AGI의 세계가 아니라, 100여 편의 학술 논문과 실측 데이터가 가리키는 2030~2032년의 진짜 풍경 — 5년을 기다리는 송전망, 탐지기 붕괴, 화이트리스트 사회, 기후 할증이 맞물려 돌아가는 27개 분야 팩트체크.</span>
       <span class="artspot-more">읽기 →</span>
     </a>
+    <div class="artspot-past">
+      <span class="lbl">지난 칼럼</span>
+      <a href="./articles/multi-ai-checks-and-balances">다신(多神)의 헌법</a><span class="d">2026.12.06</span>
+    </div>
     <div class="artspot-foot"><a href="./articles/">칼럼 전체 보기</a> · <a href="./daily/">데일리 원고 전체 보기 →</a></div>
   </section>
   <!-- ARTICLE_SPOTLIGHT_END -->
@@ -685,7 +695,7 @@
   <section class="tools" id="tools" aria-labelledby="tools-title">
     <span class="tools-kicker">🧰 FREE TOOLS · 생활·금융·데이터 도구</span>
     <h2 class="tools-title" id="tools-title">생활·금융·데이터 도구 8종</h2>
-    <p class="tools-sub">계산 한 번, 판독 한 번이 결정을 바꿉니다. 웹 도구 7종은 로그인 없이 바로 쓰고, 산식과 실측값을 화면에 그대로 공개합니다. 결과를 링크로 저장하면 강의·상담에서 함께 볼 수 있습니다. 여기에 카톡큐티(안드로이드 앱·아이폰 웹앱)를 더했습니다.</p>
+    <p class="tools-sub">계산 한 번, 판독 한 번이 결정을 바꿉니다. 웹 도구 7종은 로그인 없이 바로 쓰고, 산식과 실측값을 화면에 그대로 공개합니다. 결과를 링크로 저장하면 강의·상담에서 함께 볼 수 있습니다. 여기에 카톡큐티 v2(종이 묵상집 웹앱·안드로이드 앱)를 더했습니다.</p>
     <div class="tool-grid">
       <a class="tool" href="./gongmae/">
         <span class="tool-cat">공매 · 부동산</span>
@@ -739,16 +749,16 @@
         <span class="tool-cat">생활 · 위치</span>
         <span class="tool-name">내 주변 5분 레이더</span>
         <span class="tool-q">지금 여기서 걸어서 5분, 어디로 갈까?</span>
-        <span class="tool-d">현재 위치나 동네·역 이름(広尾駅 등)을 넣으면 도보 3·5·10분 거리의 먹거리·카페·편의점·명소·역을 점수로 골라 추천 TOP 5를 먼저 보여 줍니다.</span>
-        <span class="tool-eg">예: 도쿄 広尾駅 5분 — 반경 450m 90곳 중 추천 5곳, 10분은 ‘전체 보기’로</span>
+        <span class="tool-d">지금 있는 자리나 동네·역 이름을 넣으면 도보 3·5·10분 거리의 카페·맛집·편의점·약국·주차장·공원을 레이더에 방위각대로 찍고 도보 순 목록으로 보여 줍니다. 직장(충정로3가)·집(응암동) 프리셋, 내 위치, 자주 가는 곳 저장까지.</span>
+        <span class="tool-eg">예: 충정로3가에서 도보 1분 편의점 43m — 레이더에 점으로 찍히고 목록은 도보 순</span>
         <span class="tool-go">열기 →</span>
       </a>
-      <a class="tool" href="./qt/">
-        <span class="tool-cat">묵상 · 안드로이드 앱 · 아이폰 웹앱</span>
-        <span class="tool-name">카톡큐티 — QT 말씀 팝업 앱</span>
+      <a class="tool" href="./qt/v2/">
+        <span class="tool-cat">묵상 · 웹앱 · 안드로이드 앱</span>
+        <span class="tool-name">카톡큐티 v2 — 종이 묵상집</span>
         <span class="tool-q">매일 같은 시각, 말씀 한 편이 화면에 뜬다면?</span>
-        <span class="tool-d">정한 시각에 QT 묵상 중 하루 한 편을 팝업으로 띄우는 앱입니다. 안드로이드는 APK, 아이폰은 웹앱으로. 3일 보관, 남성 음성 읽기, 카톡 공유, 북마크·묵상 메모.</span>
-        <span class="tool-eg">예: 오전 6:30 예약 → 잠금 화면 위 ‘오늘의 말씀 · 12월 8일’ 카드</span>
+        <span class="tool-d">종이 묵상집처럼 넘기는 QT 말씀 503편 웹앱. 오늘의 말씀 카드·3일 보관함·전체 검색·낭독·책갈피·묵상 메모를 설치 없이 바로 쓰고, 안드로이드는 정한 시각에 팝업을 띄우는 APK도 있습니다.</span>
+        <span class="tool-eg">예: ‘요한복음 3:16’ 검색 → 오늘의 말씀 카드 → 책갈피에 담기</span>
         <span class="tool-go">다운로드·설치 안내 →</span>
       </a>
     </div>

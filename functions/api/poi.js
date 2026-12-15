@@ -12,6 +12,7 @@ const TERMS = [
   ["cafe", "amenity", "cafe"],
   ["convenience store", "shop", "convenience"],
   ["pharmacy", "amenity", "pharmacy"],
+  ["parking", "amenity", "parking"],
   ["bakery", "shop", "bakery"],
   ["station", "railway", "station"],
   ["park", "leisure", "park"],
