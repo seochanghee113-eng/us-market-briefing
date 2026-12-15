@@ -745,6 +745,7 @@ footer a{color:var(--water);text-decoration:none}
     "shop/convenience":"cvs", "shop/supermarket":"cvs", "shop/grocery":"cvs",
     "shop/general":"cvs", "shop/greengrocer":"cvs", "shop/kiosk":"cvs", "shop/deli":"cvs",
     "amenity/pharmacy":"pharm", "shop/chemist":"pharm", "shop/health_food":"pharm",
+    "shop/variety_store":"cvs", "shop/department_store":"cvs", "shop/discount":"cvs",
     "amenity/parking":"park", "amenity/parking_entrance":"park", "amenity/parking_space":"park",
     "leisure/park":"spot", "leisure/garden":"spot", "leisure/nature_reserve":"spot",
     "tourism/museum":"spot", "tourism/attraction":"spot", "tourism/gallery":"spot",
@@ -1005,6 +1006,11 @@ footer a{color:var(--water);text-decoration:none}
   renderRadar();
   $("groups").innerHTML = '<div class="empty">주변을 찾는 중이에요…</div>';
   scan({preset: "work"});
+
+  // 설치형(PWA)으로 쓰던 방문자를 위해 서비스워커를 그대로 이어 쓴다(페이지는 네트워크 우선).
+  try {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/radar/sw.js").catch(function(){});
+  } catch (e) {}
 })();
 </script>
 </body>
