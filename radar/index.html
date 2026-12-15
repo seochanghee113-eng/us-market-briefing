@@ -716,7 +716,8 @@ footer a{color:var(--water);text-decoration:none}
 
   var PER_MIN_M = 80;      // 도보 1분 = 80m
   var MAX_M = 900;         // /api/poi 가 돌려주는 최대 반경(도보 11분)
-  var MAX_ITEMS = 60;
+  var MAX_ITEMS = 60;      // 거리순으로 담는 기본 개수
+  var PER_CAT_MIN = 8;     // 분류마다 최소한 이만큼은 목록에 남긴다
 
   var PRESETS = [
     {key:"work", label:"충정로3가", sub:"직장 · 서대문구 충정로 36", lat:37.561961, lng:126.964488, base:"충정로3가", address:"서울 서대문구 충정로 36"},
@@ -837,7 +838,26 @@ footer a{color:var(--water);text-decoration:none}
       picked.push(r);
     }
     picked.sort(function(a, b){ return a.dist_m - b.dist_m || a.name.localeCompare(b.name, "ko"); });
-    return picked.slice(0, MAX_ITEMS);
+    // 거리순 상위 60곳만 두면 한 분류(예: 약국)가 통째로 사라진다.
+    // 각 분류의 가까운 8곳은 함께 남겨 칩 숫자와 목록이 어긋나지 않게 한다.
+    if (picked.length <= MAX_ITEMS) return picked;
+    var top = picked.slice(0, MAX_ITEMS), keep = {};
+    top.forEach(function(r){ keep[r.id] = 1; });
+    var byCat = {};
+    picked.forEach(function(r, i){ (byCat[r.cat] = byCat[r.cat] || []).push(i); });
+    Object.keys(byCat).forEach(function(k){
+      var have = 0;
+      top.forEach(function(r){ if (r.cat === k) have++; });
+      var need = PER_CAT_MIN - have;
+      if (need <= 0) return;
+      for (var j = 0; j < byCat[k].length && need > 0; j++){
+        var r = picked[byCat[k][j]];
+        if (keep[r.id]) continue;
+        keep[r.id] = 1; top.push(r); need--;
+      }
+    });
+    top.sort(function(a, b){ return a.dist_m - b.dist_m || a.name.localeCompare(b.name, "ko"); });
+    return top;
   }
 
   function bandCounts(items){
