@@ -17,11 +17,11 @@
 <meta property="og:title" content="5년 후의 미래 — 27개 분야 아틀라스 (2031~2032)" />
 <meta property="og:description" content="논문 100여 편으로 검증한 2031~2032년의 실제 풍경. 27개 분야를 3단계 판정으로 나누고 5대 섹션 통합 시나리오로 정리했습니다." />
 <meta property="og:url" content="https://zuvor.pages.dev/future/" />
-<meta property="og:image" content="https://zuvor.pages.dev/future/scene-converged.png" />
+<meta property="og:image" content="https://zuvor.pages.dev/future/assets/scene-converged.webp" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="5년 후의 미래 — 27개 분야 아틀라스" />
 <meta name="twitter:description" content="논문 100여 편으로 검증한 2031~2032년의 실제 풍경 — 27개 분야 3단계 판정과 통합 시나리오." />
-<meta name="twitter:image" content="https://zuvor.pages.dev/future/scene-converged.png" />
+<meta name="twitter:image" content="https://zuvor.pages.dev/future/assets/scene-converged.webp" />
 <style>
   :root {
     --bg: #f6f5f0;
@@ -99,6 +99,17 @@
     font-size: 24px; line-height: 1.2; margin: 4px 0 6px; font-weight: 400;
   }
   .hero p { margin: 0; font-size: 13px; color: #cbd5e1; }
+  .cta-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; margin-top: 12px; padding: 11px 14px;
+    border: 1px solid rgba(147, 197, 253, 0.45);
+    background: rgba(96, 165, 250, 0.14); color: #e8f0ff;
+    border-radius: 13px; text-align: left;
+    cursor: pointer; font-family: inherit;
+  }
+  .cta-main { display: block; font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+  .cta-sub { display: block; font-size: 12px; color: #a9c3e8; margin-top: 2px; line-height: 1.3; }
+  .cta-btn span.arrow { font-size: 16px; color: #93c5fd; flex: 0 0 auto; }
   .stats-row {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px;
   }
@@ -113,15 +124,16 @@
   .stat-lbl { font-size: 11px; color: #94a3b8; }
 
   .tabs {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px;
     background: var(--surface-2); padding: 4px; border-radius: 14px;
     margin-bottom: 14px; position: sticky; top: 8px; z-index: 20;
     border: 1px solid var(--line);
   }
   .tab-btn {
     border: 0; background: transparent; color: var(--muted);
-    padding: 9px 4px; border-radius: 10px; font-size: 12px; font-weight: 600;
+    padding: 9px 2px; border-radius: 10px; font-size: 11.5px; font-weight: 600;
     cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    font-family: inherit;
   }
   .tab-btn.active {
     background: var(--surface); color: var(--ink);
@@ -158,7 +170,7 @@
   .pill {
     flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
     color: var(--muted); border-radius: 999px; padding: 6px 12px;
-    font-size: 12px; font-weight: 600; cursor: pointer;
+    font-size: 12px; font-weight: 600; cursor: pointer; font-family: inherit;
   }
   .pill.active {
     background: var(--accent); color: #fff; border-color: var(--accent);
@@ -173,9 +185,13 @@
   }
   .sec-banner-cap {
     padding: 10px 14px; font-size: 13px; color: var(--muted);
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 8px;
   }
   .sec-banner-cap strong { color: var(--ink); }
+  .sec-banner-cap span { font-size: 12px; }
+  @media (max-width: 560px) {
+    .sec-banner-cap span { flex: 1 0 100%; }
+  }
 
   .grid {
     display: grid; grid-template-columns: 1fr; gap: 10px;
@@ -185,11 +201,16 @@
   }
   .card {
     background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); padding: 14px; cursor: pointer;
+    border-radius: var(--radius); cursor: pointer; overflow: hidden;
     transition: transform 0.12s, border-color 0.12s;
-    display: flex; flex-direction: column; gap: 8px;
+    display: flex; flex-direction: column;
   }
   .card:active { transform: scale(0.99); }
+  .card-img {
+    display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+    background: var(--surface-2);
+  }
+  .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; }
   .card-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
   }
@@ -202,14 +223,22 @@
     border: 0; background: transparent; font-size: 16px; cursor: pointer; padding: 0 2px;
     line-height: 1;
   }
-  .card h3 { margin: 2px 0 0; font-size: 16px; font-weight: 700; }
+  .card h3 { margin: 0; font-size: 16px; font-weight: 700; }
   .kw { font-size: 12px; color: var(--muted); }
-  .hook-line {
-    font-size: 13px; color: var(--ink); background: var(--surface-2);
-    padding: 8px 10px; border-radius: 10px;
+  .card-easy {
+    margin: 0; font-size: 13px; color: var(--ink);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .life-mini {
+    font-size: 12px; color: var(--green); background: var(--green-bg);
+    padding: 7px 9px; border-radius: 9px; line-height: 1.45;
+  }
+  .life-mini span {
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .mini-verdict {
-    font-size: 12px; color: var(--green); font-weight: 600;
+    font-size: 12px; color: var(--muted); font-weight: 600;
   }
 
   /* Converged Tab */
@@ -250,7 +279,37 @@
   .synergy-card h3 { margin: 0 0 6px; font-size: 15px; }
   .synergy-card p { margin: 0; font-size: 13px; color: var(--muted); }
 
-  /* Verify Tab */
+  /* Conclusion Tab */
+  .conc-hero {
+    background: var(--hero-bg); color: var(--hero-ink);
+    border-radius: var(--radius); padding: 18px; margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .conc-hero .badge { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+  .conc-hero h2 {
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 22px; font-weight: 400; line-height: 1.28; margin: 8px 0 8px;
+  }
+  .conc-hero p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+  .conc-hero strong { color: #fff; }
+
+  .chg-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
+  }
+  .chg-top { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+  .chg-ico { font-size: 19px; line-height: 1.3; flex: 0 0 auto; }
+  .chg-title { font-size: 15.5px; font-weight: 700; margin: 0; line-height: 1.35; }
+  .chg-line {
+    font-size: 13.5px; margin: 0 0 8px; color: var(--ink); font-weight: 600;
+  }
+  .chg-body { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+  .chg-home {
+    font-size: 12.5px; background: var(--accent-soft); color: var(--ink);
+    border-radius: 10px; padding: 9px 11px; line-height: 1.5;
+  }
+  .chg-home b { color: var(--accent); }
+
   .v-card {
     background: var(--surface); border: 1px solid var(--line);
     border-radius: var(--radius); padding: 14px; margin-bottom: 10px;
@@ -272,23 +331,49 @@
   .modal-bg.open { display: flex; }
   .modal {
     background: var(--surface); color: var(--ink);
-    width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto;
+    width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto;
     border-radius: 22px 22px 0 0;
-    padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+    padding: 0 0 calc(24px + env(safe-area-inset-bottom));
     box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
   }
   @media (min-width: 700px) {
-    .modal { border-radius: 22px; padding: 22px; }
+    .modal { border-radius: 22px; padding-bottom: 22px; }
   }
+  .modal-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--surface-2); }
+  .modal-inner { padding: 12px 18px 0; }
+  @media (min-width: 700px) { .modal-inner { padding: 16px 22px 0; } }
   .modal-top {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    margin-bottom: 10px; position: sticky; top: 0; background: var(--surface); padding: 4px 0 8px;
-    border-bottom: 1px solid var(--line);
+    margin-bottom: 10px;
   }
   .close-btn {
     border: 1px solid var(--line); background: var(--surface-2); color: var(--ink);
     border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: inherit;
   }
+  .m-h2 { font-size: 20px; font-weight: 700; margin: 0; }
+  .blk { border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; font-size: 13.5px; }
+  .blk-lbl { font-weight: 700; font-size: 12px; margin-bottom: 4px; display: block; }
+  .blk.easy { background: var(--surface-2); }
+  .blk.easy .blk-lbl { color: var(--ink); }
+  .blk.life { background: var(--green-bg); }
+  .blk.life .blk-lbl { color: var(--green); }
+  .blk.concl { background: var(--accent-soft); }
+  .blk.concl .blk-lbl { color: var(--accent); }
+
+  details.more {
+    margin: 10px 0 0; border: 1px solid var(--line); border-radius: 12px;
+    padding: 0 12px;
+  }
+  details.more summary {
+    cursor: pointer; padding: 11px 0; font-size: 13px; font-weight: 700; color: var(--muted);
+    list-style: none;
+  }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: ' ▾'; }
+  details.more[open] summary::after { content: ' ▴'; }
+  details.more .more-body { padding-bottom: 12px; }
+
   .tier {
     border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
   }
@@ -305,8 +390,9 @@
     margin-bottom: 8px; font-size: 13px;
   }
   .beat-lbl { font-weight: 700; font-size: 12px; color: var(--accent); margin-bottom: 3px; }
-  .cit-list { font-size: 12px; color: var(--muted); padding-left: 16px; margin: 6px 0 0; }
+  .cit-list { font-size: 12px; color: var(--muted); padding-left: 0; margin: 6px 0 0; list-style: none; }
   .cit-list li { margin-bottom: 4px; word-break: break-all; }
+  .src-note { font-size: 11px; color: var(--muted); margin-top: 14px; text-align: center; }
 </style>
 <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
@@ -349,22 +435,30 @@
 <div class="wrap">
   <div class="hero">
     <div class="hero-top">
-      <span class="badge">2031–2032 FUTURE ATLAS · 27 FIELDS</span>
+      <span class="badge">2031–2032 · 27 FIELDS</span>
       <span class="badge" id="favCountBadge">★ 0 저장</span>
     </div>
-    <h1>5년 후의 미래, 27개 분야 아틀라스</h1>
-    <p>학술 논문 100여 편 기반 냉정한 팩트체크와 5대 섹션이 맞물려 돌아가는 2031~2032년의 실제 풍경</p>
+    <h1>5년 후의 미래, 27개 분야</h1>
+    <p>어려운 논문은 쉽게 풀고, 분야마다 그림 한 장씩. 끝에는 "그래서 결국 어떻게 되나"를 한 번에 정리했습니다.</p>
+    <button class="cta-btn" id="goConclusion">
+      <span>
+        <span class="cta-main">🧭 3분 요약</span>
+        <span class="cta-sub">결국 2031년엔 어떻게 되나요? — 결론부터 보기</span>
+      </span>
+      <span class="arrow">→</span>
+    </button>
     <div class="stats-row">
-      <div class="stat-box"><div class="stat-num">27개</div><div class="stat-lbl">미래 핵심 분야</div></div>
-      <div class="stat-box"><div class="stat-num">40/40</div><div class="stat-lbl">arXiv 실존 검증</div></div>
-      <div class="stat-box"><div class="stat-num">2031</div><div class="stat-lbl">교차 통합 시나리오</div></div>
+      <div class="stat-box"><div class="stat-num">27개</div><div class="stat-lbl">분야 · 그림 27장</div></div>
+      <div class="stat-box"><div class="stat-num">5가지</div><div class="stat-lbl">내 삶의 변화</div></div>
+      <div class="stat-box"><div class="stat-num">2031</div><div class="stat-lbl">결론 시나리오</div></div>
     </div>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" data-tab="explore">🗺️ 분야별</button>
-    <button class="tab-btn" data-tab="converge">🌐 합쳐진미래</button>
-    <button class="tab-btn" data-tab="climate">🌊 기후·대응</button>
+    <button class="tab-btn active" data-tab="explore">🗺️ 분야</button>
+    <button class="tab-btn" data-tab="converge">🌐 하루</button>
+    <button class="tab-btn" data-tab="conclusion">🧭 결론</button>
+    <button class="tab-btn" data-tab="climate">🌊 기후</button>
     <button class="tab-btn" data-tab="verify">🔍 검증</button>
   </div>
 
@@ -384,10 +478,10 @@
     </div>
 
     <div class="sec-banner" id="secBanner">
-      <img id="secImg" src="scene-converged.png" alt="2031 미래 장면" />
+      <img id="secImg" src="assets/scene-converged.webp" alt="2031 미래 장면" />
       <div class="sec-banner-cap">
         <strong id="secBannerTitle">전체 27개 분야 (2031~2032)</strong>
-        <span id="secBannerSub">카드를 누르면 3단계 판정·논문·결론을 봅니다</span>
+        <span id="secBannerSub">카드를 누르면 쉬운 설명·내 삶·결론을 봅니다</span>
       </div>
     </div>
 
@@ -397,10 +491,10 @@
   <!-- TAB 2: CONVERGED FUTURE -->
   <div class="panel" id="tab-converge">
     <div class="hero-img-card">
-      <img src="scene-converged.png" alt="2031 통합 미래 도시" />
+      <img src="assets/scene-converged.webp" alt="2031 통합 미래 도시" />
       <div class="hero-img-body">
-        <h2>27개 미래가 하나로 합쳐진 2031년</h2>
-        <p>SF 영화 같은 '완전 자율 로봇 세상'이 아니라, <strong>인간이 최종 서명·승인을 쥐고 AI·로봇·저궤도·에너지 인프라가 톱니바퀴처럼 맞물린 하이브리드 현실</strong>이 됩니다.</p>
+        <h2>27개 미래가 겹친 어느 하루</h2>
+        <p>SF 영화 같은 '완전 자율 로봇 세상'이 아니라, <strong>AI·로봇·위성·에너지가 뒤에서 일하고 사람이 마지막에 확인·서명하는 하이브리드 현실</strong>입니다. 아래는 2031년 어느 평일의 하루입니다.</p>
       </div>
     </div>
 
@@ -408,72 +502,139 @@
       <div class="tl-item">
         <div class="tl-time">07:30</div>
         <div>
-          <div class="tl-title">기상 · 웨어러블 생체 지표 &amp; D2C 위성망</div>
-          <p class="tl-desc">손목 웨어러블·스마트링이 야간 HRV·수면 이상을 걸러내고, 산간·해상 음영지역에서도 스마트폰이 저궤도 D2C 위성으로 바로 연결됩니다. 원격의료는 '단독 AI 진단'이 아니라 주치의 사전 선별(Triage)로 작동합니다.</p>
+          <div class="tl-title">기상 · 손목이 밤새 건강을 살펴 두었다</div>
+          <p class="tl-desc">밴드·스마트링이 밤사이 심박과 수면 이상을 걸러 알려줍니다. 산이나 바다에서도 휴대폰이 위성으로 바로 터지고, 원격진료는 'AI 단독 진단'이 아니라 주치의가 먼저 걸러주는 방식입니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.06 헬스케어</span><span class="tl-tag">Ch.07 의료</span><span class="tl-tag">Ch.27 우주 D2C</span></div>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-time">08:30</div>
         <div>
-          <div class="tl-title">출근 · 압축도시 거점 &amp; 무인메트로 · SDV</div>
-          <p class="tl-desc">인구 감소·고령화로 도심 역세권·돌봄 거점으로 인구가 모이고, 도심은 운전실 없는 GoA4 무인 지하철과 400km/h 고속철, 고속도로 허브 간 자율트럭·지정구역 로보택시가 분업합니다. 공항은 15분 eVTOL 셔틀이 잇습니다.</p>
+          <div class="tl-title">출근 · 사람은 역세권으로 모이고, 기사는 사라졌다</div>
+          <p class="tl-desc">인구가 줄어 도심은 역세권·돌봄 거점으로 모입니다. 지하철은 기사 없이(GoA4) 다니고, 시속 400km 고속철, 고속도로 화물트럭은 무인, 공항은 15분 eVTOL 셔틀이 잇습니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.12 도시</span><span class="tl-tag">Ch.15 모빌리티</span><span class="tl-tag">Ch.16 교통</span></div>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-time">10:30</div>
         <div>
-          <div class="tl-title">업무 · AI 워크슬롭 방어 &amp; 시니어 서명 책임</div>
-          <p class="tl-desc">직장인은 온디바이스 4비트 SLM으로 초안을 요약하고 클라우드 추론을 부릅니다. 다만 '워크슬롭'과 환각 때문에 시니어가 검증·감독을 떠안고, 법정·계약 문서는 인증 유료 AI + 인간 최종 서명 없이는 효력이 없습니다.</p>
+          <div class="tl-title">업무 · AI가 초안, 내가 확인·서명</div>
+          <p class="tl-desc">직장인은 휴대폰·노트북의 작은 AI로 초안을 만들고 큰 계산만 클라우드에 맡깁니다. 대신 '워크슬롭'과 틀린 답을 걸러내는 일이 시니어 몫이 되고, 계약·법정 문서는 사람 서명이 없으면 효력이 없습니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.01 AI</span><span class="tl-tag">Ch.18 일자리</span><span class="tl-tag">Ch.25 법</span></div>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-time">14:00</div>
         <div>
-          <div class="tl-title">인프라 · AI-BEMS 제로에너지 &amp; 유연부하 전력망</div>
-          <p class="tl-desc">LC3 저탄소 콘크리트·AI 공조 빌딩(에너지 -10~30%)이 쿨루프·스펀지 거리로 1.5도 폭염을 버팁니다. AI 데이터센터는 연 35시간 피크만 연산을 줄여 5년 대기열을 뚫고, LFP·나트륨이온 ESS가 전력망을 받칩니다.</p>
+          <div class="tl-title">인프라 · 전기와 더위를 버티는 건물</div>
+          <p class="tl-desc">건물은 AI가 공조를 조절해 에너지를 10~30% 아끼고, 지붕은 하얗게 칠하고 길은 물을 머금습니다. AI 데이터센터는 1년에 35시간만 피크를 피해 연산을 줄여 전력난을 버팁니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.10 에너지</span><span class="tl-tag">Ch.11 기후</span><span class="tl-tag">Ch.13 건축</span></div>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-time">19:00</div>
         <div>
-          <div class="tl-title">교육·사회 · 구술 방어 &amp; 인간 디지털 조력자</div>
-          <p class="tl-desc">대학과 학교는 AI 탐지기를 버리고 인클래스 작성·구술 면접으로 돌아갔습니다. 동네 시니어 거점에는 키오스크·음성 AI 사이에서 고령층을 돕는 '인간 디지털 조력자'가 필수 인력으로 자리 잡았습니다.</p>
+          <div class="tl-title">교육·사회 · 시험은 종이와 말로, 노인 곁엔 사람</div>
+          <p class="tl-desc">학교는 AI 탐지기를 버리고 수업 중 작성·구술 면접으로 돌아갑니다. 동네 거점에는 키오스크와 AI 사이에서 어르신을 돕는 '인간 디지털 조력자'가 상시 인력이 됩니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.19 사회</span><span class="tl-tag">Ch.20 교육</span></div>
         </div>
       </div>
       <div class="tl-item">
         <div class="tl-time">22:00</div>
         <div>
-          <div class="tl-title">보안·미디어·금융 · 신원지갑 &amp; 24시간 정산</div>
-          <p class="tl-desc">딥페이크 탐지기가 무력해진 대신 정부 디지털 신원지갑(EUDI)의 영지식 토큰과 C2PA 출처 영수증, 기자의 현장 서명만 '신뢰 등급'을 받습니다. 백그라운드에서는 스테이블코인과 토큰 국채가 24시간 정산됩니다.</p>
+          <div class="tl-title">보안·미디어·금융 · '진짜'를 증명하는 세상</div>
+          <p class="tl-desc">딥페이크 탐지는 못 믿게 되어, 대신 정부 신원지갑·C2PA 출처 영수증·기자 서명이 '진짜' 표시가 됩니다. 뒤에서는 스테이블코인과 토큰 국채가 24시간 정산됩니다.</p>
           <div class="tl-tags"><span class="tl-tag">Ch.17 경제</span><span class="tl-tag">Ch.21 미디어</span><span class="tl-tag">Ch.24 보안</span></div>
         </div>
       </div>
     </div>
 
     <div class="synergy-card">
-      <h3>⚡ 5대 분야가 합쳐질 때 생기는 진짜 충돌 3가지</h3>
-      <p><strong>1. AI 폭발 vs 전력·송전 병목:</strong> Ch.01(AI)과 Ch.03(컴퓨팅)이 가속할수록 Ch.10(미국 송전망 2,061GW 5년 대기)과 부딪혀, 결국 데이터센터가 피크 시간 연산을 깎는 '유연 부하' 타협을 강제합니다.</p>
+      <h3>⚡ 겹치면 생기는 진짜 충돌 ① AI는 빨라지는데 전기가 못 따라간다</h3>
+      <p>AI·컴퓨팅(Ch.01·03)이 빨라질수록 전력망(Ch.10)과 부딪힙니다. 미국 송전망은 2,061GW가 5년씩 대기 중이라, 결국 데이터센터가 피크 시간에 계산을 깎는 '유연 부하'로 타협합니다.</p>
     </div>
     <div class="synergy-card">
-      <h3>🛡️ 탐지기 붕괴 → 화이트리스트 사회</h3>
-      <p><strong>2. 미디어·교육·보안·법의 동시 전환:</strong> Ch.20(탐지기 오탐 61.3%), Ch.21(야생 딥페이크 AUC 0.58), Ch.24(탐지기 8종 붕괴)가 동시에 일어나면서, 2031년 사회는 '가짜를 걸러내는 보안'에서 <strong>'신원지갑·C2PA·구술시험·인간 서명만 통과시키는 화이트리스트'</strong>로 넘어갑니다.</p>
+      <h3>🛡️ ② 가짜를 못 가리니, 통과한 것만 믿는 사회</h3>
+      <p>탐지기가 무너지자(교육 오탐 61.3%, 야생 딥페이크 AUC 0.58, 탐지기 8종 붕괴) 미디어·교육·보안·법이 동시에 방향을 바꿉니다. '가짜를 걸러내는 보안'에서 <strong>신원지갑·C2PA·구술시험·인간 서명만 통과시키는 화이트리스트</strong>로 넘어갑니다.</p>
     </div>
     <div class="synergy-card">
-      <h3>🪜 주니어 사다리 붕괴 vs 현장 숙련직 몸값 상승</h3>
-      <p><strong>3. 노동·로보틱스·건축의 역설:</strong> Ch.02(휴머노이드 촉각·안전 한계)와 Ch.13(건축 오차 12mm) 때문에 전기·배관·돌봄 현장직은 5년 내 대체되지 않아 몸값이 오르는 반면, Ch.18(사무·코딩 주니어 채용 축소)로 신입 사다리가 좁아집니다.</p>
+      <h3>🪜 ③ 신입 사다리는 끊기고, 몸 쓰는 숙련직은 오른다</h3>
+      <p>휴머노이드(Ch.02)와 건축(Ch.13)의 오차·안전 한계 때문에 전기·배관·돌봄 현장직은 5년 내 대체되지 않아 몸값이 오릅니다. 반대로 사무·코딩 주니어 채용(Ch.18)이 줄어 신입 사다리는 좁아집니다.</p>
     </div>
   </div>
 
-  <!-- TAB 3: CLIMATE & PERSONAL ACTION -->
+  <!-- TAB 3: CONCLUSION -->
+  <div class="panel" id="tab-conclusion">
+    <div class="conc-hero">
+      <span class="badge">CONCLUSION · 2031–2032</span>
+      <h2>결국 화려한 SF가 아니라,<br />"AI가 일하고 사람이 서명하는 세상"입니다</h2>
+      <p>27개 분야를 다 합치면 결론은 하나로 모입니다. 바뀌는 건 기술의 모양보다 <strong>내 일자리·내 지갑·내 집의 안전</strong>입니다. 아래 5가지가 실제로 달라지는 지점이고, 맨 끝에 지금 준비할 것을 정리했습니다.</p>
+    </div>
+
+    <div class="chg-card">
+      <div class="chg-top"><span class="chg-ico">🤖</span><h3 class="chg-title">1. 기술 — 만능 AI는 안 오고, '조수 AI'만 온다</h3></div>
+      <p class="chg-line">AI가 먼저 하고, 사람이 확인한다.</p>
+      <p class="chg-body">AI는 초안·판독·운전·정산을 맡지만 스스로 책임지지 못합니다. 로봇은 집이 아니라 공장·창고에서 바퀴로 다니고, 양자컴퓨터는 암호를 뚫기보다 '자물쇠를 다 바꾸게' 만듭니다. 2031년의 경쟁력은 AI를 얼마나 쓰느냐가 아니라 <strong>AI 답을 얼마나 잘 검증하느냐</strong>입니다.</p>
+      <div class="chg-home"><b>우리 집엔 이렇게</b> — 휴대폰·자동차·병원·은행이 모두 'AI 먼저, 사람 확인' 방식이 됩니다. 2030년 전후로 사는 기기는 새 보안 규격(양자내성암호)을 확인하고, 오래된 인증서·기기는 미리 정리해 두는 편이 좋습니다.</div>
+    </div>
+
+    <div class="chg-card">
+      <div class="chg-top"><span class="chg-ico">💼</span><h3 class="chg-title">2. 일자리 — 대량 해고보다 '신입 문'이 먼저 닫힌다</h3></div>
+      <p class="chg-line">사무·코딩 신입은 줄고, 전기·배관·돌봄은 오른다.</p>
+      <p class="chg-body">기업은 경력자에게 AI 검증을 맡기고 신입 뽑기를 줄입니다. AI가 만든 '워크슬롭'을 치우는 품질·거버넌스 일이 새 직무로 생기고, 현장 숙련직은 로봇이 대신하지 못해 임금 프리미엄을 받습니다. 정년 연장과 재고용이 늘고, 50대의 '경험 + AI 검증' 조합이 오히려 강해집니다.</p>
+      <div class="chg-home"><b>우리 집엔 이렇게</b> — 강의·교안도 'AI로 초안, 내가 검증·서명'이 기본이 됩니다. 그 검증 과정을 기록으로 남겨 두면 그게 곧 경력이 됩니다. 자녀·후배에게는 유행하는 AI 기술보다 자격·현장 경험을 함께 쌓게 하는 편이 안전합니다.</div>
+    </div>
+
+    <div class="chg-card">
+      <div class="chg-top"><span class="chg-ico">💰</span><h3 class="chg-title">3. 자산·돈 — AI 특이점은 없고, 부채·전기·식량이 생활비를 흔든다</h3></div>
+      <p class="chg-line">GDP 2배 폭발은 없고, 연 0.2~0.6%p의 완만한 성장.</p>
+      <p class="chg-body">기업 78%가 AI를 도입했지만 83%는 생산성 변화가 없다고 답합니다. 대신 정부 부채 이자, 전기요금, 기후 인플레이션이 가계를 누릅니다. 결제는 눈에 안 보이게 스테이블코인·토큰 국채의 24시간 정산으로 바뀝니다.</p>
+      <div class="chg-home"><b>우리 집엔 이렇게</b> — 'AI 테마'보다 전력·냉각·식량 같은 실물 인프라와 인플레 방어 자산이 안전하고, 무엇보다 <b>현금 여유(비상금)</b>가 먼저입니다. 예금·채권 금리는 뉴스보다 '정부 부채·전기요금'과 함께 움직인다고 보고 관리하면 됩니다.</div>
+    </div>
+
+    <div class="chg-card">
+      <div class="chg-top"><span class="chg-ico">🩺</span><h3 class="chg-title">4. 건강 — 병원은 AI가 먼저 보고, 집은 센서가 지킨다</h3></div>
+      <p class="chg-line">검사·판독은 빨라지고, 만성질환은 상시 관리로.</p>
+      <p class="chg-body">영상 판독은 AI 1차 → 의사 확인으로 빨라지고, 혈압·혈당은 아프지 않은 패치로 상시 관리합니다. 다만 완전 무인 진료도, 회춘 주사도 없습니다. 기기의 적은 기술이 아니라 '6개월 뒤 서랍'입니다.</p>
+      <div class="chg-home"><b>우리 집엔 이렇게</b> — 어머니처럼 돌봄이 필요한 어르신에게는 조작이 필요 없는 센서 + 사람 조력자가 답입니다. 나와 배우자는 기기 숫자에 매달리기보다 정기검진·약 복용·수면(8~9시간)을 지키는 쪽이 실제로 더 이깁니다.</div>
+    </div>
+
+    <div class="chg-card">
+      <div class="chg-top"><span class="chg-ico">🌊</span><h3 class="chg-title">5. 기후 — 1.5도는 넘었다, 이제 '버티는 인프라'의 시대</h3></div>
+      <p class="chg-line">폭염·집중호우가 매년 오는 일이 된다.</p>
+      <p class="chg-body">쿨루프·스펀지 도시·1~6시간 홍수 예보·가뭄에 강한 작물이 표준이 됩니다. 나무 심어 탄소를 상쇄한다는 장사는 84%가 가짜여서 퇴출되고, 탄소는 '말'이 아니라 세금·운임으로 실제 비용이 됩니다.</p>
+      <div class="chg-home"><b>우리 집엔 이렇게</b> — 반지하·하천변 주거는 피하고, 차는 침수 보상 특약을 확인하고, 여름 전에는 에어컨 필터·단열·누수를 점검합니다. 이 세 가지가 5년 뒤 생활비와 안전을 가장 크게 바꿉니다.</div>
+    </div>
+
+    <div class="v-card">
+      <h3>🧰 지금부터 준비할 것 7가지 (눌러서 체크)</h3>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.1" /><span><strong>내 일에 'AI 검증자' 자리를 만들기:</strong> 초안은 AI, 최종 확인·서명은 나. 그 과정을 기록으로 남겨 경력으로 만들기</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.2" /><span><strong>후배·자녀 교육은 현장 중심으로:</strong> AI로 대신하는 기술보다 몸으로 익히는 숙련·자격·암묵지를 남기기</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.3" /><span><strong>부채·고정지출 먼저 점검:</strong> 금리와 전기요금에 얼마나 흔들리는지 숫자로 확인하고 비상금 확보</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.4" /><span><strong>인플레 방어 자산은 소액·꾸준히:</strong> 전력·냉각·식량 인프라, S&amp;P500 중심. AI 테마 몰빵은 피하기</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.5" /><span><strong>2030년 보안 전환 대비:</strong> 오래된 공동인증서·기기·사이트 정리, 공식 인증 앱·신원지갑 방식 미리 익히기</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.6" /><span><strong>기후 안전 3종:</strong> 침수 위험 주거 회피 · 차량 침수 특약 · 여름 냉방(필터·단열·누수) 점검</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.prep.7" /><span><strong>건강은 기기보다 사람 중심:</strong> 정기검진·약·수면 유지, 어르신은 조작 없는 센서 + 사람 조력자</span></label>
+    </div>
+
+    <div class="v-card">
+      <h3>🧾 이 결론의 근거</h3>
+      <ul class="v-list">
+        <li><strong>기술·일자리:</strong> 기업 83%가 생산성 무변화(NBER w34836), 숙련 개발자 -19%(METR 2025), 사무직 40%가 워크슬롭에 건당 2시간(HBR).</li>
+        <li><strong>돈:</strong> 세계 공공부채 GDP 93.9%, AI 생산성은 연 0.2~0.6%p 수준, 스테이블코인 정산 2030년 1.9조 달러 전망.</li>
+        <li><strong>건강:</strong> 비침습 혈당 FDA 승인 0건(2026년 말), 원격 모니터링 6개월 유지율 58.6~62.5%(Health Affairs 2025).</li>
+        <li><strong>기후:</strong> 탄소 프로젝트 2,346건 메타분석에서 실제 추가 감축 16% 미만(Nat Commun 2024).</li>
+        <li><strong>검증:</strong> 인용된 arXiv 논문 40건 전부 실존 확인(🔍 검증 탭).</li>
+      </ul>
+    </div>
+    <p class="src-note">2031년은 무서운 미래가 아니라, 오늘 결정 몇 개로 준비할 수 있는 미래입니다.</p>
+  </div>
+
+  <!-- TAB 4: CLIMATE & PERSONAL ACTION -->
   <div class="panel" id="tab-climate">
     <div class="v-card">
-      <h3>🌊 2026~2027 슈퍼 엘니뇨 현황 (NOAA 2026.12.10)</h3>
-      <p style="margin:0 0 6px;font-size:13px;color:var(--muted);">현재 Niño-3.4 <strong style="color:var(--ink);">+2.3°C</strong>(동태평양 +5.0°C)의 초강력 엘니뇨 정점 구간입니다. 내년 봄 약화돼 하반기엔 라니냐 반전 가능성이 높지만, <strong style="color:var(--ink);">기온·폭염 후폭풍은 2027년 여름</strong>에 피크를 찍을 수 있습니다.</p>
+      <h3>🌊 지금 진행 중인 슈퍼 엘니뇨 (NOAA 2026.12.10)</h3>
+      <p style="margin:0 0 6px;font-size:13px;color:var(--muted);">지금 태평양 Niño-3.4가 <strong style="color:var(--ink);">+2.3°C</strong>(동태평양 +5.0°C)로 매우 강한 엘니뇨 구간입니다. 내년 봄에 약해져 하반기엔 라니냐로 뒤집힐 가능성이 크지만, <strong style="color:var(--ink);">기온·폭염의 후폭풍은 2027년 여름</strong>에 정점을 찍을 수 있습니다.</p>
       <table class="enso-table">
         <thead><tr><th>2027년 시기</th><th>엘니뇨</th><th>중립</th><th>라니냐</th></tr></thead>
         <tbody>
@@ -488,45 +649,46 @@
     <div class="v-card">
       <h3>📈 10~20년 뒤(2036~2046) 실제로 벌어지는 일</h3>
       <ul class="v-list">
-        <li><strong>슈퍼 엘니뇨 비중 2배(21%→42%):</strong> 총 횟수는 비슷해도 초강력 비중이 늘고 지속기간이 길어집니다(Climate Dynamics 2026).</li>
-        <li><strong>기후 채찍질(Whiplash):</strong> 슈퍼 엘니뇨 직후 라니냐로 꺾이며 가뭄·산불과 시간당 100mm 극한 호우가 번갈아 옵니다.</li>
-        <li><strong>전력 역설 &amp; 기후 할증:</strong> 폭염 냉방·AI 전력 피크는 치솟는데 발전소 냉각 효율은 떨어져 전기료·식비·침수지역 보험료가 상시 할증됩니다.</li>
+        <li><strong>초강력 엘니뇨가 2배(21%→42%):</strong> 횟수는 비슷한데 세고 오래갑니다(Climate Dynamics 2026).</li>
+        <li><strong>기후 채찍질:</strong> 슈퍼 엘니뇨 직후 라니냐로 꺾이며 가뭄·산불과 시간당 100mm 폭우가 번갈아 옵니다.</li>
+        <li><strong>전기·보험료 할증:</strong> 폭염 냉방과 AI 전력 피크는 치솟는데 발전소 냉각 효율은 떨어져, 전기·식비·침수지역 보험료가 늘 붙습니다.</li>
       </ul>
     </div>
 
     <div class="v-card">
-      <h3>🧭 개인 실전 대응 체크리스트 (저장됨)</h3>
-      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.1" /><span><strong>고지대 이사 불필요 — 침수 구조만 회피:</strong> 산 위가 아니라 반지하·하천변 노후 지하주차장만 피하기 (차수판·배수펌프·침수흔적도 확인)</span></label>
-      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.2" /><span><strong>모델 Y 자동차보험 특약 확인:</strong> 극한 호우 대비 '차량단독사고(침수) 보상' 특약 가입 여부 체크</span></label>
-      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.3" /><span><strong>식료품 사재기·원자재 선물 X:</strong> 보관 손실·변동성 큰 농산물 대신 전력망·ESS·냉각(HVAC)·S&amp;P500 인플레 방어 자산 유지</span></label>
-      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.4" /><span><strong>2027년 여름 후폭풍 대비:</strong> 내년 봄 전 에어컨 필터·단열·누수 점검으로 피크 전기료 방어</span></label>
+      <h3>🧭 개인 대응 체크리스트 (눌러서 저장)</h3>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.1" /><span><strong>고지대 이사는 불필요, 침수 구조만 피하기:</strong> 산 위가 아니라 반지하·하천변 노후 지하주차장을 피하기 (차수판·배수펌프·침수흔적 확인)</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.2" /><span><strong>모델 Y 자동차보험 특약 확인:</strong> 극한 호우 대비 '차량단독사고(침수) 보상' 특약 가입 여부</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.3" /><span><strong>식료품 사재기·원자재 선물은 피하기:</strong> 보관 손실·변동성이 큰 농산물 대신 전력망·냉각(HVAC)·S&amp;P500 같은 인플레 방어 자산</span></label>
+      <label class="chk-row"><input type="checkbox" data-ckey="f31.ck.4" /><span><strong>2027년 여름 후폭풍 대비:</strong> 내년 봄 전에 에어컨 필터·단열·누수 점검으로 피크 전기료 방어</span></label>
     </div>
   </div>
 
-  <!-- TAB 4: VERIFICATION -->
+  <!-- TAB 5: VERIFICATION -->
   <div class="panel" id="tab-verify">
     <div class="v-card">
-      <h3>✅ 1. 출처 실존성 검증 — arXiv 40/40 전수 일치</h3>
+      <h3>✅ 1. 출처는 진짜인가 — arXiv 40건 전부 확인</h3>
       <ul class="v-list">
-        <li>문서 내 인용된 <strong>고유 arXiv 논문 ID 40건을 공식 API로 전수 조회</strong>한 결과, <strong>40건 모두 실존</strong>하며 저자명·제목이 본문 인용과 정확히 일치했습니다.</li>
-        <li><strong>주요 비-arXiv 1차 출처도 실재:</strong> NBER w34836(Yotzov·Bloom 2026 기업 AI 설문), Thiele 등 CRASH Clock(164일→5.5일, IEEE Spectrum·UNOOSA 발표), Damien Charlotin 법률 AI 환각 트래커(2026.10 기준 2,202건) 모두 실제 데이터로 교차 확인됐습니다.</li>
+        <li>문서에 인용된 <strong>고유 arXiv 논문 ID 40건을 공식 API로 전수 조회</strong>한 결과 <strong>40건 모두 실존</strong>했고, 저자·제목도 인용문과 정확히 일치했습니다.</li>
+        <li><strong>주요 1차 출처도 실재:</strong> NBER w34836(Yotzov·Bloom 2026 기업 AI 설문), CRASH Clock(164일→5.5일, IEEE Spectrum·UNOOSA), Damien Charlotin 법률 AI 환각 트래커(2026.10 기준 2,202건) 모두 실제 데이터로 교차 확인했습니다.</li>
       </ul>
     </div>
 
     <div class="v-card">
-      <h3>🔎 2. 날카로운 팩트체크 — 수정·주의가 필요한 3가지</h3>
+      <h3>🔎 2. 수정·주의가 필요한 3가지</h3>
       <ul class="v-list">
-        <li><strong>[Ch.25 법] "2,202건이 모두 정직·벌금 징계"는 과장·오독:</strong> Charlotin DB의 2,202건(2026.12.12 최신 2,420건)은 '법원이 AI 환각 인용을 적시한 전체 결정 건수'이며, 절반 이상(1,267건)이 소송 당사자 본인(pro se)이고 경고·기각 등이 포함됩니다. 전부가 정직·벌금 징계는 아닙니다.</li>
-        <li><strong>[Ch.17 경제] NBER w34836 기대치의 한쪽만 강조:</strong> "지난 3년 생산성 변화 0(80%+)"은 사실이지만, 같은 조사에서 기업 경영진은 <strong>향후 3년간 연 +0.6%p(누적 +1.4~2.3%)</strong> 상승을 전망했습니다. 대본집은 과거 실측만 부각하고 미래 기대치는 보수적으로만 다뤘습니다.</li>
-        <li><strong>[전 27장 구조] '2025~2026 병목의 선형 연장' 편향:</strong> 모든 챕터가 <code>Hook → 논문 반박 → 안티-하이프 결론</code>의 동일 공식으로 쓰여, 2026년 시점의 초기 병목(예: WBench 19.39%, 원격관제 1:6)이 5년 뒤까지 비선형 돌파구 없이 이어진다고 전제하는 경향이 있습니다.</li>
+        <li><strong>[Ch.25 법] "2,202건이 모두 정직·벌금 징계"는 과장:</strong> Charlotin DB의 2,202건(2026.12.12 기준 2,420건)은 '법원이 AI 환각 인용을 지적한 전체 결정 수'이고, 절반 이상(1,267건)이 소송 당사자 본인(pro se)이며 경고·기각도 포함됩니다. 전부가 징계는 아닙니다. → 이 앱에서는 "법원 적발·징계 사례 2,202건"으로 표기했습니다.</li>
+        <li><strong>[Ch.17 경제] NBER w34836의 한쪽만 강조:</strong> "지난 3년 생산성 변화 0(80%+)"은 사실이지만, 같은 조사에서 경영진은 <strong>향후 3년 연 +0.6%p(누적 +1.4~2.3%)</strong> 상승을 전망했습니다. 그래서 이 앱은 '완만한 반등'으로 양쪽을 함께 적었습니다.</li>
+        <li><strong>[전체 구조] '2025~2026 병목의 선형 연장' 편향:</strong> 모든 챕터가 <code>Hook → 논문 반박 → 안티-하이프 결론</code> 공식이라, 2026년의 초기 병목(예: WBench 19.39%, 원격관제 1:6)이 5년 뒤까지 비선형 돌파 없이 이어진다고 전제하는 경향이 있습니다.</li>
       </ul>
     </div>
 
     <div class="v-card">
-      <h3>🎯 3. 영상 기획·활용 평가</h3>
+      <h3>🎯 3. 이번 개정에서 한 일</h3>
       <ul class="v-list">
-        <li>단순 장밋빛 SF 예측을 깨고 <strong>구체적 수치·반전 Hook</strong>을 앞에 배치해 유튜브·틱톡 숏폼/롱폼 기획안으로 완성도가 매우 높습니다.</li>
-        <li>다만 <strong>Ch.25 '2,202건 징계'</strong> 문구만 <code>"법원 적발·적시 사례 2,202건"</code>으로 고쳐 읽으시면 팩트 오류 없이 그대로 제작에 쓰실 수 있습니다.</li>
+        <li><strong>쉬운 말로 다시 쓰기:</strong> 27개 분야 전부를 중학생이 읽어도 이해되는 일상 언어로 바꾸고, 핵심 수치는 그대로 남겼습니다(예: 83%, 19%, 2,202건, 톤당 600~800달러).</li>
+        <li><strong>그림 27장:</strong> 분야마다 결론을 한 장으로 보여주는 일러스트를 붙였습니다(assets/ch01~ch27.webp).</li>
+        <li><strong>"그래서 내 삶은?"</strong> 카드마다 한 블록, 그리고 🧭 결론 탭에 5대 변화와 준비 7가지를 새로 넣었습니다.</li>
       </ul>
     </div>
   </div>
@@ -561,24 +723,45 @@
 
 <div class="modal-bg" id="modalBg">
   <div class="modal" role="dialog" aria-modal="true">
-    <div class="modal-top">
-      <div>
-        <span class="ch-code" id="mCode">Ch.01</span>
-        <strong id="mTitle" style="margin-left:6px;font-size:17px;"></strong>
+    <img class="modal-img" id="mImg" src="" alt="" />
+    <div class="modal-inner">
+      <div class="modal-top">
+        <div>
+          <span class="ch-code" id="mCode">Ch.01</span>
+          <h2 class="m-h2" id="mTitle" style="margin-top:6px;"></h2>
+        </div>
+        <button class="close-btn" id="closeModal">닫기</button>
       </div>
-      <button class="close-btn" id="closeModal">닫기</button>
-    </div>
-    <div class="kw" id="mKw" style="margin-bottom:10px;"></div>
-    <div class="tier high"><div class="tier-lbl">🟢 높음 (2031~2032 확산 유력)</div><div id="mHigh"></div></div>
-    <div class="tier part"><div class="tier-lbl">🟡 부분 · 조건부 실현</div><div id="mPart"></div></div>
-    <div class="tier over"><div class="tier-lbl">🔴 과장 · 시기상조</div><div id="mOver"></div></div>
-    <div class="beat"><div class="beat-lbl">🎬 도입 Hook</div><div id="mHook"></div></div>
-    <div class="beat"><div class="beat-lbl">📚 핵심 논문 전개</div><div id="mPapers"></div></div>
-    <div class="beat"><div class="beat-lbl">⚡ 반전 팩트체크</div><div id="mTwist"></div></div>
-    <div class="beat"><div class="beat-lbl">🧭 2031~2032 최종 결론</div><div id="mConclusion"></div></div>
-    <div style="margin-top:10px;">
-      <div style="font-size:12px;font-weight:700;color:var(--muted);">참고 논문 및 출처</div>
-      <ol class="cit-list" id="mCits"></ol>
+      <div class="kw" id="mKw" style="margin-bottom:10px;"></div>
+
+      <div class="blk easy">
+        <span class="blk-lbl">🧩 이게 뭔가요? (쉬운 설명)</span>
+        <div id="mEasy"></div>
+      </div>
+      <div class="blk life">
+        <span class="blk-lbl">💡 그래서 내 삶은 어떻게 바뀌나요?</span>
+        <div id="mLife"></div>
+      </div>
+      <div class="blk concl">
+        <span class="blk-lbl">🧭 결국 이렇게 됩니다</span>
+        <div id="mConclusion"></div>
+      </div>
+
+      <details class="more">
+        <summary>🔬 자세히 들여다보기 — 3단계 판정 · 논문 · 반전 팩트</summary>
+        <div class="more-body">
+          <div class="tier high"><div class="tier-lbl">🟢 높음 (2031~2032 확산 유력)</div><div id="mHigh"></div></div>
+          <div class="tier part"><div class="tier-lbl">🟡 부분 · 조건부 실현</div><div id="mPart"></div></div>
+          <div class="tier over"><div class="tier-lbl">🔴 과장 · 시기상조</div><div id="mOver"></div></div>
+          <div class="beat"><div class="beat-lbl">🎬 도입 Hook</div><div id="mHook"></div></div>
+          <div class="beat"><div class="beat-lbl">📚 핵심 논문, 쉽게 풀면</div><div id="mPapers"></div></div>
+          <div class="beat"><div class="beat-lbl">⚡ 반전 팩트체크</div><div id="mTwist"></div></div>
+          <div style="margin-top:10px;">
+            <div style="font-size:12px;font-weight:700;color:var(--muted);">참고 논문 및 출처</div>
+            <ol class="cit-list" id="mCits"></ol>
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 </div>
@@ -588,13 +771,13 @@
 (function () {
   var data = window.FUTURE27_DATA || [];
   var secInfo = {
-    all: { img: 'scene-converged.png', title: '전체 27개 분야 (2031~2032)', sub: '5대 섹션 통합 시나리오 · 카드를 눌러 상세 확인' },
-    sec1: { img: 'scene-sec1.png', title: 'Section 1. AI · 로보틱스 · 컴퓨팅 · 인터페이스', sub: 'Ch.01~04 · 하이브리드 AI와 촉각·뉴로모픽·스마트안경' },
-    sec2: { img: 'scene-sec2.png', title: 'Section 2. 바이오 · 헬스케어 · 의료 · 식량 · 농업', sub: 'Ch.05~09 · 정밀의료 코파일럿과 스마트팜·대체단백' },
-    sec3: { img: 'scene-sec3.png', title: 'Section 3. 에너지 · 기후 · 도시 · 인프라 · 모빌리티', sub: 'Ch.10~16 · 송전망 병목, 쿨루프 스펀지, 무인메트로' },
-    sec4: { img: 'scene-sec4.png', title: 'Section 4. 경제 · 일자리 · 사회 · 교육 · 미디어 · 콘텐츠', sub: 'Ch.17~22 · 스테이블코인, 주니어 사다리, 구술평가' },
-    sec5: { img: 'scene-sec5.png', title: 'Section 5. 국방 · 보안 · 법 · 거버넌스 · 우주', sub: 'Ch.23~27 · C2PA·신원지갑, 인간 서명, D2C 위성' },
-    fav: { img: 'scene-converged.png', title: '★ 내가 저장한 관심 분야', sub: '영상 제작·깊게 볼 분야만 모아보기' }
+    all: { img: 'assets/scene-converged.webp', title: '전체 27개 분야 (2031~2032)', sub: '카드를 누르면 쉬운 설명·내 삶·결론을 봅니다' },
+    sec1: { img: 'assets/scene-sec1.webp', title: 'S1. AI · 로봇 · 컴퓨팅 · 인터페이스', sub: 'Ch.01~04 · 조수 AI, 바퀴 로봇, 3D 칩, AR 안경' },
+    sec2: { img: 'assets/scene-sec2.webp', title: 'S2. 바이오 · 의료 · 식량 · 농업', sub: 'Ch.05~09 · 간 주사, AI 판독, 하이브리드 육류, 레이저 제초' },
+    sec3: { img: 'assets/scene-sec3.webp', title: 'S3. 에너지 · 기후 · 도시 · 이동', sub: 'Ch.10~16 · 송전선 병목, 쿨루프, 무인 지하철' },
+    sec4: { img: 'assets/scene-sec4.webp', title: 'S4. 경제 · 일자리 · 사회 · 콘텐츠', sub: 'Ch.17~22 · 스테이블코인, 닫힌 신입 문, 구술 평가' },
+    sec5: { img: 'assets/scene-sec5.webp', title: 'S5. 국방 · 보안 · 법 · 우주', sub: 'Ch.23~27 · 드론 소모전, 신원지갑, 인간 서명, D2C 위성' },
+    fav: { img: 'assets/scene-converged.webp', title: '★ 내가 저장한 관심 분야', sub: '영상 제작·깊게 볼 분야만 모아보기' }
   };
 
   var curSec = 'all';
@@ -603,6 +786,11 @@
   data.forEach(function (d) {
     if (localStorage.getItem('f31.fav.' + d.num) === '1') favs[d.num] = true;
   });
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
 
   function updateFavCount() {
     var cnt = Object.keys(favs).filter(function (k) { return favs[k]; }).length;
@@ -623,7 +811,8 @@
       if (curSec === 'fav' && !favs[d.num]) return false;
       if (curSec !== 'all' && curSec !== 'fav' && d.sec !== curSec) return false;
       if (!q) return true;
-      return (d.code + ' ' + d.name + ' ' + d.keywords + ' ' + d.high + ' ' + d.hook + ' ' + d.conclusion).toLowerCase().indexOf(q) >= 0;
+      return (d.code + ' ' + d.name + ' ' + d.keywords + ' ' + d.easy + ' ' + d.life + ' ' + d.conclusion + ' ' + d.high + ' ' + d.part + ' ' + d.over + ' ' + d.hook + ' ' + d.papers + ' ' + d.twist)
+        .toLowerCase().indexOf(q) >= 0;
     });
 
     if (!filtered.length) {
@@ -635,13 +824,17 @@
       var card = document.createElement('div');
       card.className = 'card';
       card.innerHTML =
-        '<div class="card-head">' +
-          '<span class="ch-code">' + d.code + '</span>' +
-          '<button class="fav-btn" aria-label="저장">' + (favs[d.num] ? '★' : '☆') + '</button>' +
-        '</div>' +
-        '<div><h3>' + d.name + '</h3><div class="kw">' + d.keywords + '</div></div>' +
-        '<div class="hook-line">' + d.hook + '</div>' +
-        '<div class="mini-verdict">→ ' + d.conclusion + '</div>';
+        '<img class="card-img" src="' + esc(d.img) + '" alt="' + esc(d.name) + ' 그림" loading="lazy" />' +
+        '<div class="card-body">' +
+          '<div class="card-head">' +
+            '<span class="ch-code">' + esc(d.code) + '</span>' +
+            '<button class="fav-btn" aria-label="저장">' + (favs[d.num] ? '★' : '☆') + '</button>' +
+          '</div>' +
+          '<div><h3>' + esc(d.name) + '</h3><div class="kw">' + esc(d.keywords) + '</div></div>' +
+          '<p class="card-easy">' + esc(d.easy) + '</p>' +
+          '<div class="life-mini"><span>💡 ' + esc(d.life) + '</span></div>' +
+          '<div class="mini-verdict">→ ' + esc(d.conclusion) + '</div>' +
+        '</div>';
 
       card.querySelector('.fav-btn').addEventListener('click', function (ev) {
         ev.stopPropagation();
@@ -658,16 +851,21 @@
   }
 
   function openModal(d) {
+    var img = document.getElementById('mImg');
+    img.src = d.img;
+    img.alt = d.name + ' 그림';
     document.getElementById('mCode').textContent = d.code;
     document.getElementById('mTitle').textContent = d.name;
     document.getElementById('mKw').textContent = d.secName + ' · ' + d.keywords;
+    document.getElementById('mEasy').textContent = d.easy;
+    document.getElementById('mLife').textContent = d.life;
+    document.getElementById('mConclusion').textContent = d.conclusion;
     document.getElementById('mHigh').textContent = d.high;
     document.getElementById('mPart').textContent = d.part;
     document.getElementById('mOver').textContent = d.over;
     document.getElementById('mHook').textContent = d.hook;
     document.getElementById('mPapers').textContent = d.papers;
     document.getElementById('mTwist').textContent = d.twist;
-    document.getElementById('mConclusion').textContent = d.conclusion;
     var ol = document.getElementById('mCits');
     ol.innerHTML = '';
     (d.citations || []).forEach(function (c) {
@@ -676,6 +874,7 @@
       ol.appendChild(li);
     });
     document.getElementById('modalBg').classList.add('open');
+    document.querySelector('.modal').scrollTop = 0;
   }
 
   document.getElementById('closeModal').addEventListener('click', function () {
@@ -699,13 +898,24 @@
     });
   });
 
+  function activateTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+    var tb = document.querySelector('.tab-btn[data-tab="' + name + '"]');
+    if (tb) tb.classList.add('active');
+    var pn = document.getElementById('tab-' + name);
+    if (pn) pn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   document.querySelectorAll('.tab-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
-      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
+      activateTab(btn.getAttribute('data-tab'));
     });
+  });
+
+  document.getElementById('goConclusion').addEventListener('click', function () {
+    activateTab('conclusion');
   });
 
   document.querySelectorAll('[data-ckey]').forEach(function (el) {
