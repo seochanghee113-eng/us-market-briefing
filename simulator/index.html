@@ -608,7 +608,7 @@ function computeTax(ev, salaryIn, opts){
   const personal = dependents * 1500000;
   const employed = state.insuredType === "employed";
   // 정기 국민연금보험료: 사업장은 근로자 기여금(요율의 1/2), 지역은 전액
-  const regularMonthly = ev.incomeClamped * (ev.rate/100) * (employed ? 0.5 : 1);
+  const regularMonthly = ev.incomeClamped * (rateForYear(NOW_YEAR)/100) * (employed ? 0.5 : 1);
   const regularDed = Math.floor(regularMonthly) * 12;
   const laborDed = employed ? laborIncomeDeduction(Math.max(0, salaryIn)) : 0;
   const baseBefore = Math.max(0, salaryIn - laborDed - personal - regularDed);
@@ -725,7 +725,7 @@ function render(){
     const netName = netWin === "now" ? "지금 추납" : `${state.waitYears}년 후 추납`;
     vn.style.background = netWin === "now" ? "var(--tealSoft)" : "var(--goldSoft)";
     vn.style.borderColor = netWin === "now" ? "var(--teal)" : "var(--gold)";
-    vn.innerHTML = `<div class="t">📈 ${H}년 세후 순이익은 ${netName}이 ${won(netDiff)} 더 큼</div>
+    vn.innerHTML = `<div class="t">📈 ${H}년 ${state.pensionTaxRate>0?"세후 ":""}순이익은 ${netName}이 ${won(netDiff)} 더 큼</div>
       <div class="d">${state.pensionTaxRate>0?"연금소득세 반영 후 ":""}지금 추납 <b>${won(netNow)}</b> vs ${state.waitYears}년 후 <b>${won(netFuture)}</b>. 요율 인상(비용)과 소득 하락(단가) 중 어느 쪽이 큰지가 결론을 가릅니다.</div>`;
 
     const speedWin = resNow.breakEvenMonths <= resFuture.breakEvenMonths ? "now" : "future";
@@ -745,7 +745,7 @@ function render(){
     return `<div class="brow"><span class="bl">${label}</span><span class="btrack"><span class="bfill ${cls}" style="width:${pct.toFixed(1)}%"></span></span><span class="bv">${neg?"−":""}${Math.abs(Math.round(value)).toLocaleString("ko-KR")}만</span></div>`;
   }
   document.getElementById("chartBox").innerHTML =
-    `<div class="bgroup"><div class="bt"><span>지금 추납 (${yearNowPay})</span><span></span></div>
+    `<div class="bgroup"><div class="bt"><span>지금 추납 (납부 ${yearNowPay})</span><span></span></div>
       ${barRow("총 납부액", resNow.totalCost/10000, "cost")}
       ${barRow("절세 반영 순이익", netNow/10000, "teal")}
      </div>
