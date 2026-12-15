@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light dark" />
 <title>국민연금 추납 시뮬레이터 | 지금 낼까, 나중에 낼까 — 보험료율 인상·소득공제 반영</title>
-<meta name="description" content="국민연금 추납(추후납부)을 지금 할지, N년 후 퇴직 후에 할지 총 납부액·월 연금 증가액·원금 회수 기간·순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율 스케줄을 자동 반영하고, 추납보험료 소득공제·절세 효과까지 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." />
-<meta name="keywords" content="국민연금, 추납, 추후납부, 추납 시뮬레이터, 보험료율 인상, 연금보험료공제, 소득공제, 절세, 노후준비" />
+<meta name="description" content="국민연금 추납(추후납부)을 지금 할지, N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율, 납부기한 요율, 12월 신청 특례, 최대 119개월 한도, 소득대체율 43%·A값 3,193,511원을 반영하고 추납보험료 소득공제·절세까지 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." />
+<meta name="keywords" content="국민연금, 추납, 추후납부, 추납 시뮬레이터, 보험료율 인상, 119개월, 12월 특례, 연금보험료공제, 소득공제, 절세, 노후준비" />
 <meta name="author" content="서창희 (Changhee Seo)" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
 <link rel="canonical" href="https://zuvor.pages.dev/simulator/" />
@@ -14,71 +14,183 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:site_name" content="서창희 공식 홈페이지" />
 <meta property="og:title" content="국민연금 추납 시뮬레이터 — 지금 낼까, 나중에 낼까" />
-<meta property="og:description" content="지금 추납 vs N년 후 퇴직 후 추납. 총 납부액·월 연금 증가액·원금 회수 기간·순이익과 추납보험료 소득공제 절세 효과를 한 화면에서 비교합니다." />
+<meta property="og:description" content="지금 추납 vs N년 후 추납. 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익과 추납보험료 소득공제 절세 효과를 한 화면에서 비교합니다." />
 <meta property="og:url" content="https://zuvor.pages.dev/simulator/" />
 <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="국민연금 추납 시뮬레이터 — 지금 낼까, 나중에 낼까" />
-<meta name="twitter:description" content="지금 추납 vs N년 후 추납을 총 납부액·월 연금 증가액·회수 기간·순이익으로 비교하고, 추납보험료 소득공제 절세 효과까지 계산합니다." />
+<meta name="twitter:description" content="지금 추납 vs N년 후 추납을 총 납부액·월 연금 증가액·회수 나이·순이익으로 비교하고, 추납보험료 소득공제 절세 효과까지 계산합니다." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "국민연금 추납 시뮬레이터",
+  "url": "https://zuvor.pages.dev/simulator/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "ko",
+  "description": "국민연금 추납(추후납부)을 지금 할지 N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교하는 계산기. 2026~2033 보험료율 인상 스케줄과 최대 119개월 한도, 소득공제 절세 효과를 반영합니다.",
+  "author": { "@type": "Person", "name": "서창희", "url": "https://zuvor.pages.dev/" },
+  "isAccessibleForFree": true
+}
+</script>
 <style>
   :root {
     --bg:#F6F5F1; --panel:#FFFFFF; --ink:#1B2A26; --inkSoft:#5B6A64; --line:#DDE2DE;
     --navy:#1F3D3A; --teal:#2F6E62; --tealSoft:#E4EEEA; --gold:#B98A3D; --goldSoft:#F3E7D2;
-    --red:#A6483A; --redSoft:#F3E3DF;
+    --red:#A6483A; --redSoft:#F3E3DF; --bar:#E9EDE9;
     --field:#FCFCFA; --chip:#FCFCFA; --chipNavy:#EDEFED;
+    --shadow:0 1px 2px rgba(27,42,38,.04), 0 8px 24px rgba(27,42,38,.05);
   }
-  /* 다크 모드 — 다른 도구 7종과 같은 prefers-color-scheme 규칙 (2026-12-15) */
+  /* 다크 모드 — 다른 도구들과 같은 prefers-color-scheme 규칙 */
   @media (prefers-color-scheme: dark) {
     :root {
       --bg:#101614; --panel:#171F1C; --ink:#E8EFEB; --inkSoft:#9FAFA8; --line:#2A3531;
       --navy:#CFE3DC; --teal:#6FBFAE; --tealSoft:rgba(111,191,174,.14); --gold:#D9B36C; --goldSoft:rgba(217,179,108,.15);
-      --red:#E58C7C; --redSoft:rgba(229,140,124,.15);
+      --red:#E58C7C; --redSoft:rgba(229,140,124,.15); --bar:#202A26;
       --field:#1D2622; --chip:#1D2622; --chipNavy:#233029;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
     }
   }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family:'Apple SD Gothic Neo','Malgun Gothic',sans-serif; background:var(--bg); color:var(--ink); }
-  .wrap { max-width:940px; margin:0 auto; padding:28px 20px 60px; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; }
+  .wrap { max-width:980px; margin:0 auto; padding:28px 20px 60px; }
   .eyebrow { font-size:12px; font-weight:700; color:var(--teal); letter-spacing:.06em; margin-bottom:6px; }
-  h1 { margin:0; font-size:26px; color:var(--navy); font-weight:800; }
-  h2 { margin:0; font-size:20px; color:var(--navy); font-weight:800; }
-  .lead { margin:8px 0 0; font-size:13.5px; color:var(--inkSoft); line-height:1.6; max-width:660px; }
+  h1 { margin:0; font-size:27px; color:var(--navy); font-weight:800; letter-spacing:-.01em; }
+  h2 { margin:0; font-size:20px; color:var(--navy); font-weight:800; letter-spacing:-.01em; }
+  .lead { margin:9px 0 0; font-size:13.5px; color:var(--inkSoft); line-height:1.65; max-width:700px; }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; }
-  .field { display:block; margin-bottom:14px; }
-  .field .row { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
-  .field .label { font-size:13px; color:var(--inkSoft); font-weight:600; }
-  .field .hint { font-size:11px; color:var(--inkSoft); opacity:.75; }
-  .field .box { display:flex; align-items:center; border:1px solid var(--line); border-radius:8px; background:var(--field); }
-  .field input[type=text] { width:100%; padding:9px 10px; border:none; outline:none; background:transparent; font-size:14px; font-family:inherit; color:var(--ink); font-weight:600; }
-  .field .suffix { padding:0 12px; font-size:12.5px; color:var(--inkSoft); white-space:nowrap; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:0 16px; }
-  .row-flex { display:flex; gap:16px; flex-wrap:wrap; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 20px 8px; flex:1; min-width:290px; }
-  .card-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
-  .tag { display:inline-block; font-size:11.5px; font-weight:700; padding:3px 9px; border-radius:999px; }
+  .sect { margin:26px 0 12px; }
+  .sect h2 { display:flex; align-items:center; gap:8px; }
+  .sect .sub { margin:6px 0 0; font-size:12.5px; color:var(--inkSoft); line-height:1.6; }
+
+  /* 요약 띠 */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:18px 0 4px; }
+  .kpi { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .kpi .k { font-size:11px; font-weight:700; color:var(--inkSoft); letter-spacing:.02em; }
+  .kpi .v { font-size:15px; font-weight:800; color:var(--ink); margin-top:3px; }
+  .kpi .v small { font-size:11.5px; font-weight:600; color:var(--inkSoft); }
+
+  /* 입력 */
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:0 16px; }
+  .field { display:block; margin-bottom:13px; }
+  .field .row { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-bottom:4px; }
+  .field .label { font-size:12.5px; color:var(--inkSoft); font-weight:600; }
+  .field .hint { font-size:10.5px; color:var(--inkSoft); opacity:.8; text-align:right; }
+  .field .box { display:flex; align-items:center; border:1px solid var(--line); border-radius:9px; background:var(--field); }
+  .field .box:focus-within { border-color:var(--teal); box-shadow:0 0 0 3px var(--tealSoft); }
+  .field input[type=text] { width:100%; padding:9px 10px; border:none; outline:none; background:transparent; font-size:14.5px; font-family:inherit; color:var(--ink); font-weight:700; min-width:0; }
+  .field .suffix { padding:0 11px; font-size:12px; color:var(--inkSoft); white-space:nowrap; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px 16px 4px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px; }
+  .card h3 { margin:0; font-size:15.5px; color:var(--ink); font-weight:800; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; }
   .tag-teal { background:var(--tealSoft); color:var(--teal); }
   .tag-gold { background:var(--goldSoft); color:var(--gold); }
-  .badge { border-radius:999px; padding:3px 9px; font-size:11.5px; font-weight:700; }
-  .card h3 { margin:0 0 2px; font-size:17px; color:var(--ink); font-weight:800; }
-  .card .sub { margin:0 0 16px; font-size:12.5px; color:var(--inkSoft); line-height:1.5; }
-  .resrow { display:flex; justify-content:space-between; padding:8px 0; border-top:1px solid var(--line); font-size:13px; }
-  .resrow.strong { font-size:14.5px; }
-  .resrow .l { color:var(--inkSoft); font-weight:500; }
-  .resrow.strong .l { color:var(--inkSoft); font-weight:700; }
-  .resrow .v { color:var(--ink); font-weight:700; }
-  .resrow.strong .v { font-weight:800; }
-  .toggle-btn { flex:1; padding:8px 4px; border-radius:8px; font-weight:700; font-size:12.5px; cursor:pointer; background:var(--chip); border:1px solid var(--line); color:var(--inkSoft); }
+  .rate-badge { font-size:11.5px; font-weight:800; padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .rate-badge.teal { background:var(--tealSoft); color:var(--teal); }
+  .rate-badge.gold { background:var(--goldSoft); color:var(--gold); }
+
+  .adv-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:14px 18px; background:transparent; border:none; cursor:pointer; font-family:inherit; font-size:13.5px; font-weight:700; color:var(--ink); border-radius:14px; }
+  .adv-btn:hover { background:var(--tealSoft); }
+  .checkline { display:flex; align-items:flex-start; gap:9px; font-size:12.5px; color:var(--inkSoft); line-height:1.55; padding:9px 12px; border-radius:9px; background:var(--field); border:1px solid var(--line); margin-bottom:12px; }
+  .checkline input { margin-top:2px; accent-color:var(--teal); width:15px; height:15px; flex:0 0 auto; }
+  .checkline b { color:var(--ink); }
+
+  /* 결과 표 */
+  .scroll-x { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+  table.cmp { width:100%; border-collapse:collapse; min-width:540px; }
+  table.cmp th, table.cmp td { padding:9px 10px; font-size:12.5px; text-align:right; border-bottom:1px solid var(--line); vertical-align:middle; }
+  table.cmp th:first-child, table.cmp td:first-child { text-align:left; color:var(--inkSoft); font-weight:600; white-space:nowrap; }
+  table.cmp thead th { font-size:12px; color:var(--inkSoft); font-weight:700; border-bottom:2px solid var(--line); }
+  table.cmp thead th.a { color:var(--teal); }
+  table.cmp thead th.b { color:var(--gold); }
+  table.cmp td { color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
+  table.cmp td.win { background:var(--tealSoft); border-radius:6px; }
+  table.cmp tr.key td { font-size:14px; font-weight:800; border-top:1px solid var(--line); }
+  table.cmp tr.key td:first-child { color:var(--ink); font-weight:700; }
+  table.cmp td.muted { color:var(--inkSoft); font-weight:600; }
+  .delta { font-size:11.5px; font-weight:700; color:var(--inkSoft); }
+
+  /* 판정 배너 */
+  .verdicts { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; margin:14px 0 22px; }
+  .verdict { border-radius:13px; padding:13px 16px; border:1px solid var(--line); }
+  .verdict .t { font-weight:800; font-size:13.5px; margin-bottom:4px; }
+  .verdict .d { font-size:12px; color:var(--inkSoft); line-height:1.6; }
+  .verdict .d b { color:var(--ink); }
+
+  /* 막대 */
+  .barchart { padding:6px 2px 2px; }
+  .bgroup { margin-bottom:14px; }
+  .bgroup .bt { font-size:12px; font-weight:800; color:var(--inkSoft); margin-bottom:6px; display:flex; justify-content:space-between; }
+  .brow { display:flex; align-items:center; gap:9px; margin-bottom:6px; }
+  .brow .bl { flex:0 0 74px; font-size:11.5px; color:var(--inkSoft); font-weight:600; }
+  .brow .btrack { flex:1; height:16px; background:var(--bar); border-radius:5px; overflow:hidden; position:relative; }
+  .brow .bfill { height:100%; border-radius:5px; transition:width .25s ease; }
+  .brow .bv { flex:0 0 96px; text-align:right; font-size:11.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .bfill.cost { background:var(--red); opacity:.72; }
+  .bfill.net { background:var(--teal); }
+  .bfill.net.gold { background:var(--gold); }
+  .bfill.net.neg { background:var(--red); opacity:.9; }
+
+  /* 손익분기 트랙 */
+  .betrack { margin-top:6px; }
+  .berow { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+  .berow .name { flex:0 0 62px; font-size:11.5px; font-weight:700; color:var(--inkSoft); }
+  .betrackline { position:relative; flex:1; height:22px; background:var(--bar); border-radius:6px; }
+  .bezero { position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--inkSoft); opacity:.45; }
+  .bedot { position:absolute; top:50%; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%; border:2px solid var(--panel); }
+  .bedot.teal { background:var(--teal); }
+  .bedot.gold { background:var(--gold); }
+  .berow .lab { flex:0 0 118px; font-size:11.5px; font-weight:800; color:var(--ink); text-align:right; font-variant-numeric:tabular-nums; }
+  .bescale { display:flex; justify-content:space-between; font-size:10.5px; color:var(--inkSoft); margin:0 128px 0 72px; }
+
+  /* 보험료율 타임라인 */
+  .tl { display:flex; align-items:flex-end; gap:6px; padding:8px 2px 0; }
+  .tlcol { flex:1; text-align:center; }
+  .tlbar { width:100%; border-radius:5px 5px 0 0; background:var(--bar); border:1px solid var(--line); border-bottom:none; position:relative; }
+  .tlbar.now { background:var(--tealSoft); border-color:var(--teal); }
+  .tlbar.fut { background:var(--goldSoft); border-color:var(--gold); }
+  .tlrate { font-size:10.5px; font-weight:800; color:var(--ink); margin-bottom:3px; }
+  .tlyear { font-size:10.5px; color:var(--inkSoft); margin-top:4px; font-weight:600; }
+  .tlbar .flag { position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-size:9.5px; font-weight:800; white-space:nowrap; color:var(--teal); }
+  .tlbar .flag.gold { color:var(--gold); }
+
+  /* 세금 */
+  .tax-grid { grid-template-columns:minmax(240px,300px) 1fr; gap:16px; align-items:start; }
+  @media (max-width:700px) { .tax-grid { grid-template-columns:1fr; } }
+  .toggle-btn { flex:1; padding:8px 4px; border-radius:9px; font-weight:700; font-size:12px; cursor:pointer; background:var(--chip); border:1px solid var(--line); color:var(--inkSoft); font-family:inherit; }
   .toggle-btn.active-teal { border-color:var(--teal); background:var(--tealSoft); color:var(--teal); }
   .toggle-btn.active-gold { border-color:var(--gold); background:var(--goldSoft); color:var(--gold); }
   .toggle-btn.active-navy { border-color:var(--navy); background:var(--chipNavy); color:var(--ink); }
-  .banner { flex:1; min-width:280px; border-radius:14px; padding:16px 20px; }
-  .banner .t { font-weight:800; font-size:14px; margin-bottom:4px; }
-  .banner .d { font-size:12.5px; color:var(--inkSoft); line-height:1.6; }
-  .adv-btn { width:100%; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:transparent; border:none; cursor:pointer; font-family:inherit; font-size:14px; font-weight:700; color:var(--ink); }
-  ul.notes { margin:0; padding-left:18px; font-size:12.5px; color:var(--inkSoft); line-height:1.75; }
-  .bar-label { position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-size:10.5px; color:var(--inkSoft); white-space:nowrap; }
+  .resrow { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid var(--line); font-size:12.5px; }
+  .resrow .l { color:var(--inkSoft); font-weight:500; }
+  .resrow .v { color:var(--ink); font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+  .resrow.strong { font-size:13.5px; }
+  .resrow.strong .l { color:var(--inkSoft); font-weight:700; }
+  .resrow.strong .v { font-weight:800; }
 
-  /* ── 사이트 공통 상단 이동 줄 · 하단 푸터 ───────────────────────── */
+  ul.notes { margin:0; padding-left:18px; font-size:12.5px; color:var(--inkSoft); line-height:1.8; }
+  ul.notes li { margin-bottom:3px; }
+  ul.notes b { color:var(--ink); }
+  .warnbox { display:none; margin:0 0 14px; padding:11px 14px; border-radius:10px; background:var(--redSoft); border:1px solid var(--red); font-size:12.5px; line-height:1.6; color:var(--ink); }
+  .warnbox.show { display:block; }
+  .warnbox b { color:var(--ink); }
+  .infobox { margin:0 0 14px; padding:11px 14px; border-radius:10px; background:var(--tealSoft); border:1px solid var(--teal); font-size:12.5px; line-height:1.6; color:var(--ink); }
+  .infobox b { color:var(--ink); }
+
+  details.faq { border-top:1px solid var(--line); padding:11px 2px; }
+  details.faq summary { cursor:pointer; font-size:13px; font-weight:700; color:var(--ink); list-style:none; display:flex; justify-content:space-between; gap:10px; }
+  details.faq summary::-webkit-details-marker { display:none; }
+  details.faq summary::after { content:'+'; color:var(--teal); font-weight:800; }
+  details.faq[open] summary::after { content:'–'; }
+  details.faq p { margin:8px 0 0; font-size:12.5px; color:var(--inkSoft); line-height:1.75; }
+  details.faq p b { color:var(--ink); }
+
+  .copybtn { margin-top:12px; padding:9px 16px; border-radius:10px; border:1px solid var(--line); background:var(--panel); font-family:inherit; font-size:12.5px; font-weight:700; color:var(--ink); cursor:pointer; }
+  .copybtn:hover { border-color:var(--teal); color:var(--teal); }
+
+  /* 사이트 공통 상단 이동 줄 · 하단 푸터 */
   .site-nav { display:flex; align-items:center; gap:14px; flex-wrap:wrap; font-size:12.5px; margin-bottom:18px; }
   .site-nav .brand { font-weight:800; color:var(--navy); text-decoration:none; font-size:13.5px; }
   .site-nav a.plain { color:var(--inkSoft); text-decoration:none; font-weight:600; }
@@ -87,15 +199,24 @@
   footer.site-foot { margin-top:26px; padding-top:16px; border-top:1px solid var(--line); font-size:12.5px; color:var(--inkSoft); line-height:1.7; }
   footer.site-foot p { margin:0 0 6px; }
   footer.site-foot a { color:var(--teal); text-decoration:none; }
-  @media (max-width:520px) {
-    .wrap { padding:20px 16px 44px; }
+
+  @media (max-width:640px) {
+    .wrap { padding:20px 14px 44px; }
     h1 { font-size:22px; }
+    h2 { font-size:18px; }
     .site-nav .home { margin-left:0; }
+    .brow .bl { flex:0 0 58px; font-size:10.5px; }
+    .brow .bv { flex:0 0 82px; font-size:10.5px; }
+    .berow .lab { flex:0 0 96px; font-size:10.5px; }
+    .bescale { margin:0 106px 0 66px; }
+    .tlrate { font-size:9.5px; }
+    .tlyear { font-size:9.5px; }
+    table.cmp th, table.cmp td { padding:8px 8px; font-size:11.5px; }
   }
 </style>
 <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
-  <link rel="stylesheet" href="../assets/book-recs.css" />
+<link rel="stylesheet" href="../assets/book-recs.css" />
 </head>
 <body>
 <nav class="zsn" aria-label="주요 메뉴">
@@ -119,97 +240,158 @@
 </nav>
 <div class="wrap">
 
-  <div style="margin-bottom:22px">
+  <div style="margin-bottom:18px">
     <div class="eyebrow">국민연금 추납(추후납부) 시뮬레이터</div>
     <h1>지금 낼까, 나중에 낼까?</h1>
-    <p class="lead">보험료율은 2026년 9.5%에서 2033년 13%까지 매년 0.5%p씩 오릅니다. 대기 기간에 맞춰 해당 연도 요율이 자동 반영됩니다.</p>
+    <p class="lead">보험료율은 2026년 9.5%에서 2033년 13%까지 매년 0.5%p씩 오릅니다. 반대로 소득이 낮을 때 추납하면 단가가 내려갑니다. 두 시나리오의 <b>총 납부액 · 월 연금 증가액 · 원금 회수 나이 · 세후 순이익</b>을 같은 화면에서 비교합니다.</p>
   </div>
 
-  <div class="panel" style="margin-bottom:20px; overflow:hidden">
-    <button class="adv-btn" id="advToggle">ℹ️ 공통 가정값 (A값·소득대체율·현재 가입정보) <span id="advArrow">▼</span></button>
-    <div id="advPanel" style="display:none; padding:4px 20px 18px; border-top:1px solid var(--line)">
+  <div class="kpis">
+    <div class="kpi"><div class="k">2026년 보험료율</div><div class="v">9.5% <small>→ 2033년 13.0%</small></div></div>
+    <div class="kpi"><div class="k">추납 한도</div><div class="v">최대 119개월 <small>(10년 미만)</small></div></div>
+    <div class="kpi"><div class="k">소득대체율 · A값</div><div class="v">43% <small>· 319만 3,511원</small></div></div>
+    <div class="kpi"><div class="k">기준소득월액</div><div class="v">41만 ~ 659만 <small>원(2026.7~2027.6)</small></div></div>
+  </div>
+
+  <div class="panel" style="margin:18px 0 20px; overflow:hidden">
+    <button class="adv-btn" id="advToggle" aria-expanded="false" aria-controls="advPanel">⚙️ 공통 가정값 (A값·소득대체율·수급 정보) <span id="advArrow">▼</span></button>
+    <div id="advPanel" style="display:none; padding:4px 18px 16px; border-top:1px solid var(--line)">
       <div class="grid" style="margin-top:14px">
-        <label class="field"><div class="row"><span class="label">A값 (전체 가입자 평균소득월액)</span><span class="hint">2026년: 3,193,511원</span></div><div class="box"><input type="text" id="aValue"><span class="suffix">원</span></div></label>
-        <label class="field"><div class="row"><span class="label">소득대체율 (40년 가입 기준)</span><span class="hint">2026년: 43%</span></div><div class="box"><input type="text" id="replaceRate"><span class="suffix">%</span></div></label>
-        <label class="field"><div class="row"><span class="label">현재까지 가입월수</span><span class="hint" id="monthsSoFarHint"></span></div><div class="box"><input type="text" id="monthsSoFar"><span class="suffix">개월</span></div></label>
-        <label class="field"><div class="row"><span class="label">연금 수급 가정 기간</span><span class="hint">순이익 비교용</span></div><div class="box"><input type="text" id="horizonYears"><span class="suffix">년</span></div></label>
+        <label class="field"><div class="row"><span class="label">A값 (전체 가입자 평균소득월액)</span><span class="hint">2026년 3,193,511원</span></div><div class="box"><input type="text" id="aValue" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
+        <label class="field"><div class="row"><span class="label">소득대체율 (40년 가입 기준)</span><span class="hint">2026년부터 43%</span></div><div class="box"><input type="text" id="replaceRate" inputmode="decimal" autocomplete="off"><span class="suffix">%</span></div></label>
+        <label class="field"><div class="row"><span class="label">현재까지 가입월수</span><span class="hint" id="monthsSoFarHint"></span></div><div class="box"><input type="text" id="monthsSoFar" inputmode="numeric" autocomplete="off"><span class="suffix">개월</span></div></label>
+        <label class="field"><div class="row"><span class="label">연금 수급 가정 기간</span><span class="hint">순이익 비교 기준</span></div><div class="box"><input type="text" id="horizonYears" inputmode="numeric" autocomplete="off"><span class="suffix">년</span></div></label>
+        <label class="field"><div class="row"><span class="label">노령연금 수급 개시 연령</span><span class="hint">1969년 이후 출생 65세</span></div><div class="box"><input type="text" id="payoutAge" inputmode="numeric" autocomplete="off"><span class="suffix">세</span></div></label>
+        <label class="field"><div class="row"><span class="label">연금 수령 시 연금소득세</span><span class="hint">3.3~5.5%</span></div><div class="box"><input type="text" id="pensionTaxRate" inputmode="decimal" autocomplete="off"><span class="suffix">%</span></div></label>
+        <label class="field"><div class="row"><span class="label">현재 예상 월 연금액</span><span class="hint">공단 조회값</span></div><div class="box"><input type="text" id="pensionBaseline" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
       </div>
-      <p style="font-size:11.5px; color:var(--inkSoft); margin:6px 0 0; line-height:1.6">기준소득월액은 하한 410,000원 ~ 상한 6,590,000원 범위로 자동 조정됩니다. 보험료율은 연도별 스케줄이 자동 적용됩니다.</p>
+      <p style="font-size:11.5px; color:var(--inkSoft); margin:2px 0 0; line-height:1.65">기준소득월액은 <b>41만 ~ 659만 원</b>(2026.7~2027.6 고시) 범위로 자동 조정되고, 보험료율은 연도별 스케줄이 자동 적용됩니다. 연금소득세율을 0으로 두면 세전 금액으로 계산합니다(연금소득공제로 실제 세금이 0원인 경우가 많습니다).</p>
     </div>
   </div>
 
-  <div class="panel" style="padding:18px 20px; margin-bottom:20px">
-    <label class="field"><div class="row"><span class="label">현재 예상 월 연금액 (추납 전, 공단 조회 기준)</span><span class="hint">30년 가입 기준 예: 1,600,000원</span></div><div class="box"><input type="text" id="pensionBaseline"><span class="suffix">원</span></div></label>
-    <p style="font-size:11.5px; color:var(--inkSoft); margin:-6px 0 0; line-height:1.6">이 값은 추납 후 예상 총 연금액을 보여주는 데만 쓰이고, 증가분 자체는 새로 추가되는 개월의 소득과 A값만으로 계산됩니다.</p>
-  </div>
-
-  <div class="row-flex" style="margin-bottom:22px">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; align-items:start">
     <div class="card">
-      <div class="card-head"><span class="tag tag-teal">시나리오 A</span><span class="badge tag-teal" id="badgeNow"></span></div>
-      <h3>지금 바로 추납</h3>
-      <p class="sub">현재 소득 기준, 올해 보험료율로 추납합니다.</p>
-      <label class="field"><div class="row"><span class="label">기준소득월액 (현재 소득)</span></div><div class="box"><input type="text" id="incomeNow"><span class="suffix">원</span></div></label>
-      <label class="field"><div class="row"><span class="label">추납 개월 수</span><span class="hint">최대 120개월(10년)</span></div><div class="box"><input type="text" id="monthsNow"><span class="suffix">개월</span></div></label>
-      <div id="resNowBox" style="margin-top:4px"></div>
+      <div class="card-head"><div><span class="tag tag-teal">시나리오 A</span> <h3 style="margin-top:6px">지금 바로 추납</h3></div><span class="rate-badge teal" id="badgeNow"></span></div>
+      <label class="field"><div class="row"><span class="label">기준소득월액 (현재 소득)</span><span class="hint">신청월 기준</span></div><div class="box"><input type="text" id="incomeNow" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
+      <label class="field"><div class="row"><span class="label">추납 개월 수</span><span class="hint">최대 119개월</span></div><div class="box"><input type="text" id="monthsNow" inputmode="numeric" autocomplete="off"><span class="suffix">개월</span></div></label>
+      <div class="checkline" id="decSpecialWrap" style="display:none">
+        <input type="checkbox" id="decSpecialPay" checked>
+        <label for="decSpecialPay" style="cursor:pointer"><b id="decSpecialLabel">12월 안에 납부 — 특례 요율 적용</b><br><span id="decSpecialDesc"></span></label>
+      </div>
+      <p style="font-size:11.5px; color:var(--inkSoft); margin:0 0 10px; line-height:1.6">추납은 <b>가입 중</b>(소득신고·임의가입·임의계속가입)일 때만 신청할 수 있고, 보험료는 본인이 전액 부담합니다.</p>
     </div>
+
     <div class="card">
-      <div class="card-head"><span class="tag tag-gold">시나리오 B</span><span class="badge tag-gold" id="badgeFuture"></span></div>
-      <h3 id="futureTitle">N년 후 퇴직하여 추납</h3>
-      <p class="sub">퇴직 시점까지 일하다가, 낮아진 소득 기준으로 추납합니다.</p>
-      <label class="field"><div class="row"><span class="label">퇴직까지 대기 기간</span><span class="hint">4년 이상도 입력 가능</span></div><div class="box"><input type="text" id="waitYears"><span class="suffix">년</span></div></label>
-      <label class="field"><div class="row"><span class="label">기준소득월액 (예상 미래 소득)</span><span class="hint">예: 중위소득 110만원</span></div><div class="box"><input type="text" id="incomeFuture"><span class="suffix">원</span></div></label>
-      <label class="field"><div class="row"><span class="label">추납 개월 수</span><span class="hint">최대 120개월(10년)</span></div><div class="box"><input type="text" id="monthsFuture"><span class="suffix">개월</span></div></label>
-      <div id="resFutureBox" style="margin-top:4px"></div>
+      <div class="card-head"><div><span class="tag tag-gold">시나리오 B</span> <h3 style="margin-top:6px" id="futureTitle">N년 후 추납</h3></div><span class="rate-badge gold" id="badgeFuture"></span></div>
+      <label class="field"><div class="row"><span class="label">대기 기간</span><span class="hint">1~40년</span></div><div class="box"><input type="text" id="waitYears" inputmode="numeric" autocomplete="off"><span class="suffix">년</span></div></label>
+      <label class="field"><div class="row"><span class="label">기준소득월액 (그때 소득)</span><span class="hint">예: 중위소득 110만원</span></div><div class="box"><input type="text" id="incomeFuture" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
+      <label class="field"><div class="row"><span class="label">추납 개월 수</span><span class="hint">최대 119개월</span></div><div class="box"><input type="text" id="monthsFuture" inputmode="numeric" autocomplete="off"><span class="suffix">개월</span></div></label>
+      <div class="checkline">
+        <input type="checkbox" id="futureVoluntary" checked>
+        <label for="futureVoluntary" style="cursor:pointer">퇴직 후 <b>임의가입</b>으로 신청 — 월 보험료 상한 A값×요율 적용</label>
+      </div>
+      <p style="font-size:11.5px; color:var(--inkSoft); margin:0 0 10px; line-height:1.6">자격을 상실한 채로는 신청할 수 없습니다. 소득이 없으면 임의가입·임의계속가입 자격을 먼저 만들어야 합니다.</p>
     </div>
   </div>
 
-  <div class="row-flex" style="margin-bottom:22px">
-    <div class="banner" id="bannerNet"></div>
-    <div class="banner" id="bannerSpeed"></div>
+  <div class="sect">
+    <div class="eyebrow">결과</div>
+    <h2>한눈에 비교</h2>
+    <p class="sub" id="resultSub">모든 금액은 2026년 값(오늘 돈) 기준입니다. 두 시나리오 모두 수급 개시부터 같은 기간 받는다고 보고 비교합니다.</p>
   </div>
 
-  <div class="panel" style="padding:20px 20px 8px; margin-bottom:22px">
-    <div style="font-size:13px; font-weight:700; margin-bottom:6px">💰 총 납부액 vs 순이익 비교 (만원)</div>
-    <div id="chartBox" style="display:flex; gap:24px; align-items:flex-end; padding:28px 6px 0"></div>
+  <div class="warnbox" id="warnBox"></div>
+  <div class="infobox" id="decInfoBox" style="display:none"></div>
+
+  <div class="verdicts">
+    <div class="verdict" id="verdictNet"></div>
+    <div class="verdict" id="verdictSpeed"></div>
   </div>
 
-  <div style="margin-bottom:22px">
+  <div class="panel scroll-x" style="padding:16px 16px 6px; margin-bottom:20px">
+    <table class="cmp" id="cmpTable">
+      <thead>
+        <tr>
+          <th scope="col">항목</th>
+          <th scope="col" class="a">지금 추납</th>
+          <th scope="col" class="b" id="thFuture">N년 후 추납</th>
+          <th scope="col">차이</th>
+        </tr>
+      </thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+    <p style="font-size:11px; color:var(--inkSoft); margin:10px 0 8px; line-height:1.6">연금소득세를 반영하면 <b>월 연금 증가액과 회수 기간, 순이익</b>이 세후 기준으로 바뀝니다. 초록 칸은 그 항목에서 유리한 쪽입니다.</p>
+  </div>
+
+  <div class="panel" style="padding:16px 18px 8px; margin-bottom:20px">
+    <div style="font-size:13px; font-weight:800; margin-bottom:10px">💰 총 납부액 vs 세후 순이익 <span style="font-weight:600; color:var(--inkSoft); font-size:11.5px">(만원)</span></div>
+    <div class="barchart" id="chartBox"></div>
+  </div>
+
+  <div class="panel" style="padding:16px 18px 14px; margin-bottom:20px">
+    <div style="font-size:13px; font-weight:800; margin-bottom:4px">⏳ 원금 회수 시점 <span style="font-weight:600; color:var(--inkSoft); font-size:11.5px">— 수급 개시 후 몇 년</span></div>
+    <div class="betrack" id="beBox"></div>
+  </div>
+
+  <div class="panel" style="padding:16px 18px 16px; margin-bottom:22px">
+    <div style="font-size:13px; font-weight:800; margin-bottom:2px">📈 보험료율 인상 타임라인 <span style="font-weight:600; color:var(--inkSoft); font-size:11.5px">— 납부기한이 속한 달의 요율</span></div>
+    <p style="font-size:11.5px; color:var(--inkSoft); margin:0 0 10px; line-height:1.6" id="tlSub"></p>
+    <div class="tl" id="tlBox"></div>
+    <p style="font-size:11px; color:var(--inkSoft); margin:12px 0 0; line-height:1.65">2025년 11월 25일 법 개정으로 추납보험료는 <b>신청월이 아니라 납부기한이 속한 달의 요율</b>로 계산합니다. 12월에 신청하고 같은 달에 내면 그해 요율을 쓰는 특례가 2032년까지 있습니다.</p>
+  </div>
+
+  <div class="sect">
     <div class="eyebrow">추가 계산기</div>
-    <h2>추납 소득공제·절세 효과</h2>
-    <p class="lead">추납보험료는 전액 소득공제(연금보험료공제) 대상입니다. 위 추납 총액을 과세표준에서 차감했을 때 절세 효과를 확인해보세요.</p>
+    <h2>추납보험료 소득공제·절세 효과</h2>
+    <p class="sub">추납보험료는 본인이 낸 전액이 <b>연금보험료공제</b>(소득공제) 대상입니다. 납부한 해의 과세표준에서 차감했을 때 줄어드는 세금을 계산합니다.</p>
   </div>
 
-  <div class="row-flex" style="margin-bottom:22px">
-    <div class="card" style="flex:0 0 260px">
-      <div style="font-size:13px; font-weight:700; margin-bottom:12px">계산 조건</div>
-      <div style="margin-bottom:14px">
-        <div class="label" style="margin-bottom:6px">적용할 추납 시나리오</div>
+  <div class="grid tax-grid">
+    <div class="card">
+      <div style="font-size:12.5px; font-weight:800; margin-bottom:10px">계산 조건</div>
+      <div style="margin-bottom:12px">
+        <div class="label" style="margin-bottom:6px; font-size:12.5px; color:var(--inkSoft); font-weight:600">적용할 시나리오</div>
         <div style="display:flex; gap:8px">
-          <button class="toggle-btn" id="taxScenarioNow">지금 추납</button>
-          <button class="toggle-btn" id="taxScenarioFuture">N년 후 추납</button>
+          <button class="toggle-btn" id="taxScenarioNow" type="button">지금 추납</button>
+          <button class="toggle-btn" id="taxScenarioFuture" type="button">N년 후</button>
         </div>
       </div>
-      <label class="field"><div class="row"><span class="label">총급여 (연봉)</span><span class="hint">기준소득월액×12로 자동 반영</span></div><div class="box"><input type="text" id="annualSalary"><span class="suffix">원</span></div></label>
-      <label class="field"><div class="row"><span class="label">인적공제 인원 (본인 포함)</span></div><div class="box"><input type="text" id="dependents"><span class="suffix">명</span></div></label>
-      <div style="margin-bottom:6px">
-        <div class="label" style="margin-bottom:6px">가입자 유형 (정기보험료 부담)</div>
+      <label class="field"><div class="row"><span class="label" id="salaryLabel">총급여 (연봉)</span><span class="hint">기준소득월액×12 자동</span></div><div class="box"><input type="text" id="annualSalary" inputmode="numeric" autocomplete="off"><span class="suffix">원</span></div></label>
+      <label class="field"><div class="row"><span class="label">인적공제 인원 (본인 포함)</span></div><div class="box"><input type="text" id="dependents" inputmode="numeric" autocomplete="off"><span class="suffix">명</span></div></label>
+      <div style="margin-bottom:8px">
+        <div class="label" style="margin-bottom:6px; font-size:12.5px; color:var(--inkSoft); font-weight:600">가입자 유형 (정기보험료 부담)</div>
         <div style="display:flex; gap:8px">
-          <button class="toggle-btn" id="insuredEmployed">사업장가입자(절반)</button>
-          <button class="toggle-btn" id="insuredLocal">지역가입자(전액)</button>
+          <button class="toggle-btn" id="insuredEmployed" type="button">사업장(절반)</button>
+          <button class="toggle-btn" id="insuredLocal" type="button">지역(전액)</button>
         </div>
       </div>
     </div>
-    <div class="card" style="flex:1; min-width:300px">
-      <div style="font-size:13px; font-weight:700; margin-bottom:4px">계산 결과</div>
-      <p style="font-size:12px; color:var(--inkSoft); margin:0 0 8px">추납 총액 <b id="taxBackpayLabel" style="color:var(--ink)"></b> 기준</p>
+    <div class="card" style="padding-bottom:14px">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:6px">
+        <div style="font-size:12.5px; font-weight:800">계산 결과</div>
+        <div style="font-size:11.5px; color:var(--inkSoft)">추납 총액 <b id="taxBackpayLabel" style="color:var(--ink)"></b></div>
+      </div>
       <div id="taxResultBox"></div>
     </div>
   </div>
 
-  <div class="panel" style="padding:18px 22px">
-    <div style="font-size:13px; font-weight:700; margin-bottom:8px">⏰ 계산 방식과 한계</div>
+  <div class="panel" style="padding:18px 20px; margin-top:22px">
+    <div style="font-size:13px; font-weight:800; margin-bottom:8px">⏰ 계산 방식과 한계</div>
     <ul class="notes" id="notesBox"></ul>
   </div>
+
+  <div class="panel" style="padding:6px 20px 10px; margin-top:16px">
+    <div style="font-size:13px; font-weight:800; margin:14px 0 4px">❓ 자주 묻는 질문</div>
+    <details class="faq"><summary>추납은 누가, 어떤 기간을 낼 수 있나요?</summary><p>국민연금에 <b>소득을 신고하고 있거나 임의가입·임의계속가입 중인 가입자</b>만 신청할 수 있습니다(자격 상실 상태에서는 불가). 대상은 ① 실직·휴직·사업중단으로 납부예외를 받은 기간, ② 보험료를 1개월 이상 낸 뒤 적용제외된 기간(1999년 4월 이후 무소득 배우자 등), ③ 1988년 1월 1일 이후 군복무기간입니다. 내 가입이력에 표시된 대상기간 안에서만, <b>최대 119개월</b>까지 가능합니다.</p></details>
+    <details class="faq"><summary>왜 120개월이 아니라 119개월인가요?</summary><p>국민연금법 제92조는 추납 기간을 <b>10년 미만</b>으로 정합니다. 10년(120개월)은 '미만'에 포함되지 않으므로 실제 최대치는 119개월입니다. 군복무기간도 합산합니다.</p></details>
+    <details class="faq"><summary>보험료율은 신청할 때 기준인가요, 낼 때 기준인가요?</summary><p><b>납부기한이 속한 달의 요율</b>입니다(2025년 11월 25일 개정). 2026년 11월 신청 → 12월 납부면 9.5%, 2026년 12월 신청 → 2027년 1월 납부면 10%입니다. 다만 12월에 신청하고 <b>같은 달에 납부</b>하면 그해 요율을 쓰는 특례가 2032년까지 있어, 2026년 12월 신청·12월 납부는 9.5%입니다.</p></details>
+    <details class="faq"><summary>추납하면 연금이 얼마나 늘어나나요?</summary><p>가입기간에 더해지는 개월만큼 <b>(소득대체율÷2) × (A값 + 기준소득월액) ÷ 480</b>씩 월 연금이 늘어납니다. 2026년 기준 43%·A값 319만 3,511원이면, 100만 원 소득으로 1년(12개월)을 채울 때 월 22,540원 정도입니다. 소득이 낮을수록 A값이 절반을 채워 주기 때문에 <b>낸 돈 대비 효율이 좋아집니다</b>.</p></details>
+    <details class="faq"><summary>추납보험료도 연말정산 소득공제가 되나요?</summary><p>됩니다. 본인이 부담한 추납보험료 전액이 연금보험료공제 대상입니다. 다만 소득공제는 <b>납부한 해</b>의 과세표준에서만 차감되고 초과분은 이월되지 않으므로, 과세표준보다 추납액이 크면 일부는 세금 효과가 없습니다. 직장인은 회사에 추납 사실을 알려 연말정산에 반영해야 합니다.</p></details>
+    <details class="faq"><summary>연금을 받을 때 세금은?</summary><p>공적연금은 <b>연금소득세 3.3~5.5%</b>(분리과세 선택 시) 또는 다른 소득과 합산한 종합과세 중 유리한 쪽으로 과세됩니다. 연금소득공제가 있어 연금이 크지 않으면 실제 세금은 0원인 경우도 많습니다. 이 계산기의 '연금소득세율'에 값을 넣으면 세후 기준으로 다시 계산합니다.</p></details>
+    <details class="faq"><summary>한 번에 못 내면 어떻게 하나요?</summary><p>일시납이 원칙이고, 금액이 크면 <b>월 단위 최대 60회</b> 분할납부가 가능합니다. 분할하면 1년 만기 정기예금이자율 수준의 이자가 붙으므로, 총 부담은 조금 늘어납니다.</p></details>
+  </div>
+
+  <button class="copybtn" id="copyBtn" type="button">📋 결과 요약 복사</button>
 
   <!-- BOOK_RECS_START : 쿠팡 파트너스 제휴 도서 카드 — 링크·문구 수정은 이 블록 안에서만 -->
   <section class="bookrec" id="book-recs" aria-labelledby="bookrec-title-simulator">
@@ -260,12 +442,31 @@
 </div>
 
 <script>
-// ---------- 계산 로직 ----------
+// ─────────────────────────────────────────────────────────────
+// 기준값 (2026년 확정치)
+//  · 보험료율: 2026년 9.5% → 2033년 13% (매년 0.5%p, 국민연금법 부칙)
+//  · 소득대체율: 2026년부터 43% (40년 가입 기준)
+//  · A값: 2026년 적용 3,193,511원 (2025년 3,089,062원의 3.4% 상승)
+//  · 기준소득월액: 2026.7~2027.6 하한 410,000 / 상한 6,590,000원
+//  · 추납 한도: 10년 미만 = 최대 119개월 (국민연금법 제92조①)
+//  · 요율 기준: 신청월이 아니라 납부기한이 속한 달의 요율 (2025.11.25 개정)
+// ─────────────────────────────────────────────────────────────
 const RATE_SCHEDULE = {2026:9.5,2027:10.0,2028:10.5,2029:11.0,2030:11.5,2031:12.0,2032:12.5,2033:13.0};
-function rateForYear(year){ if(year<=2025) return 9.0; if(year>=2033) return 13.0; return RATE_SCHEDULE[year] ?? 13.0; }
-function won(n){ return Math.round(n||0).toLocaleString("ko-KR") + "원"; }
-function clamp(v,min,max){ return Math.min(max, Math.max(min, v)); }
+function rateForYear(year){ if(year<=2025) return 9.0; if(year>=2033) return 13.0; return RATE_SCHEDULE[year] !== undefined ? RATE_SCHEDULE[year] : 13.0; }
+const CAP_MIN = 410000, CAP_MAX = 6590000, MAX_MONTHS = 119;
+const TODAY = new Date();
+const NOW_YEAR = Math.max(2026, TODAY.getFullYear());
+const NOW_MONTH = TODAY.getMonth() + 1;
+// 12월 신청·같은 달 납부 특례 (2025~2032년, 부칙 제3조)
+const DEC_SPECIAL = (NOW_MONTH === 12 && NOW_YEAR >= 2025 && NOW_YEAR <= 2032);
 
+function won(n){ return Math.round(n||0).toLocaleString("ko-KR") + "원"; }
+function wonShort(n){ return Math.round((n||0)/10000).toLocaleString("ko-KR") + "만원"; }
+function num(v, d){ const x = Number(v); return isFinite(x) ? x : (d||0); }
+function clamp(v,min,max){ return Math.min(max, Math.max(min, v)); }
+function trim(v){ return Number.isInteger(v) ? v : Math.round(v*100)/100; }
+
+// 2026년 귀속 소득세율 (지방소득세 10% 별도)
 const TAX_BRACKETS = [
   {limit:14000000, rate:0.06, deduction:0},
   {limit:50000000, rate:0.15, deduction:1260000},
@@ -274,198 +475,407 @@ const TAX_BRACKETS = [
   {limit:300000000, rate:0.38, deduction:19940000},
   {limit:500000000, rate:0.40, deduction:25940000},
   {limit:1000000000, rate:0.42, deduction:35940000},
-  {limit:Infinity, rate:0.45, deduction:65940000},
+  {limit:Infinity, rate:0.45, deduction:65940000}
 ];
-function incomeTax(base){ if(base<=0) return 0; const b=TAX_BRACKETS.find(x=>base<=x.limit); return base*b.rate-b.deduction; }
+function incomeTax(base){ if(base<=0) return 0; const b=TAX_BRACKETS.find(x=>base<=x.limit); return Math.max(0, base*b.rate-b.deduction); }
 function marginalRate(base){ if(base<=0) return 0; return TAX_BRACKETS.find(x=>base<=x.limit).rate; }
 function laborIncomeDeduction(salary){
   if(salary<=5000000) return salary*0.7;
   if(salary<=15000000) return 3500000+(salary-5000000)*0.4;
   if(salary<=45000000) return 7500000+(salary-15000000)*0.15;
   if(salary<=100000000) return 12000000+(salary-45000000)*0.05;
-  return 14750000+(salary-100000000)*0.02;
+  return 14750000+Math.min(salary-100000000, 2000000000)*0.02;
 }
 
-const CURRENT_YEAR = 2026;
-const capMin = 410000, capMax = 6590000;
-
 const state = {
-  aValue: 3193511, replaceRate: 43, monthsSoFar: 360, pensionBaseline: 1600000,
-  incomeNow: 3500000, monthsNow: 12,
-  waitYears: 2, incomeFuture: 1100000, monthsFuture: 12,
-  horizonYears: 20,
-  taxScenario: "now", annualSalary: 3500000*12, dependents: 1, insuredType: "employed",
-  advOpen: false,
+  aValue: 3193511, replaceRate: 43, monthsSoFar: 360, horizonYears: 20,
+  payoutAge: 65, pensionTaxRate: 0, pensionBaseline: 1600000,
+  incomeNow: 3500000, monthsNow: 24, decSpecialPay: true,
+  waitYears: 2, incomeFuture: 1100000, monthsFuture: 24, futureVoluntary: true,
+  taxScenario: "now", dependents: 1, insuredType: "employed",
+  salaryNow: 3500000*12, salaryFuture: 1100000*12,
+  advOpen: false
 };
 
-// ---------- 숫자 입력 필드: 콤마 포맷 ----------
+// ───────────── 숫자 입력 ─────────────
+const fmtOpts = {maximumFractionDigits:2};
 function bindNumberInput(id, opts){
   const el = document.getElementById(id);
+  if(!el) return null;
   opts = opts || {};
   const min = opts.min !== undefined ? opts.min : 0;
   const max = opts.max;
-  function setDisplay(){ el.value = Number(state[id]).toLocaleString("ko-KR", {maximumFractionDigits:2}); }
+  function setDisplay(){ el.value = Number(state[id]).toLocaleString("ko-KR", fmtOpts); }
   setDisplay();
   el.addEventListener("input", () => {
-    const raw = el.value.replace(/[^0-9.\-]/g, "");
-    let v = (raw === "" || raw === "-") ? 0 : Number(raw);
-    if(Number.isNaN(v)) v = 0;
+    const raw = el.value.replace(/[^0-9.]/g, "");
+    let v = raw === "" ? 0 : Number(raw);
+    if(!isFinite(v)) v = 0;
     v = max !== undefined ? clamp(v, min, max) : Math.max(min, v);
     state[id] = v;
-    if(id === "incomeNow" || id === "incomeFuture"){
-      // 총급여 자동 동기화
-      state.annualSalary = state.taxScenario === "now" ? state.incomeNow*12 : state.incomeFuture*12;
-    }
+    if(id === "incomeNow") state.salaryNow = v*12;
+    if(id === "incomeFuture") state.salaryFuture = v*12;
     render();
-    // 커서 유지: 포맷 후 끝으로 이동 (콤마 재계산으로 인한 위치 어긋남은 감수)
   });
   el.addEventListener("blur", setDisplay);
-  el._refresh = setDisplay;
+  el.__refresh = setDisplay;
   return el;
 }
-
 const fields = {};
-["aValue","replaceRate","monthsSoFar","horizonYears","pensionBaseline","incomeNow","monthsNow","waitYears","incomeFuture","monthsFuture","annualSalary","dependents"].forEach(id=>{
-  const opts = {};
-  if(id==="monthsNow" || id==="monthsFuture") opts.max = 120;
-  if(id==="waitYears"){ opts.min=1; opts.max=40; }
-  if(id==="dependents"){ opts.min=1; opts.max=10; }
-  fields[id] = bindNumberInput(id, opts);
-});
+[
+  ["aValue",{min:0,max:10000000}],
+  ["replaceRate",{min:1,max:70}],
+  ["monthsSoFar",{min:0,max:600}],
+  ["horizonYears",{min:5,max:50}],
+  ["payoutAge",{min:60,max:70}],
+  ["pensionTaxRate",{min:0,max:10}],
+  ["pensionBaseline",{min:0}],
+  ["incomeNow",{min:0}],
+  ["monthsNow",{min:0,max:MAX_MONTHS}],
+  ["waitYears",{min:1,max:40}],
+  ["incomeFuture",{min:0}],
+  ["monthsFuture",{min:0,max:MAX_MONTHS}],
+  ["dependents",{min:1,max:10}]
+].forEach(([id,opts]) => { fields[id] = bindNumberInput(id, opts); });
 
-// ---------- 토글 버튼 ----------
-document.getElementById("advToggle").addEventListener("click", ()=>{
+// annualSalary는 선택된 시나리오의 연봉을 편집한다
+const salaryEl = document.getElementById("annualSalary");
+salaryEl.addEventListener("input", () => {
+  const v = Math.max(0, num(salaryEl.value.replace(/[^0-9]/g, ""), 0));
+  if(state.taxScenario === "now") state.salaryNow = v; else state.salaryFuture = v;
+  render();
+});
+salaryEl.addEventListener("blur", () => {
+  salaryEl.value = Number(state.taxScenario === "now" ? state.salaryNow : state.salaryFuture).toLocaleString("ko-KR");
+});
+salaryEl.__refresh = () => {
+  salaryEl.value = Number(state.taxScenario === "now" ? state.salaryNow : state.salaryFuture).toLocaleString("ko-KR");
+};
+
+// ───────────── 토글 ─────────────
+document.getElementById("advToggle").addEventListener("click", () => {
   state.advOpen = !state.advOpen;
   document.getElementById("advPanel").style.display = state.advOpen ? "block" : "none";
   document.getElementById("advArrow").textContent = state.advOpen ? "▲" : "▼";
+  document.getElementById("advToggle").setAttribute("aria-expanded", String(state.advOpen));
 });
-document.getElementById("taxScenarioNow").addEventListener("click", ()=>{ state.taxScenario="now"; state.annualSalary=state.incomeNow*12; fields.annualSalary._refresh(); render(); });
-document.getElementById("taxScenarioFuture").addEventListener("click", ()=>{ state.taxScenario="future"; state.annualSalary=state.incomeFuture*12; fields.annualSalary._refresh(); render(); });
-document.getElementById("insuredEmployed").addEventListener("click", ()=>{ state.insuredType="employed"; render(); });
-document.getElementById("insuredLocal").addEventListener("click", ()=>{ state.insuredType="local"; render(); });
+document.getElementById("futureVoluntary").addEventListener("change", (e) => { state.futureVoluntary = e.target.checked; render(); });
+document.getElementById("decSpecialPay").addEventListener("change", (e) => { state.decSpecialPay = e.target.checked; render(); });
+document.getElementById("taxScenarioNow").addEventListener("click", () => { state.taxScenario="now"; salaryEl.__refresh(); render(); });
+document.getElementById("taxScenarioFuture").addEventListener("click", () => { state.taxScenario="future"; salaryEl.__refresh(); render(); });
+document.getElementById("insuredEmployed").addEventListener("click", () => { state.insuredType="employed"; salaryEl.__refresh(); render(); });
+document.getElementById("insuredLocal").addEventListener("click", () => { state.insuredType="local"; salaryEl.__refresh(); render(); });
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const txt = buildSummary();
+  try {
+    await navigator.clipboard.writeText(txt);
+    document.getElementById("copyBtn").textContent = "✅ 복사했습니다";
+  } catch(e) {
+    const ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); document.getElementById("copyBtn").textContent = "✅ 복사했습니다"; }
+    catch(err){ document.getElementById("copyBtn").textContent = "복사가 막혔습니다"; }
+    document.body.removeChild(ta);
+  }
+  setTimeout(() => { document.getElementById("copyBtn").textContent = "📋 결과 요약 복사"; }, 2200);
+});
 
-// ---------- 계산 ----------
-function evaluate(income, months, rate){
-  const incomeClamped = clamp(income, capMin, capMax);
-  const k = state.replaceRate/100/2;
-  const monthlyGain = k*months*(state.aValue+incomeClamped)/480;
-  const totalCost = incomeClamped*(rate/100)*months;
-  const before = state.pensionBaseline, after = before+monthlyGain;
-  const breakEvenMonths = monthlyGain>0 ? totalCost/monthlyGain : Infinity;
-  const netOverHorizon = monthlyGain*state.horizonYears*12 - totalCost;
-  return {incomeClamped, totalCost, before, after, monthlyGain, breakEvenMonths, netOverHorizon};
+// ───────────── 계산 ─────────────
+// 월 연금 증가 = (소득대체율/40) × (A값 + 기준소득월액)/2 ÷ 12 × 개월
+//             = (소득대체율/100) ÷ 960 × (A값 + 기준소득월액) × 개월
+function evaluate(income, months, rateYear, opts){
+  opts = opts || {};
+  const aValue = Math.max(1, state.aValue);
+  const capHigh = opts.voluntary ? Math.min(CAP_MAX, aValue) : CAP_MAX;
+  const incomeClamped = months > 0 ? clamp(income, CAP_MIN, capHigh) : clamp(income, 0, capHigh);
+  const rate = rateForYear(rateYear);
+  const k = (state.replaceRate/100)/960;
+  const grossGain = k * (aValue + incomeClamped) * months;          // 월 증가(세전)
+  const taxFactor = 1 - state.pensionTaxRate/100;
+  const monthlyGain = grossGain * taxFactor;                        // 월 증가(세후)
+  const monthlyCost = Math.floor(incomeClamped * rate/100 / 10) * 10; // 10원 미만 절사
+  const totalCost = monthlyCost * months;
+  const after = state.pensionBaseline + monthlyGain;
+  const breakEvenMonths = monthlyGain > 0 ? totalCost/monthlyGain : Infinity;
+  const net = monthlyGain * state.horizonYears * 12 - totalCost;
+  return { incomeClamped, capApplied: income > capHigh, capHigh, rate, rateYear,
+           grossGain, monthlyGain, monthlyCost, totalCost, after, breakEvenMonths, net };
 }
 
-function resultRowsHTML(res, horizonYears){
-  return `
-    <div class="resrow"><span class="l">총 납부액</span><span class="v">${won(res.totalCost)}</span></div>
-    <div class="resrow"><span class="l">예상 월 연금 증가액</span><span class="v">+ ${won(res.monthlyGain)}</span></div>
-    <div class="resrow"><span class="l">추납 후 예상 월연금</span><span class="v">${won(res.after)}</span></div>
-    <div class="resrow"><span class="l">원금 회수 기간</span><span class="v">${isFinite(res.breakEvenMonths) ? "약 "+(res.breakEvenMonths/12).toFixed(1)+"년" : "—"}</span></div>
-    <div class="resrow strong"><span class="l">${horizonYears}년 수급 시 순이익</span><span class="v">${won(res.netOverHorizon)}</span></div>
-  `;
+function computeTax(ev, salaryIn, opts){
+  opts = opts || {};
+  const dependents = Math.max(1, state.dependents);
+  const personal = dependents * 1500000;
+  const employed = state.insuredType === "employed";
+  // 정기 국민연금보험료: 사업장은 근로자 기여금(요율의 1/2), 지역은 전액
+  const regularMonthly = ev.incomeClamped * (ev.rate/100) * (employed ? 0.5 : 1);
+  const regularDed = Math.floor(regularMonthly) * 12;
+  const laborDed = employed ? laborIncomeDeduction(Math.max(0, salaryIn)) : 0;
+  const baseBefore = Math.max(0, salaryIn - laborDed - personal - regularDed);
+  const room = Math.max(0, baseBefore);                       // 소득공제는 과세표준까지만
+  const deductible = Math.min(ev.totalCost, room);
+  const baseAfter = baseBefore - deductible;
+  const saved = incomeTax(baseBefore) - incomeTax(baseAfter);
+  const totalSaved = saved * 1.1;                              // 지방소득세 10%
+  return { personal, regularDed, laborDed, baseBefore, baseAfter, marginal: marginalRate(baseBefore),
+           saved, totalSaved, netCost: ev.totalCost - totalSaved, wasted: ev.totalCost - deductible };
 }
 
+// ───────────── 렌더 ─────────────
 function render(){
-  document.getElementById("monthsSoFarHint").textContent = "약 " + (state.monthsSoFar/12).toFixed(1) + "년";
+  document.getElementById("monthsSoFarHint").textContent = (state.monthsSoFar/12).toFixed(1) + "년";
 
-  const yearNow = CURRENT_YEAR, yearFuture = CURRENT_YEAR + state.waitYears;
-  const rateNow = rateForYear(yearNow), rateFuture = rateForYear(yearFuture);
-  document.getElementById("badgeNow").textContent = `${yearNow}년 · ${rateNow.toFixed(1)}%`;
+  // 시나리오 A의 요율: 12월 특례가 있으면 체크 상태에 따라 이번 달/다음 달
+  const yearNow = NOW_YEAR;
+  const yearFuture = NOW_YEAR + state.waitYears;
+  const yearNowPay = (DEC_SPECIAL && state.decSpecialPay) ? NOW_YEAR : NOW_YEAR + (DEC_SPECIAL ? 1 : 0);
+  const rateNow = rateForYear(yearNowPay);
+  const rateFuture = rateForYear(yearFuture);
+
+  document.getElementById("badgeNow").textContent = `${yearNowPay}년 · ${rateNow.toFixed(1)}%`;
   document.getElementById("badgeFuture").textContent = `${yearFuture}년 · ${rateFuture.toFixed(1)}%`;
-  document.getElementById("futureTitle").textContent = `${state.waitYears}년 후 퇴직하여 추납`;
-  document.getElementById("taxScenarioFuture").textContent = `${state.waitYears}년 후 추납`;
+  document.getElementById("futureTitle").textContent = `${state.waitYears}년 후 추납 (${yearFuture}년)`;
+  document.getElementById("thFuture").textContent = `${state.waitYears}년 후 추납`;
+  document.getElementById("taxScenarioFuture").textContent = `${state.waitYears}년 후`;
 
-  const resNow = evaluate(state.incomeNow, state.monthsNow, rateNow);
-  const resFuture = evaluate(state.incomeFuture, state.monthsFuture, rateFuture);
-  document.getElementById("resNowBox").innerHTML = resultRowsHTML(resNow, state.horizonYears);
-  document.getElementById("resFutureBox").innerHTML = resultRowsHTML(resFuture, state.horizonYears);
+  // 12월 특례 안내
+  const decWrap = document.getElementById("decSpecialWrap");
+  if(DEC_SPECIAL){
+    decWrap.style.display = "flex";
+    document.getElementById("decSpecialLabel").textContent =
+      `${NOW_MONTH}월 안에 납부 — 특례 ${rateForYear(NOW_YEAR).toFixed(1)}%`;
+    document.getElementById("decSpecialDesc").textContent =
+      `${NOW_MONTH}월에 신청하고 같은 달에 내면 ${rateForYear(NOW_YEAR).toFixed(1)}%, 해제하면 ${rateForYear(NOW_YEAR+1).toFixed(1)}%(${NOW_YEAR+1}년 1월 납부기한)로 계산합니다.`;
+    const box = document.getElementById("decInfoBox");
+    box.style.display = "block";
+    box.innerHTML = `🗓️ <b>${NOW_YEAR}년 ${NOW_MONTH}월 신청분은 납부 시점에 따라 요율이 갈립니다.</b> 같은 달에 내면 ${rateForYear(NOW_YEAR).toFixed(1)}%(부칙 특례), ${NOW_YEAR+1}년 1월 납부기한이면 ${rateForYear(NOW_YEAR+1).toFixed(1)}%입니다. 금액이 크면 이 0.5%p 차이도 수십만 원이 될 수 있으니 고지서 일정을 1355에 확인하세요.`;
+  } else {
+    decWrap.style.display = "none";
+    document.getElementById("decInfoBox").style.display = "none";
+  }
 
-  const netBetter = resNow.netOverHorizon >= resFuture.netOverHorizon ? "now" : "future";
-  const speedBetter = resNow.breakEvenMonths <= resFuture.breakEvenMonths ? "now" : "future";
-  const bn = document.getElementById("bannerNet");
-  bn.style.background = netBetter === "now" ? "var(--tealSoft)" : "var(--goldSoft)";
-  bn.style.border = `1px solid ${netBetter === "now" ? "#2F6E6233" : "#B98A3D33"}`;
-  bn.innerHTML = `<div class="t">📈 ${state.horizonYears}년 총 순이익은 ${netBetter==="now"?"지금 추납":state.waitYears+"년 후 추납"}이 더 큼</div>
-    <div class="d">차이 <b style="color:var(--ink)">${won(Math.abs(resNow.netOverHorizon-resFuture.netOverHorizon))}</b> — 소득이 높을수록 늘어나는 절대 연금액도 커지기 때문입니다.</div>`;
-  const bs = document.getElementById("bannerSpeed");
-  bs.style.background = speedBetter === "now" ? "var(--tealSoft)" : "var(--goldSoft)";
-  bs.style.border = `1px solid ${speedBetter === "now" ? "#2F6E6233" : "#B98A3D33"}`;
-  bs.innerHTML = `<div class="t">⏰ 원금 회수는 ${speedBetter==="now"?"지금 추납":state.waitYears+"년 후 추납"}이 더 빠름</div>
-    <div class="d">${(resNow.breakEvenMonths/12).toFixed(1)}년 vs ${(resFuture.breakEvenMonths/12).toFixed(1)}년 — 낸 돈 대비 효율은 소득이 낮을수록 유리한 구조(소득재분배)입니다.</div>`;
+  const resNow = evaluate(state.incomeNow, state.monthsNow, yearNowPay, {});
+  const resFuture = evaluate(state.incomeFuture, state.monthsFuture, yearFuture, {voluntary: state.futureVoluntary});
+  const taxNow = computeTax(resNow, state.salaryNow);
+  const taxFuture = computeTax(resFuture, state.salaryFuture);
 
-  // 차트
-  const costNow = Math.round(resNow.totalCost/10000), netNow = Math.round(resNow.netOverHorizon/10000);
-  const costFuture = Math.round(resFuture.totalCost/10000), netFuture = Math.round(resFuture.netOverHorizon/10000);
-  const maxVal = Math.max(1, Math.abs(costNow), Math.abs(netNow), Math.abs(costFuture), Math.abs(netFuture));
-  function barGroup(name, cost, net, isNow){
-    const costH = Math.abs(cost)/maxVal*160, netH = Math.abs(net)/maxVal*160;
-    const netColor = isNow ? "var(--tealSoft)" : "var(--goldSoft)";
-    const netBorder = isNow ? "var(--teal)" : "var(--gold)";
-    return `<div style="flex:1; display:flex; flex-direction:column; align-items:center">
-      <div style="display:flex; gap:10px; align-items:flex-end; height:170px">
-        <div style="position:relative; width:40px; height:${costH}px; background:var(--redSoft); border:1px solid var(--red); border-radius:6px 6px 0 0">
-          <span class="bar-label">${cost.toLocaleString("ko-KR")}만</span>
-        </div>
-        <div style="position:relative; width:40px; height:${netH}px; background:${netColor}; border:1px solid ${netBorder}; border-radius:6px 6px 0 0">
-          <span class="bar-label">${net.toLocaleString("ko-KR")}만</span>
-        </div>
-      </div>
-      <div style="margin-top:10px; font-size:12.5px; font-weight:700">${name}</div>
-    </div>`;
+  const netNow = resNow.net + taxNow.totalSaved;
+  const netFuture = resFuture.net + taxFuture.totalSaved;
+
+  const okNow = state.monthsNow > 0, okFuture = state.monthsFuture > 0;
+  const bothOk = okNow && okFuture;
+
+  // ── 비교 표 ──
+  const H = state.horizonYears;
+  const payoutAge = state.payoutAge;
+  const beAge = (r) => isFinite(r.breakEvenMonths) ? (payoutAge + r.breakEvenMonths/12) : NaN;
+  const winner = (a, b, lowerBetter) => {
+    if(!bothOk) return {a:false,b:false};
+    if(Math.abs(a-b) < 1) return {a:false,b:false};
+    return lowerBetter ? {a:a<b, b:b<a} : {a:a>b, b:b>a};
+  };
+  const wCost = winner(resNow.totalCost, resFuture.totalCost, true);
+  const wGain = winner(resNow.monthlyGain, resFuture.monthlyGain, false);
+  const wBe   = winner(resNow.breakEvenMonths, resFuture.breakEvenMonths, true);
+  const wNet  = winner(netNow, netFuture, false);
+  const wTax  = winner(taxNow.totalSaved, taxFuture.totalSaved, false);
+
+  function row(label, a, b, diff, win, cls){
+    const aCell = `<td class="${win && win.a ? 'win' : ''}">${a}</td>`;
+    const bCell = `<td class="${win && win.b ? 'win' : ''}">${b}</td>`;
+    return `<tr class="${cls||''}"><td>${label}</td>${aCell}${bCell}<td class="delta">${diff||''}</td></tr>`;
+  }
+  const dash = "—";
+  const gainA = okNow ? "+" + won(resNow.monthlyGain) : dash;
+  const gainB = okFuture ? "+" + won(resFuture.monthlyGain) : dash;
+  const beA = isFinite(resNow.breakEvenMonths) ? (resNow.breakEvenMonths/12).toFixed(1) + "년" : dash;
+  const beB = isFinite(resFuture.breakEvenMonths) ? (resFuture.breakEvenMonths/12).toFixed(1) + "년" : dash;
+  const beAgeA = isFinite(resNow.breakEvenMonths) ? beAge(resNow).toFixed(1) + "세" : dash;
+  const beAgeB = isFinite(resFuture.breakEvenMonths) ? beAge(resFuture).toFixed(1) + "세" : dash;
+  const diffNet = bothOk ? won(Math.abs(netNow - netFuture)) : "";
+  const diffCost = bothOk ? won(Math.abs(resNow.totalCost - resFuture.totalCost)) : "";
+
+  const taxNoteNow = state.pensionTaxRate > 0 ? "세후" : "";
+  document.getElementById("cmpBody").innerHTML = [
+    row("적용 보험료율", `${rateNow.toFixed(1)}%`, `${rateFuture.toFixed(1)}%`, `${(rateFuture-rateNow).toFixed(1)}%p`),
+    row("기준소득월액", won(resNow.incomeClamped), won(resFuture.incomeClamped), resFuture.incomeClamped ? won(Math.abs(resNow.incomeClamped-resFuture.incomeClamped)) : ""),
+    row("추납 개월", `${state.monthsNow}개월`, `${state.monthsFuture}개월`, ""),
+    row("총 납부액", won(resNow.totalCost), won(resFuture.totalCost), diffCost, wCost),
+    row(`월 연금 증가 ${taxNoteNow}`, gainA, gainB, bothOk ? won(Math.abs(resNow.monthlyGain-resFuture.monthlyGain)) : "", wGain),
+    row("추납 후 예상 월 연금", won(resNow.after), won(resFuture.after), "", null, ""),
+    row("원금 회수 기간", beA, beB, "", wBe),
+    row("회수 나이", beAgeA, beAgeB, "", wBe),
+    row("소득공제 절세 (지방세 포함)", "− " + won(taxNow.totalSaved), "− " + won(taxFuture.totalSaved), "", wTax),
+    row("실질 부담액", won(taxNow.netCost), won(taxFuture.netCost), bothOk ? won(Math.abs(taxNow.netCost-taxFuture.netCost)) : "", wCost),
+    row(`연금 순이익 (${H}년)`, won(resNow.net), won(resFuture.net), diffNet, wNet, "key"),
+    row(`절세 반영 순이익 (${H}년)`, won(netNow), won(netFuture), diffNet, wNet, "key")
+  ].join("");
+
+  // ── 판정 배너 ──
+  const vn = document.getElementById("verdictNet");
+  const vs = document.getElementById("verdictSpeed");
+  if(!bothOk){
+    vn.style.background = "var(--panel)"; vn.style.borderColor = "var(--line)";
+    vn.innerHTML = `<div class="t">개월 수를 입력하세요</div><div class="d">두 시나리오의 추납 개월이 1개월 이상이어야 비교할 수 있습니다(최대 ${MAX_MONTHS}개월).</div>`;
+    vs.style.background = "var(--panel)"; vs.style.borderColor = "var(--line)";
+    vs.innerHTML = `<div class="t">—</div><div class="d">추납 개월을 채우면 회수 시점을 계산합니다.</div>`;
+  } else {
+    const netDiff = Math.abs(netNow - netFuture);
+    const netWin = netNow >= netFuture ? "now" : "future";
+    const netName = netWin === "now" ? "지금 추납" : `${state.waitYears}년 후 추납`;
+    vn.style.background = netWin === "now" ? "var(--tealSoft)" : "var(--goldSoft)";
+    vn.style.borderColor = netWin === "now" ? "var(--teal)" : "var(--gold)";
+    vn.innerHTML = `<div class="t">📈 ${H}년 세후 순이익은 ${netName}이 ${won(netDiff)} 더 큼</div>
+      <div class="d">${state.pensionTaxRate>0?"연금소득세 반영 후 ":""}지금 추납 <b>${won(netNow)}</b> vs ${state.waitYears}년 후 <b>${won(netFuture)}</b>. 요율 인상(비용)과 소득 하락(단가) 중 어느 쪽이 큰지가 결론을 가릅니다.</div>`;
+
+    const speedWin = resNow.breakEvenMonths <= resFuture.breakEvenMonths ? "now" : "future";
+    const speedName = speedWin === "now" ? "지금 추납" : `${state.waitYears}년 후 추납`;
+    vs.style.background = speedWin === "now" ? "var(--tealSoft)" : "var(--goldSoft)";
+    vs.style.borderColor = speedWin === "now" ? "var(--teal)" : "var(--gold)";
+    vs.innerHTML = `<div class="t">⏳ 원금 회수는 ${speedName}이 더 빠름</div>
+      <div class="d">수급 개시(${payoutAge}세) 후 <b>${beA}</b> vs <b>${beB}</b>. 회수 나이는 <b>${beAgeA}</b> vs <b>${beAgeB}</b>입니다.</div>`;
+  }
+
+  // ── 막대 차트 ──
+  const chartVals = [resNow.totalCost/10000, netNow/10000, resFuture.totalCost/10000, netFuture/10000];  const maxVal = Math.max(1, ...chartVals.map(v => Math.abs(v)));
+  function barRow(label, value, kind){
+    const pct = Math.min(100, Math.abs(value)/maxVal*100);
+    const neg = value < 0;
+    const cls = kind === "cost" ? "cost" : ("net" + (neg ? " neg" : (kind === "gold" ? " gold" : "")));
+    return `<div class="brow"><span class="bl">${label}</span><span class="btrack"><span class="bfill ${cls}" style="width:${pct.toFixed(1)}%"></span></span><span class="bv">${neg?"−":""}${Math.abs(Math.round(value)).toLocaleString("ko-KR")}만</span></div>`;
   }
   document.getElementById("chartBox").innerHTML =
-    barGroup(`지금(${yearNow}) 추납`, costNow, netNow, true) +
-    barGroup(`${state.waitYears}년 후(${yearFuture}) 추납`, costFuture, netFuture, false) +
-    `<div style="margin-left:auto; font-size:11px; color:var(--inkSoft); align-self:center">
-      <div style="margin-bottom:5px"><span style="display:inline-block; width:10px; height:10px; background:var(--redSoft); border:1px solid var(--red); margin-right:5px; border-radius:2px"></span>총 납부액</div>
-      <div><span style="display:inline-block; width:10px; height:10px; background:var(--tealSoft); border:1px solid var(--teal); margin-right:5px; border-radius:2px"></span>${state.horizonYears}년 순이익</div>
-    </div>`;
+    `<div class="bgroup"><div class="bt"><span>지금 추납 (${yearNowPay})</span><span></span></div>
+      ${barRow("총 납부액", resNow.totalCost/10000, "cost")}
+      ${barRow("절세 반영 순이익", netNow/10000, "teal")}
+     </div>
+     <div class="bgroup"><div class="bt"><span>${state.waitYears}년 후 추납 (${yearFuture})</span><span></span></div>
+      ${barRow("총 납부액", resFuture.totalCost/10000, "cost")}
+      ${barRow("절세 반영 순이익", netFuture/10000, "gold")}
+     </div>
+     <div style="font-size:10.5px; color:var(--inkSoft); margin-top:2px">총 납부액은 <b style="color:var(--red)">빨강</b>, 순이익은 <b style="color:var(--teal)">초록</b>(마이너스면 빨강)입니다.</div>`;
 
-  // 토글 버튼 스타일
-  document.getElementById("taxScenarioNow").className = "toggle-btn" + (state.taxScenario==="now" ? " active-teal" : "");
-  document.getElementById("taxScenarioFuture").className = "toggle-btn" + (state.taxScenario==="future" ? " active-gold" : "");
-  document.getElementById("insuredEmployed").className = "toggle-btn" + (state.insuredType==="employed" ? " active-navy" : "");
-  document.getElementById("insuredLocal").className = "toggle-btn" + (state.insuredType==="local" ? " active-navy" : "");
+  // ── 손익분기 트랙 ──
+  const span = Math.max(10, Math.min(40, Math.max(
+    isFinite(resNow.breakEvenMonths) ? resNow.breakEvenMonths/12 : 0,
+    isFinite(resFuture.breakEvenMonths) ? resFuture.breakEvenMonths/12 : 0,
+    state.horizonYears
+  ) * 1.15));
+  function beRow(name, r, color){
+    if(!isFinite(r.breakEvenMonths)) {
+      return `<div class="berow"><span class="name">${name}</span><span class="betrackline"><span class="bezero"></span></span><span class="lab">—</span></div>`;
+    }
+    const pct = clamp(r.breakEvenMonths/12/span*100, 0, 100);
+    return `<div class="berow"><span class="name">${name}</span><span class="betrackline"><span class="bezero"></span>
+      <span class="bedot ${color}" style="left:${pct.toFixed(1)}%"></span></span>
+      <span class="lab">${(r.breakEvenMonths/12).toFixed(1)}년 · ${beAge(r).toFixed(1)}세</span></div>`;
+  }
+  document.getElementById("beBox").innerHTML =
+    beRow("지금 추납", resNow, "teal") + beRow(`${state.waitYears}년 후`, resFuture, "gold") +
+    `<div class="bescale"><span>수급 개시 ${payoutAge}세</span><span>${(payoutAge + span/2).toFixed(0)}세</span><span>${(payoutAge + span).toFixed(0)}세</span></div>`;
 
-  // 소득공제 계산
-  const taxSource = state.taxScenario === "now"
-    ? {backpay: resNow.totalCost, rate: rateNow, income: resNow.incomeClamped}
-    : {backpay: resFuture.totalCost, rate: rateFuture, income: resFuture.incomeClamped};
-  const shareRatio = state.insuredType === "employed" ? taxSource.rate/200 : taxSource.rate/100;
-  const regularPensionDeduction = taxSource.income * shareRatio * 12;
-  const laborDeduction = laborIncomeDeduction(state.annualSalary);
-  const personalDeduction = state.dependents * 1500000;
-  const baseBefore = Math.max(0, state.annualSalary - laborDeduction - personalDeduction - regularPensionDeduction);
-  const baseAfter = Math.max(0, baseBefore - taxSource.backpay);
-  const incomeTaxSaved = incomeTax(baseBefore) - incomeTax(baseAfter);
-  const totalSaved = incomeTaxSaved * 1.1;
-  const netCost = taxSource.backpay - totalSaved;
-  const rate = marginalRate(baseBefore);
+  document.getElementById("resultSub").textContent =
+    `모든 금액은 ${NOW_YEAR}년 값 기준입니다. 원금 회수는 수급 개시(${payoutAge}세)부터 세후 연금 증가분으로 계산하고, 순이익은 ${H}년 수급을 가정했습니다.`;
 
-  document.getElementById("taxBackpayLabel").textContent = won(taxSource.backpay);
+  // ── 보험료율 타임라인 ──
+  const years = [2026,2027,2028,2029,2030,2031,2032,2033];
+  const rates = years.map(rateForYear);
+  const minR = 9.0, maxR = 13.0;
+  document.getElementById("tlBox").innerHTML = years.map((y,i) => {
+    const h = 26 + (rates[i]-minR)/(maxR-minR)*74;
+    const isNow = y === yearNowPay;
+    const isFut = y === yearFuture && yearFuture !== yearNowPay;
+    const cls = isNow ? "now" : (isFut ? "fut" : "");
+    const flag = isNow ? `<span class="flag">지금</span>` : (isFut ? `<span class="flag gold">${state.waitYears}년 후</span>` : "");
+    return `<div class="tlcol"><div class="tlrate">${rates[i].toFixed(1)}%</div><div class="tlbar ${cls}" style="height:${h.toFixed(0)}px">${flag}</div><div class="tlyear">${String(y).slice(2)}</div></div>`;
+  }).join("");
+  document.getElementById("tlSub").textContent =
+    `막대 높이는 요율입니다. 지금 신청은 ${yearNowPay}년 ${rateNow.toFixed(1)}%, ${state.waitYears}년 후는 ${yearFuture}년 ${rateFuture.toFixed(1)}% — 같은 개월이라도 요율이 오르면 납부액이 늘어납니다.`;
+
+  // ── 경고 ──
+  const warns = [];
+  if(resNow.capApplied || resFuture.capApplied){
+    const who = resNow.capApplied ? `지금(입력 ${won(state.incomeNow)})` : "";
+    const who2 = resFuture.capApplied ? `${state.waitYears}년 후(입력 ${won(state.incomeFuture)})` : "";
+    warns.push(`${[who,who2].filter(Boolean).join(", ")} 기준소득월액이 상한을 넘어 <b>${won(resNow.capApplied ? resNow.capHigh : resFuture.capHigh)}</b>으로 계산했습니다.` + (state.futureVoluntary ? " (퇴직 후 임의가입은 A값이 상한)" : ""));
+  }
+  const totalMonthsNow = state.monthsSoFar + state.monthsNow;
+  const totalMonthsFut = state.monthsSoFar + state.monthsFuture;
+  if(okNow && totalMonthsNow < 120){
+    warns.push(`지금 추납 후 가입기간이 <b>${totalMonthsNow}개월</b>로 노령연금 최소 가입기간(120개월)에 못 미칩니다. 이 경우 연금액 증가가 아니라 <b>수급권 자체</b>가 달라지는 문제이니 1355 상담이 먼저입니다.`);
+  }
+  if(okFuture && totalMonthsFut < 120){
+    warns.push(`${state.waitYears}년 후 추납 후에도 가입기간이 <b>${totalMonthsFut}개월</b>로 120개월에 못 미칩니다.`);
+  }
+  if(okNow && totalMonthsNow > 480){
+    warns.push(`지금 추납 후 가입기간이 40년을 넘습니다(현재 ${totalMonthsNow}개월). 초과분도 연금액에 반영되지만, 40년 기준 소득대체율 설명과 달라지므로 공단 조회로 확인하세요.`);
+  }
+  if(taxNow.wasted > 0 || taxFuture.wasted > 0){
+    const w = Math.max(taxNow.wasted, taxFuture.wasted);
+    warns.push(`추납보험료가 과세표준보다 커서 <b>${won(w)}</b>만큼 소득공제가 소멸합니다(소득공제는 이월되지 않음). 분할납부로 납부 연도를 나누면 절세 효과가 커질 수 있습니다.`);
+  }
+  if(state.pensionTaxRate > 0){
+    warns.push(`연금소득세 ${state.pensionTaxRate}%를 반영해 월 증가액·회수 기간·순이익을 <b>세후</b>로 계산했습니다.`);
+  }
+  const wb = document.getElementById("warnBox");
+  if(warns.length){ wb.classList.add("show"); wb.innerHTML = "⚠️ " + warns.join("<br>⚠️ "); }
+  else { wb.classList.remove("show"); wb.innerHTML = ""; }
+
+  // ── 세금 상세 ──
+  const isNow = state.taxScenario !== "future";
+  const evSel = isNow ? resNow : resFuture;
+  const tx = isNow ? taxNow : taxFuture;
+  const salarySel = isNow ? state.salaryNow : state.salaryFuture;
+  const employed = state.insuredType === "employed";
+  document.getElementById("salaryLabel").textContent = employed ? "총급여 (연봉)" : "사업소득금액 (연간)";
+  if(document.activeElement !== salaryEl) salaryEl.value = Number(salarySel).toLocaleString("ko-KR");
+  document.getElementById("taxBackpayLabel").textContent = won(evSel.totalCost) + ` (${evSel.rate.toFixed(1)}% × ${evSel.incomeClamped?won(evSel.incomeClamped):"0원"} × ${isNow?state.monthsNow:state.monthsFuture}개월)`;
+
   document.getElementById("taxResultBox").innerHTML = `
-    <div class="resrow"><span class="l">근로소득공제</span><span class="v">${won(laborDeduction)}</span></div>
-    <div class="resrow"><span class="l">인적공제</span><span class="v">${won(personalDeduction)}</span></div>
-    <div class="resrow"><span class="l">정기 국민연금보험료공제 (연간)</span><span class="v">${won(regularPensionDeduction)}</span></div>
-    <div class="resrow"><span class="l">과세표준 (추납 전)</span><span class="v">${won(baseBefore)}</span></div>
-    <div class="resrow"><span class="l">적용 한계세율 구간</span><span class="v">${(rate*100).toFixed(0)}%</span></div>
-    <div class="resrow"><span class="l">과세표준 (추납 후)</span><span class="v">${won(baseAfter)}</span></div>
-    <div class="resrow"><span class="l">산출세액 감소분 (소득세)</span><span class="v">− ${won(incomeTaxSaved)}</span></div>
-    <div class="resrow strong"><span class="l">지방소득세(10%) 포함 총 절감액</span><span class="v">− ${won(totalSaved)}</span></div>
-    <div class="resrow strong"><span class="l">세금 절감 반영 실질 부담액</span><span class="v">${won(netCost)}</span></div>
+    ${employed ? `<div class="resrow"><span class="l">근로소득공제</span><span class="v">${won(tx.laborDed)}</span></div>` : ""}
+    <div class="resrow"><span class="l">인적공제 (${state.dependents}명 × 150만원)</span><span class="v">${won(tx.personal)}</span></div>
+    <div class="resrow"><span class="l">정기 국민연금보험료공제 (연간)</span><span class="v">${won(tx.regularDed)}</span></div>
+    <div class="resrow"><span class="l">과세표준 (추납 전)</span><span class="v">${won(tx.baseBefore)}</span></div>
+    <div class="resrow"><span class="l">적용 한계세율</span><span class="v">${(tx.marginal*100).toFixed(0)}% + 지방소득세</span></div>
+    <div class="resrow"><span class="l">추납보험료 공제 반영</span><span class="v">− ${won(Math.min(evSel.totalCost, tx.baseBefore))}</span></div>
+    <div class="resrow"><span class="l">과세표준 (추납 후)</span><span class="v">${won(tx.baseAfter)}</span></div>
+    <div class="resrow"><span class="l">산출세액 감소분 (소득세)</span><span class="v">− ${won(tx.saved)}</span></div>
+    <div class="resrow strong"><span class="l">지방소득세 포함 총 절감액</span><span class="v">− ${won(tx.totalSaved)}</span></div>
+    <div class="resrow strong"><span class="l">세금 절감 반영 실질 부담액</span><span class="v">${won(tx.netCost)}</span></div>
   `;
 
+  // 토글 스타일
+  document.getElementById("taxScenarioNow").className = "toggle-btn" + (isNow ? " active-teal" : "");
+  document.getElementById("taxScenarioFuture").className = "toggle-btn" + (!isNow ? " active-gold" : "");
+  document.getElementById("insuredEmployed").className = "toggle-btn" + (employed ? " active-navy" : "");
+  document.getElementById("insuredLocal").className = "toggle-btn" + (!employed ? " active-navy" : "");
+
+  // ── 계산 방식·한계 ──
   document.getElementById("notesBox").innerHTML = `
-    <li>보험료율은 2026년 9.5%에서 2033년 13%까지 매년 0.5%p씩 오르는 스케줄을 반영합니다. 지금 시나리오는 ${yearNow}년 요율(${rateNow}%), N년 후 시나리오는 ${yearFuture}년 요율(${rateFuture}%)이 자동 적용됩니다.</li>
-    <li>연금 증가분은 (소득대체율÷2)×추납월수×(A값+기준소득월액)÷480 근사식으로 계산되는 단순화된 한계 증가분 추정치입니다.</li>
-    <li>"현재 예상 월 연금액"은 추납 전/후 총액 표시에만 쓰이며, 국민연금공단 &lt;내 연금 알아보기&gt; 조회값을 넣으면 더 정확합니다.</li>
-    <li>추납 가능 기간은 2020년 이후 최대 10년(120개월)으로 제한되며, 실제 대상 여부·한도는 가입 이력에 따라 다릅니다.</li>
-    <li>대기 기간 동안의 물가상승·화폐가치 변화, 분할납부 시 이자 유사 비용 등은 반영하지 않은 현재가치 기준 단순 비교입니다.</li>
-    <li>정확한 의사결정은 반드시 국민연금공단(국번 없이 1355) 상담을 통해 확인하시기 바랍니다.</li>
-    <li>소득공제·절세 계산은 근로소득공제·인적공제·정기 국민연금보험료공제만 반영한 단순화된 추정치입니다. 건강보험료 등 다른 공제, 세액공제 항목은 빠져 있습니다.</li>
-    <li>이 페이지는 입력값을 서버로 보내지 않고 브라우저 안에서만 계산합니다.</li>
+    <li><b>보험료율</b>은 2026년 9.5%에서 2033년 13%까지 매년 0.5%p 오르는 스케줄을 반영했습니다. 추납보험료는 <b>기준소득월액(신청월) × 납부기한이 속한 달의 요율 × 개월 수</b>로 계산하고 10원 미만은 버립니다(국민연금법 제92조③).</li>
+    <li><b>추납 한도</b>는 10년 미만, 즉 최대 <b>119개월</b>입니다. 내 가입이력에 추납 대상기간(납부예외·적용제외·군복무)이 있어야 하고, 신청 시점에 가입자 자격이 있어야 합니다.</li>
+    <li><b>월 연금 증가액</b>은 (소득대체율÷2)×(A값+기준소득월액)÷480 × 개월의 근사식입니다. 가입 1년마다 (A값+기준소득월액)/2의 1%(소득대체율 43% 기준 1.075%)씩 늘어나는 기본연금액 구조와 같아서, 가입기간 10~20년 구간(지급률 50~100%)에서도 증가분 자체는 같습니다.</li>
+    <li>실제 급여는 연도별 계수(2000년대 이전 가입기간은 더 높은 소득대체율 계수)와 B값 재평가를 함께 적용하므로, <b>추납 개월의 연도 구성에 따라 증가액이 조금 달라집니다</b>. 여기서는 2026년 계수(43%)로 단순화했습니다.</li>
+    <li>모든 금액은 <b>2026년 값(오늘 돈)</b> 기준입니다. 미래 시점의 A값·기준소득월액 상한은 명목으로 오르지만 연금액도 같은 비율로 재평가되므로 상쇄된다고 보고 넣지 않았습니다. 명목 미래값으로 보면 두 시나리오 모두 커집니다.</li>
+    <li>대기 기간의 물가·임금 상승, 미루는 동안 납부액을 굴릴 수 있는 <b>기회비용(이자)</b>, 분할납부 이자는 반영하지 않았습니다. 세전·세후 모두 단순 합계 비교입니다.</li>
+    <li><b>소득공제</b>는 근로소득공제(또는 사업소득금액)·인적공제·정기 연금보험료공제·추납보험료공제만 반영했습니다. 건강보험료, 세액공제(연금저축·IRP), 다른 소득공제는 빠져 있습니다.</li>
+    <li>부양가족연금액(배우자 연 306,630원 등)과 최종 5년 평균소득 상한 규정은 넣지 않았습니다. 추납 증가분에는 영향이 없습니다.</li>
+    <li>정확한 의사결정은 국민연금공단(국번 없이 1355) &lt;내 연금 알아보기&gt;의 <b>추납 가능기간·추납 후 예상연금</b> 조회로 확인하세요.</li>
   `;
+}
+
+function buildSummary(){
+  const yearNowPay = (DEC_SPECIAL && state.decSpecialPay) ? NOW_YEAR : NOW_YEAR + (DEC_SPECIAL ? 1 : 0);
+  const yearFuture = NOW_YEAR + state.waitYears;
+  const a = evaluate(state.incomeNow, state.monthsNow, yearNowPay, {});
+  const b = evaluate(state.incomeFuture, state.monthsFuture, yearFuture, {voluntary: state.futureVoluntary});
+  const ta = computeTax(a, state.salaryNow), tb = computeTax(b, state.salaryFuture);
+  const line = (n, r, t, months) => `${n}: ${r.rate.toFixed(1)}% · ${months}개월 · 납부 ${won(r.totalCost)} · 월 +${won(r.monthlyGain)} · 회수 ${isFinite(r.breakEvenMonths)?(r.breakEvenMonths/12).toFixed(1)+"년":"-"}(${isFinite(r.breakEvenMonths)?(state.payoutAge+r.breakEvenMonths/12).toFixed(1)+"세":"-"}) · ${state.horizonYears}년 순이익 ${won(r.net+t.totalSaved)}`;
+  return `[국민연금 추납 시뮬레이터] ${NOW_YEAR}년 기준\n` +
+    line(`지금 추납(${yearNowPay})`, a, ta, state.monthsNow) + "\n" +
+    line(`${state.waitYears}년 후 추납(${yearFuture})`, b, tb, state.monthsFuture) + "\n" +
+    `기준: A값 ${won(state.aValue)}, 소득대체율 ${state.replaceRate}%, 가입 ${state.monthsSoFar}개월, 수급 ${state.payoutAge}세\n` +
+    `※ 참고용 추정 — 최종 확인은 국민연금공단 1355`;
 }
 
 render();
