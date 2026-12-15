@@ -117,7 +117,7 @@
     }
     .dlbtn-alt:hover { background: var(--accent-bg); }
 
-    /* ── 최신 업데이트 안내 ─────────────────── */
+    /* ── 안내 박스 ─────────────────── */
     .upd {
       display: flex; flex-wrap: wrap; align-items: center; gap: 9px 14px;
       margin-top: 14px; padding: 12px 14px; border-radius: 14px;
@@ -430,15 +430,7 @@
   </div>
 
   <div class="small-print">
-    <h2>최신 업데이트</h2>
-    <p class="sec-sub">최근에 바뀐 내용입니다. 안드로이드는 새 APK를 덮어 설치하고, 아이폰 웹앱은 열 때 자동으로 최신으로 바뀝니다.</p>
-    <ul class="changelog">
-      <li class="new"><span class="cl-date">2026-12-15</span>📱 <b>카톡큐티 v2 안드로이드 앱(APK v2.0)</b>을 올렸습니다. → <a href="katok-qt-v2.0.apk" download rel="nofollow">katok-qt-v2.0.apk 내려받기</a> — 웹앱 화면과 매일 말씀·서체를 그대로 앱 안에 넣어 <b>인터넷 없이</b> 열립니다. 낭독은 폰에 설치된 <b>한국어 음성(Android TTS)</b>으로 읽고, <b>책갈피·묵상 메모는 폰 안(localStorage)에만</b> 저장됩니다. 낮·밤 테마는 폰 설정을 따라가고 상태바 색도 함께 바뀝니다. 설치 파일 약 793KB, <b>인터넷 권한을 요청하지 않습니다</b>. 패키지(<code>dev.pages.zuvor.kakaotalkqt2</code>)가 v1.10과 달라 <b>두 앱을 함께 설치</b>할 수 있습니다.</li>
-      <li><span class="cl-date">2026-12-15</span>📖 <b>카톡큐티 v2</b> 웹앱을 올렸습니다. <a href="v2/">바로 열기</a> — 매일 말씀 <b>전체 검색</b>(단어·성경 구절·제목), 3일 보관함, 글자 크기·테마, <b>낭독(속도 조절)</b>, 책갈피와 묵상 메모, 카톡 붙여넣기용 복사.</li>
-      <li class="new"><span class="cl-date">2026-12-08</span>🍎 <b>아이폰(iOS) 사파리 웹앱 지원 추가</b> — 앱스토어·APK 설치 없이 <code>/qt/app/</code>에서 <b>오늘의 말씀 · 최근 3일 보관함 · 음성 듣기 · 북마크 · 묵상 메모</b>를 그대로 씁니다. 사파리 <code>공유 → 홈 화면에 추가</code>로 앱처럼 실행되고, 한 번 열어 두면 말씀이 기기에 저장되어 오프라인에서도 열립니다. 글자 크기는 <b>기본 22px</b>로 크게 시작하고 ⚙️ 설정에서 15~30px로 바꿀 수 있습니다. → <a href="app/">아이폰 웹앱 열기</a></li>
-      <li><span class="cl-date">2026-12-04</span>🤖 <b>안드로이드 v1.10</b> — 파일 크기 표기 통일(약 274KB = 280,208바이트), 닫힌 시트 접근성(inert)·음성 종료 감지·오프라인 준비 표시 개선, 날짜와 제목 사이 빈 줄이 있는 편도 제목을 뽑도록 보정.</li>
-    </ul>
-    <h2 style="margin-top:22px">받은 파일 확인</h2>
+    <h2>받은 파일 확인</h2>
     <div class="verify">
       <p>다른 곳에서 받은 파일과 구별하려면 아래 값과 비교하세요. (터미널: <code class="code">sha256sum katok-qt-v2.0.apk</code>)</p>
       <dl>
