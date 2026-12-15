@@ -265,6 +265,34 @@
     .rating-text strong { display: block; font-size: 13px; }
     .rating-text span { color: var(--muted); }
 
+    /* 출연 영상 */
+    .vid-grid { display: grid; gap: 10px; margin-top: 14px; }
+    @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; } }
+    .vid {
+      display: block; text-decoration: none; color: var(--text);
+      background: var(--quote); border: 1px solid var(--border); border-radius: 14px;
+      padding: 13px 15px 12px;
+    }
+    .vid:hover { border-color: var(--accent); }
+    .vid:hover .vid-title { color: var(--accent); }
+    .vid-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+    .vid-play {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto;
+      background: var(--accent); color: #fff; font-size: 9px; font-weight: 800;
+    }
+    @media (prefers-color-scheme: dark) { .vid-play { color: #0f131a; } }
+    .vid-series { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .2px; }
+    .vid-dur { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .vid-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .vid-channel {
+      display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
+      font-size: 12.5px; font-weight: 700; text-decoration: none;
+      border: 1px solid var(--border); border-radius: 999px; padding: 6px 13px;
+      background: var(--quote); color: var(--text);
+    }
+    .vid-channel:hover { border-color: var(--accent); color: var(--accent); }
+
     /* 연락처 */
     .contact-list { display: grid; gap: 9px; margin-top: 14px; }
     @media (min-width: 620px) { .contact-list { grid-template-columns: 1fr 1fr; } }
@@ -655,6 +683,31 @@
       </div>
     </div>
     <p class="note">기관 이름과 건수는 국민연금공단 교육등록의 교육장소명 기준입니다. 2025년 실적은 이 목록에 포함하지 않았습니다.</p>
+  </section>
+
+  <section class="card" aria-labelledby="about-videos">
+    <h2 id="about-videos"><span class="h-emoji">📺</span> 출연 영상 · 중앙노후준비지원센터 유튜브</h2>
+    <p class="lede">국민연금공단 중앙노후준비지원센터 공식 유튜브 <strong>[재무의참견]</strong> 시리즈에 출연했습니다. 실제 상담 사례를 숫자로 풀어낸 4편입니다.</p>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=zM66KypptTs" target="_blank" rel="noopener">
+        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 1편</span><span class="vid-dur">10:59</span></span>
+        <span class="vid-title">연금만으로 부족한 생활비, '이것'으로 채우세요</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=oEp7dyqCeYw" target="_blank" rel="noopener">
+        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 2편</span><span class="vid-dur">11:28</span></span>
+        <span class="vid-title">총 자산 5억 6천, 노후에 충분할까요?</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=s0S94KmpAVI" target="_blank" rel="noopener">
+        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 3편</span><span class="vid-dur">14:08</span></span>
+        <span class="vid-title">노후 생활비 월 210만 원, 대출 갚고 자녀 지원하면서 가능할까요?</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=eroWaMv537o" target="_blank" rel="noopener">
+        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 4편</span><span class="vid-dur">12:16</span></span>
+        <span class="vid-title">월급 250 그대로 매달 40만 원 더 저축하고 유럽여행 가는 법</span>
+      </a>
+    </div>
+    <a class="vid-channel" href="https://www.youtube.com/@CSA_nps" target="_blank" rel="noopener">📺 중앙노후준비지원센터 공식 채널 @CSA_nps <span aria-hidden="true">↗</span></a>
+    <p class="note">영상은 국민연금공단 중앙노후준비지원센터 공식 채널(2026년 11월 공개)에서 볼 수 있습니다.</p>
   </section>
 
   <section class="card" aria-labelledby="about-reviews">
