@@ -106,7 +106,7 @@
   table.cmp thead th.a { color:var(--teal); }
   table.cmp thead th.b { color:var(--gold); }
   table.cmp td { color:var(--ink); font-weight:700; font-variant-numeric:tabular-nums; }
-  table.cmp td.win { background:var(--tealSoft); border-radius:6px; }
+  table.cmp td.win { background:var(--tealSoft); }
   table.cmp tr.key td { font-size:14px; font-weight:800; border-top:1px solid var(--line); }
   table.cmp tr.key td:first-child { color:var(--ink); font-weight:700; }
   table.cmp td.muted { color:var(--inkSoft); font-weight:600; }
@@ -124,9 +124,9 @@
   .bgroup { margin-bottom:14px; }
   .bgroup .bt { font-size:12px; font-weight:800; color:var(--inkSoft); margin-bottom:6px; display:flex; justify-content:space-between; }
   .brow { display:flex; align-items:center; gap:9px; margin-bottom:6px; }
-  .brow .bl { flex:0 0 74px; font-size:11.5px; color:var(--inkSoft); font-weight:600; }
+  .brow .bl { flex:0 0 88px; font-size:11px; color:var(--inkSoft); font-weight:600; line-height:1.3; }
   .brow .btrack { flex:1; height:16px; background:var(--bar); border-radius:5px; overflow:hidden; position:relative; }
-  .brow .bfill { height:100%; border-radius:5px; transition:width .25s ease; }
+  .brow .bfill { display:block; height:100%; border-radius:5px; transition:width .25s ease; }
   .brow .bv { flex:0 0 96px; text-align:right; font-size:11.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
   .bfill.cost { background:var(--red); opacity:.72; }
   .bfill.net { background:var(--teal); }
@@ -149,12 +149,12 @@
   .tl { display:flex; align-items:flex-end; gap:6px; padding:8px 2px 0; }
   .tlcol { flex:1; text-align:center; }
   .tlbar { width:100%; border-radius:5px 5px 0 0; background:var(--bar); border:1px solid var(--line); border-bottom:none; position:relative; }
-  .tlbar.now { background:var(--tealSoft); border-color:var(--teal); }
-  .tlbar.fut { background:var(--goldSoft); border-color:var(--gold); }
+  .tlbar.now { background:linear-gradient(180deg, var(--teal) 0%, var(--tealSoft) 100%); border-color:var(--teal); }
+  .tlbar.fut { background:linear-gradient(180deg, var(--gold) 0%, var(--goldSoft) 100%); border-color:var(--gold); }
   .tlrate { font-size:10.5px; font-weight:800; color:var(--ink); margin-bottom:3px; }
   .tlyear { font-size:10.5px; color:var(--inkSoft); margin-top:4px; font-weight:600; }
-  .tlbar .flag { position:absolute; top:-17px; left:50%; transform:translateX(-50%); font-size:9.5px; font-weight:800; white-space:nowrap; color:var(--teal); }
-  .tlbar .flag.gold { color:var(--gold); }
+  .tlflag { margin-top:3px; font-size:9.5px; font-weight:800; color:var(--teal); min-height:13px; }
+  .tlflag.gold { color:var(--gold); }
 
   /* 세금 */
   .tax-grid { grid-template-columns:minmax(240px,300px) 1fr; gap:16px; align-items:start; }
@@ -205,7 +205,7 @@
     h1 { font-size:22px; }
     h2 { font-size:18px; }
     .site-nav .home { margin-left:0; }
-    .brow .bl { flex:0 0 58px; font-size:10.5px; }
+    .brow .bl { flex:0 0 72px; font-size:10px; }
     .brow .bv { flex:0 0 82px; font-size:10.5px; }
     .berow .lab { flex:0 0 96px; font-size:10.5px; }
     .bescale { margin:0 106px 0 66px; }
@@ -786,8 +786,8 @@ function render(){
     const isNow = y === yearNowPay;
     const isFut = y === yearFuture && yearFuture !== yearNowPay;
     const cls = isNow ? "now" : (isFut ? "fut" : "");
-    const flag = isNow ? `<span class="flag">지금</span>` : (isFut ? `<span class="flag gold">${state.waitYears}년 후</span>` : "");
-    return `<div class="tlcol"><div class="tlrate">${rates[i].toFixed(1)}%</div><div class="tlbar ${cls}" style="height:${h.toFixed(0)}px">${flag}</div><div class="tlyear">${String(y).slice(2)}</div></div>`;
+    const flag = isNow ? `<div class="tlflag">지금</div>` : (isFut ? `<div class="tlflag gold">${state.waitYears}년 후</div>` : `<div class="tlflag"></div>`);
+    return `<div class="tlcol"><div class="tlrate">${rates[i].toFixed(1)}%</div><div class="tlbar ${cls}" style="height:${h.toFixed(0)}px"></div><div class="tlyear">${String(y).slice(2)}</div>${flag}</div>`;
   }).join("");
   document.getElementById("tlSub").textContent =
     `막대 높이는 요율입니다. 지금 신청은 ${yearNowPay}년 ${rateNow.toFixed(1)}%, ${state.waitYears}년 후는 ${yearFuture}년 ${rateFuture.toFixed(1)}% — 같은 개월이라도 요율이 오르면 납부액이 늘어납니다.`;
