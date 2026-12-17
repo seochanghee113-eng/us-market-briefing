@@ -8,6 +8,14 @@
   <meta name="keywords" content="코스피, 코스닥, 국내증시, 국내장마감, 증시마감, 외국인순매도, 기타법인, SK하이닉스 자사주, 삼성전자, D램 가격, 주가누르기방지법, 지주사, 증권, 유통, LG에너지솔루션, 보안주, 코오롱티슈진, 경상수지, 원달러환율, 국고채, 기릿의 주식노트, 한경 코리아마켓, FOMC, 동시만기" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-08-kr" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -68,7 +76,20 @@
     .pt { margin: 16px 0 4px; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
     .pt b.lab { display: inline-block; font-size: 11.5px; letter-spacing: .3px; color: #6d28d9; margin-bottom: 4px; }
     .pt b.lab.gray { color: #64748b; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -123,7 +144,7 @@
     </table>
     <p class="note">거래대금은 전날(15조880억·6조7,980억)보다 줄었습니다. 지수가 2% 올랐는데 거래는 오히려 마른 하루였습니다. 코스닥에는 상한가 8개·하한가 1개가 나왔습니다.</p>
     <figure class="card-fig">
-      <img src="../charts/kr-issues-2026-12-08.png" alt="12월 8일 국내장 이슈 요약 카드 — 개장 하락을 뒤집은 반등, 업종 회전, 수급" />
+      <img decoding="async" loading="eager" src="../charts/kr-issues-2026-12-08.webp" alt="12월 8일 국내장 이슈 요약 카드 — 개장 하락을 뒤집은 반등, 업종 회전, 수급" width="2400" height="1440" />
       <figcaption>한 장 요약 — ① 5,105.98에서 5,328.41로, 종가가 곧 고가 ② 전날 1등(운송·창고)이 오늘 하위로 ③ 받아낸 것은 기타법인 +9,142억(회사 자사주).</figcaption>
     </figure>
   </div>
@@ -139,14 +160,14 @@
     </table>
     <p>외국인 매도는 12/4 -9,265억원, 12/7 -5,891억원, 12/8 -1조65억원으로 사흘째 이어졌고, 규모는 오히려 커졌습니다. 그 매물을 받아낸 것이 기타법인입니다. SK하이닉스가 자사주 일일 매수 주문을 종전 35만 주에서 70만 주로 늘렸고(11/30부터), 전날까지 신고 수량의 75.4%를 체결했습니다. 12/7 +8,917억원에 이어 이틀 연속 1조원 가까운 매수입니다. 다만 외국인은 코스피200 선물도 3,900억원 순매도(15:22)해, 현물과 선물을 같은 방향으로 팔고 있습니다.</p>
     <p><strong>업종은 순환매였습니다.</strong> 유통 +4.29%, 금속 +3.86%, 증권 +3.52%, 전기·가스 +3.19%, IT서비스 +3.08%가 올랐고, 음식료·담배 -1.04%만 1%대 하락했습니다. 전날 1등이던 운송·창고(+3.75%)가 오늘 -0.26%로 하위로 밀렸습니다. 코스닥에서는 에코프로비엠 +11.83%, 에코프로 +8.66%, 주성엔지니어링 +6.46%가 지수를 끌었고, 기관이 838억원을 순매수했습니다.</p>
-    <img src="../charts/kr-flow-2026-12-08.png" alt="투자자별 순매수와 코스피 업종별 등락률" />
+    <img decoding="async" loading="lazy" src="../charts/kr-flow-2026-12-08.webp" alt="투자자별 순매수와 코스피 업종별 등락률" width="1950" height="1140" />
     <p class="note">차트 2 — 투자자별 순매수와 업종별 등락률. 수급은 정규장 KRX 집계(연합뉴스, 15:35 기준)입니다. 집계 기준에 따라 숫자가 갈립니다: KRX+넥스트레이드 합산 기준으로는 외국인 -9,432억·기관 +3,041억·개인 -2,678억·기타법인 +9,041억이었습니다(머니투데이·뉴스핌).</p>
     <p><strong>미국장과의 커플링.</strong> 간밤 뉴욕은 S&amp;P500 -1.02%, 나스닥 -1.49%, 필라델피아 반도체 -3.96%였습니다. SK하이닉스 ADR -5.78%, 마이크론 -6.73%, 샌디스크 -11.35%까지 밀렸으니 국내 반도체의 갭다운은 자연스러웠습니다. 그런데 종가로 가면 삼성전자 +0.81%, SK하이닉스 +2.92%로 방향이 뒤집혔습니다. 하루 만에 갭과 종가가 반대로 간 날이고, 그 사이에 있었던 것은 미국 시장이 아니라 국내 재료(가격 인상·정책)였습니다.</p>
   </div>
 
   <div class="box">
     <h2>기술적 위치 — 5일선에 3.7P 못 미친 종가</h2>
-    <img src="../charts/kr-indices-2026-12-08.png" alt="코스피·코스닥 1년 추이와 이동평균선 차트" />
+    <img decoding="async" loading="lazy" src="../charts/kr-indices-2026-12-08.webp" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="1800" height="2130" />
     <p>코스피는 20일선(5,118) 위에 있고 5일선(5,332)·60일선(5,841)·200일선(6,518) 아래입니다. 오늘 종가는 5일선에 3.7P 모자랐습니다. 20일선 위(+4.1%)라는 사실이 11월 말 이후 반등 구조가 아직 살아 있다는 근거이고, 5일선 회복은 아직 확인되지 않았습니다. 6월 22일 고점(9,114.55) 대비 -41.5%, 200일선보다 18.3% 낮습니다. 코스닥은 5일선(727)·20일선(692) 위, 60일선(760)·200일선(926) 아래입니다. 지지선은 오늘 저점 5,105, 회복 확인은 5,332 다음 5,400 구간입니다.</p>
     <p class="note">차트 3 — 코스피·코스닥 1년 추이와 이동평균. 이동평균은 Yahoo Finance 종가(^KS11·^KQ11) 기준 자체 계산입니다.</p>
   </div>
@@ -188,7 +209,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/kr-girit-factcheck-2026-12-08.png" alt="기릿의 주식노트 12/7 영상 핵심 포인트와 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/kr-girit-factcheck-2026-12-08.webp" alt="기릿의 주식노트 12/7 영상 핵심 포인트와 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 「기릿의 주식노트」 12/7 영상의 핵심 포인트 3가지(보안주 피날레 · 엔캐리 관문 · 낸드/D램 분리)를 오늘 종가·수급·환율에 놓고 정리했습니다.</figcaption>
     </figure>
   </div>
@@ -219,7 +240,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/kr-hk-factcheck-2026-12-08.png" alt="한경 코리아마켓 12/7 마감 영상·12/8 모닝루틴 핵심 요약과 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/kr-hk-factcheck-2026-12-08.webp" alt="한경 코리아마켓 12/7 마감 영상·12/8 모닝루틴 핵심 요약과 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 「한경 코리아마켓」 12/7 마감 영상과 12/8 모닝루틴·A19의 핵심 포인트 3가지(수급 주도 반등 · 반바지→소보로 · 정책 재료의 수명)를 오늘 종가에 놓고 정리했습니다.</figcaption>
     </figure>
   </div>

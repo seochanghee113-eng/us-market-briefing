@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <link rel="alternate" type="application/rss+xml" title="서창희 공식 홈페이지 — 데일리 시장 리포트 RSS" href="https://zuvor.pages.dev/rss.xml" />
   <!-- SUBSCRIBE_ASSETS : 구독 폼 공통 스타일·스크립트 — 정기 리포트 갱신 시 삭제 금지 -->
   <link rel="stylesheet" href="./assets/subscribe.css" />
@@ -274,6 +282,7 @@
       --up: #dc2626; --up-bg: rgba(220,38,38,0.09);
       --down: #2563eb; --down-bg: rgba(37,99,235,0.09);
       --fear: #d97706; --fear-bg: rgba(217,119,6,0.12);
+      --neutral: #64748b; --neutral-bg: rgba(100,116,139,0.12);
       --kr: #b91c1c; --kr-bg: #fee2e2;
       --us: #1d4ed8; --us-bg: #dbeafe;
       --navy: #0f2a4a;
@@ -285,6 +294,7 @@
         --up: #f87171; --up-bg: rgba(248,113,113,0.14);
         --down: #60a5fa; --down-bg: rgba(96,165,250,0.14);
         --fear: #fbbf24; --fear-bg: rgba(251,191,36,0.15);
+        --neutral: #94a3b8; --neutral-bg: rgba(148,163,184,0.18);
         --kr: #fca5a5; --kr-bg: rgba(248,113,113,0.16);
         --us: #93c5fd; --us-bg: rgba(96,165,250,0.16);
         --navy: #dbeafe;
@@ -400,6 +410,8 @@
     .up { color: var(--up); background: var(--up-bg); }
     .down { color: var(--down); background: var(--down-bg); }
     .fear { color: var(--fear); background: var(--fear-bg); }
+    /* 상태값(상승·하락이 아닌 서술형 배지)은 회색 — 2026-12-17 신설 */
+    .neutral { color: var(--neutral); background: var(--neutral-bg); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
 
     /* KPI_HISTORY_CHART_START : 지표 카드 클릭 → 5년 변동 차트 모달(휠·핀치 확대축소, 드래그 이동)
@@ -608,7 +620,7 @@
     <span class="official-badge">OFFICIAL WEBSITE · 서창희 공식 홈페이지</span>
     <div class="hero-body">
       <figure class="hero-photo">
-        <img src="./assets/profile.jpg" alt="서창희 노후준비강사 프로필 사진" width="336" height="490" loading="eager" />
+        <img decoding="async" src="./assets/profile.webp" alt="서창희 노후준비강사 프로필 사진" width="336" height="490" loading="eager" />
         <figcaption>국민연금공단 노후준비강사</figcaption>
       </figure>
       <div class="hero-intro">
@@ -632,7 +644,7 @@
         <div class="hero-actions">
           <a class="btn btn-primary" href="./request.html">📅 강의 신청하기</a>
           <a class="btn btn-ghost" href="#latest">📊 지난 리포트 보기</a>
-          <a class="btn btn-ghost" href="#tools">🧰 생활·금융 도구 8종</a>
+          <a class="btn btn-ghost" href="#tools">🧰 생활·금융 도구 9종</a>
           <a class="btn btn-ghost" href="./future/">🌐 5년 후의 미래</a>
         </div>
         <p class="hero-note">국민연금공단 노후준비서비스 강의는 무료입니다. 기관 담당자는 ‘강의 신청’에서 희망 날짜·시간·주제를 남겨 주세요.</p>
@@ -667,21 +679,21 @@
     <div class="kpi"><div class="kpi-name">다우존스 (12/16 종가)</div><div class="kpi-val">47,916.42</div><span class="badge up">+0.43%</span><div class="kpi-sub">+202.91P · 5거래일 연속 하락을 끊었다 · 연초 대비 -0.31%</div></div>
     <div class="kpi"><div class="kpi-name">S&amp;P500 (12/16 종가)</div><div class="kpi-val">6,974.08</div><span class="badge up">+1.17%</span><div class="kpi-sub">10/6 고점 -10.8% · 200일선 -5.4% · 연초 대비 +1.88%</div></div>
     <div class="kpi"><div class="kpi-name">나스닥 (12/16 종가)</div><div class="kpi-val">23,448.50</div><span class="badge up">+1.48%</span><div class="kpi-sub">+342.07P · 연초 대비 +0.89% · SOX +5.99%(30종목 상승)</div></div>
-    <div class="kpi"><div class="kpi-name">CNN 공포·탐욕</div><div class="kpi-val">22.6</div><span class="badge down">극단적 공포</span><div class="kpi-sub">전일 22.1 · 1주 전 27.9 · 1개월 전 31.1 · VIX 23.77</div></div>
+    <div class="kpi"><div class="kpi-name">CNN 공포·탐욕</div><div class="kpi-val">22.6</div><span class="badge neutral">극단적 공포</span><div class="kpi-sub">전일 22.1 · 1주 전 27.9 · 1개월 전 31.1 · VIX 23.77</div></div>
     <div class="kpi"><div class="kpi-name">필라델피아 반도체 (SOX)</div><div class="kpi-val">9,369.93</div><span class="badge up">+5.99%</span><div class="kpi-sub">12/16 종가 +529.74P · 연초 대비 +32.3% · 6/22 고점 -36.1%</div></div>
-    <div class="kpi"><div class="kpi-name">미 10년 / 2년물</div><div class="kpi-val">4.90% / 4.71%</div><span class="badge down">+6bp / +4bp</span><div class="kpi-sub">30년 5.30% · 달러 106.56(21개월 최고) · 1월 인상 82.7%</div></div>
-    <div class="kpi"><div class="kpi-name">원/달러 (주간거래)</div><div class="kpi-val">1,344.8원</div><span class="badge down">-5.2원(강세)</span><div class="kpi-sub">12/17 15:30 종가 · 약 1개월 만에 1,350원 하회 · 외국인 -4,820억(10거래일 연속)</div></div>
-    <div class="kpi"><div class="kpi-name">원/엔 (100엔)</div><div class="kpi-val">831.49원</div><span class="badge down">-4.85원(엔 약세)</span><div class="kpi-sub">100엔당 원화 · 전일 836.34원(12/16) · 12/17 16:35 하나은행 고시</div></div>
+    <div class="kpi"><div class="kpi-name">미 10년 / 2년물</div><div class="kpi-val">4.90% / 4.71%</div><span class="badge up">+6bp / +4bp</span><div class="kpi-sub">30년 5.30% · 달러 106.56(21개월 최고) · 1월 인상 82.7%</div></div>
+    <div class="kpi"><div class="kpi-name">원/달러 (매매기준율)</div><div class="kpi-val">1,347.50원</div><span class="badge down">-9.0원(강세)</span><div class="kpi-sub">12/17 네이버 금융 고시 · 전일 1,356.5원 · 주간거래 15:30 종가 1,344.8원 · 차트와 같은 원천</div></div>
+    <div class="kpi"><div class="kpi-name">원/엔 (100엔, 매매기준율)</div><div class="kpi-val">831.41원</div><span class="badge down">-4.93원(엔 약세)</span><div class="kpi-sub">100엔당 원화 · 전일 836.34원(12/16) · 네이버 금융 고시 · 하나은행 16:35 고시 831.49원 · 차트와 같은 원천</div></div>
   </section>
 
-  <!-- KPI_HISTORY_CHART_START : 지표 7칸 클릭 → 5년 변동 차트 모달. 아래 스크립트가 카드에 클릭·키보드 동작을 붙인다.
+  <!-- KPI_HISTORY_CHART_START : 지표 8칸 클릭 → 5년 변동 차트 모달. 아래 스크립트가 카드에 클릭·키보드 동작을 붙인다.
        정기 리포트 갱신 시 이 블록은 삭제·변형하지 않는다. -->
   <div class="kpic-modal" id="kpicModal" aria-hidden="true">
     <div class="kpic-backdrop" data-kpic-close></div>
     <div class="kpic-panel" role="dialog" aria-modal="true" aria-labelledby="kpicTitle" aria-describedby="kpicMeta">
       <div class="kpic-head">
         <div>
-          <div class="kpic-kicker">📈 5년 변동 차트</div>
+          <div class="kpic-kicker" id="kpicKicker">📈 5년 변동 차트</div>
           <h3 class="kpic-title" id="kpicTitle">지표</h3>
           <div class="kpic-meta" id="kpicMeta">—</div>
         </div>
@@ -713,7 +725,7 @@
   <h2 class="section-title">🆕 최신 리포트</h2>
   <div class="post-list">
     <a class="post-card" href="./posts/2026-12-17-kr.html">
-      <div class="thumb"><img src="charts/kr-indices-2026-12-17.png" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="2000" height="1350" loading="lazy" decoding="async" /></div>
+      <div class="thumb"><img src="charts/kr-indices-2026-12-17.webp" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="2000" height="1350" loading="lazy" decoding="async" /></div>
       <div class="post-body">
         <div class="cats"><span class="cat kr">🇰🇷 국내장 마감</span><span class="cat fact">🔎 기릿·한경 핵심 포인트</span><span class="post-date">2026.12.17 (목) 17:20</span></div>
         <div class="post-title">자사주 20조가 끝난 첫날 — 5,150을 받아낸 건 기관 8,367억이었다</div>
@@ -722,7 +734,7 @@
       </div>
     </a>
     <a class="post-card" href="./posts/2026-12-17.html">
-      <div class="thumb"><img src="charts/indices-2026-12-17.png" alt="12월 16일 지수별 등락률과 이동평균선 위치, 반도체 종목 등락 차트" width="1800" height="1350" loading="lazy" decoding="async" /></div>
+      <div class="thumb"><img src="charts/indices-2026-12-17.webp" alt="12월 16일 지수별 등락률과 이동평균선 위치, 반도체 종목 등락 차트" width="1800" height="1350" loading="lazy" decoding="async" /></div>
       <div class="post-body">
         <div class="cats"><span class="cat us">🇺🇸 미국장</span><span class="cat fact">🔎 기릿·한경 핵심 포인트</span><span class="post-date">2026.12.17 (목) 07:30</span></div>
         <div class="post-title">반도체가 지수를 살렸다 — 그런데 금리·달러·공포지수는 반대로 갔다</div>
@@ -731,7 +743,7 @@
       </div>
     </a>
     <a class="post-card" href="./posts/2026-12-16-kr.html">
-      <div class="thumb"><img src="charts/kr-indices-2026-12-16.png" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="2000" height="1350" loading="lazy" decoding="async" /></div>
+      <div class="thumb"><img src="charts/kr-indices-2026-12-16.webp" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="2000" height="1350" loading="lazy" decoding="async" /></div>
       <div class="post-body">
         <div class="cats"><span class="cat kr">🇰🇷 국내장 마감</span><span class="cat fact">🔎 기릿·한경 핵심 포인트</span><span class="post-date">2026.12.16 (수) 17:45</span></div>
         <div class="post-title">아침 4,862, 점심 5,070 — 5,000선을 두 번 지킨 건 반도체와 기타법인이었다</div>
@@ -740,7 +752,7 @@
       </div>
     </a>
     <a class="post-card" href="./posts/2026-12-16.html">
-      <div class="thumb"><img src="charts/indices-2026-12-16.png" alt="12월 15일 지수별 등락률과 장중 고점 대비 종가, 주요 종목 등락 차트" width="1800" height="1350" loading="lazy" decoding="async" /></div>
+      <div class="thumb"><img src="charts/indices-2026-12-16.webp" alt="12월 15일 지수별 등락률과 장중 고점 대비 종가, 주요 종목 등락 차트" width="1800" height="1350" loading="lazy" decoding="async" /></div>
       <div class="post-body">
         <div class="cats"><span class="cat us">🇺🇸 미국장</span><span class="cat fact">🔎 기릿·한경 핵심 포인트</span><span class="post-date">2026.12.16 (수) 07:30</span></div>
         <div class="post-title">금리는 내렸는데 다우는 786p 빠졌다 — 올해 상승분을 모두 토해낸 날</div>
@@ -751,7 +763,7 @@
     <a class="post-card post-card--all" href="./archive/">
       <div class="post-body">
         <div class="post-title">지난 리포트 전체 보기 · 키워드 검색</div>
-        <div class="post-sum">지난 데일리 리포트 전체와 칼럼·도구 8종을 제목과 키워드로 찾습니다. 카테고리(미국장·국내장·칼럼·도구)와 날짜별 아카이브도 함께 있습니다.</div>
+        <div class="post-sum">지난 데일리 리포트 전체와 칼럼·도구 9종을 제목과 키워드로 찾습니다. 카테고리(미국장·국내장·칼럼·도구)와 날짜별 아카이브도 함께 있습니다.</div>
         <span class="more">아카이브 페이지로 이동 →</span>
       </div>
     </a>
@@ -863,7 +875,7 @@
 
   <section class="tools" id="tools" aria-labelledby="tools-title">
     <span class="tools-kicker">🧰 FREE TOOLS · 생활·금융·데이터 도구</span>
-    <h2 class="tools-title" id="tools-title">생활·금융·데이터 도구 8종</h2>
+    <h2 class="tools-title" id="tools-title">생활·금융·데이터 도구 9종</h2>
     <p class="tools-sub">계산 한 번, 판독 한 번이 결정을 바꿉니다. 웹 도구 7종은 로그인 없이 바로 쓰고, 산식과 실측값을 화면에 그대로 공개합니다. 결과를 링크로 저장하면 강의·상담에서 함께 볼 수 있습니다. 여기에 카톡큐티 v2(웹앱·안드로이드 앱)를 더했습니다.</p>
     <div class="tool-grid">
       <a class="tool" href="./qt/">
@@ -984,7 +996,7 @@
     <h2 class="section-title" id="archive-title">📚 아카이브</h2>
     <div class="teaser">
       <div class="teaser-txt">
-        <div class="teaser-t">지난 데일리 리포트 전체와 칼럼·도구 8종을 한곳에서</div>
+        <div class="teaser-t">지난 데일리 리포트 전체와 칼럼·도구 9종을 한곳에서</div>
         <p class="teaser-d">제목·키워드 검색과 카테고리(미국장·국내장·칼럼·도구) 필터, 날짜별 목록은 전용 아카이브 페이지에 모았습니다. 홈에는 최신 리포트만 둡니다.</p>
       </div>
       <div class="teaser-actions">
@@ -1133,7 +1145,7 @@
 </script>
 
 <script>
-/* KPI_HISTORY_CHART_START : 지표 7칸 → 5년 변동 차트 모달.
+/* KPI_HISTORY_CHART_START : 지표 8칸 → 변동 차트 모달.
    휠·핀치 확대축소(커서/손가락 위치 기준), 드래그 이동, 마우스 호버 툴팁, 기간 버튼(3M·1Y·3Y·5Y), 초기화, Esc 닫기.
    데이터는 data/kpi-history.json(scripts/update_kpi_history.py가 매일 갱신)을 첫 클릭 때 지연 로딩한다.
    정기 리포트 갱신 시 이 블록은 삭제·변형하지 않는다. */
@@ -1161,6 +1173,8 @@
   var tipEl = document.getElementById('kpicTip');
   var titleEl = document.getElementById('kpicTitle');
   var metaEl = document.getElementById('kpicMeta');
+  var kickerEl = document.getElementById('kpicKicker');
+  var RANGE_LABEL = { '3m': '3개월', '1y': '1년', '3y': '3년', 'all': '5년' };
   var legendEl = document.getElementById('kpicLegend');
   var sourceEl = document.getElementById('kpicSource');
   var loadingEl = document.getElementById('kpicLoading');
@@ -1423,8 +1437,20 @@
     if (ms === Infinity) { S.t0 = S.ft0; S.t1 = S.ft1; }
     else { S.t1 = S.ft1; S.t0 = Math.max(S.ft0, S.ft1 - ms); }
     rangeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-range') === name ? 'true' : 'false'); });
+    setKicker(name);
     hideTip();
     draw();
+  }
+
+  /* 기간 버튼(3M·1Y·3Y·5Y)과 모달 머리말·차트 대체텍스트를 맞춘다. 자유 확대·이동 시에는 '선택 구간'. */
+  function setKicker(name) {
+    var lab = RANGE_LABEL[name] || '선택 구간';
+    if (kickerEl) kickerEl.textContent = '📈 ' + lab + ' 변동 차트';
+    if (canvas) {
+      var s = S.series;
+      canvas.setAttribute('aria-label', (s ? s.label : '지표') + ' ' + lab + ' 변동 차트. ' +
+        (S.t0 && S.t1 ? d3(S.t0) + '부터 ' + d3(S.t1) + '까지. ' : '') + '휠로 확대, 드래그로 이동.');
+    }
   }
 
   function apply(t0, t1) {
@@ -1437,6 +1463,8 @@
       S.t0 = t0; S.t1 = t1;
     }
     rangeBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    S.rangeName = 'custom';
+    setKicker('custom');
     schedule();
   }
 

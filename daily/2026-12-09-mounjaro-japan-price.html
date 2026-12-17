@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-09-mounjaro-japan-price" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
 <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -141,7 +162,7 @@
     <p>한국인들이 뱃길과 하늘길을 건너 일본까지 가서 약을 사 오는 이유는 결국 압도적인 가격 차이 때문이다. 국내 약국 2,128곳과 일본 의료기관 142곳의 판매가를 비교한 조사에 따르면, 마운자로 최저 용량인 2.5mg 4주분(4펜) 가격은 한국이 평균 296,911원인 반면 일본은 142,000원 수준으로 나타났다. 한국 세관이 처방전을 지참한 개인에게 3개월분(12주분)까지 자가사용 목적 반입을 허용하면서 한국에서는 890,733원, 일본에서는 426,000원이 든다는 계산이 나온다.</p>
     <p>여기에 실제 소비자가 지불하는 진료비를 반영하면 체감 격차는 더욱 벌어진다. 한국 조사는 약국 약값만 집계한 반면, 일본 조사는 병원 원내 처방 진료비가 포함된 수치이기 때문이다. 국내 의원의 평균 비급여 진료비 약 20,000원을 더하면 한국의 실제 4주 구매 비용은 316,911원, 3개월분은 950,733원까지 올라간다. 일본 현지 구매 비용(426,000원)과 비교하면 석 달 치에서만 524,733원의 차이가 발생해, 엔저 기조와 맞물려 일본 왕복 항공권이나 선박편 비용을 뽑고도 남는 구조가 형성된 셈이다.</p>
     <figure>
-      <img src="./images/mounjaro-1.png" alt="같은 마운자로 2.5mg, 한국 3개월분 950,733원과 일본 426,000원의 52만 원 차이, 제약사 공급가 273,588원과 48,485원의 5.6배 차이 비교 카드" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/mounjaro-1.webp" alt="같은 마운자로 2.5mg, 한국 3개월분 950,733원과 일본 426,000원의 52만 원 차이, 제약사 공급가 273,588원과 48,485원의 5.6배 차이 비교 카드" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>진료비를 넣은 실제 구매 비용(3개월분)은 한국 950,733원, 일본 426,000원으로 52만 4,733원 차이. 제약사 공급가 기준으로는 5.6배다.</figcaption>
     </figure>
 
@@ -149,7 +170,7 @@
     <p>소비자 가격보다 더 극적인 대목은 제약사의 공급가격(출하가격) 차이다. 일라이 릴리의 마운자로 2.5mg 4주분 공급가는 한국이 273,588원인 반면 일본은 48,485원(5,772엔)으로 5.6배 이상 벌어진다. 똑같은 글로벌 제약사의 신약이 바다 하나를 사이에 두고 이처럼 극단적인 가격표를 달게 된 배경에는 일본 특유의 약가 산정 제도가 자리 잡고 있다.</p>
     <p>일본 후생노동성은 2023년 3월 마운자로를 제2형 당뇨병 치료제로 건강보험에 등재할 당시, 치료 효과가 유사한 기존 의약품 가격을 기준으로 삼는 '유사약효 비교방식'을 적용했다. 비교 대상이 된 노보 노디스크의 오젬픽 주당 약값(1,376엔)을 기준으로 책정하다 보니 마운자로 최초 보험약가도 1펜당 1,924엔(4주 7,696엔, 약 6만 5천 원)으로 낮게 출발했다. 여기에 예상보다 판매량이 급증하면 약가를 깎는 '시장 확대 재평가' 제도가 가동되면서 약가가 25% 추가 인하되어 1펜 1,443엔, 4주분 5,772엔까지 내려왔다. 일라이 릴리 입장에서는 낮은 단가를 수용하는 대신 일본 내 막대한 당뇨병 급여 물량을 확보하는 박리다매 전략을 택한 것이다.</p>
     <figure>
-      <img src="./images/mounjaro-2.png" alt="일본 마운자로 출하가가 48,485원까지 내려간 2단계 구조 — 유사약효 비교방식 1펜 1,924엔, 시장 확대 재평가 -25%로 1펜 1,443엔, 제약사 박리다매 전략" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/mounjaro-2.webp" alt="일본 마운자로 출하가가 48,485원까지 내려간 2단계 구조 — 유사약효 비교방식 1펜 1,924엔, 시장 확대 재평가 -25%로 1펜 1,443엔, 제약사 박리다매 전략" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>유사약효 비교방식(1펜 1,924엔) → 시장 확대 재평가 −25%(1펜 1,443엔·4주 5,772엔) → 박리다매 수용. 일본은 급여 등재와 물량 연동 인하로 공급가를 통제하고, 한국은 비급여 시장 자율 가격 구조다.</figcaption>
     </figure>
 
@@ -157,7 +178,7 @@
     <p>그렇다면 한국은 왜 일본처럼 약값을 낮추지 못할까. 마운자로가 국내 건강보험에 등재되지 않은 비급여 의약품이기 때문이다. 비급여 시장은 제약사가 출하가를 정하고 의료기관과 약국이 판매가를 자율 책정한다. 반면 국민건강보험공단 입장에서도 비만치료제를 섣불리 급여화하기는 쉽지 않다. 암이나 희귀질환과 달리 잠재적 비만 치료 대상 인구가 워낙 방대해, 가령 100만 명이 월 10만 원 약가로 본인부담 70% 조건을 적용받더라도 연간 8,400억 원의 건보 재정이 추가 지출된다는 추산이 나온다. 물론 비만을 선제적으로 관리해 당뇨·고혈압·심혈관질환 의료비를 장기적으로 절감할 수 있다는 반론도 만만치 않다. 실제로 일본은 단순 미용 목적이 아니라 고혈압·고지혈증·당뇨병 중 하나 이상을 동반하고 체질량지수(BMI)가 27 이상인 경우 등에 한해 비만에도 건보를 적용한다. 국내에서도 건보 재정 부담을 피하면서 약가를 낮추려면, 정부가 협상을 통해 제약사 공급가를 인하하되 비만 목적 처방은 환자 본인부담 비중을 높여 가격 통제력만 확보하는 절충안이 거론된다.</p>
     <p>다만 이른바 '스시자로'로 불리던 일본 원정 처방은 앞으로 급격히 까다로워질 가능성이 크다. 파이낸셜타임스(FT)와 로이터 보도에 따르면, 일라이 릴리는 최근 부적절한 처방이 의심되는 일본 내 일부 의료기관을 상대로 마운자로 공급 제한에 착수했다. 해외 유출 물량이 늘어나면서 정작 일본 내 제2형 당뇨병 환자들의 수급에 차질이 빚어질 수 있고, 비정상적인 경로로 유통될 경우 냉장 보관(2~8℃) 등 안전성 관리가 어렵다는 판단에서다. 일본 후생노동성 역시 외국인 관광객에게 체류 기간을 넘겨 장기 처방하는 의료기관을 단속하겠다고 밝힌 만큼, 한·일 간 약가 차익 거래를 노린 원정 구매 열풍은 새로운 규제 국면에 접어들고 있다.</p>
     <figure>
-      <img src="./images/mounjaro-3.png" alt="같은 약, 누구나에 따라 14배 벌어지는 가격 — 일본 건보 적용 22,950원, 한국인 일본 병원 비급여 142,000원, 한국 의원·약국 비급여 316,911원과 최근 공급 제한 동향" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/mounjaro-3.webp" alt="같은 약, 누구나에 따라 14배 벌어지는 가격 — 일본 건보 적용 22,950원, 한국인 일본 병원 비급여 142,000원, 한국 의원·약국 비급여 316,911원과 최근 공급 제한 동향" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>같은 약, 누구에게나 14배 — 일본 건보 적용 22,950원, 한국인 일본 병원 비급여 142,000원, 한국 의원·약국 비급여 316,911원. 아래는 대마도 냉장 택배 중단·릴리 공급 제한·일본 정부 단속 예고.</figcaption>
     </figure>
 

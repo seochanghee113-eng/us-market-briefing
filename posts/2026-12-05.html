@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 미국주식, S&P500, 나스닥, 다우존스, CNN 공포탐욕지수, Fear and Greed Index, VIX, 미국 국채금리, FOMC, 엔비디아, 반도체, 오픈AI, 오라클, 비트코인, 기릿의 주식노트, 한경 글로벌마켓, 팩트체크" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-05" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="다우 50,760.79(-0.77%) · S&P500 7,297.07(-1.47%, 200일선 이탈) · 나스닥 -2.37% · SOX -6.40% · CNN 공포·탐욕지수 40(공포) · 미 10년물 5.022%." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-05" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-05.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.05] 미국 증시·탐욕지수 동향 보고서" />
+  <meta name="twitter:description" content="다우 50,760.79(-0.77%) · S&P500 7,297.07(-1.47%, 200일선 이탈) · 나스닥 -2.37% · SOX -6.40% · CNN 공포·탐욕지수 40(공포) · 미 10년물 5.022%." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-05.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,7 +72,20 @@
     .fact-table th:nth-child(1) { width: 31%; }
     .fact-table th:nth-child(3) { width: 20%; }
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
 </head>
@@ -109,14 +134,14 @@
       <tr><td>러셀 2000</td><td class="num">2,772.90</td><td class="num down">-0.21%</td><td class="num up">+1.00%</td><td class="num down">-0.13%</td><td class="num down">-1.56%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">9,362.48</td><td class="num down">-6.40%</td><td class="num down">-2.51%</td><td class="num down">-13.98%</td><td class="num down">-14.72%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-05.png" alt="미국 주요 지수 및 매그니피센트7 등락률" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-05.webp" alt="미국 주요 지수 및 매그니피센트7 등락률" width="1800" height="960" />
     <p class="note">S&amp;P500은 10/06 고점(7,819) 대비 -6.7%, 11/20 저점(6,910) 대비 +5.6%. 다우도 200일선(50,813)을 0.1% 밑돌았습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕지수와 금리·환율</h2>
     <p><strong>CNN 공포·탐욕 40(공포)</strong> — 전일 47(중립)에서 -7p. 1주 전 29·1개월 전 34·1년 전 36보다는 높습니다. S&amp;P500 모멘텀 8.8·투기등급 채권 수요 24.4는 '극단 공포', 시장 폭 58·안전자산 수요 55.2는 '탐욕'입니다.</p>
-    <img src="../charts/fear-greed-2026-12-05.png" alt="CNN 공포 탐욕 지수 게이지 40" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-05.webp" alt="CNN 공포 탐욕 지수 게이지 40" width="1800" height="1080" />
     <table>
       <tr><th>항목</th><th>수치</th><th>비고</th></tr>
       <tr><td>미 10년물</td><td class="num">5.022%</td><td>-5.4bp · 2년물 4.804%(-5.8bp), 30년물 5.378%</td></tr>
@@ -136,7 +161,7 @@
       <li><strong>오픈AI 매출 정체</strong>: WSJ가 연환산 매출 500억달러(두 달째 제자리, 4분기 내부 목표 20% 하회)를 보도하며 AI 투자 회수 논쟁이 다시 붙었습니다. 삼성전자·SK하이닉스 5~6%대 급락, 코스피 -5.01%.</li>
       <li><strong>고용은 꺾였는데 인상 확률은 94%</strong>: 11월 비농업 고용 -6,000명(예상 +8.6만), 실업률 4.0%(9·10월 -7.8만 수정). 그런데도 12/9 25bp 인상 확률은 94%, 국채는 오히려 강세였습니다.</li>
     </ul>
-    <img src="../charts/sp500-trend-2026-12-05.png" alt="S&P500 최근 3개월 추이와 200일선" />
+    <img decoding="async" loading="lazy" src="../charts/sp500-trend-2026-12-05.webp" alt="S&P500 최근 3개월 추이와 200일선" width="1800" height="960" />
   </div>
 
   <div class="box">

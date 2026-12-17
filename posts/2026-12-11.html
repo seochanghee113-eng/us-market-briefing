@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 금요일 아침, S&amp;P500, 나스닥, 다우존스, 러셀2000, 필라델피아 반도체, CNN 공포탐욕지수, Fear and Greed Index, VIX, CPI, 근원물가, 금리인상, 2s10s, 커브, Nscale, 앤트로픽, 네오클라우드, AI 자금난, 캐터필러, 전력기기, 엔비디아, 젠슨황, 10-Q, 지급보증, 은행주, KBW, CCC, 정크본드, 달러인덱스, 원달러, 비트코인, 코스트코, 브로드컴, 기릿의 주식노트, 한경 글로벌마켓" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-11" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="S&amp;P500 -2.91%·나스닥 -3.03%·SOX -4.69%. CPI 3.7%는 예상 부합, 1월 인상 확률 76%. 10년물 4.93%·2·10년 15bp. Nscale 데이터센터 중단으로 캐터필러 -7.77%·엔비디아 -5.46%(52주 최저). CNN 공포·탐욕 24(극단적 공포), VIX 26.23." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-11" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-11.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.11] 미국 증시 금요일 아침 — 물가는 예상대로였고, 주가는 -3%였다" />
+  <meta name="twitter:description" content="S&amp;P500 -2.91%·나스닥 -3.03%·SOX -4.69%. CPI 3.7%는 예상 부합, 1월 인상 확률 76%. 10년물 4.93%·2·10년 15bp. Nscale 데이터센터 중단으로 캐터필러 -7.77%·엔비디아 -5.46%(52주 최저). CNN 공포·탐욕 24(극단적 공포), VIX 26.23." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-11.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,7 +74,20 @@
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     figure.card-fig { margin: 12px 0 6px; }
     figure.card-fig figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.55; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -113,15 +138,15 @@
       <tr><td>러셀 2000</td><td class="num">2,653.03</td><td class="num down">-2.99%</td><td class="num down">-2.60%</td><td class="num down">-4.15%</td><td class="num down">-5.86%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">8,794.95</td><td class="num down">-4.69%</td><td class="num down">-6.45%</td><td class="num down">-16.99%</td><td class="num down">-19.98%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-11.png" alt="12월 10일 자산별 등락률 — 11개 업종 모두 하락, 캐터필러·반도체 급락, 브로드컴만 상승" />
-    <img src="../charts/sp500-trend-2026-12-11.png" alt="S&P500 최근 3개월 추이와 20·50·200일선" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-11.webp" alt="12월 10일 자산별 등락률 — 11개 업종 모두 하락, 캐터필러·반도체 급락, 브로드컴만 상승" width="1800" height="1035" />
+    <img decoding="async" loading="lazy" src="../charts/sp500-trend-2026-12-11.webp" alt="S&P500 최근 3개월 추이와 20·50·200일선" width="1800" height="990" />
     <p class="note">나스닥100은 25,980.12(-3.25%)로 지수보다 더 빠졌습니다. 눈에 띄는 것은 <strong>하락의 폭이 지수마다 비슷했다</strong>는 점입니다. 다우 -3.13%, S&amp;P500 -2.91%, 러셀2000 -2.99%. 특정 종목이 지수를 끌어내린 날이 아니라, 모든 자산의 할인율을 같은 방향으로 다시 계산한 날입니다. 그런데 그 할인율의 기준인 국채 금리는 오르지 않았습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕 24 — '공포'에서 '극단적 공포'로</h2>
     <p><strong>CNN 공포·탐욕 24(극단적 공포)</strong> — 전일 29, 1주 전 42, 1개월 전 37, 1년 전 36입니다. 하루에 5포인트, 1주일 새 18포인트 내려왔습니다. 점수보다 중요한 것은 구성지표입니다. <strong>안전자산 선호 4.6, 정크본드 수요 5.6, 주가 모멘텀 1.6</strong>으로 세 칸이 거의 바닥이고, 풋/콜 비율도 18.8로 '극단적 공포'입니다. 반면 <strong>주가 폭(맥클렐런)은 57.4로 여전히 '탐욕'</strong>입니다.</p>
-    <img src="../charts/fear-greed-2026-12-11.png" alt="CNN 공포 탐욕 지수 게이지 24와 7개 구성지표" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-11.webp" alt="CNN 공포 탐욕 지수 게이지 24와 7개 구성지표" width="1800" height="1110" />
     <p class="note">이 조합이 이날의 성격을 말해줍니다. 안전자산 선호가 바닥이라는 것은 투자자들이 주식에서 채권으로 옮겨간 것이 아니라 <strong>현금(달러)으로 나갔다는 뜻</strong>이고, 정크본드 수요가 바닥이라는 것은 <strong>신용을 먼저 의심했다는 뜻</strong>입니다. 주가 폭이 '탐욕'으로 남아 있는 것은 하락이 아직 지수 몇 개에 집중돼 있다는 의미입니다 — 확산이 시작되면 이 칸이 마지막으로 무너집니다.</p>
   </div>
 
@@ -149,7 +174,7 @@
       <li><strong>③ 금리 인상의 수혜자가 피해자로 바뀌는 지점이 드러났다</strong>: KBW 은행 ETF가 2~3% 빠지며 최근 고점 대비 -21%, 종가 기준 약세장에 들어섰습니다. 금리가 오르면 순이자마진이 커지는 것이 은행의 원래 논리지만, 조달 비용이 대출 금리를 앞지르고 대출 수요가 줄면 그 논리는 뒤집힙니다. 이날 은행주가 지수보다 더 빠진 것은 CPI 때문이 아니라 <strong>'인상이 만드는 손실'을 먼저 계산했기 때문</strong>입니다. 골드만삭스는 CCC 스트레스가 전체 하이일드로 번지지는 않을 것으로 봤지만, 신용의 맨 끝에서 시작된 균열은 먼저 은행 주가에 나타납니다.</li>
     </ul>
     <figure class="card-fig">
-      <img src="../charts/issues-2026-12-11.png" alt="12/10 미국장 세 가지 이슈 요약 카드 — 예상 부합한 CPI와 남은 명분, Nscale 자금난, 엔비디아 연중 최저와 달러 강세" />
+      <img decoding="async" loading="lazy" src="../charts/issues-2026-12-11.webp" alt="12/10 미국장 세 가지 이슈 요약 카드 — 예상 부합한 CPI와 남은 명분, Nscale 자금난, 엔비디아 연중 최저와 달러 강세" width="2400" height="1440" />
       <figcaption>한 장 요약 — 예상대로였던 물가, 수요가 아니라 자금에서 멈춘 AI, 그리고 주식·금·코인이 같이 빠지고 달러만 오른 날. 아래에 오늘의 숫자를 함께 넣었습니다.</figcaption>
     </figure>
     <p class="note">장 마감 뒤에는 코스트코가 회계 1분기 실적을 냈습니다. 매출 743억6,000만달러(+12.7%), 동점포 +11.0%(가솔린·환율 제외 +7.7%), 디지털 매출 +19.6%, 순이익 25억1,400만달러·주당 5.66달러입니다. 다만 주당 5.66달러에는 주식보상 세제효과 0.13달러, 특별배당 공제 0.34달러, 관세 환급 0.26달러가 들어 있습니다. <strong>이를 빼면 4.93달러</strong>로 컨센서스(4.92달러)에 거의 맞고, 매출은 예상(744억5,000만달러)을 살짝 밑돌았습니다. 브로드컴은 좋은 실적에도 2028년 매출 전망을 피했고, 그 하루의 유일한 상승(+1.99%)이었습니다.</p>
@@ -181,7 +206,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/girit-factcheck-2026-12-11.png" alt="기릿의 주식노트 12/10 영상 핵심 포인트와 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/girit-factcheck-2026-12-11.webp" alt="기릿의 주식노트 12/10 영상 핵심 포인트와 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 말투가 만든 랠리, 예상대로였지만 아래로 터진 CPI, 그리고 수요가 아니라 환원으로 오른 마이크론.</figcaption>
     </figure>
     <p class="note">영상이 함께 전한 국내 숫자도 참고할 만합니다. 12/10 코스피는 개인 -1조원 안팎, 외국인 소폭 매도, 기관 순매수로 갈렸고, 기관은 삼성SDI·LG전자·LG이노텍을, 외국인은 삼성SDI·LG전자·한진칼을 담았습니다. 로봇·보안·반도체가 강했고, 예금으로 돈이 몰리는 흐름(5대 은행 정기예금 7개월 연속 증가, 100조원 이상)도 언급했습니다. 기릿의 판단처럼 <strong>3년 이상 묶어둘 돈이 아니라면</strong> 예금보다 지수 ETF를 우선 고려하는 논리는 유효하지만, 그 전제인 '3년'이 지금처럼 변동성이 큰 구간에서 더 중요해졌습니다.</p>
@@ -213,7 +238,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/hk-global-factcheck-2026-12-11.png" alt="한경 글로벌마켓 12월11일 클로징벨 핵심 요약과 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/hk-global-factcheck-2026-12-11.webp" alt="한경 글로벌마켓 12월11일 클로징벨 핵심 요약과 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 데이터센터 하나가 산업재 이익을 흔든 경로, 은행주가 먼저 약세장에 들어선 이유, 엔비디아가 칩 대신 소유권을 택한 이유.</figcaption>
     </figure>
     <p class="note">한경이 함께 전한 브로드컴 이야기도 같은 맥락입니다. 4분기 실적은 좋았지만 2028년 매출 전망은 확답을 피했고, 그래서 "온통 시뻘건 장에서 혼자 상승"하는 데 그쳤습니다. 좋은 숫자와 좋은 전망은 다르고, 시장이 이날 산 것은 숫자였습니다.</p>

@@ -8,6 +8,14 @@
   <meta name="keywords" content="코스피, 코스닥, 국내증시, 국내장마감, 증시마감, 오픈AI, 매도사이드카, 투자자별매매동향, 외국인순매도, 삼성전자, SK하이닉스, 전력기기, 원달러환율, 기릿의 주식노트, 한경 코리아마켓, 팩트체크" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-04-kr" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -66,7 +74,20 @@
     .fact-table th:nth-child(3) { width: 17%; }
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     .related { font-size: 14px; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
 </head>
@@ -116,7 +137,7 @@
       <tr><td>거래대금</td><td class="num">25.1조 / 8.85조</td><td class="num">—</td><td class="num">코스피 / 코스닥</td></tr>
     </table>
     <p class="note">코스피는 5,619.51(+1.83%)로 출발해 오전 11시 무렵 5,682.55를 찍은 뒤 11시 44분 하락 전환했습니다. 상승 485개 vs 하락 1,862개(코스피 전체 종목). 거래대금은 전일 17.9조원보다 늘어난 25.1조원으로, 하락에 매도 물량이 실렸습니다.</p>
-    <img src="../charts/kr-daily-2026-12-04.png" alt="최근 12거래일 코스피·코스닥 일별 등락률" />
+    <img decoding="async" loading="eager" src="../charts/kr-daily-2026-12-04.webp" alt="최근 12거래일 코스피·코스닥 일별 등락률" width="1972" height="782" />
     <p class="note">차트 1 — 최근 12거래일 일별 등락률. 6거래일 상승분(+17.5%) 중 5.01%p를 하루에 반납했습니다.</p>
   </div>
 
@@ -130,14 +151,14 @@
       <tr><td>기타법인</td><td class="num up">+9,387억원</td><td class="num down">-81억원</td></tr>
     </table>
     <p>외국인이 6거래일 만에 순매도로 돌아섰습니다. 기관은 금융투자 +6,930억·연기금 +2,571억으로 저가 매수했고, 기타법인 +9,387억에는 SK하이닉스 자사주 매입분이 포함됩니다. 코스닥은 기관이 4,323억원을 팔고 개인·외국인이 받았습니다.</p>
-    <img src="../charts/kr-flow-2026-12-04.png" alt="투자자별 순매수와 코스피 업종별 등락률" />
+    <img decoding="async" loading="lazy" src="../charts/kr-flow-2026-12-04.webp" alt="투자자별 순매수와 코스피 업종별 등락률" width="2108" height="1122" />
     <p class="note">차트 2 — 투자자별 순매수(정규장 KRX 집계)와 업종별 등락률. 매체 집계는 갈립니다: 한국경제·뉴스핌은 외국인 -1조3,378억·개인 +2,176억(KRX+NXT 합산), 연합뉴스는 장 마감 무렵 -9,579억으로 전했습니다. 이 글은 KRX 정규장 15:35 집계입니다.</p>
     <p>오전까지는 골드만삭스의 마이크론 투자의견 상향과 간밤 SOX +3.90%가 이끌었습니다. WSJ이 오픈AI의 11월 말 연환산 매출이 약 500억달러로 9월 말과 비슷하고 4분기 내부 목표보다 20% 낮다고 보도하자 흐름이 뒤집혔습니다. 현금 소진이 250억→450억달러로 늘었다는 이야기도 겹쳤습니다.</p>
   </div>
 
   <div class="box">
     <h2>기술적 위치 — 20일선은 지켰지만 60일선은 멀다</h2>
-    <img src="../charts/kr-indices-2026-12-04.png" alt="코스피·코스닥 1년 추이와 이동평균선 차트" />
+    <img decoding="async" loading="lazy" src="../charts/kr-indices-2026-12-04.webp" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="1972" height="1598" />
     <p>코스피는 5일선(5,323) 아래, 20일선(5,103) 위, 60일선(5,899)·200일선(6,519) 아래입니다. 6월 22일 고점(9,114.55) 대비 -42.5%, 11월 25일 저점(4,697.51) 대비 +11.6%. 코스닥도 20일선(685)만 지켰습니다. 1차 지지는 5,200선, 추세 전환 확인은 60일선 회복입니다.</p>
     <p class="note">차트 3 — 코스피·코스닥 1년 추이와 이동평균선. 이동평균은 종가 기준 자체 계산.</p>
   </div>

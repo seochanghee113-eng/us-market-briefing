@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 미국주식, S&P500, 나스닥, 다우존스, CNN 공포탐욕지수, Fear and Greed Index, VIX, 미국 국채금리, FOMC, 엔비디아, 반도체, 비트코인, 기릿의 주식노트, 팩트체크" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-03" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="다우 51,257.32(+0.63%) 사상 최고치 · S&P500 7,401.26(-0.04%) · 나스닥 -0.45% · CNN 공포·탐욕지수 32.4(공포) · 미 10년물 5.076%." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-03" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-03.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.03] 미국 증시·탐욕지수 동향 보고서" />
+  <meta name="twitter:description" content="다우 51,257.32(+0.63%) 사상 최고치 · S&P500 7,401.26(-0.04%) · 나스닥 -0.45% · CNN 공포·탐욕지수 32.4(공포) · 미 10년물 5.076%." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-03.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -60,7 +72,20 @@
     .fact-table th:nth-child(1) { width: 31%; }
     .fact-table th:nth-child(3) { width: 17%; }
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
 </head>
@@ -109,14 +134,14 @@
       <tr><td>러셀 2000</td><td class="num">2,781.24</td><td class="num up">+0.55%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">9,626.80</td><td class="num down">-2.59%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-03.png" alt="미국 주요 지수 및 매그니피센트7 등락률" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-03.webp" alt="미국 주요 지수 및 매그니피센트7 등락률" width="1800" height="960" />
     <p class="note">S&amp;P500은 200일선(7,362) 위에서 마감했습니다. 상승 종목이 하락 종목의 1.9배였고 신고가 15·신저가 0으로 지수 내부는 나쁘지 않았지만, 거래량은 16.7억주로 20일 평균(20.1억주)을 밑돌았습니다. Mag7: 엔비디아 -3.16%, 알파벳 -2.78%, 메타 -0.26%, 애플 -0.07%, 아마존 0.00%, 테슬라 +0.03%, 마이크로소프트 +0.23%.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕지수와 금리·환율</h2>
     <p><strong>CNN 공포·탐욕 32.4(공포)</strong> — 전일 35.0, 1주 전 20.9, 1개월 전 19.4. 7개 구성지표 중 S&amp;P500 모멘텀 12.2(극단 공포)와 하이일드 채권 수요 3.6(극단 공포)이 가장 약합니다. 11월 26일부터 '공포' 구간입니다.</p>
-    <img src="../charts/fear-greed-2026-12-03.png" alt="CNN 공포 탐욕 지수 게이지 32.4" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-03.webp" alt="CNN 공포 탐욕 지수 게이지 32.4" width="1800" height="1080" />
     <table>
       <tr><th>항목</th><th>수치</th><th>비고</th></tr>
       <tr><td>미 10년물</td><td class="num">5.076%</td><td>2년물 4.864%, 30년물 5.425%</td></tr>
@@ -135,7 +160,7 @@
       <li><strong>헬스케어·경기방어 순환매</strong>: 암젠 +3.4%(웰스파고 상향), 로켓컴퍼니 +3.4%(12/4 S&amp;P500 편입). 10년물 5%대와 달러 강세가 성장주 밸류에이션을 누르는 환경입니다.</li>
       <li><strong>고용은 완만한 둔화</strong>: 11월 ADP 민간고용 +7.6만(예상 8만). 4일 비농업 고용보고서(예상 +9만)가 연준 경로를 흔들 변수입니다.</li>
     </ul>
-    <img src="../charts/sp500-trend-2026-12-03.png" alt="S&P500 최근 3개월 추이와 200일선" />
+    <img decoding="async" loading="lazy" src="../charts/sp500-trend-2026-12-03.webp" alt="S&P500 최근 3개월 추이와 200일선" width="1800" height="960" />
   </div>
 
   <div class="box">

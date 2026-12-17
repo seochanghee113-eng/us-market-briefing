@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 월요일 아침, 프리마켓, 선물, S&P500, 나스닥, 다우존스, CNN 공포탐욕지수, Fear and Greed Index, VIX, FOMC, 점도표, 케빈 워시, CPI, 브로드컴, 엔비디아 10-Q, SpaceX 락업, 23시간 거래, 비트코인, 양자내성암호, 앤트로픽, 기릿의 주식노트, 한경 글로벌마켓, 팩트체크" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-07" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="12/4 마감 이후 첫 거래일. 선물은 반등 출발 후 하락 전환(ES -0.34%·NQ -0.57%), 비트코인 47,366달러(+7.8%)로 반등. 12/10 04:00 FOMC(25bp 95%대)·07:30 엔비디아 10-Q·22:30 CPI." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-07" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-07.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.07] 미국 증시 월요일 아침 — 주말에 바뀐 세 가지" />
+  <meta name="twitter:description" content="12/4 마감 이후 첫 거래일. 선물은 반등 출발 후 하락 전환(ES -0.34%·NQ -0.57%), 비트코인 47,366달러(+7.8%)로 반등. 12/10 04:00 FOMC(25bp 95%대)·07:30 엔비디아 10-Q·22:30 CPI." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-07.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -65,7 +77,20 @@
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     figure.card-fig { margin: 12px 0 6px; }
     figure.card-fig figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.55; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -115,14 +140,14 @@
       <tr><td>러셀 2000</td><td class="num">2,772.90</td><td class="num down">-0.21%</td><td class="num down">-1.56%</td><td class="num">2,760.7</td><td class="num down">-0.46%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">9,362.48</td><td class="num down">-6.40%</td><td class="num down">-14.72%</td><td class="num">—</td><td class="num">—</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-07.png" alt="주말 사이 자산별 등락률 — 비트코인·이더리움 반등, 주가지수 선물 소폭 하락" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-07.webp" alt="주말 사이 자산별 등락률 — 비트코인·이더리움 반등, 주가지수 선물 소폭 하락" width="1725" height="1110" />
     <p class="note">선물은 12/4 정산가(ES 7,305.0·NQ 26,937.75·YM 50,809·RTY 2,773.5) 대비. 나스닥 선물은 100종목 기준이라 종합지수(24,186.78)와 눈금이 다릅니다. 금요일 낙폭은 엔비디아 -7.81%·브로드컴 -7.82%·오라클 -9.44%에서 나왔고, 앤트로픽만 +4.10%였습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕 40 — 숫자보다 속이 더 어둡다</h2>
     <p><strong>CNN 공포·탐욕 40(공포)</strong> — 전일 47(중립)에서 내려온 값이 주말 내내 유지됐습니다. 문제는 구성지표입니다. <strong>시장 모멘텀·정크본드 수요가 '극단적 공포', 주가 강도가 '공포'</strong>인데, '탐욕'인 두 칸(주가 폭·안전자산 선호)이 종합 점수를 떠받치고 있습니다. 지수가 반등해도 신용과 폭이 돌아오지 않으면 40은 쉽게 오르지 않습니다.</p>
-    <img src="../charts/fear-greed-2026-12-07.png" alt="CNN 공포 탐욕 지수 게이지 40과 7개 구성지표" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-07.webp" alt="CNN 공포 탐욕 지수 게이지 40과 7개 구성지표" width="1800" height="1230" />
     <p class="note">1주 전 29 · 1개월 전 34 · 1년 전 36. VIX 21.67(12/4), 20일선(23.19) 아래지만 50일선(19.93) 위 — 변동성은 줄었는데 방향은 정해지지 않았습니다.</p>
   </div>
 
@@ -149,7 +174,7 @@
       <li><strong>③ 23시간 거래 개시 — 오늘 11:00부터</strong>: 나스닥과 NYSE 아르카 등 5개 거래소가 주 5일·하루 23시간 체제로 바뀌었습니다(20:00~21:00 ET는 정비, 한국시간 10:00~11:00). 공식 종가는 여전히 16:00 ET 종가 경매가 정합니다. 밤 시간 유동성은 얇습니다 — S&amp;P500 ETF 호가차가 1bp에서 4bp, 반도체 ETF(SOXX)는 2bp에서 22bp로 벌어졌습니다. 야간 거래의 80%가 아시아, 그 절반이 한국 투자자입니다.</li>
     </ul>
     <figure class="card-fig">
-      <img src="../charts/issues-2026-12-07.png" alt="12/7 주말~월요일 주요 이슈 요약 카드 — 엔비디아 수사·비트코인 반등·23시간 거래 개시와 이번 주 세 관문" />
+      <img decoding="async" loading="lazy" src="../charts/issues-2026-12-07.webp" alt="12/7 주말~월요일 주요 이슈 요약 카드 — 엔비디아 수사·비트코인 반등·23시간 거래 개시와 이번 주 세 관문" width="2400" height="1350" />
       <figcaption>한 장 요약 — 법무장관 "엔비디아·젠슨 황 범죄 증거 없다", 비트코인 저점 대비 +15% 반등, 미국 5개 거래소 23시간 거래 개시 11:00, 그리고 이번 주 관문 3개(SpaceX 락업·FOMC·CPI).</figcaption>
     </figure>
   </div>
@@ -178,7 +203,7 @@
     </table>
 
     <figure class="card-fig">
-      <img src="../charts/girit-factcheck-2026-12-07.png" alt="기릿의 주식노트 12/6 영상 팩트체크 카드 — 주장 3건과 실제 데이터, 판정" />
+      <img decoding="async" loading="lazy" src="../charts/girit-factcheck-2026-12-07.webp" alt="기릿의 주식노트 12/6 영상 팩트체크 카드 — 주장 3건과 실제 데이터, 판정" width="2400" height="1350" />
       <figcaption>한 장 요약 — 「기릿의 주식노트 Let's Get It」 12/6 영상의 주장 3건(주간 상승분 '일부' 반납 · FOMC 신호탄 · 목요일 고비)과 실제 데이터 대조. 판정: 사실과 다름 1 · 인과 어긋남 1 · 일정 정확 1(화요일 고비 누락).</figcaption>
     </figure>
 
@@ -217,7 +242,7 @@
     </table>
 
     <figure class="card-fig">
-      <img src="../charts/hk-global-factcheck-2026-12-07.png" alt="한경 글로벌마켓 12/6 월가백브리핑 팩트체크 카드 — 논점 3건과 실제 데이터, 판정" />
+      <img decoding="async" loading="lazy" src="../charts/hk-global-factcheck-2026-12-07.webp" alt="한경 글로벌마켓 12/6 월가백브리핑 팩트체크 카드 — 논점 3건과 실제 데이터, 판정" width="2400" height="1350" />
       <figcaption>한 장 요약 — 「한경 글로벌마켓」 12/6 12:00 월가백브리핑 “고용 감소에 대한 Fed의 자세는”(8분 45초)의 논점 3건(고용은 완화적 · 12월이 사이클의 끝 · 점도표가 핵심)과 실제 데이터 대조. 판정: 절반만 사실 1 · 가격과 불일치 1 · 사실 1.</figcaption>
     </figure>
 

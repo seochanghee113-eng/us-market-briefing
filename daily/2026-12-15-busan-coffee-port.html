@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-15-busan-coffee-port" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -131,7 +152,7 @@
     <p>2014년 부산대 앞 작은 매장에서 1,500원짜리 대용량 커피를 내놓은 더벤티, 같은 해 경성대 앞에서 문을 연 컴포즈커피, 하삼동커피와 텐퍼센트커피도 모두 부산에서 출발했다. 2026년 12월 기준 컴포즈커피 영업 매장은 <strong>3,200여 곳</strong>, 더벤티는 1,300곳 안팎(공정거래위원회 2025년 공시 1,287곳), 텐퍼센트커피는 <strong>976곳</strong>이다. 14개 주요 커피 프랜차이즈 가맹점은 2023년 1만1,332곳에서 2025년 1만4,452곳으로 <strong>27.5%</strong> 늘었다.</p>
     <p>부산대·경성대·서면 상권은 임대료가 상대적으로 낮고 손님의 입맛 기준은 높은 곳이었다. 값과 양과 품질을 동시에 맞추지 못하면 버티기 어려운 시장에서 저가 모델이 다듬어졌다. 2024년 7월에는 필리핀 외식기업 졸리비가 컴포즈커피 지분 70%를 사들이며 이 공급망의 값을 인정했다.</p>
     <figure>
-      <img src="./images/2026-12-15-busan-coffee-port-1.png" alt="부산항 생두 하역·항구 옆 로스팅·전국 가맹점 1만4,452곳으로 이어지는 구조와 부산 출신 저가 커피 브랜드 매장 수" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-busan-coffee-port-1.webp" alt="부산항 생두 하역·항구 옆 로스팅·전국 가맹점 1만4,452곳으로 이어지는 구조와 부산 출신 저가 커피 브랜드 매장 수" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>생두가 가장 싸게 도착하는 곳에서 가장 싸게 볶을 수 있다 — 부산 출신 저가 브랜드가 몰린 이유다.</figcaption>
     </figure>
     <h2>값은 38% 올랐는데 물량은 그대로 — 2025년의 산수</h2>
@@ -139,7 +160,7 @@
     <p>원인은 공급이다. 아라비카 최대 산지 브라질의 가뭄과 폭우, 로부스타 최대 산지 베트남의 기후와 물류 비용 부담이 겹쳤고, 여기에 원·달러 환율이 얹혔다. 커피는 매일 사는 물건 가운데 원자재 가격과 환율에 가장 직접 노출된 품목이다. 원두 가격이 내려가도 매장 가격표가 즉시 내려오지 않는 이유도 여기에 있다. 생두는 보통 몇 달치를 미리 사두고, 인건비와 임대료는 가격과 무관하게 매달 나가기 때문이다.</p>
     <p>시장의 무게중심도 옮겨갔다. 농림축산식품부와 한국농촌경제연구원 집계로 2024년 국내 커피산업 시장은 <strong>3조7,359억 원</strong>으로 2018년보다 35.6% 커졌다. 이 가운데 볶은 커피 시장은 1조3,225억 원으로 최근 6년간 연평균 15.8% 성장한 반면, 커피믹스가 포함된 조제 커피 시장은 연평균 0.5% 줄었다. 커피전문점은 2023년 10만6,452곳으로 전체 외식업의 13.4%를 차지했고, 1인당 연간 소비량은 405잔으로 세계 평균 152잔의 2.7배다. 그런데 2025년 1분기, 국세청 집계 커피 매장 수는 통계 작성 이후 처음으로 전년보다 줄었다. 포화와 원가 상승이 같은 방향에서 온 것이다.</p>
     <figure>
-      <img src="./images/2026-12-15-busan-coffee-port-2.png" alt="원두 수입액 +38.3%와 수입량 -0.08% 비교, 볶은 커피 연평균 +15.8%와 믹스 -0.5%, 커피산업 3조7,359억 원·1인당 405잔·커피전문점 10만6,452곳" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-busan-coffee-port-2.webp" alt="원두 수입액 +38.3%와 수입량 -0.08% 비교, 볶은 커피 연평균 +15.8%와 믹스 -0.5%, 커피산업 3조7,359억 원·1인당 405잔·커피전문점 10만6,452곳" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>값은 38% 올랐는데 물량은 그대로다 — 커피값이 원자재와 환율에 노출된 산업이라는 뜻이다.</figcaption>
     </figure>
     <p>브랜드 사이의 격차는 점포 수가 아니라 점포당 매출에서 갈린다. 메가MGC커피는 2025년 가맹점 3,969곳에 점포당 연평균 매출 4억1,287만 원으로 2023년보다 13.9% 늘었지만, 더벤티는 가맹점이 1,129곳에서 1,287곳으로 늘어난 사이 점포당 매출이 2억3,001만 원에서 2억2,181만 원으로 3.6% 줄고 폐점률이 5.1%에서 6.7%로 올랐다.</p>
@@ -149,7 +170,7 @@
     <p>원두커피로 넘어가는 분기점은 1982년이었다. 1978년 국비 장학생으로 유럽에서 요리를, 일본에서 커피를 배우고 돌아온 정동웅이 부산대 정문 앞에 연 가비방은 요일마다 콜롬비아·브라질 같은 싱글 오리진을 내놓고 커피 강의를 여는 곳이었다. 1990년대까지 부산에만 47개 지점이 생겼고, 1983년 YWCA 규수학당의 커피 수업이 ‘신부 수업’의 하나로 들어갈 만큼 커피는 교양이 됐다. 1984년 서면 1번가에 문을 연 마리포사는 1층부터 4층까지 매장을 쓰고 직원이 100명을 넘었으며, 서울 이대 앞에 2호점을 냈다.</p>
     <p>당시 마리포사의 메뉴판은 부산박물관에 남아 있다. 에스프레소, 모카, 콜롬비아, 브라질 산토스, 카페오레, 카푸치노, 더치커피까지 적혀 있다. 스타벅스가 이대 앞에 국내 1호점을 낸 1999년보다 15년 앞서, 부산에서는 산지와 추출법으로 커피를 고르는 문화가 이미 있었다. 카페는 위치를 설명하는 지명이기도 했다. “마리포사 사거리에서 태화쇼핑 방향으로”라는 말이 통했고, 휴대전화가 없던 시절 카페는 약속의 좌표였다.</p>
     <figure>
-      <img src="./images/2026-12-15-busan-coffee-port-3.png" alt="1884년 갑비차 기록에서 1982년 가비방, 1984년 마리포사, 1999년 스타벅스, 2019년 WBC 우승, 2026년 부산커피웨이브로 이어지는 타임라인과 1,500원·3,000원 두 가격 카드" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-busan-coffee-port-3.webp" alt="1884년 갑비차 기록에서 1982년 가비방, 1984년 마리포사, 1999년 스타벅스, 2019년 WBC 우승, 2026년 부산커피웨이브로 이어지는 타임라인과 1,500원·3,000원 두 가격 카드" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>142년의 타임라인 끝에 1,500원과 3,000원이 나란히 서 있다 — 같은 도시, 다른 원가 구조.</figcaption>
     </figure>
     <h2>4평에서 세계 1위로, 그리고 다시 3,000원으로</h2>

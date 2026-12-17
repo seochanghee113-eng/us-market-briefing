@@ -8,6 +8,14 @@
   <meta name="keywords" content="코스피, 코스닥, 국내증시, 국내장마감, 증시마감, 투자자별매매동향, 외국인순매수, 기관순매수, 삼성전자, SK하이닉스, 전력기기, 방산, 원달러환율, 기릿의 주식노트, 팩트체크" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-03-kr" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -66,7 +74,20 @@
     .fact-table th:nth-child(3) { width: 17%; }
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     .related { font-size: 14px; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
 </head>
@@ -134,13 +155,13 @@
       <li><strong>미국 인허가 개혁</strong>: 하원이 12월 1일 BAAJA(생활비 부담 완화·일자리법)를 통과시키며 송전망 투자 기대가 붙었습니다. HD현대일렉트릭 +20.08%, 대한전선 +17.28%, 효성중공업 +13.61%.</li>
       <li><strong>2027년 예산안</strong>: 전날 국회 통과. 방산(한화에어로 +8.06%, 현대로템 +9.81%)과 지역화폐 관련주가 반응했습니다.</li>
     </ul>
-    <img src="../charts/kr-flow-2026-12-03.png" alt="투자자별 순매수와 업종별 등락률 차트" />
+    <img decoding="async" loading="eager" src="../charts/kr-flow-2026-12-03.webp" alt="투자자별 순매수와 업종별 등락률 차트" width="1761" height="1026" />
     <p class="note">차트 1 — 투자자별 순매수(코스피·코스닥)와 업종별 등락률.</p>
   </div>
 
   <div class="box">
     <h2>기술적 위치 — 추세 회복은 아직 절반</h2>
-    <img src="../charts/kr-indices-2026-12-03.png" alt="코스피·코스닥 1년 추이와 이동평균선 차트" />
+    <img decoding="async" loading="lazy" src="../charts/kr-indices-2026-12-03.webp" alt="코스피·코스닥 1년 추이와 이동평균선 차트" width="1628" height="1297" />
     <p>5일선 5,258·20일선 5,094 위에 있지만 60일선 5,928과 200일선 6,519 아래입니다. 6월 고점(9,114.55) 대비 -39.5%, 11월 25일 저점(4,697.51) 대비 +17.5%로, 최근 5거래일 상승률이 17.1%에 달합니다. 60일선 안착 여부가 '추세 전환'과 '낙폭과대 되돌림'을 가르는 1차 분수령입니다. 거래대금이 20일 평균보다 34.6% 적은 점도 이번 반등의 질을 볼 때 체크할 부분입니다.</p>
     <p class="note">차트 2 — 코스피·코스닥 1년 추이와 20·60·200일선.</p>
   </div>

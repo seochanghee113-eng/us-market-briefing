@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-11-nscale-monarch-halt" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -145,7 +166,7 @@
     <p>전력도 계통에서 끌어오지 않고 직접 만든다. 지난 12월 4일 웨스트버지니아주 환경보호국은 이 캠퍼스의 발전 설비에 대기허가를 내줬다. 천연가스 엔진 864기를 묶어 2.16GW를 생산해 세 개 동에 전력을 공급하는 구조다. 인허가가 나온 지 닷새 만에 공사 중단이 발표됐다는 점이 상징적이다. 부지와 전력, 허가라는 관문을 모두 통과하고도 마지막 관문인 자금에서 걸린 것이다.</p>
     <p>회사가 밝힌 중단 방식은 전면 셧다운이 아니라 단계적 축소다. 연말연시 휴무(12월 23일~1월 3일)에 맞춘 공사 중단은 원래 계획에 있었지만, 이번 중단은 그 일정을 넘겨 2027년까지 이어질 수 있다. 현장에는 수백 명이 일하고 있었고, 안전과 규정 준수를 위한 최소 인력은 남는다. 엔스케일은 ‘모나크에 대한 전액 자금조달이 아직 확정되지 않았고, 최근 시장 상황이 시간을 더 끌고 있다’고 설명했다. 자금조달이 마무리되면 공사는 재개되고 오히려 속도가 붙을 것이라고 덧붙였다. 목표 시점은 2027년 1분기다.</p>
     <figure>
-      <img src="./images/2026-12-11-nscale-monarch-halt-1.png" alt="엔스케일 모나크 컴퓨트 캠퍼스 개요 — 부지 2,250에이커, 1단계 1.35GW, 앤트로픽 446억 달러 계약, 자금조달 목표 2027년 1분기" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-11-nscale-monarch-halt-1.webp" alt="엔스케일 모나크 컴퓨트 캠퍼스 개요 — 부지 2,250에이커, 1단계 1.35GW, 앤트로픽 446억 달러 계약, 자금조달 목표 2027년 1분기" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>부지·전력·계약·자금조달 목표를 한 장으로 정리했다. 계약은 확정됐지만 건설비는 아직 확정되지 않았다.</figcaption>
     </figure>
     <h2>계약은 446억 달러, 필요한 돈은 325억 달러</h2>
@@ -153,7 +174,7 @@
     <p>문제는 이 돈이 들어오는 시점이다. 계약 구조상 서비스 기간은 앤트로픽이 인도분을 수락한 때 시작된다. 다시 말해 엔스케일이 건물과 칩을 먼저 다 갖춰 넘겨야 그때부터 매출이 잡힌다. 공사비와 장비비는 그 전에 전부 나간다. 신고서가 밝힌 모나크 1호동의 데이터센터·전력 비용은 100억~105억 달러(9월 30일까지 약 10억 달러 집행), 컴퓨팅 장비는 210억~220억 달러다. 합치면 최대 325억 달러이고, 블룸버그는 최소 300억 달러가 더 필요하다고 전했다.</p>
     <p>회사의 현재 체력과 비교하면 격차가 선명하다. 2026년 1~9월 잠정 매출은 3억 750만 달러, 순손실은 16억 9천만 달러다. 매출의 다섯 배가 넘는 손실을 내는 회사가 300억 달러 규모의 공사를 진행 중이다. 수주잔고는 1,030억 달러로 알려져 있지만, 8월 기준으로 실제 가동 중인 계약은 26억 달러에 그쳤다. 신고서 작성 시점까지 모나크 자금조달과 관련해 구속력 있는 약정은 하나도 확보되지 않은 상태였다.</p>
     <figure>
-      <img src="./images/2026-12-11-nscale-monarch-halt-2.png" alt="엔스케일 2026년 1~9월 매출 3억 750만 달러·순손실 16억 9천만 달러와 모나크 캠퍼스 필요 자금 최대 325억 달러 비교" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-11-nscale-monarch-halt-2.webp" alt="엔스케일 2026년 1~9월 매출 3억 750만 달러·순손실 16억 9천만 달러와 모나크 캠퍼스 필요 자금 최대 325억 달러 비교" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>9개월 매출의 100배가 넘는 자금이 한 현장에 들어간다. 수주잔고와 실제 가동 계약의 간극도 함께 봐야 한다.</figcaption>
     </figure>
     <h2>브리지론과 잔존가치보증 — 엔비디아가 고객의 신용이 되다</h2>
@@ -161,7 +182,7 @@
     <p>그 자리에 엔비디아가 있다. 엔비디아는 엔스케일의 투자자이면서 칩 공급자다. 지난 9월 10억 달러 규모 전환사채를 인수했고, 최대 10억 달러를 추가로 인수할 수 있는 조건도 남아 있다. 첫 건물에 들어갈 칩은 엔비디아의 차세대 시스템인 베라 루빈(Vera Rubin) NVL72다. 여기에 엔비디아는 브리지론을 뒷받침하는 신용보증, 그중에서도 잔존가치보증(residual value guarantee)을 협상 중이다. 엔스케일이 공사 대금을 못 갚으면 엔비디아가 한시적으로 현장을 넘겨받아 새 임차인이나 매수자를 찾아주는 방식이다. 임대료가 아니라 건설 단계까지 보증하는 것은 엔비디아로서도 새로운 형태다.</p>
     <p>엔비디아가 감당하는 노출은 이미 넓다. 더 인포메이션은 엔비디아가 네오클라우드와 대형 고객에게 투자와 신용 지원으로 약 1,700억 달러를 제공했다고 보도했다. 텍사스에서는 임대료 약 8억 6천만 달러를 보증하고 신주인수권을 받았으며, 엔스케일의 연산능력 약 12억 달러어치를 사기로 약속했다. 지난 12월 9일 제출된 3분기 보고서(10-Q)에는 10월 25일 기준 네오클라우드 파트너와의 클라우드 서비스 약정이 320억 달러, 데이터센터 관련 지급보증 노출이 최대 1,180억 달러로 적혀 있다. 다만 이 약정들은 파트너가 인프라를 완공하고 서비스 준비를 마치는 것을 전제로 한다.</p>
     <figure>
-      <img src="./images/2026-12-11-nscale-monarch-halt-3.png" alt="엔비디아·엔스케일·앤트로픽 순환 구조 — 지분·칩 공급·보증 협상, 보증 협상 지연 → 브리지론 미확보 → 공사 중단" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-11-nscale-monarch-halt-3.webp" alt="엔비디아·엔스케일·앤트로픽 순환 구조 — 지분·칩 공급·보증 협상, 보증 협상 지연 → 브리지론 미확보 → 공사 중단" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>칩 공급자였던 엔비디아가 고객의 신용 보증인 자리까지 들어갔다. 보증 협상이 길어지자 공사가 멈췄다.</figcaption>
     </figure>
     <h2>취소 조항, 그리고 위험은 누구에게 남나</h2>

@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-12-oyster-norovirus" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -148,7 +169,7 @@
     <p>감염 경로도 예상과 다르다. 최근 3년(2023~2025년) 수인성·식품매개 집단발생은 연평균 588건이었고, 원인 병원체가 노로바이러스이면서 경로가 확인된 264건 가운데 68.6%(181건)가 사람 간 전파였다. 어린이집·유치원 등 영유아 시설에서는 139건 중 88.5%(123건)가 사람 간 전파다. 어패류는 전체 그림의 한 조각이고, 나머지는 손과 장난감과 화장실 문고리다.</p>
     <p>세계 규모는 다른 차원이다. 세계보건기구(WHO)가 2015년에 발표한 식품매개질환 추정에 따르면 노로바이러스는 연간 6억 8,500만 건의 설사 질환과 21만 2,000명의 사망을 일으키며, 사망의 약 99%가 중·저소득 국가에서 발생한다. 한국에서는 대부분 1~3일이면 회복하지만, 겨울철 어린이집·요양시설·응급실에 걸리는 부담은 매년 반복된다.</p>
     <figure>
-      <img src="./images/2026-12-12-oyster-norovirus-1.png" alt="노로바이러스 표본감시 주간 환자 추이 — 46주 105명에서 49주 208명으로 4주 만에 두 배, 0~6세 비중 40.9%" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-12-oyster-norovirus-1.webp" alt="노로바이러스 표본감시 주간 환자 추이 — 46주 105명에서 49주 208명으로 4주 만에 두 배, 0~6세 비중 40.9%" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>46주 105명에서 49주 208명까지 4주 추이다. 여름에 늘어나는 세균성 식중독과 달리 겨울에 치솟는 달력을 숫자로 보여 준다.</figcaption>
     </figure>
 
@@ -158,7 +179,7 @@
     <p>감염에 필요한 양이 적다는 점이 결정적이다. 이프레머 기준으로 바이러스 입자 10~100개면 감염이 성립한다. 바닷물에 희박하게 퍼져 있어도 굴이 물을 걸러 먹는 과정에서 체내 농도는 올라간다. 게다가 굴은 생선처럼 내장을 도려내고 먹지 않고 소화기관까지 통째로 먹는다. 바이러스가 축적된 부위를 그대로 먹는 구조다.</p>
     <p>바이러스가 굴 조직에 달라붙는다는 연구도 있다. 이프레머 연구진은 굴 소화기관에 노로바이러스를 붙잡아 두는 특정 당 구조가 있고, 그 결합력이 계절에 따라 달라진다고 밝혔다. 그래서 '깨끗한 바닷물에 며칠 담가두면 빠진다'는 정화(depuration)는 대장균 같은 세균에는 효과가 있어도 바이러스에서는 효과가 제한적이다. 오염된 굴을 10일간 정화해도 평균 농도가 유의하게 줄지 않았다는 실험 결과도 있다. 정화는 만능 해법이 아니라 세균 관리 수단이다.</p>
     <figure>
-      <img src="./images/2026-12-12-oyster-norovirus-2.png" alt="굴의 노로바이러스 농축 경로 — 하수 유입, 굴 1마리 하루 최대 189리터 여과, 10~100 입자로 감염, 정화로는 잘 빠지지 않음" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-12-oyster-norovirus-2.webp" alt="굴의 노로바이러스 농축 경로 — 하수 유입, 굴 1마리 하루 최대 189리터 여과, 10~100 입자로 감염, 정화로는 잘 빠지지 않음" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>하수 → 바다 → 굴 여과 → 식탁. 각 단계의 숫자를 붙이면 '굴이 오염원'이 아니라 '농축기'라는 표현이 정확해진다.</figcaption>
     </figure>
 
@@ -166,7 +187,7 @@
     <p>실제 검출률은 생각보다 높다. 영국 식품기준청(FSA) 의뢰로 2009~2011년 영국 39개 굴 생산해역에서 채취한 844개 시료를 검사했더니 76.2%에서 노로바이러스 유전자가 검출됐고, 검출률과 검출량 모두 10월~3월에 뚜렷하게 높았다. 위생 등급이 가장 좋은 Class A 해역에서도 65% 수준이었다. 다만 유전자 검출이 곧 발병은 아니다. 이 검사법은 살아 있는 바이러스와 죽은 바이러스를 구분하지 못하기 때문에, 수치는 '위험의 크기'가 아니라 '오염의 빈도'로 읽어야 한다.</p>
     <p>관리를 철저히 하는 유럽도 비슷하다. 유럽식품안전청(EFSA)이 2019년에 정리한 기준선 조사는 12개국 172개 생산해역과 207개 출하센터에서 2년간 4,309개 시료를 모았다. 생산해역 유병률은 34.5%, 출하센터 배치에서는 10.8%였고, 역시 11월~4월에 높았다. 국내 소매 유통 굴을 조사한 연구(2011년, 156개 시료)에서는 14.1%가 검출됐다. 정화와 등급 관리가 검출률을 3분의 1 이하로 떨어뜨리지만 0으로 만들지는 못한다는 것이 이 숫자들의 공통 결론이다.</p>
     <figure>
-      <img src="./images/2026-12-12-oyster-norovirus-3.png" alt="굴 노로바이러스 검출률 비교 — 영국 생산해역 76.2%, EU 생산해역 34.5%, 국내 소매 14.1%, EU 출하센터 10.8%" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-12-oyster-norovirus-3.webp" alt="굴 노로바이러스 검출률 비교 — 영국 생산해역 76.2%, EU 생산해역 34.5%, 국내 소매 14.1%, EU 출하센터 10.8%" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>같은 바이러스, 다른 숫자. 어디서 채취했고 어떤 단계에서 검사했는지가 검출률을 가른다.</figcaption>
     </figure>
     <p>이 숫자가 수출 서류로 바뀌는 순간을 한국은 한 번 겪었다. 2012년 3월 미국 식품의약국(FDA) 현장점검이 육상 분뇨 등 오염원 관리 문제를 지적하며 그해 5월 1일부터 한국산 패류 수입이 중단됐다. 경상남도는 바다 위 공중화장실과 선박용 이동식 화장실을 도입하는 등 위생 인프라를 다시 세웠고, 2013년 2월 8일 수입이 재개됐다. 2011년 대미 굴 수출은 3,482톤·2,036만 달러로 전체 굴 수출의 23%였다. 위생 조치의 값은 이렇게 수출 통계의 분모에 붙는다.</p>

@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-14-meta-muse-outage" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -91,7 +99,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -153,7 +174,7 @@
     <p>지역별로 신고가 몰린 서비스가 갈린 것도 눈에 띈다. 미국은 인스타그램, 싱가포르·인도·중남미는 왓츠앱, 대만·일본은 뮤즈 신고가 두드러졌다. 각 서비스의 주 사용자층이 어디에 있는지를 그대로 반영한다. 대만과 일본은 뮤즈가 최근 출시된 시장이라는 점도 겹친다. 오후 2시 14분 인스태터스 집계는 위의 표와 같다.</p>
 
     <figure>
-      <img src="./images/2026-12-14-meta-muse-outage-1.png" alt="12월 14일 메타 동시 장애 타임라인(13시 09분 신고 본격화 → 13시 16분 일본 뮤즈 730건 → 13시 36분 미국 인스타 3만2,900건 → 14시 14분 미복구)과 서비스별 최근 1시간 신고 건수 — 인스타그램 13,069건(108배)·왓츠앱 4,235건(847배)·뮤즈 3,049건(약 1,000배)" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-14-meta-muse-outage-1.webp" alt="12월 14일 메타 동시 장애 타임라인(13시 09분 신고 본격화 → 13시 16분 일본 뮤즈 730건 → 13시 36분 미국 인스타 3만2,900건 → 14시 14분 미복구)과 서비스별 최근 1시간 신고 건수 — 인스타그램 13,069건(108배)·왓츠앱 4,235건(847배)·뮤즈 3,049건(약 1,000배)" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>13시 09분 신고 본격화부터 14시 14분 미복구까지의 타임라인과, 서비스별 최근 1시간 신고 건수·평소 대비 배수.</figcaption>
     </figure>
 
@@ -179,7 +200,7 @@
     </ul>
 
     <figure>
-      <img src="./images/2026-12-14-meta-muse-outage-2.png" alt="AI 비서 의존 리스크 — 뮤즈는 최근 90일 동안 장애 15회(11월 12~13일 13시간·12월 8일 4시간), 대만 출시 당일 iOS 무료 1위, 미국 몬태나주 다주 조사, 로이터가 확인한 내부 게시물의 남의 잔액·무단 예약 사례, 그리고 오늘 할 일 5가지 체크리스트" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-14-meta-muse-outage-2.webp" alt="AI 비서 의존 리스크 — 뮤즈는 최근 90일 동안 장애 15회(11월 12~13일 13시간·12월 8일 4시간), 대만 출시 당일 iOS 무료 1위, 미국 몬태나주 다주 조사, 로이터가 확인한 내부 게시물의 남의 잔액·무단 예약 사례, 그리고 오늘 할 일 5가지 체크리스트" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>뮤즈의 장애 이력·보안 이슈와 오늘 바로 할 수 있는 점검 5가지.</figcaption>
     </figure>
 

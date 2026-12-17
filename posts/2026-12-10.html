@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 목요일 아침, S&P500, 나스닥, 다우존스, 러셀2000, 필라델피아 반도체, CNN 공포탐욕지수, Fear and Greed Index, VIX, FOMC, 점도표, 워시, 금리인상, 커브 평탄화, 마이크론, 자사주, 칩스법, 엔비디아, 10-Q, 브로드컴, 마이크로소프트, 코파일럿, 테슬라, 스페이스X, CPI, 젠슨황, 메모리, HBM, 낸드, 기릿의 주식노트, 한경 글로벌마켓" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-10" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="S&P500 7,258.07(+0.01%)·나스닥 +0.16%·SOX +3.29%. 25bp 인상·2027년 두 번 더에도 10년물 4.936%·2년물 4.775%, 커브 13bp. 마이크론 +11.11%(자사주 351억달러)·엔비디아 +2.28%(10-Q). CNN 공포·탐욕 29, VIX 20.73." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-10" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-10.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.10] 미국 증시 목요일 아침 — 연준은 올렸고, 장기금리는 내렸다" />
+  <meta name="twitter:description" content="S&P500 7,258.07(+0.01%)·나스닥 +0.16%·SOX +3.29%. 25bp 인상·2027년 두 번 더에도 10년물 4.936%·2년물 4.775%, 커브 13bp. 마이크론 +11.11%(자사주 351억달러)·엔비디아 +2.28%(10-Q). CNN 공포·탐욕 29, VIX 20.73." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-10.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +76,20 @@
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     figure.card-fig { margin: 12px 0 6px; }
     figure.card-fig figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.55; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -115,15 +140,15 @@
       <tr><td>러셀 2000</td><td class="num">2,734.85</td><td class="num up">+0.68%</td><td class="num up">+0.05%</td><td class="num down">-1.30%</td><td class="num down">-2.95%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">9,228.14</td><td class="num up">+3.29%</td><td class="num down">-2.76%</td><td class="num down">-13.53%</td><td class="num down">-16.03%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-10.png" alt="12월 9일 자산별 등락률 — 반도체·마이크론 급등, 소프트웨어·테슬라 하락" />
-    <img src="../charts/sp500-trend-2026-12-10.png" alt="S&P500 최근 3개월 추이와 20·50·200일선" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-10.webp" alt="12월 9일 자산별 등락률 — 반도체·마이크론 급등, 소프트웨어·테슬라 하락" width="1800" height="1035" />
+    <img decoding="async" loading="lazy" src="../charts/sp500-trend-2026-12-10.webp" alt="S&P500 최근 3개월 추이와 20·50·200일선" width="1800" height="990" />
     <p class="note">나스닥100은 26,852.44(+0.60%)로 지수보다 많이 올랐습니다. 눈에 띄는 것은 러셀2000이 금리 인상에도 <strong>20일선 위로 올라선 것</strong>(+0.68%, 20일선 2,733)입니다. 인상이 '이미 가격'이었다는 해석과 맞물리는 대목입니다. 다만 S&amp;P500 11개 업종 중 5개는 하락했고, 산업재·소재가 +1%대, 커뮤니케이션·임의소비재는 -0.8%였습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕 29 — 지수가 버틴 날, 풋 수요는 늘었다</h2>
     <p><strong>CNN 공포·탐욕 29(공포)</strong> — 전일 30, 1주 전 43, 1개월 전 31, 1년 전 40입니다. 점수는 두 칸 내렸지만 더 중요한 변화는 구성지표에서 나왔습니다. <strong>풋/콜 비율이 '공포'에서 '극단적 공포'로</strong> 악화됐습니다. 지수가 제자리였는데도 하방 헤지 수요가 늘었다는 뜻이고, 같은 날 <strong>주가 폭(맥클렐런)은 여전히 '탐욕'</strong>입니다.</p>
-    <img src="../charts/fear-greed-2026-12-10.png" alt="CNN 공포 탐욕 지수 게이지 29와 7개 구성지표" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-10.webp" alt="CNN 공포 탐욕 지수 게이지 29와 7개 구성지표" width="1800" height="1110" />
     <p class="note">VIX는 20.73(-5.04%)으로 20일선(23.63) 아래, 50일선(20.27) 위입니다. 옵션시장의 변동성 기대는 낮아졌는데 풋 수요는 늘어난 조합은, FOMC라는 이벤트를 앞두고 '크게 흔들릴 것 같지는 않지만 아래쪽은 대비한다'는 포지션으로 읽힙니다. 모멘텀·안전자산 선호·정크본드 수요까지 네 칸이 '극단적 공포'입니다.</p>
   </div>
 
@@ -151,7 +176,7 @@
       <li><strong>③ 서류는 기한 안에, 숫자는 예상 위로</strong>: 엔비디아는 10-Q를 마감 49분 전에 제출했습니다. 공시는 수사 범위를 넓혔습니다 — SEC·법무부·상무부와 복수 주 당국이 메가스피드, 수출규제 준수, 황 CEO의 행동과 이사회 결정을 들여다보고 있고, 대만 출하 검토와 함께 <strong>"중대한(material)" 벌금 가능성</strong>을 적었습니다. 그래도 주가가 오른 것은 기한 내 제출로 나스닥 결격 통보와 증권신고서 자격 위험을 피했기 때문입니다. 브로드컴은 1분기 가이던스 387억달러(전년 대비 +100%)를 내놓았고, 콘퍼런스콜에서 2027회계연도 AI 매출 전망을 1,150억→1,250억달러로 올렸습니다.</li>
     </ul>
     <figure class="card-fig">
-      <img src="../charts/issues-2026-12-10.png" alt="12/9 미국장 세 가지 이슈 요약 카드 — 매파 점도표와 평평해진 커브, 마이크론 자사주, 엔비디아 서류와 브로드컴 숫자" />
+      <img decoding="async" loading="lazy" src="../charts/issues-2026-12-10.webp" alt="12/9 미국장 세 가지 이슈 요약 카드 — 매파 점도표와 평평해진 커브, 마이크론 자사주, 엔비디아 서류와 브로드컴 숫자" width="2400" height="1440" />
       <figcaption>한 장 요약 — 금리를 올린 날 커브가 평평해진 이유, 지수를 받친 자사주 351억달러, 기한 안에 들어온 서류와 예상을 넘은 숫자. 아래에 오늘의 숫자를 함께 넣었습니다.</figcaption>
     </figure>
     <p class="note">테슬라는 4거래일 연속 내리며 349.02달러(-4.30%)가 됐습니다. 스페이스X와의 합병 협상 결렬(12/7 공시)에 BNP파리바 '언더퍼폼' 등 강등이 이어졌고, 그동안 주가를 떠받치던 '합병 프리미엄' 약 23%가 거의 소진됐습니다. 3분기 매출은 280억5,000만달러로 전년보다 소폭 줄고 순이익은 7억8,700만달러(전년 13억7,000만달러)로 감소했습니다.</p>
@@ -183,7 +208,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/girit-factcheck-2026-12-10.png" alt="기릿의 주식노트 12/9 영상 핵심 포인트와 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/girit-factcheck-2026-12-10.webp" alt="기릿의 주식노트 12/9 영상 핵심 포인트와 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — JP모간의 코스피 목표 하향, 외국인 매도를 받아낸 80조 자사주, 그리고 규제 논리와 실적이 갈린 마이크로소프트.</figcaption>
     </figure>
     <p class="note">영상이 전한 비트코인 이야기도 같은 날 숫자와 대조해 볼 만합니다. 기릿은 10월 고점에서 4만달러대까지 밀린 사상 최장 약세장(9주 연속 하락)을 언급했습니다. 종가 기준으로는 12/5 저점 40,864달러 뒤 12/9 50,247달러(+6.24%)로 반등해 4만달러대를 벗어났습니다. '고점 대비 -68%'의 기준 고점(12만6,000달러)은 최근 1년 종가 최고치(9만6,929달러)와 맞지 않아 인용 기준을 확인할 필요가 있습니다.</p>
@@ -215,7 +240,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/hk-global-factcheck-2026-12-10.png" alt="한경 글로벌마켓 12/9~12/10 방송 핵심 요약과 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/hk-global-factcheck-2026-12-10.webp" alt="한경 글로벌마켓 12/9~12/10 방송 핵심 요약과 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 매파 점도표와 내려간 장기금리, 범용과 HBM으로 갈린 메모리, 지수에 가려진 AI 투자 충격.</figcaption>
     </figure>
     <p class="note">한경이 함께 전한 브로드컴 실적은 'AI 수요가 살아있다'는 쪽의 증거입니다. 4분기 매출 354억4,000만달러(+97%), AI 반도체 223억달러(+245%), 1분기 가이던스 387억달러. 다만 이 숫자는 맞춤형 ASIC의 숫자이고, 범용 메모리의 숫자가 아닙니다. 같은 밤에 나온 두 회사의 실적이 서로 다른 이야기를 하는 이유입니다.</p>

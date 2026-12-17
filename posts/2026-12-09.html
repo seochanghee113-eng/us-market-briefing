@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 수요일 아침, S&P500, 나스닥, 다우존스, 러셀2000, 필라델피아 반도체, CNN 공포탐욕지수, Fear and Greed Index, VIX, 마이크로소프트, 브래드 스미스, AI 규제, 세일포인트, 크라우드스트라이크, 엔비디아, 10-Q, 자사주 매입, 수출통제, 메가스피드, FOMC, 점도표, 워시, CPI, 브로드컴, 스페이스X, 락업, 앤트로픽, 기릿의 주식노트, 한경 글로벌마켓" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-09" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="S&P500 7,257.08(+0.48%)·나스닥 +0.84%·SOX -0.65%. 마이크로소프트 +3.99%, 엔비디아 -0.77%(5거래일 연속). CNN 공포·탐욕 31(공포) 그대로, VIX 21.83. 12/10 04:00 FOMC·07:30 엔비디아 10-Q·22:30 CPI." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-09" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-09.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.09] 미국 증시 수요일 아침 — 소프트웨어가 지수를 세웠다" />
+  <meta name="twitter:description" content="S&P500 7,257.08(+0.48%)·나스닥 +0.84%·SOX -0.65%. 마이크로소프트 +3.99%, 엔비디아 -0.77%(5거래일 연속). CNN 공포·탐욕 31(공포) 그대로, VIX 21.83. 12/10 04:00 FOMC·07:30 엔비디아 10-Q·22:30 CPI." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-09.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +76,20 @@
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     figure.card-fig { margin: 12px 0 6px; }
     figure.card-fig figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.55; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -114,14 +139,14 @@
       <tr><td>러셀 2000</td><td class="num">2,716.49</td><td class="num down">-0.32%</td><td class="num down">-0.77%</td><td class="num down">-2.01%</td><td class="num down">-3.59%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">8,933.82</td><td class="num down">-0.65%</td><td class="num down">-6.24%</td><td class="num down">-16.82%</td><td class="num down">-18.67%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-09.png" alt="12월 8일 자산별 등락률 — 소프트웨어·보안 상승, 반도체·테슬라 하락" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-09.webp" alt="12월 8일 자산별 등락률 — 소프트웨어·보안 상승, 반도체·테슬라 하락" width="1800" height="1035" />
     <p class="note">나스닥100은 26,691.38(+0.90%)으로 지수 중 가장 많이 올랐고, 다우운송지수는 확인되지 않습니다. S&amp;P500 11개 업종 중 정보기술이 상승을 주도했습니다. 다만 NYSE는 오후 2시30분 기준 상승 100개당 하락 126개로, 지수가 올라도 내린 종목이 더 많았습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕 31 — 지수는 올랐는데 심리는 그대로</h2>
     <p><strong>CNN 공포·탐욕 31(공포)</strong> — 1주 전 32, 1개월 전 24(극단적 공포), 1년 전 40입니다. 지수가 +0.48% 오른 날 점수가 제자리였다는 것이 이날의 성격을 가장 잘 보여줍니다. <strong>주가 모멘텀·안전자산 선호·정크본드 수요는 세 칸 모두 '극단적 공포'</strong>이고, '탐욕'인 칸은 주가 폭(맥클렐런) 하나뿐입니다.</p>
-    <img src="../charts/fear-greed-2026-12-09.png" alt="CNN 공포 탐욕 지수 게이지 31과 7개 구성지표" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-09.webp" alt="CNN 공포 탐욕 지수 게이지 31과 7개 구성지표" width="1800" height="1110" />
     <p class="note">VIX 21.83(-6.15%)은 20일선(23.47) 아래, 50일선(20.19) 위입니다. 옵션시장은 FOMC를 앞두고 오히려 진정됐지만, 신용(정크본드)과 모멘텀은 돌아서지 않았습니다. 지수가 반등해도 이 두 칸이 따라오지 않으면 심리 지표는 쉽게 오르지 않습니다.</p>
   </div>
 
@@ -149,7 +174,7 @@
       <li><strong>③ 스페이스X 락업 — 물량은 예고됐고, 주가는 올랐다</strong>: 12/8 마감 후 180일 락업이 끝나 최대 7억9,760만주(발행주식의 6%, 월요일 종가 기준 약 1,022억달러)가 매도 가능해졌습니다. 그런데 SPCX는 <strong>+5.40%(135.13달러)</strong>로 올랐습니다. 이미 8차례에 걸쳐 80% 이상이 풀렸고, 머스크 지분 64억주는 2027년 6월까지 잠겨 있습니다. 오늘 밤 23:30이 첫 거래일입니다.</li>
     </ul>
     <figure class="card-fig">
-      <img src="../charts/issues-2026-12-09.png" alt="12/8 미국장 세 가지 이슈 요약 카드 — 소프트웨어가 세운 지수, 엔비디아 서류와 자사주, 스페이스X 락업" />
+      <img decoding="async" loading="lazy" src="../charts/issues-2026-12-09.webp" alt="12/8 미국장 세 가지 이슈 요약 카드 — 소프트웨어가 세운 지수, 엔비디아 서류와 자사주, 스페이스X 락업" width="2400" height="1440" />
       <figcaption>한 장 요약 — 소프트웨어가 만든 좁은 반등, 엔비디아 10-Q와 1,500억달러 자사주, 그리고 6%가 풀린 날 5.4% 오른 스페이스X. 아래에 오늘의 숫자를 함께 넣었습니다.</figcaption>
     </figure>
     <p class="note">같은 날 뉴욕 연은 대신 시장을 움직인 것은 규제 뉴스였습니다. 브래드 스미스 마이크로소프트 사장은 블로그에서 "AI가 우리의 통제에서 벗어나고 있다"며 내년 상반기 AI 안전 법안 통과, 위험한 모델의 출시를 중단할 정부 권한, 클라우드 사업자에 대한 은행 수준 고객확인(KYC)을 요구했습니다. 일부 매체는 이를 상승 배경으로 꼽았지만 CNBC는 주가와 직접 연결하지 않았습니다. 근거는 오히려 4거래일 -16% 뒤의 가격 부담 완화에 가깝습니다.</p>
@@ -181,7 +206,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/girit-factcheck-2026-12-09.png" alt="기릿의 주식노트 12/8 영상 핵심 포인트와 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/girit-factcheck-2026-12-09.webp" alt="기릿의 주식노트 12/8 영상 핵심 포인트와 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 12/8 두 영상의 세 포인트(반도체 목표가 · 수급 교체 · 공모주 사이클)를 종가와 수급에 놓고 정리했습니다.</figcaption>
     </figure>
     <p class="note">영상이 전한 목표가 하향은 진행자 본인의 판단이 아니라 증권사 리포트의 인용입니다. 인용과 판단을 섞어 읽으면 '반도체가 끝났다'는 결론이 먼저 오고 데이터는 뒤에 붙습니다. 이날 확인된 것은 목표가가 내려갔다는 사실과, 그날 주가는 한국에서 올랐다는 사실입니다.</p>
@@ -213,7 +238,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/hk-global-factcheck-2026-12-09.png" alt="한경 글로벌마켓 12/8~12/9 방송·기사 핵심 요약과 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/hk-global-factcheck-2026-12-09.webp" alt="한경 글로벌마켓 12/8~12/9 방송·기사 핵심 요약과 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 인상은 이미 가격(점도표가 남았다) · 자사주 1,500억달러를 막는 서류 · 수출규제가 바꾸는 공급망, 세 논점을 12/8 종가와 금리에 놓고 정리했습니다.</figcaption>
     </figure>
     <p class="note">한경이 함께 전한 트럼프 대통령의 셧다운 경고(해외 미군 철수, 예산 시한 12/11)와 앤트로픽 지수 편입 논란은 지수와 직접 연결되지 않습니다. 다만 예산 시한이 FOMC·CPI와 같은 주에 있다는 점은, 이번 주 후반의 변동성이 금리 하나로 설명되지 않을 수 있다는 뜻입니다.</p>

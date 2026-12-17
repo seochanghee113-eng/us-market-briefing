@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-08-tesla-spacex-merger" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
 <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -128,7 +149,7 @@
 
     <p>일론 머스크가 두 회사의 수장을 모두 맡고 있는데 왜 합병이 끝내 무산됐을까요? 월스트리트저널(WSJ)과 블룸버그 등 주요 외신 보도와 공시 배경을 바탕으로 핵심 이유 3가지를 정리해 봅니다.</p>
     <figure>
-      <img src="./images/tesla-spacex-1.png" alt="테슬라·스페이스X 합병 결렬 요약 카드 — 12월 7일 종가 368.12달러, 10.36% 급락, 시가총액 약 1,750억 달러 증발, 원인 3가지" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/tesla-spacex-1.webp" alt="테슬라·스페이스X 합병 결렬 요약 카드 — 12월 7일 종가 368.12달러, 10.36% 급락, 시가총액 약 1,750억 달러 증발, 원인 3가지" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>12/7 종가 368.12달러(−10.36%), 하루 시총 증발 약 1,750억 달러. 원인은 이해충돌, 교환비율, 미·중 안보 충돌 세 가지다.</figcaption>
     </figure>
 
@@ -139,7 +160,7 @@
     <h2>2. 협상 중 엇갈린 주가… 교환비율 2.53주 → 3.06주의 벽</h2>
     <p>합병 협상이 진행되는 사이 시장의 기대감이 테슬라 쪽으로 쏠리면서 문제가 커졌습니다. 협상 기간 테슬라 주가는 14% 오른 반면 스페이스X 주가는 6% 하락했기 때문입니다.</p>
     <figure>
-      <img src="./images/tesla-spacex-2.png" alt="협상 중 테슬라 +14%·스페이스X -6%와 교환비율 1대2.53에서 1대3.06으로 확대, 스페이스X 의결권 80% 이상과 테슬라 지분 약 20% 카드" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/tesla-spacex-2.webp" alt="협상 중 테슬라 +14%·스페이스X -6%와 교환비율 1대2.53에서 1대3.06으로 확대, 스페이스X 의결권 80% 이상과 테슬라 지분 약 20% 카드" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>협상 기간 테슬라 +14% vs 스페이스X −6%. 테슬라 1주와 맞바꿀 스페이스X 주식 수는 1:2.53에서 1:3.06으로 21% 벌어졌다.</figcaption>
     </figure>
     <p>이로 인해 테슬라 1주와 맞바꿔야 하는 스페이스X 주식 수가 협상 초기 2.53주에서 3.06주까지 벌어졌습니다. 스페이스X 주주 입장에서는 단기간에 비싸진 테슬라를 떠안으며 지분이 크게 희석되는 조건을 받아들이기 어려웠고, 테슬라 특별위원회 역시 주주 이익을 해치는 헐값 합의를 할 수 없는 교착 상태에 빠졌습니다.</p>
@@ -147,7 +168,7 @@
     <h2>3. 진짜 복병은 가격보다 '중국 공장'과 '미 국방부'</h2>
     <p>외신이 짚은 더 근본적인 걸림돌은 미·중 안보 충돌입니다. 테슬라는 글로벌 자동차 생산량의 절반에 가까운 연간 95만 대 이상을 중국 상하이 기가팩토리에서 만들고 있습니다. 반면 스페이스X는 민간 위성 인터넷 '스타링크'뿐만 아니라 미 국방부와 정보기관에 군사·첩보용 위성 시스템을 공급하는 핵심 방산업체('스타실드')이기도 합니다.</p>
     <figure>
-      <img src="./images/tesla-spacex-3.png" alt="중국 상하이 기가팩토리 연간 95만 대 이상과 스페이스X 스타실드의 미 국방부·정보기관 공급 대비, WSJ 7.30·블룸버그 11.12 중국 사업 분리·매각 검토 보도 카드" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/tesla-spacex-3.webp" alt="중국 상하이 기가팩토리 연간 95만 대 이상과 스페이스X 스타실드의 미 국방부·정보기관 공급 대비, WSJ 7.30·블룸버그 11.12 중국 사업 분리·매각 검토 보도 카드" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>중국 상하이 기가팩토리(연 95만 대+, 글로벌 생산의 절반) vs 스타실드(미 국방부·정보기관 위성). 한 기업집단에 묶을 수 없는 두 얼굴이다.</figcaption>
     </figure>
     <p>두 회사가 한 몸이 되면 미국 핵심 방산 기업과 중국 대규모 생산기지가 한 기업집단에 묶이는 모순이 생깁니다. 실제로 월스트리트저널(7월 30일)과 블룸버그(11월 12일)는 테슬라가 합병에 대비해 중국 사업 분리·매각 방안을 검토했다는 보도를 내놓기도 했습니다. 테슬라의 핵심 수익원인 중국 사업을 떼어내면 기업가치 산정 자체가 흔들리는 딜레마가 해결되지 않은 셈입니다.</p>

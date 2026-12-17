@@ -8,6 +8,14 @@
   <meta name="keywords" content="미국증시, 화요일 아침, S&P500, 나스닥, 다우존스, 러셀2000, 필라델피아 반도체, CNN 공포탐욕지수, Fear and Greed Index, VIX, 테슬라, 스페이스X, 합병 결렬, 엔비디아, 10-Q, 내부통제, 젠슨 황 청문회, FOMC, 워시, CPI, 브로드컴, SpaceX 락업, 비트코인, 기릿의 주식노트, 한경 글로벌마켓" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-08" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:site_name" content="미국장·국내장 데일리 리포트" />
@@ -15,6 +23,10 @@
   <meta property="og:description" content="S&P500 7,222.54(-1.02%)·나스닥 -1.49%·SOX -3.96%. 테슬라 -10.36%(합병 결렬)·엔비디아 -5.72%(10-Q 연기). CNN 공포·탐욕 32(공포), VIX 23.26. 12/10 04:00 FOMC · 22:30 CPI." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-08" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-08.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.08] 미국 증시 화요일 아침 — 테슬라·엔비디아가 같이 무너졌다" />
+  <meta name="twitter:description" content="S&P500 7,222.54(-1.02%)·나스닥 -1.49%·SOX -3.96%. 테슬라 -10.36%(합병 결렬)·엔비디아 -5.72%(10-Q 연기). CNN 공포·탐욕 32(공포), VIX 23.26. 12/10 04:00 FOMC · 22:30 CPI." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-08.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +76,20 @@
     .disclaimer { font-size: 12.5px; color: #64748b; background: #fff; border: 1px dashed #cbd5e1; border-radius: 10px; padding: 12px 14px; }
     figure.card-fig { margin: 12px 0 6px; }
     figure.card-fig figcaption { font-size: 12.5px; color: #64748b; margin-top: 6px; line-height: 1.55; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -114,14 +139,14 @@
       <tr><td>러셀 2000</td><td class="num">2,725.26</td><td class="num down">-1.72%</td><td class="num down">-0.68%</td><td class="num down">-1.77%</td><td class="num down">-3.26%</td></tr>
       <tr><td>필라델피아 반도체(SOX)</td><td class="num">8,991.85</td><td class="num down">-3.96%</td><td class="num down">-6.17%</td><td class="num down">-16.82%</td><td class="num down">-18.12%</td></tr>
     </table>
-    <img src="../charts/indices-2026-12-08.png" alt="12월 7일 자산별 등락률 — 반도체·테슬라 급락, 플랫폼과 금은 상승" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-08.webp" alt="12월 7일 자산별 등락률 — 반도체·테슬라 급락, 플랫폼과 금은 상승" width="1725" height="1200" />
     <p class="note">나스닥100은 26,454.18(-1.64%), 다우운송지수는 26,687.09(-2.31%)입니다. 11개 섹터 중 상승은 커뮤니케이션 서비스(+1.68%) 하나였고, 기술 -1.87%·산업재 -2.20%·임의소비재 -2.00%였습니다. 지수 하락의 대부분이 반도체와 테슬라 두 곳에서 나왔습니다.</p>
   </div>
 
   <div class="box">
     <h2>공포·탐욕 32 — 지수보다 신용이 더 어둡다</h2>
     <p><strong>CNN 공포·탐욕 32(공포)</strong> — 전일 39에서 7포인트 내려왔습니다. 1주 전 30, 1개월 전 24(극단적 공포), 1년 전 38. 문제는 구성입니다. <strong>시장 모멘텀·안전자산 선호·정크본드 수요가 나란히 '극단적 공포'</strong>입니다. 지수가 반등해도 신용 스프레드와 모멘텀이 돌아오지 않으면 이 숫자는 쉽게 오르지 않습니다.</p>
-    <img src="../charts/fear-greed-2026-12-08.png" alt="CNN 공포 탐욕 지수 게이지 32와 7개 구성지표" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-08.webp" alt="CNN 공포 탐욕 지수 게이지 32와 7개 구성지표" width="1800" height="1230" />
     <p class="note">VIX 23.26(+7.34%)은 20일선(23.35) 아래, 50일선(20.07) 위입니다. 변동성은 20선에 붙어 방향을 정하지 못한 상태입니다. 반대로 '탐욕'인 칸은 주가 폭(맥클렐런) 하나뿐이라, 하락이 넓게 퍼진 장세는 아닙니다.</p>
   </div>
 
@@ -149,7 +174,7 @@
       <li><strong>③ AI 안에서의 순환매 — 반도체에서 플랫폼·보안·바이오로</strong>: 반도체가 무너진 날 마이크로소프트 +1.90%, 애플 +1.04%, 메타 +3.98%(EU '뮤즈' 출시), 알파벳 +0.83%였습니다. 반면 샌디스크 -11.35%, SK하이닉스 ADR -5.78%, 마이크론 -6.73%(번스타인 목표가 1,300→760달러), AMD -4.98%입니다. 국내에서는 LG에너지솔루션 랜섬웨어가 보안주 상한가 7종목을 만들었습니다.</li>
     </ul>
     <figure class="card-fig">
-      <img src="../charts/issues-2026-12-08.png" alt="12/7 미국장 세 가지 이슈 요약 카드 — 테슬라·스페이스X 합병 결렬, 엔비디아 10-Q 연기, AI 안에서의 순환매" />
+      <img decoding="async" loading="lazy" src="../charts/issues-2026-12-08.webp" alt="12/7 미국장 세 가지 이슈 요약 카드 — 테슬라·스페이스X 합병 결렬, 엔비디아 10-Q 연기, AI 안에서의 순환매" width="2400" height="1350" />
       <figcaption>한 장 요약 — 합병 결렬(테슬라 -10.36%), 엔비디아 서류·청문회 리스크(-5.72%, 시총 3위 상실), 그리고 'AI 인프라 → 플랫폼·보안·바이오' 순환매. 아래에 이번 주 관문과 금리·원자재 수치를 함께 넣었습니다.</figcaption>
     </figure>
     <p class="note">같은 날 뉴욕 연은의 11월 소비자기대조사에서 1년 기대인플레이션이 3.5%로 전월보다 0.4%p 내렸습니다. 물가 기대는 진정됐지만, 가계의 신용 여건·고용 안정성 우려는 오히려 커졌습니다. 안전자산 선호가 '극단적 공포'인 이유입니다.</p>
@@ -181,7 +206,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/girit-factcheck-2026-12-08.png" alt="기릿의 주식노트 12/7 영상 핵심 포인트와 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/girit-factcheck-2026-12-08.webp" alt="기릿의 주식노트 12/7 영상 핵심 포인트와 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 12/7 영상의 세 포인트(보안 테마 · 엔캐리와 환율 · SK하이닉스 미국 공장 철회)를 팩트 맥락과 시장·투자 의미로 정리했습니다.</figcaption>
     </figure>
     <p class="note">영상 마지막의 "AI 버블의 피날레는 바이오 쪽"은 데이터가 아니라 전망입니다. 다만 같은 날 일라이릴리가 비만치료제 임상 호재와 300억달러 자사주 매입으로 +0.31% 오르며 낙폭을 피한 것은, 순환매의 실마리로 읽을 수 있습니다.</p>
@@ -213,7 +238,7 @@
     </div>
 
     <figure class="card-fig">
-      <img src="../charts/hk-global-factcheck-2026-12-08.png" alt="한경 글로벌마켓 12/7 방송·기사 핵심 요약과 시장 의미 카드" />
+      <img decoding="async" loading="lazy" src="../charts/hk-global-factcheck-2026-12-08.webp" alt="한경 글로벌마켓 12/7 방송·기사 핵심 요약과 시장 의미 카드" width="2400" height="1440" />
       <figcaption>한 장 요약 — 12/7 [플러스 라이브]와 개장전 요것만·WSJ 인용 기사의 세 논점(합병 결렬 · 워시의 소통 · 엔비디아 정치 리스크)을 종가와 금리 가격에 놓고 정리했습니다.</figcaption>
     </figure>
     <p class="note">같은 날 한경이 함께 전한 펀드스트랫 "산타랠리는 점점 희박"과 오리온 "비관이 극단, 아직 포기 이르다"는 서로 모순이 아니라, 두 리스크가 가격에 얼마나 반영됐는지의 문제입니다. 확인할 것은 지수 방향이 아니라 신용(정크본드)과 주가 폭입니다.</p>

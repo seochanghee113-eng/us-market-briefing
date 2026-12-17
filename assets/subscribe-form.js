@@ -222,6 +222,7 @@
            접수가 확인되지 않는 경우를 대비해 직접 보낼 수 있는 길을 같이 남긴다. */
         showNotice('ok',
           '✅ 구독 신청이 접수되었습니다. 확인 후 다음 발송분부터 보내드립니다.<br />' +
+          '<strong>2일 안에 메일이 오지 않으면</strong> <a href="mailto:' + RECIPIENT + '">' + RECIPIENT + '</a> 으로 알려 주세요. 바로 확인해 드립니다.<br />' +
           '잠시 뒤에도 확인 메일이 보이지 않으면 <a href="' + direct + '" target="_blank" rel="noopener">구글 설문에서 한 번 더 보내기</a> 또는 ' +
           '<a href="mailto:' + RECIPIENT + '">메일로 직접 신청</a>을 눌러 주세요. 해지는 언제든 메일 회신으로 하실 수 있습니다.');
         button.textContent = '구독 신청 접수됨';

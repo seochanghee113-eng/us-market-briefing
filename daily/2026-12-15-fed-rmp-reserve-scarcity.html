@@ -9,6 +9,14 @@
   <meta name="author" content="서창희 (Changhee Seo)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://zuvor.pages.dev/daily/2026-12-15-fed-rmp-reserve-scarcity" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
 
   <meta property="og:type" content="article" />
   <meta property="og:locale" content="ko_KR" />
@@ -90,7 +98,20 @@
     .next { margin-top: 1.6em; font-size: 14px; }
     footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--muted); line-height: 1.8; }
     footer a { color: var(--accent); text-decoration: none; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
   <link rel="stylesheet" href="../assets/site-nav.css" />
   <link rel="stylesheet" href="../assets/book-recs.css" />
@@ -147,7 +168,7 @@
     <p>열쇠는 지급준비금(지준)에 있다. 우리가 은행에 계좌를 두듯 미국 은행들은 연준에 계좌를 두고, 그 잔액으로 서로 돈을 주고받고 금융거래 대금을 결제한다. 2008년 금융위기 뒤 연준이 국채와 주택저당증권을 사들이자 이 잔액은 2007년 말 100억 달러를 밑돌던 수준에서 2014년 10월 2조8,000억 달러로 불었다. 양적완화로 풀린 돈의 최종 도착지가 은행의 연준 계좌였다는 뜻이다. 2017년 10월 양적긴축이 시작되면서 이 잔액은 다시 줄기 시작했다.</p>
     <p>2019년 9월에 두 가지가 겹쳤다. 법인세 납부일과 대규모 국채 결제일이었다. 기업이 은행에 있던 돈으로 세금을 내면 그 돈은 은행에서 빠져 연준 안의 재무부 계좌(TGA)로 들어간다. 새로 발행된 국채 대금을 치르는 것도 같다. 결과는 이틀 만에 지준 1,200억 달러 감소, 전체 잔액 1조4,000억 달러 아래로 추락이었다. 돈을 빌려줄 곳이 사라지자 레포 금리가 튀었고, 연준이 관리하는 연방기금금리까지 목표 범위 위로 올라섰다.</p>
     <figure>
-      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-1.png" alt="지급준비금이 줄어드는 경로 — 세금·국채 결제일 겹침 → 재무부 계좌(TGA) 증가 → 지준 감소와 레포 금리 10% 급등(2019년 9월), 이틀 1,200억 달러 감소·지준 1조4,000억 달러 미만·2019년 10월부터 월 600억 달러 단기국채 매입" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-1.webp" alt="지급준비금이 줄어드는 경로 — 세금·국채 결제일 겹침 → 재무부 계좌(TGA) 증가 → 지준 감소와 레포 금리 10% 급등(2019년 9월), 이틀 1,200억 달러 감소·지준 1조4,000억 달러 미만·2019년 10월부터 월 600억 달러 단기국채 매입" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>2019년 9월에는 세금과 국채 결제가 겹쳐 이틀 만에 지준 1,200억 달러가 빠졌다. 레포 금리는 10%까지 튀었다.</figcaption>
     </figure>
     <p>연준은 긴급 레포로 불을 끈 뒤 2019년 10월부터 매월 600억 달러어치 단기국채를 사들여 지준을 다시 채웠다. 여기서 남은 교훈은 하나다. 물가를 잡으려 금리를 올리고 대차대조표를 줄이더라도, 결제가 돌아갈 최소한의 물은 남겨야 한다. 연준이 스스로 '충분한 지준(ample reserves)' 체계라고 부르는 원칙이다. 지준이 넘칠 때는 시장금리가 연준이 정한 이자율에 붙어 조용히 움직이고, 모자라기 시작하면 시장금리가 연준을 앞질러 뛴다.</p>
@@ -158,7 +179,7 @@
     <h2>네 달 만에 다시 켠 이유 — SOFR 4.03%</h2>
     <p>RMP가 멈춘 지 네 달이 지난 2026년 11월, 단기자금시장에서 다시 이상 신호가 나왔다. 11월 27일과 30일 이틀 동안 금융회사들이 SRF에서 빌려 간 돈이 650억 달러로 최근 1년 사이 가장 많았다. 같은 달 30일 SOFR는 4.03%, IORB는 3.90%였다. 격차가 0.13%포인트였고, 12월 2일에도 0.09%포인트 벌어진 채였다.</p>
     <figure>
-      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-2.png" alt="단기자금시장 온도계 — 2026년 11월 30일 SOFR 4.03%가 IORB 3.90%를 0.13%p 앞섰고, 상설레포(SRF) 이틀 사용 650억 달러, 12월 12일 뉴욕연은 RMP 재개(12월 14일~2027년 1월 14일 100억 달러)" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-2.webp" alt="단기자금시장 온도계 — 2026년 11월 30일 SOFR 4.03%가 IORB 3.90%를 0.13%p 앞섰고, 상설레포(SRF) 이틀 사용 650억 달러, 12월 12일 뉴욕연은 RMP 재개(12월 14일~2027년 1월 14일 100억 달러)" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>SOFR가 IORB를 앞선 채 유지된다는 것은 은행이 여유자금을 풀지 않는다는 뜻이다. 이틀 650억 달러의 SRF 사용이 같은 방향을 가리켰다.</figcaption>
     </figure>
     <p>이 격차는 단기자금시장의 온도계다. 은행이 연준에 돈을 맡기면 IORB를 받고, 레포시장에 빌려주면 시장금리를 받는다. 여유자금이 있는 은행이라면 0.1%포인트라도 더 주는 쪽으로 돈을 옮긴다. 옮기는 돈이 늘면 레포 금리는 내려와 격차가 좁혀진다. 격차가 벌어진 채 유지된다는 것은 셋 중 하나다. 은행에 여유자금이 없거나, 규제 때문에 돈을 쉽게 옮길 수 없거나, 결제를 기다리는 자금이 묶여 있다는 뜻이다. 어느 쪽이든 '지준이 넉넉하다'는 답은 아니다.</p>
@@ -167,7 +188,7 @@
     <h2>QE와 무엇이 같고 무엇이 다른가</h2>
     <p>RMP도 연준이 채권을 사서 지준을 늘리는 일이라는 점은 양적완화와 같다. 다른 것은 목적과 대상, 그리고 규모다. 양적완화는 장기국채와 주택저당증권을 대규모로 사들여 장기금리를 낮추고 경기를 부양하는 것이 목적이었다. RMP는 만기 1년 이하 단기국채를 사서 결제에 필요한 지준을 채우는 것이 목적이다. 코로나 때는 월 1,200억 달러를 샀으니, 이번 첫 달 100억 달러는 그 12분의 1이다.</p>
     <figure>
-      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-3.png" alt="지준 관리 매입(RMP) 타임라인 — 2025년 12월 월 400억 달러 시작, 2026년 4월 250억·5월 중순 100억·8월 14일 중단, 11월 30일 SOFR−IORB 13bp, 12월 14일 100억 달러로 재개, 양적완화와 목적·대상·규모·신호 비교" width="1200" height="750" loading="lazy" decoding="async" />
+      <img src="./images/2026-12-15-fed-rmp-reserve-scarcity-3.webp" alt="지준 관리 매입(RMP) 타임라인 — 2025년 12월 월 400억 달러 시작, 2026년 4월 250억·5월 중순 100억·8월 14일 중단, 11월 30일 SOFR−IORB 13bp, 12월 14일 100억 달러로 재개, 양적완화와 목적·대상·규모·신호 비교" width="1200" height="750" loading="lazy" decoding="async" />
       <figcaption>첫 사이클은 4월 세금일을 겨눠 서고 설계대로 줄었지만, 넉 달 만에 지준 부족 신호가 돌아왔다.</figcaption>
     </figure>
     <p>규모가 작다고 영향이 없는 것은 아니다. 지준이 마르면 금융회사는 현금을 만들기 위해 들고 있던 자산을 판다. 2019년 9월과 2020년 3월에 가장 먼저 팔린 것은 국채였고, 그다음이 주식이었다. 지준이 다시 채워지면 그런 급한 매도가 줄어든다. 유동성 위기가 오기 전에 연준이 미리 파이프를 채워 두는 것과, 경기를 부양하려고 돈을 푸는 것은 시장에 닿는 경로가 다르다.</p>

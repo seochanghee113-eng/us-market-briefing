@@ -7,11 +7,23 @@
   <meta name="description" content="2026년 12월 2일 미국 증시 보고서: S&P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), 다우 50,935.33(+0.22%), CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%, 엔비디아 청문회 및 FOMC 전망." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://zuvor.pages.dev/posts/2026-12-02" />
+  <!-- FAVICON_START : 브랜드 아이콘 세트(서 모노그램) — 2026-12-17 생성, 임의 삭제 금지 -->
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <!-- FAVICON_END -->
   <meta property="og:type" content="article" />
   <meta property="og:title" content="[2026.12.02] 미국 증시·탐욕지수 동향 보고서" />
   <meta property="og:description" content="S&P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%." />
   <meta property="og:url" content="https://zuvor.pages.dev/posts/2026-12-02" />
   <meta property="og:image" content="https://zuvor.pages.dev/charts/indices-2026-12-02.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="[2026.12.02] 미국 증시·탐욕지수 동향 보고서" />
+  <meta name="twitter:description" content="S&P500 7,404.20(+0.81%), 나스닥 24,800.05(+1.31%), CNN 공포·탐욕지수 30.8(공포), 미 국채 10년물 5.066%." />
+  <meta name="twitter:image" content="https://zuvor.pages.dev/charts/indices-2026-12-02.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -37,7 +49,20 @@
     .box { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
     img { width: 100%; border-radius: 10px; border: 1px solid #e2e8f0; margin: 10px 0; display: block; background: #fff; }
     ul { padding-left: 20px; }
-  </style>
+  
+    /* ── 모바일(≤640px) 가로 넘침 방지 (2026-12-17) ─────────────────────
+       표는 카드(.box) 안에서 좌우 스크롤, 긴 영문 토큰·URL은 줄바꿈.
+       390px·360px 뷰포트에서 문서 가로 넘침 0px 목표. 리포트 발행 템플릿에도 같이 넣는다. */
+    @media (max-width: 640px) {
+      body { overflow-wrap: break-word; }
+      .box { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .box table { width: auto; min-width: 460px; font-size: 13px; }
+      .box th:first-child, .box td:first-child { white-space: nowrap; }
+      table { font-size: 13px; }
+      th, td { padding: 6px 5px; }
+      img, svg, canvas, iframe { max-width: 100%; }
+    }
+</style>
   <link rel="stylesheet" href="../assets/subscribe.css" />
 <link rel="stylesheet" href="../assets/site-nav.css" />
 </head>
@@ -78,14 +103,14 @@
   <div class="box">
     <h2>2. 주요 지수 &amp; 매그니피센트7</h2>
     <p>다우존스 50,935.33(+0.22%), S&amp;P500 7,404.20(+0.81%), 나스닥 종합 24,800.05(+1.31%), 러셀2000 2,766.06(+0.54%), 필라델피아 반도체지수(SOX) 9,883.19(+4.71%).</p>
-    <img src="../charts/indices-2026-12-02.png" alt="미국 주요 지수 및 매그니피센트7 등락률" />
-    <img src="../charts/sp500-trend-2026-12-02.png" alt="S&P500 최근 3개월 추이" />
+    <img decoding="async" loading="eager" src="../charts/indices-2026-12-02.webp" alt="미국 주요 지수 및 매그니피센트7 등락률" width="1800" height="930" />
+    <img decoding="async" loading="lazy" src="../charts/sp500-trend-2026-12-02.webp" alt="S&P500 최근 3개월 추이" width="1800" height="900" />
   </div>
 
   <div class="box">
     <h2>3. CNN 공포·탐욕지수 &amp; VIX</h2>
     <p>CNN 공포·탐욕지수 30.8(공포) · 전일 35.0 · 1주 전 20.9 · 1개월 전 19.4 · VIX 변동성지수 19.46(+1.0%).</p>
-    <img src="../charts/fear-greed-2026-12-02.png" alt="CNN 공포·탐욕 지수 게이지" />
+    <img decoding="async" loading="lazy" src="../charts/fear-greed-2026-12-02.webp" alt="CNN 공포·탐욕 지수 게이지" width="1500" height="1050" />
   </div>
 
   <div class="box">
