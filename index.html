@@ -390,10 +390,11 @@
       .vw-bar { width: 11px; }
     }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0 26px; }
-    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (min-width: 960px) { .kpi-grid { grid-template-columns: repeat(6, 1fr); } }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    /* 지표 7칸(다우·S&P500·나스닥·공포탐욕 / 금리·원/달러·원/엔): 12칸 그리드로 모바일 2칸, 태블릿 3칸, PC 4+3 두 줄 */
+    .kpi-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px; margin: 16px 0 26px; }
+    .kpi { grid-column: span 6; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; }
+    @media (min-width: 680px) { .kpi { grid-column: span 4; } }
+    @media (min-width: 960px) { .kpi { grid-column: span 3; } .kpi:nth-child(n+5) { grid-column: span 4; } }
     .kpi-name { font-size: 12px; color: var(--muted); font-weight: 600; }
     .kpi-val { font-size: 18px; font-weight: 800; margin: 4px 0; }
     .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
@@ -587,6 +588,7 @@
     <div class="kpi"><div class="kpi-name">CNN 공포·탐욕</div><div class="kpi-val">22.6</div><span class="badge down">극단적 공포</span><div class="kpi-sub">전일 22.1 · 1주 전 27.9 · 1개월 전 31.1 · VIX 23.77</div></div>
     <div class="kpi"><div class="kpi-name">미 10년 / 2년물</div><div class="kpi-val">4.90% / 4.71%</div><span class="badge down">+6bp / +4bp</span><div class="kpi-sub">30년 5.30% · 달러 106.56(21개월 최고) · 1월 인상 82.7%</div></div>
     <div class="kpi"><div class="kpi-name">원/달러 (주간거래)</div><div class="kpi-val">1,350.0원</div><span class="badge down">+5.6원(약세)</span><div class="kpi-sub">외국인 코스피 -9,413억(9거래일 연속) · 장중 1,356.7원</div></div>
+    <div class="kpi"><div class="kpi-name">원/엔 (100엔)</div><div class="kpi-val">832.43원</div><span class="badge down">-3.91원(엔 약세)</span><div class="kpi-sub">100엔당 원화 · 전일 836.34원(12/16) · 12/17 11:20 현재</div></div>
   </section>
 
   <h2 class="section-title">🆕 최신 리포트</h2>
