@@ -425,6 +425,9 @@
     .cat.us { color: var(--us); background: var(--us-bg); }
     .cat.fact { color: #6d28d9; background: rgba(109,40,217,0.10); }
     .post-date { font-size: 12.5px; color: var(--muted); }
+    /* TODAY_DATE_START : 카드 날짜가 한국 시간 오늘일 때만 진한 글씨(굵게·본문색)로 강조. 정기 리포트 갱신 시 삭제·변형 금지 */
+    .post-date.is-today { color: var(--text); font-weight: 800; letter-spacing: .1px; }
+    /* TODAY_DATE_END */
     .post-title { font-size: 17.5px; font-weight: 800; line-height: 1.45; margin: 4px 0 8px; }
     .post-sum { font-size: 14px; color: var(--muted); }
     .post-sum strong { color: var(--text); }
@@ -632,6 +635,26 @@
       </div>
     </a>
   </div>
+
+  <!-- TODAY_DATE_SCRIPT_START : 카드 날짜가 한국 시간(Asia/Seoul) 오늘일 때 .post-date 에 is-today 를 붙여 진하게 표시한다. 페이지를 열 때마다 다시 판정하므로 날짜가 바뀌어도 자동으로 그날 날짜만 굵어진다. 정기 리포트 갱신 시 삭제·변형 금지 -->
+  <script>
+  (function () {
+    var today;
+    try {
+      today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    } catch (e) {
+      today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+    }
+    var nodes = document.querySelectorAll('.post-date');
+    for (var i = 0; i < nodes.length; i++) {
+      var m = nodes[i].textContent.match(/(\d{4})[.\-](\d{2})[.\-](\d{2})/);
+      if (m && m[1] + '-' + m[2] + '-' + m[3] === today) nodes[i].classList.add('is-today');
+    }
+  })();
+  </script>
+  <!-- TODAY_DATE_SCRIPT_END -->
 
 <!-- ARTICLE_SPOTLIGHT_START : 최신 칼럼 상시 노출 + 바로 아래 기존 칼럼 제목 목록 배치(새 칼럼이 나오면 위 카드를 교체하고 기존 칼럼은 바로 아래 제목 링크 목록에 남김). 정기 리포트 갱신 시 삭제·변형 금지. -->
   <style>
