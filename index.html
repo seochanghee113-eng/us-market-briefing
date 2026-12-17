@@ -1190,6 +1190,13 @@
     return fmtNum(v);
   }
   function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function axisLabel(v) {
+    var u = S.series ? S.series.unit : '';
+    if (u === '%') return v.toFixed(2) + '%';
+    if (u === '원') return Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('ko-KR') : String(Math.round(v));
+    if (u === 'P') return Math.round(v).toLocaleString('ko-KR');
+    return String(Math.round(v));
+  }
   function lookup(pts, t) { /* pts: [[t,v],...] 오름차순 → t와 가장 가까운 점 */
     var lo = 0, hi = pts.length - 1;
     if (!pts.length) return null;
@@ -1314,7 +1321,7 @@
     yt.forEach(function (v) {
       var y = Math.round(Y(v)) + 0.5;
       ctx.beginPath(); ctx.moveTo(P.x, y); ctx.lineTo(P.x + P.w, y); ctx.stroke();
-      var lab = (Math.abs(v) >= 10000 && small) ? Math.round(v).toLocaleString('ko-KR') : fmtNum(v);
+      var lab = axisLabel(v);
       ctx.textAlign = 'right';
       ctx.fillText(lab, P.x - 6, y);
     });
