@@ -328,6 +328,23 @@ def fetch_naver_fx(code, start_iso, max_pages=40):
     return out
 
 
+def provider_label(kind, arg):
+    """실제로 값을 가져온 원천을 사람이 읽을 수 있는 이름으로."""
+    if kind == "fred":
+        return "FRED %s" % arg
+    if kind == "fred2":
+        return "FRED " + "·".join(arg)
+    if kind == "yahoo":
+        return "Yahoo Finance %s" % arg
+    if kind == "treasury":
+        return "미 재무부 일별 국채금리 CSV"
+    if kind == "cnn":
+        return "CNN Fear & Greed API"
+    if kind == "naver":
+        return "네이버 금융 환율 고시(%s)" % arg
+    return kind
+
+
 def fetch_provider(kind, arg, start_iso, nlines):
     if kind == "fred":
         return [fetch_fred(arg, start_iso)]
@@ -399,6 +416,7 @@ def build(days, full, out_path, only=None):
 
         pairs = None
         used = None
+        used_arg = None
         for kind, arg in spec["providers"]:
             if kind in dead:
                 errors.append("%s/%s: 건너뜀(앞서 실패)" % (key, kind))
@@ -406,7 +424,7 @@ def build(days, full, out_path, only=None):
             try:
                 got = fetch_provider(kind, arg, fetch_from, nlines)
                 if all(len(g) > 0 for g in got):
-                    pairs, used = got, kind
+                    pairs, used, used_arg = got, kind, arg
                     break
                 errors.append("%s/%s: 빈 응답" % (key, kind))
                 dead.add(kind)
@@ -441,6 +459,8 @@ def build(days, full, out_path, only=None):
             "unitLabel": spec["unitLabel"],
             "decimals": spec["decimals"],
             "source": spec["source"],
+            "sourceUsed": (provider_label(used, used_arg) if used in
+                           ("fred", "fred2", "yahoo", "treasury", "cnn", "naver") else None),
             "sourceUrl": spec["sourceUrl"],
             "note": spec["note"],
             "bands": spec["bands"],

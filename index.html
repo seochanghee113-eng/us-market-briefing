@@ -1603,7 +1603,8 @@
       legendEl.innerHTML = S.lines.length > 1 ? S.lines.map(function (l) {
         return '<span><i style="background:' + l.color + '"></i>' + l.name + '</span>';
       }).join('') : '';
-      sourceEl.innerHTML = '출처: ' + s.source + ' · <a href="' + s.sourceUrl + '" target="_blank" rel="noopener">원문</a>';
+      sourceEl.innerHTML = '출처: ' + (s.sourceUsed || s.source) +
+        ' · <a href="' + s.sourceUrl + '" target="_blank" rel="noopener">원문</a>';
       canvas.setAttribute('aria-label', s.label + ' 5년 변동 차트. ' + d3(S.ft0) + '부터 ' + d3(S.ft1) + '까지. 휠로 확대, 드래그로 이동.');
       loadingEl.hidden = true;
       resize();
