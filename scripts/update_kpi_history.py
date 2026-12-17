@@ -3,14 +3,15 @@
 """
 KPI 5년 히스토리 수집기 — data/kpi-history.json 갱신
 
-홈페이지(index.html) 상단 지표 7칸을 클릭하면 뜨는 5년 차트의 원본 데이터를 만든다.
+홈페이지(index.html) 상단 지표 8칸을 클릭하면 뜨는 5년 차트의 원본 데이터를 만든다.
 
   1) 다우존스 / S&P500 / 나스닥 종합  → FRED(세인트루이스 연준) DJIA·SP500·NASDAQCOM
      (막히면 Yahoo Finance 지수 시세로 대체 — 같은 종가)
-  2) 미 10년·2년물                     → FRED DGS10 / DGS2
+  2) CNN 공포·탐욕지수                  → CNN Fear & Greed API (일별 점수)
+  3) 필라델피아 반도체(SOX)            → Yahoo Finance ^SOX (PHLX Semiconductor Index) 일별 종가
+  4) 미 10년·2년물                     → FRED DGS10 / DGS2
      (막히면 미 재무부 공식 일별 국채금리 CSV로 대체)
-  3) CNN 공포·탐욕지수                  → CNN Fear & Greed API (일별 점수)
-  4) 원/달러 / 원/엔(100엔)             → 네이버 금융 환율 고시(매매기준율)
+  5) 원/달러 / 원/엔(100엔)             → 네이버 금융 환율 고시(매매기준율)
 
 추측·합성 값은 넣지 않는다. 원천이 주지 않는 날짜는 그냥 비운다.
 의존성 없음(python3 표준 라이브러리만 사용, curl은 대체 경로로만 씀).
@@ -102,6 +103,19 @@ SERIES = [
             {"from": 75, "to": 100, "color": "rgba(22,163,74,0.10)", "label": "극단적 탐욕"},
         ],
         "note": "CNN이 7개 지표를 가중 계산한 0~100 점수. 미국 영업일 기준 매일 갱신됩니다.",
+    },
+    {
+        "key": "sox",
+        "label": "필라델피아 반도체 (SOX)",
+        "unit": "P",
+        "unitLabel": "포인트",
+        "decimals": 2,
+        "source": "Yahoo Finance · PHLX Semiconductor Index (^SOX) 일별 종가",
+        "sourceUrl": "https://finance.yahoo.com/quote/%5ESOX",
+        "providers": [("yahoo", "^SOX")],
+        "lines": [{"name": "필라델피아 반도체(SOX)", "color": "#0d9488"}],
+        "bands": [],
+        "note": "나스닥이 운영하는 미국 반도체 30종목 지수. 미국 정규장 종가(현지일 기준).",
     },
     {
         "key": "ust",
