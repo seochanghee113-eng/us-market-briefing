@@ -456,7 +456,8 @@
     .kpic-legend { display: inline-flex; gap: 12px; margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 700; }
     .kpic-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
     .kpic-body { position: relative; flex: 1 1 auto; min-height: 240px; }
-    .kpic-body canvas { display: block; width: 100%; height: clamp(240px, 46vh, 400px); touch-action: none; cursor: crosshair; }
+    .kpic-body canvas { display: block; width: 100%; height: clamp(240px, 46vh, 400px); touch-action: none; cursor: crosshair; outline: none; }
+    .kpic-body canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
     .kpic-tip {
       position: absolute; z-index: 3; pointer-events: none; min-width: 116px; max-width: 220px;
       background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
@@ -1449,15 +1450,18 @@
   var bodyEl = document.getElementById('kpicBody');
   function showTip(t, clientX, clientY) {
     if (!S.lines.length) return;
-    var br = bodyEl.getBoundingClientRect(), cr = canvas.getBoundingClientRect(), P = plot();
+    var base = lookup(S.lines[0].pts, t);
+    if (!base) return;
+    S.hoverT = base[0]; /* 십자선·날짜는 실제 데이터 점에 맞춥니다(주말 빈 날짜 표시 방지) */
+    var br = bodyEl.getBoundingClientRect(), P = plot();
     var rows = '';
     S.lines.forEach(function (l) {
-      var pt = lookup(l.pts, t);
+      var pt = lookup(l.pts, base[0]);
       if (!pt) return;
       rows += '<div class="row"><i style="background:' + l.color + '"></i>' +
         (S.lines.length > 1 ? l.name + ' ' : '') + '<strong>' + withUnit(pt[1]) + '</strong></div>';
     });
-    tipEl.innerHTML = '<b>' + dKo(t) + '</b>' + rows;
+    tipEl.innerHTML = '<b>' + dKo(base[0]) + '</b>' + rows;
     tipEl.hidden = false;
     var px = clientX - br.left, py = clientY - br.top;
     var tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
