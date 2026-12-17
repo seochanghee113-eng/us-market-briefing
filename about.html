@@ -293,6 +293,26 @@
     }
     .vid-channel:hover { border-color: var(--accent); color: var(--accent); }
 
+    /* 언론 인터뷰 */
+    .press-label {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 20px; padding-top: 15px; border-top: 1px dashed var(--border);
+      font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .3px;
+    }
+    .press {
+      display: block; text-decoration: none; color: var(--text); margin-top: 10px;
+      background: var(--quote); border: 1px solid var(--border); border-left: 3px solid var(--accent);
+      border-radius: 14px; padding: 13px 15px 13px;
+    }
+    .press:hover { border-color: var(--accent); }
+    .press:hover .press-title { color: var(--accent); }
+    .press-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; flex-wrap: wrap; }
+    .press-media { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
+    .press-date { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .press-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; }
+    .press-sum { display: block; margin-top: 6px; font-size: 12px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+    .press-more { display: inline-block; margin-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--accent); }
+
     /* 연락처 */
     .contact-list { display: grid; gap: 9px; margin-top: 14px; }
     @media (min-width: 620px) { .contact-list { grid-template-columns: 1fr 1fr; } }
@@ -391,7 +411,7 @@
   </section>
 
   <section class="card" aria-labelledby="about-videos">
-    <h2 id="about-videos"><span class="h-emoji">📺</span> 출연 영상 · 중앙노후준비지원센터 유튜브</h2>
+    <h2 id="about-videos"><span class="h-emoji">📺</span> 출연 영상 · 언론 인터뷰</h2>
     <p class="lede">국민연금공단 중앙노후준비지원센터 공식 유튜브 <strong>[재무의참견]</strong> 시리즈에 출연했습니다. 실제 상담 사례를 숫자로 풀어낸 4편입니다.</p>
     <div class="vid-grid">
       <a class="vid" href="https://www.youtube.com/watch?v=zM66KypptTs" target="_blank" rel="noopener">
@@ -413,6 +433,15 @@
     </div>
     <a class="vid-channel" href="https://www.youtube.com/@CSA_nps" target="_blank" rel="noopener">📺 중앙노후준비지원센터 공식 채널 @CSA_nps <span aria-hidden="true">↗</span></a>
     <p class="note">영상은 국민연금공단 중앙노후준비지원센터 공식 채널(2026년 11월 공개)에서 볼 수 있습니다.</p>
+
+    <div class="press-label">🗞 언론 인터뷰</div>
+    <p class="lede" style="margin-top:8px">브라보 마이 라이프가 국민연금공단 중앙노후준비지원센터와 함께 연재한 <strong>[국민연금 노후설계]</strong> 기획에서 제 인터뷰가 실렸습니다.</p>
+    <a class="press" href="https://bravo.etoday.co.kr/view/atc_view/19941" target="_blank" rel="noopener noreferrer">
+      <span class="press-top"><span class="press-media">브라보 마이 라이프 · 국민연금 노후설계 ⑧</span><span class="press-date">2026.09.02</span></span>
+      <span class="press-title">“하반신마비 겪고 건강의 중요성 깨달았죠”</span>
+      <span class="press-sum">두 차례 허리디스크 파열과 재활 경험, ‘상상 속 나’와 ‘현실의 나’ 사이의 간극을 메우는 건강관리, 하체 근력과 ‘신호등 걷기’ 점검법을 이야기했습니다.</span>
+      <span class="press-more">기사 원문 보기 <span aria-hidden="true">↗</span></span>
+    </a>
   </section>
 
   <section class="card" aria-labelledby="about-career">
@@ -618,7 +647,7 @@
     <p>2026년 전체 교육등록 기준 66곳입니다. 기관 유형별 출강 기관은 아래와 같습니다.</p>
 
     <div class="org-group">
-      <div class="org-label">고용센터 · 6곳</div>
+      <div class="org-label">고용센터</div>
       <div class="orgs">
         <span class="org">서울고용센터</span><span class="org">서울북부고용센터</span><span class="org">고양고용센터</span>
         <span class="org">서부고용센터</span><span class="org">파주고용센터</span><span class="org">강서고용센터</span>
@@ -626,7 +655,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">지역자활센터 · 4곳</div>
+      <div class="org-label">지역자활센터</div>
       <div class="orgs">
         <span class="org">노원북부자활센터</span><span class="org">서울중랑유린지역자활센터</span><span class="org">서울은평지역자활센터</span>
         <span class="org">서울응암지역자활센터</span>
@@ -634,7 +663,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">노인복지관 · 8곳</div>
+      <div class="org-label">노인복지관</div>
       <div class="orgs">
         <span class="org">역촌노인복지관</span><span class="org">시립마포노인종합복지관</span><span class="org">서울시립은평노인종합복지관</span>
         <span class="org">수락노인종합복지관</span><span class="org">동백꽃노인종합복지관</span><span class="org">성동노인종합복지관</span>
@@ -643,7 +672,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">50플러스센터 · 5곳</div>
+      <div class="org-label">50플러스센터</div>
       <div class="orgs">
         <span class="org">성동50플러스센터</span><span class="org">강동50플러스센터</span><span class="org">서대문50플러스센터</span>
         <span class="org">노원50플러스센터</span><span class="org">서초50플러스센터</span>
@@ -651,14 +680,14 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">청년센터 · 3곳</div>
+      <div class="org-label">청년센터</div>
       <div class="orgs">
         <span class="org">서울청년센터 성동</span><span class="org">청년센터 광진</span><span class="org">청년센터 금천</span>
       </div>
     </div>
 
     <div class="org-group">
-      <div class="org-label">초·중·고등학교 · 7곳</div>
+      <div class="org-label">초·중·고등학교</div>
       <div class="orgs">
         <span class="org">금신초등학교</span><span class="org">김포금빛초등학교</span><span class="org">연희초등학교 6-5반</span>
         <span class="org">연희초등학교 6-6반</span><span class="org">청수초등학교</span><span class="org">휘경여자고등학교</span>
@@ -667,7 +696,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">도서관 · 4곳</div>
+      <div class="org-label">도서관</div>
       <div class="orgs">
         <span class="org">구립응암도서관</span><span class="org">동대문구도서관</span><span class="org">석관동미리내도서관</span>
         <span class="org">동대문구정보화도서관</span>
@@ -675,14 +704,14 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">여성기관 · 3곳</div>
+      <div class="org-label">여성기관</div>
       <div class="orgs">
         <span class="org">서울시북부여성발전센터</span><span class="org">강북여성인력개발센터</span><span class="org">고양여성인력개발센터</span>
       </div>
     </div>
 
     <div class="org-group">
-      <div class="org-label">사업장 · 공공기관 · 단체 · 11곳</div>
+      <div class="org-label">사업장 · 공공기관 · 단체</div>
       <div class="orgs">
         <span class="org">국민연금공단 서울북부지역본부</span><span class="org">서울교통공사</span><span class="org">국민연금공단 기금운용본부</span>
         <span class="org">MBC 문화방송</span><span class="org">MBC C&amp;I</span><span class="org">나이스디앤알</span>
@@ -692,7 +721,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">군부대 · 9곳</div>
+      <div class="org-label">군부대</div>
       <div class="orgs">
         <span class="org">56사단 정보통신대대</span><span class="org">9731부대(17보급대대)</span><span class="org">육군 5군단 5방공단</span>
         <span class="org">56사단 의무대</span><span class="org">육군 5군단 705특공연대</span><span class="org">제30기갑여단 115대대</span>
@@ -701,7 +730,7 @@
     </div>
 
     <div class="org-group">
-      <div class="org-label">사회복지관 · 진로체험 · 대학 · 6곳</div>
+      <div class="org-label">사회복지관 · 진로체험 · 대학</div>
       <div class="orgs">
         <span class="org">서대문진로직업체험지원센터</span><span class="org">공적연금강화국민행동</span><span class="org">고양시덕양행신종합사회복지관</span>
         <span class="org">면목종합사회복지관</span><span class="org">고양시지축종합사회복지관</span><span class="org">세종대학교</span>
