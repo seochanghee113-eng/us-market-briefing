@@ -403,6 +403,88 @@
     .fear { color: var(--fear); background: var(--fear-bg); }
     .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 5px; }
 
+    /* KPI_HISTORY_CHART_START : 지표 카드 클릭 → 5년 변동 차트 모달(휠·핀치 확대축소, 드래그 이동)
+       정기 리포트 갱신 시 이 블록은 삭제·변형하지 않는다. */
+    .kpi { position: relative; }
+    .kpic-on { cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease; }
+    .kpic-on:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(16,24,40,.08); }
+    .kpic-on:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,.30); }
+    .kpic-on .kpi-name { padding-right: 54px; }
+    .kpic-hint {
+      position: absolute; top: 9px; right: 11px;
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: 10px; font-weight: 800; letter-spacing: .2px;
+      color: var(--accent); background: var(--down-bg); border-radius: 999px; padding: 2px 7px;
+      opacity: .8; pointer-events: none;
+    }
+    .kpic-on:hover .kpic-hint, .kpic-on:focus-visible .kpic-hint { opacity: 1; }
+
+    html.kpic-lock, body.kpic-lock { overflow: hidden; }
+    .kpic-modal { position: fixed; inset: 0; z-index: 200; display: none; }
+    .kpic-modal.is-open { display: block; }
+    .kpic-backdrop { position: absolute; inset: 0; background: rgba(8,12,20,.55); }
+    .kpic-panel {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+      width: min(1040px, calc(100vw - 28px)); max-height: min(88vh, 760px);
+      display: flex; flex-direction: column;
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: 0 26px 64px rgba(8,12,20,.42); overflow: hidden;
+    }
+    .kpic-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px 8px; }
+    .kpic-kicker { font-size: 11px; font-weight: 800; letter-spacing: .5px; color: var(--accent); }
+    .kpic-title { font-size: 19px; font-weight: 800; line-height: 1.35; margin-top: 3px; }
+    .kpic-meta { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
+    .kpic-x {
+      margin-left: auto; flex: none; width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      font-size: 15px; font-weight: 700; line-height: 1; cursor: pointer;
+    }
+    .kpic-x:hover { border-color: var(--accent); color: var(--accent); }
+    .kpic-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 18px 8px; }
+    .kpic-ranges { display: inline-flex; gap: 4px; padding: 3px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; }
+    .kpic-ranges button {
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--muted);
+      background: transparent; border: 0; border-radius: 8px; padding: 5px 10px; cursor: pointer; white-space: nowrap;
+    }
+    .kpic-ranges button[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(16,24,40,.14); }
+    .kpic-reset {
+      font: inherit; font-size: 12px; font-weight: 700; color: var(--muted);
+      background: transparent; border: 1px solid var(--border); border-radius: 9px; padding: 6px 11px; cursor: pointer;
+    }
+    .kpic-reset:hover { color: var(--accent); border-color: var(--accent); }
+    .kpic-legend { display: inline-flex; gap: 12px; margin-left: auto; font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpic-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+    .kpic-body { position: relative; flex: 1 1 auto; min-height: 240px; }
+    .kpic-body canvas { display: block; width: 100%; height: clamp(240px, 46vh, 400px); touch-action: none; cursor: crosshair; }
+    .kpic-tip {
+      position: absolute; z-index: 3; pointer-events: none; min-width: 116px; max-width: 220px;
+      background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(8,12,20,.22); padding: 8px 10px; font-size: 12px; line-height: 1.55;
+    }
+    .kpic-tip b { display: block; font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 3px; }
+    .kpic-tip .row { display: flex; align-items: center; gap: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .kpic-tip .row strong { font-size: 13px; }
+    .kpic-tip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+    .kpic-loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px; font-size: 13px; color: var(--muted); background: var(--card); }
+    .kpic-foot { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between; padding: 8px 18px 13px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+    .kpic-foot a { color: var(--muted); }
+    @media (max-width: 640px) {
+      .kpic-panel { left: 0; top: auto; bottom: 0; transform: none; width: 100vw; max-height: 92vh; border-radius: 18px 18px 0 0; }
+      .kpic-head { padding: 13px 14px 6px; }
+      .kpic-title { font-size: 17px; }
+      .kpic-tools { padding: 0 14px 6px; gap: 6px; }
+      .kpic-ranges button { padding: 5px 8px; }
+      .kpic-legend { margin-left: 0; flex-basis: 100%; }
+      .kpic-foot { padding: 6px 14px 12px; }
+      .kpic-body canvas { height: clamp(230px, 44vh, 360px); }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-width: 641px) {
+      .kpic-modal.is-open .kpic-panel { animation: kpicIn .16s ease-out; }
+      @keyframes kpicIn { from { opacity: 0; transform: translate(-50%,-47%); } to { opacity: 1; transform: translate(-50%,-50%); } }
+    }
+    /* KPI_HISTORY_CHART_END */
+
     h2.section-title { font-size: 17px; font-weight: 800; margin: 26px 0 12px; }
 
     .post-list { display: grid; gap: 16px; }
@@ -590,6 +672,42 @@
     <div class="kpi"><div class="kpi-name">원/달러 (주간거래)</div><div class="kpi-val">1,350.0원</div><span class="badge down">+5.6원(약세)</span><div class="kpi-sub">외국인 코스피 -9,413억(9거래일 연속) · 장중 1,356.7원</div></div>
     <div class="kpi"><div class="kpi-name">원/엔 (100엔)</div><div class="kpi-val">832.43원</div><span class="badge down">-3.91원(엔 약세)</span><div class="kpi-sub">100엔당 원화 · 전일 836.34원(12/16) · 12/17 11:20 현재</div></div>
   </section>
+
+  <!-- KPI_HISTORY_CHART_START : 지표 7칸 클릭 → 5년 변동 차트 모달. 아래 스크립트가 카드에 클릭·키보드 동작을 붙인다.
+       정기 리포트 갱신 시 이 블록은 삭제·변형하지 않는다. -->
+  <div class="kpic-modal" id="kpicModal" aria-hidden="true">
+    <div class="kpic-backdrop" data-kpic-close></div>
+    <div class="kpic-panel" role="dialog" aria-modal="true" aria-labelledby="kpicTitle" aria-describedby="kpicMeta">
+      <div class="kpic-head">
+        <div>
+          <div class="kpic-kicker">📈 5년 변동 차트</div>
+          <h3 class="kpic-title" id="kpicTitle">지표</h3>
+          <div class="kpic-meta" id="kpicMeta">—</div>
+        </div>
+        <button class="kpic-x" type="button" aria-label="차트 닫기" data-kpic-close>✕</button>
+      </div>
+      <div class="kpic-tools">
+        <div class="kpic-ranges" role="group" aria-label="기간 선택">
+          <button type="button" data-range="3m" aria-pressed="false">3M</button>
+          <button type="button" data-range="1y" aria-pressed="false">1Y</button>
+          <button type="button" data-range="3y" aria-pressed="false">3Y</button>
+          <button type="button" data-range="all" aria-pressed="true">5Y 전체</button>
+        </div>
+        <button type="button" class="kpic-reset" id="kpicReset">초기화</button>
+        <span class="kpic-legend" id="kpicLegend"></span>
+      </div>
+      <div class="kpic-body" id="kpicBody">
+        <canvas id="kpicCanvas" tabindex="0" role="img" aria-label="지표 변동 차트"></canvas>
+        <div class="kpic-tip" id="kpicTip" hidden></div>
+        <div class="kpic-loading" id="kpicLoading">차트 데이터를 불러오는 중…</div>
+      </div>
+      <div class="kpic-foot">
+        <span>마우스 휠·두 손가락으로 확대·축소 · 끌어서 이동 · 커서를 올리면 날짜별 값 · <kbd>Esc</kbd> 닫기</span>
+        <span id="kpicSource"></span>
+      </div>
+    </div>
+  </div>
+  <!-- KPI_HISTORY_CHART_END -->
 
   <h2 class="section-title">🆕 최신 리포트</h2>
   <div class="post-list">
@@ -1009,6 +1127,536 @@
   }).catch(function () {
     // 집계 서버에 닿지 않으면 조용히 비워 둔다
   });
+})();
+</script>
+
+<script>
+/* KPI_HISTORY_CHART_START : 지표 7칸 → 5년 변동 차트 모달.
+   휠·핀치 확대축소(커서/손가락 위치 기준), 드래그 이동, 마우스 호버 툴팁, 기간 버튼(3M·1Y·3Y·5Y), 초기화, Esc 닫기.
+   데이터는 data/kpi-history.json(scripts/update_kpi_history.py가 매일 갱신)을 첫 클릭 때 지연 로딩한다.
+   정기 리포트 갱신 시 이 블록은 삭제·변형하지 않는다. */
+(function () {
+  'use strict';
+  var DATA_URL = './data/kpi-history.json';
+  var DAY = 86400000;
+  var MAP = [
+    [/다우/, 'dow'],
+    [/S&P|SP\s?500|스탠다드/i, 'sp500'],
+    [/나스닥/, 'nasdaq'],
+    [/공포|탐욕|CNN/i, 'fng'],
+    [/10년|국채|금리/, 'ust'],
+    [/원\s*\/\s*엔|엔화|JPY/i, 'jpykrw'],
+    [/원\s*\/\s*달러|달러|USD|환율/i, 'usdkrw']
+  ];
+  var RANGE_MS = { '3m': 91 * DAY, '1y': 366 * DAY, '3y': 1096 * DAY, 'all': Infinity };
+
+  var modal = document.getElementById('kpicModal');
+  if (!modal || !window.fetch) return;
+  var panel = modal.querySelector('.kpic-panel');
+  var canvas = document.getElementById('kpicCanvas');
+  var ctx = canvas.getContext('2d');
+  var tipEl = document.getElementById('kpicTip');
+  var titleEl = document.getElementById('kpicTitle');
+  var metaEl = document.getElementById('kpicMeta');
+  var legendEl = document.getElementById('kpicLegend');
+  var sourceEl = document.getElementById('kpicSource');
+  var loadingEl = document.getElementById('kpicLoading');
+  var resetBtn = document.getElementById('kpicReset');
+  var rangeBtns = [].slice.call(modal.querySelectorAll('[data-range]'));
+
+  var cache = null, dataPromise = null;
+  var S = {
+    key: null, series: null, lines: [], t0: 0, t1: 0, ft0: 0, ft1: 0,
+    hoverT: null, pointer: null, drag: null, pinch: null, pointers: {},
+    lastFocus: null, raf: 0, rangeName: 'all'
+  };
+
+  /* ---------- 유틸 ---------- */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function d3(ms) { var d = new Date(ms); return d.getUTCFullYear() + '.' + pad2(d.getUTCMonth() + 1) + '.' + pad2(d.getUTCDate()); }
+  function dKo(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + '년 ' + (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일 (' +
+      '일월화수목금토'.charAt(d.getUTCDay()) + ')';
+  }
+  function fmtNum(v) {
+    var dec = S.series ? S.series.decimals : 2;
+    return v.toLocaleString('ko-KR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  function withUnit(v) {
+    var u = S.series ? S.series.unit : '';
+    if (u === '%') return fmtNum(v) + '%';
+    if (u === '원') return fmtNum(v) + '원';
+    return fmtNum(v);
+  }
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+  function lookup(pts, t) { /* pts: [[t,v],...] 오름차순 → t와 가장 가까운 점 */
+    var lo = 0, hi = pts.length - 1;
+    if (!pts.length) return null;
+    if (t <= pts[0][0]) return pts[0];
+    if (t >= pts[hi][0]) return pts[hi];
+    while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (pts[mid][0] <= t) lo = mid; else hi = mid; }
+    return (t - pts[lo][0]) <= (pts[hi][0] - t) ? pts[lo] : pts[hi];
+  }
+
+  /* ---------- 데이터 ---------- */
+  function load() {
+    if (cache) return Promise.resolve(cache);
+    if (!dataPromise) {
+      dataPromise = fetch(DATA_URL, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function (j) { cache = j; return j; })
+        .catch(function (e) { dataPromise = null; throw e; });
+    }
+    return dataPromise;
+  }
+
+  function keyFor(card) {
+    var n = card.querySelector('.kpi-name');
+    var txt = n ? n.textContent : card.textContent;
+    for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(txt)) return MAP[i][1];
+    return null;
+  }
+
+  /* ---------- 크기·좌표 ---------- */
+  function rect() {
+    var r = canvas.getBoundingClientRect();
+    var small = r.width < 560;
+    return { w: r.width, h: r.height, l: small ? 44 : 58, r: 14, t: 12, b: 26 };
+  }
+  function plot() {
+    var R = rect();
+    return { x: R.l, y: R.t, w: Math.max(10, R.w - R.l - R.r), h: Math.max(10, R.h - R.t - R.b) };
+  }
+
+  function resize() {
+    var R = rect();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = Math.max(1, Math.round(R.w * dpr));
+    canvas.height = Math.max(1, Math.round(R.h * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+
+  /* ---------- 눈금 ---------- */
+  function yTicks(min, max, want) {
+    if (!(max > min)) max = min + (Math.abs(min) * 0.01 || 1);
+    var raw = (max - min) / want;
+    var mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    var n = raw / mag;
+    var step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * mag;
+    var out = [];
+    for (var v = Math.ceil(min / step) * step; v <= max + step * 1e-6; v += step) out.push(v);
+    return out;
+  }
+
+  function xTicks(t0, t1) {
+    var span = t1 - t0, out = [], months = 0;
+    var mSteps = [1, 2, 3, 6, 12, 24, 60];
+    for (var i = 0; i < mSteps.length; i++) { if (mSteps[i] * 30.4 * DAY >= span / 5.5) { months = mSteps[i]; break; } }
+    if (!months) months = 60;
+    var start = new Date(t0);
+    var y = start.getUTCFullYear(), m = Math.floor(start.getUTCMonth() / months) * months;
+    var cur = Date.UTC(y, m, 1), guard = 0;
+    while (cur <= t1 && guard++ < 200) {
+      if (cur >= t0) out.push(cur);
+      var c = new Date(cur);
+      cur = Date.UTC(c.getUTCFullYear(), c.getUTCMonth() + months, 1);
+    }
+    return { ticks: out, months: months };
+  }
+
+  /* ---------- 그리기 ---------- */
+  function draw() {
+    var R = rect(), P = plot();
+    var cs = getComputedStyle(document.body);
+    var cText = (cs.getPropertyValue('--text') || '#151924').trim();
+    var cMuted = (cs.getPropertyValue('--muted') || '#5d677c').trim();
+    var cBorder = (cs.getPropertyValue('--border') || '#e5e8f0').trim();
+    var cCard = (cs.getPropertyValue('--card') || '#ffffff').trim();
+    ctx.clearRect(0, 0, R.w, R.h);
+    if (!S.series || !S.lines.length) return;
+
+    var t0 = S.t0, t1 = S.t1, span = Math.max(1, t1 - t0);
+    var ymin = Infinity, ymax = -Infinity;
+    S.lines.forEach(function (l) {
+      for (var i = 0; i < l.pts.length; i++) {
+        var p = l.pts[i];
+        if (p[0] >= t0 && p[0] <= t1) { if (p[1] < ymin) ymin = p[1]; if (p[1] > ymax) ymax = p[1]; }
+      }
+    });
+    if (!isFinite(ymin)) { ymin = 0; ymax = 1; }
+    if (ymax === ymin) ymax = ymin + (Math.abs(ymin) * 0.01 || 1);
+    var padY = (ymax - ymin) * 0.10;
+    ymin -= padY; ymax += padY;
+    if (S.key === 'fng') { ymin = Math.max(0, ymin); ymax = Math.min(100, ymax); }
+    if (S.key === 'ust') ymin = Math.max(0, ymin);
+
+    function X(t) { return P.x + (t - t0) / span * P.w; }
+    function Y(v) { return P.y + P.h - (v - ymin) / (ymax - ymin) * P.h; }
+
+    /* 공포·탐욕 구간 띠 */
+    (S.series.bands || []).forEach(function (b) {
+      var top = Y(Math.min(b.to, ymax)), bot = Y(Math.max(b.from, ymin));
+      if (bot <= top) return;
+      ctx.fillStyle = b.color;
+      ctx.fillRect(P.x, top, P.w, bot - top);
+    });
+
+    /* 눈금 */
+    var yt = yTicks(ymin, ymax, R.w < 520 ? 4 : 5);
+    var small = R.w < 520;
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.strokeStyle = cBorder;
+    ctx.lineWidth = 1;
+    ctx.fillStyle = cMuted;
+    yt.forEach(function (v) {
+      var y = Math.round(Y(v)) + 0.5;
+      ctx.beginPath(); ctx.moveTo(P.x, y); ctx.lineTo(P.x + P.w, y); ctx.stroke();
+      var lab = (Math.abs(v) >= 10000 && small) ? Math.round(v).toLocaleString('ko-KR') : fmtNum(v);
+      ctx.textAlign = 'right';
+      ctx.fillText(lab, P.x - 6, y);
+    });
+    var xt = xTicks(t0, t1);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    xt.ticks.forEach(function (t) {
+      var x = Math.round(X(t)) + 0.5;
+      if (x < P.x + 2 || x > P.x + P.w - 2) return;
+      ctx.beginPath(); ctx.moveTo(x, P.y); ctx.lineTo(x, P.y + P.h); ctx.stroke();
+      var lab = xt.months >= 12 ? String(new Date(t).getUTCFullYear())
+        : (span > 50 * DAY ? String(new Date(t).getUTCFullYear()).slice(2) + '.' + pad2(new Date(t).getUTCMonth() + 1)
+          : String(new Date(t).getUTCMonth() + 1) + '.' + pad2(new Date(t).getUTCDate()));
+      ctx.fillStyle = cMuted;
+      ctx.fillText(lab, x, P.y + P.h + 7);
+    });
+
+    /* 선 */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip();
+    S.lines.forEach(function (l, li) {
+      var pts = l.pts, i0 = 0, i1 = pts.length - 1, vis = [];
+      for (var i = 0; i < pts.length; i++) {
+        if (pts[i][0] >= t0 - span * 0.02 && pts[i][0] <= t1 + span * 0.02) vis.push(pts[i]);
+      }
+      if (vis.length < 2) return;
+      if (S.lines.length === 1) {
+        var g = ctx.createLinearGradient(0, P.y, 0, P.y + P.h);
+        g.addColorStop(0, hexA(l.color, 0.26));
+        g.addColorStop(1, hexA(l.color, 0.02));
+        ctx.beginPath();
+        ctx.moveTo(X(vis[0][0]), Y(vis[0][1]));
+        for (var k = 1; k < vis.length; k++) ctx.lineTo(X(vis[k][0]), Y(vis[k][1]));
+        ctx.lineTo(X(vis[vis.length - 1][0]), P.y + P.h);
+        ctx.lineTo(X(vis[0][0]), P.y + P.h);
+        ctx.closePath();
+        ctx.fillStyle = g; ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.moveTo(X(vis[0][0]), Y(vis[0][1]));
+      for (var k2 = 1; k2 < vis.length; k2++) ctx.lineTo(X(vis[k2][0]), Y(vis[k2][1]));
+      ctx.strokeStyle = l.color;
+      ctx.lineWidth = S.lines.length > 1 ? 1.6 : 1.9;
+      ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke();
+      if (vis.length < 80) {
+        ctx.fillStyle = l.color;
+        vis.forEach(function (p) {
+          ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 2.1, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+    });
+    ctx.restore();
+
+    /* 호버 십자선 */
+    if (S.hoverT != null && S.hoverT >= t0 && S.hoverT <= t1) {
+      var hx = X(S.hoverT);
+      ctx.save();
+      ctx.strokeStyle = hexA(cText, 0.35);
+      ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(hx, P.y); ctx.lineTo(hx, P.y + P.h); ctx.stroke();
+      ctx.setLineDash([]);
+      S.lines.forEach(function (l) {
+        var pt = lookup(l.pts, S.hoverT);
+        if (!pt) return;
+        ctx.beginPath(); ctx.arc(X(pt[0]), Y(pt[1]), 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = cCard; ctx.fill();
+        ctx.lineWidth = 2; ctx.strokeStyle = l.color; ctx.stroke();
+      });
+      ctx.restore();
+    }
+
+    /* 헤더 메타 갱신 */
+    var lastPts = S.lines[0].pts[S.lines[0].pts.length - 1];
+    var zoomed = (t0 > S.ft0 + DAY) || (t1 < S.ft1 - DAY);
+    metaEl.textContent = '최근 ' + withUnit(lastPts[1]) +
+      ' · 전체 ' + d3(S.ft0) + ' ~ ' + d3(S.ft1) +
+      (zoomed ? ' · 보는 구간 ' + d3(t0) + ' ~ ' + d3(t1) : '');
+  }
+
+  function hexA(hex, a) {
+    var h = (hex || '#2563eb').replace('#', '');
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+
+  function schedule() {
+    if (S.raf) return;
+    S.raf = window.requestAnimationFrame(function () { S.raf = 0; draw(); });
+  }
+
+  /* ---------- 범위·확대 ---------- */
+  function setRange(name) {
+    var ms = RANGE_MS[name];
+    S.rangeName = name;
+    if (ms === Infinity) { S.t0 = S.ft0; S.t1 = S.ft1; }
+    else { S.t1 = S.ft1; S.t0 = Math.max(S.ft0, S.ft1 - ms); }
+    rangeBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-range') === name ? 'true' : 'false'); });
+    hideTip();
+    draw();
+  }
+
+  function apply(t0, t1) {
+    var full = S.ft1 - S.ft0;
+    var span = clamp(t1 - t0, 3 * DAY, full);
+    if (span >= full) { S.t0 = S.ft0; S.t1 = S.ft1; }
+    else {
+      if (t0 < S.ft0) { t0 = S.ft0; t1 = t0 + span; }
+      if (t1 > S.ft1) { t1 = S.ft1; t0 = t1 - span; }
+      S.t0 = t0; S.t1 = t1;
+    }
+    rangeBtns.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    schedule();
+  }
+
+  function zoomAt(factor, anchorT) {
+    var span = S.t1 - S.t0;
+    var newSpan = clamp(span * factor, 3 * DAY, S.ft1 - S.ft0);
+    var frac = clamp((anchorT - S.t0) / span, 0, 1);
+    var t0 = anchorT - frac * newSpan;
+    apply(t0, t0 + newSpan);
+  }
+
+  /* ---------- 툴팁 ---------- */
+  var bodyEl = document.getElementById('kpicBody');
+  function showTip(t, clientX, clientY) {
+    if (!S.lines.length) return;
+    var br = bodyEl.getBoundingClientRect(), cr = canvas.getBoundingClientRect(), P = plot();
+    var rows = '';
+    S.lines.forEach(function (l) {
+      var pt = lookup(l.pts, t);
+      if (!pt) return;
+      rows += '<div class="row"><i style="background:' + l.color + '"></i>' +
+        (S.lines.length > 1 ? l.name + ' ' : '') + '<strong>' + withUnit(pt[1]) + '</strong></div>';
+    });
+    tipEl.innerHTML = '<b>' + dKo(t) + '</b>' + rows;
+    tipEl.hidden = false;
+    var px = clientX - br.left, py = clientY - br.top;
+    var tw = tipEl.offsetWidth, th = tipEl.offsetHeight;
+    var left = px + 14, top = py - th - 12;
+    if (left + tw > br.width - 6) left = px - tw - 14;
+    if (left < 4) left = 4;
+    if (top < 4) top = py + 16;
+    tipEl.style.left = left + 'px';
+    tipEl.style.top = top + 'px';
+  }
+  function hideTip() { tipEl.hidden = true; S.hoverT = null; }
+
+  function tAt(clientX) {
+    var cr = canvas.getBoundingClientRect(), P = plot();
+    var f = clamp((clientX - cr.left - P.x) / P.w, 0, 1);
+    return S.t0 + f * (S.t1 - S.t0);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  canvas.addEventListener('wheel', function (e) {
+    if (!S.series) return;
+    e.preventDefault();
+    var unit = e.deltaMode === 1 ? 16 : (e.deltaMode === 2 ? 400 : 1);
+    var d = e.deltaY * unit;
+    var f = Math.exp(clamp(d, -220, 220) * 0.0022); /* 위로 굴리면 확대(f<1) */
+    zoomAt(f, tAt(e.clientX));
+    if (S.pointer) { S.hoverT = tAt(e.clientX); showTip(S.hoverT, e.clientX, e.clientY); schedule(); }
+  }, { passive: false });
+
+  canvas.addEventListener('pointerdown', function (e) {
+    if (!S.series) return;
+    canvas.setPointerCapture(e.pointerId);
+    S.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(S.pointers);
+    if (ids.length === 1) {
+      S.drag = { x: e.clientX, t0: S.t0, t1: S.t1, moved: false };
+      canvas.style.cursor = 'grabbing';
+    } else if (ids.length === 2) {
+      var a = S.pointers[ids[0]], b = S.pointers[ids[1]];
+      S.pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, t0: S.t0, t1: S.t1, cx: (a.x + b.x) / 2 };
+      S.drag = null;
+    }
+    hideTip();
+    draw();
+  });
+
+  canvas.addEventListener('pointermove', function (e) {
+    if (!S.series) return;
+    S.pointer = { x: e.clientX, y: e.clientY };
+    if (S.pointers[e.pointerId]) S.pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(S.pointers);
+    if (S.pinch && ids.length >= 2) {
+      var a = S.pointers[ids[0]], b = S.pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      var cx = (a.x + b.x) / 2;
+      var span0 = S.pinch.t1 - S.pinch.t0;
+      var newSpan = clamp(span0 * (S.pinch.d0 / dist), 3 * DAY, S.ft1 - S.ft0);
+      var frac = clamp((tAt(S.pinch.cx) - S.pinch.t0) / span0, 0, 1);
+      var t0 = (S.pinch.t0 + frac * span0) - frac * newSpan - (cx - S.pinch.cx) / plot().w * newSpan;
+      apply(t0, t0 + newSpan);
+      return;
+    }
+    if (S.drag) {
+      if (Math.abs(e.clientX - S.drag.x) > 5) S.drag.moved = true;
+      var P = plot();
+      var dt = (S.drag.x - e.clientX) / P.w * (S.drag.t1 - S.drag.t0);
+      apply(S.drag.t0 + dt, S.drag.t1 + dt);
+      return;
+    }
+    S.hoverT = tAt(e.clientX);
+    showTip(S.hoverT, e.clientX, e.clientY);
+    schedule();
+  });
+
+  function endPointer(e) {
+    var wasDrag = S.drag;
+    if (S.pointers[e.pointerId]) delete S.pointers[e.pointerId];
+    var ids = Object.keys(S.pointers);
+    if (ids.length === 0) { S.drag = null; S.pinch = null; canvas.style.cursor = 'crosshair'; }
+    else if (ids.length === 1) { S.pinch = null; S.drag = { x: S.pointers[ids[0]].x, t0: S.t0, t1: S.t1, moved: true }; }
+    /* 터치로 살짝 탭하면 그 지점 값을 보여 준다 */
+    if (ids.length === 0 && e.pointerType !== 'mouse' && wasDrag && !wasDrag.moved) {
+      S.hoverT = tAt(e.clientX);
+      showTip(S.hoverT, e.clientX, e.clientY);
+      schedule();
+    }
+  }
+  canvas.addEventListener('pointerup', endPointer);
+  canvas.addEventListener('pointercancel', endPointer);
+  canvas.addEventListener('pointerleave', function (e) {
+    if (S.drag || S.pinch) return;
+    hideTip(); schedule();
+  });
+
+  canvas.addEventListener('keydown', function (e) {
+    if (!S.series) return;
+    var span = S.t1 - S.t0, step = span * 0.15;
+    if (e.key === 'ArrowLeft') { apply(S.t0 - step, S.t1 - step); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { apply(S.t0 + step, S.t1 + step); e.preventDefault(); }
+    else if (e.key === '+' || e.key === '=') { zoomAt(0.75, (S.t0 + S.t1) / 2); e.preventDefault(); }
+    else if (e.key === '-' || e.key === '_') { zoomAt(1.333, (S.t0 + S.t1) / 2); e.preventDefault(); }
+    else if (e.key === 'Home') { setRange('all'); e.preventDefault(); }
+  });
+
+  resetBtn.addEventListener('click', function () { setRange('all'); });
+  rangeBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setRange(b.getAttribute('data-range')); });
+  });
+
+  /* ---------- 열기 / 닫기 ---------- */
+  function open(key, card) {
+    S.lastFocus = document.activeElement || card;
+    S.key = key; S.series = null; S.lines = []; S.hoverT = null;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('kpic-lock');
+    document.body.classList.add('kpic-lock');
+    tipEl.hidden = true;
+    loadingEl.hidden = false;
+    loadingEl.textContent = '차트 데이터를 불러오는 중…';
+    titleEl.textContent = '불러오는 중…';
+    metaEl.textContent = '';
+    legendEl.innerHTML = '';
+    sourceEl.innerHTML = '';
+    load().then(function (json) {
+      var s = json && json.series && json.series[key];
+      if (!s || !s.lines || !s.lines.length) { loadingEl.textContent = '이 지표의 5년 데이터가 아직 없습니다.'; return; }
+      S.series = s;
+      S.lines = s.lines.map(function (l) {
+        return {
+          name: l.name, color: l.color || '#2563eb',
+          pts: l.dates.map(function (d, i) { return [Date.parse(d + 'T00:00:00Z'), l.values[i]]; })
+        };
+      }).filter(function (l) { return l.pts.length > 1; });
+      if (!S.lines.length) { loadingEl.textContent = '이 지표의 5년 데이터가 아직 없습니다.'; return; }
+      S.ft0 = Math.min.apply(null, S.lines.map(function (l) { return l.pts[0][0]; }));
+      S.ft1 = Math.max.apply(null, S.lines.map(function (l) { return l.pts[l.pts.length - 1][0]; }));
+      titleEl.textContent = s.label;
+      legendEl.innerHTML = S.lines.length > 1 ? S.lines.map(function (l) {
+        return '<span><i style="background:' + l.color + '"></i>' + l.name + '</span>';
+      }).join('') : '';
+      sourceEl.innerHTML = '출처: ' + s.source + ' · <a href="' + s.sourceUrl + '" target="_blank" rel="noopener">원문</a>';
+      canvas.setAttribute('aria-label', s.label + ' 5년 변동 차트. ' + d3(S.ft0) + '부터 ' + d3(S.ft1) + '까지. 휠로 확대, 드래그로 이동.');
+      loadingEl.hidden = true;
+      resize();
+      setRange('all');
+      var x = panel.querySelector('.kpic-x');
+      if (x) x.focus();
+    }).catch(function () {
+      loadingEl.textContent = '차트 데이터를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+    });
+  }
+
+  function close() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.documentElement.classList.remove('kpic-lock');
+    document.body.classList.remove('kpic-lock');
+    hideTip();
+    if (S.lastFocus && S.lastFocus.focus) S.lastFocus.focus();
+  }
+
+  modal.addEventListener('click', function (e) {
+    var el = e.target;
+    if (el && el.hasAttribute && el.hasAttribute('data-kpic-close')) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (!modal.classList.contains('is-open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var f = [].slice.call(panel.querySelectorAll('button, [tabindex="0"]')).filter(function (n) { return n.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  window.addEventListener('resize', function () { if (modal.classList.contains('is-open')) resize(); });
+  window.addEventListener('orientationchange', function () { if (modal.classList.contains('is-open')) setTimeout(resize, 120); });
+
+  /* ---------- 카드 연결 ---------- */
+  function bind() {
+    var cards = [].slice.call(document.querySelectorAll('.kpi'));
+    cards.forEach(function (card) {
+      if (card.getAttribute('data-kpic') === '1') return;
+      var key = keyFor(card);
+      if (!key) return;
+      card.setAttribute('data-kpic', '1');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.classList.add('kpic-on');
+      var hint = document.createElement('span');
+      hint.className = 'kpic-hint';
+      hint.textContent = '📈 5년';
+      hint.setAttribute('aria-hidden', 'true');
+      card.appendChild(hint);
+      var name = (card.querySelector('.kpi-name') || {}).textContent || '';
+      card.setAttribute('aria-label', name.trim() + ' — 클릭하면 5년 변동 차트가 열립니다');
+      card.addEventListener('click', function () { open(key, card); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); open(key, card); }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
 })();
 </script>
 </body>
