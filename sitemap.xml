@@ -14,9 +14,21 @@
   </url>
   <url>
     <loc>https://zuvor.pages.dev/daily/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zuvor.pages.dev/daily/2026-12-22-christmas-snow-insurance</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://zuvor.pages.dev/daily/2026-12-22-project-star-encinal</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zuvor.pages.dev/daily/2026-12-15-busan-coffee-port</loc>
