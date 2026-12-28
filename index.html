@@ -463,10 +463,11 @@
     .hero-name-link:hover, .hero-name-link:focus-visible { color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
     .hero-en-wrap { display: inline-flex; align-items: center; gap: 6px; vertical-align: middle; }
     .hero-en { display: inline-block; font-size: 15px; font-weight: 600; color: var(--muted); margin-left: 8px; letter-spacing: 0; }
-    .hero-official-icon { display: inline-flex; align-items: center; gap: 2px; flex: 0 0 auto; height: 22px; padding: 0 6px 0 5px; border-radius: 999px; background: var(--navy); color: #fff; text-decoration: none; border: 1px solid transparent; transition: filter .15s ease, transform .15s ease, box-shadow .15s ease; }
-    .hero-official-icon:hover, .hero-official-icon:focus-visible { filter: brightness(1.18); transform: translateY(-1px); box-shadow: 0 3px 10px rgba(15,42,74,0.28); }
+    .hero-official-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; color: #1d4ed8; text-decoration: none; transition: filter .15s ease, transform .15s ease; vertical-align: middle; }
+    .hero-official-icon svg { display: block; width: 32px; height: 32px; filter: drop-shadow(0 1px 2px rgba(29,78,216,0.28)); }
+    .hero-official-icon:hover, .hero-official-icon:focus-visible { filter: brightness(1.1); transform: translateY(-1px) scale(1.06); }
     .hero-official-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    @media (prefers-color-scheme: dark) { .hero-official-icon { color: #0f131a; } }
+    @media (prefers-color-scheme: dark) { .hero-official-icon { color: #3b82f6; } }
     .hero-role { font-size: 14.5px; font-weight: 700; color: var(--text); margin-top: 8px; }
     .hero-role-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 
@@ -816,7 +817,7 @@
         <figcaption>국민연금공단 노후준비강사</figcaption>
       </figure>
       <div class="hero-intro">
-        <h1 class="hero-name"><a href="./about" class="hero-name-link">서창희</a><span class="hero-en-wrap"><span class="hero-en">Nathan Seo</span><a href="https://csa.nps.or.kr/ohkc/instrinfo/UHKC3201M0.do" target="_blank" rel="noopener noreferrer" class="hero-official-icon" aria-label="공식 강사 소개 (새 창)" title="공식 강사 소개"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.7 2.7L16.2 9.5"/></svg><svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a></span></h1>
+        <h1 class="hero-name"><a href="./about" class="hero-name-link">서창희</a><span class="hero-en-wrap"><span class="hero-en">Nathan Seo</span><a href="https://csa.nps.or.kr/ohkc/instrinfo/UHKC3201M0.do" target="_blank" rel="noopener noreferrer" class="hero-official-icon" aria-label="국민연금공단 공식 강사 소개 (새 창)" title="공식 강사 소개"><svg viewBox="-1.5 -1.5 43 43" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M20.00 4.80 Q26.49 0.03 28.93 7.70 Q36.99 7.66 34.46 15.30 Q41.00 20.00 34.46 24.70 Q36.99 32.34 28.93 32.30 Q26.49 39.97 20.00 35.20 Q13.51 39.97 11.07 32.30 Q3.01 32.34 5.54 24.70 Q-1.00 20.00 5.54 15.30 Q3.01 7.66 11.07 7.70 Q13.51 0.03 20.00 4.80 Z"/><text x="20" y="20.4" text-anchor="middle" dominant-baseline="central" fill="#ffffff" font-size="11.2" font-weight="800" font-family="'Pretendard','Noto Sans KR',sans-serif" letter-spacing="-0.6">공식</text></svg></a></span></h1>
         <p class="hero-role">국민연금공단 서울북부지역본부 노후준비서비스팀 노후준비강사</p>
         <p class="hero-role-sub">생애설계 및 노후준비 전문강사 · 국민연금공단 연금지급부·AI디지털전략실 경력</p>
 
