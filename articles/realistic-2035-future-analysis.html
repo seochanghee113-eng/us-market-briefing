@@ -96,6 +96,40 @@
       width: 100%; border-radius: 16px; display: block; margin: 24px 0 12px;
       border: 1px solid var(--border);
     }
+    /* 본문 그림 → 2032 미래도시 유튜브 채널 링크 (2026-12-28) */
+    .img-link {
+      position: relative; display: block; text-decoration: none;
+      border-radius: 16px; margin: 24px 0 12px; cursor: pointer;
+      outline: none;
+    }
+    .img-link .hero-img { margin: 0 0 12px; }
+    .img-link:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+    .yt-badge {
+      position: absolute; right: 14px; bottom: 24px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 7px 13px; border-radius: 999px;
+      background: rgba(7, 11, 20, 0.74); color: #fff;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      pointer-events: none; white-space: nowrap;
+    }
+    .yt-badge .tri { color: #ff5a5a; font-size: 11px; }
+    .img-link:hover .yt-badge { background: rgba(185, 28, 28, 0.92); border-color: rgba(255, 255, 255, 0.4); }
+    .img-link:hover .yt-badge .tri { color: #fff; }
+    @media (max-width: 520px) {
+      .yt-badge { right: 10px; bottom: 20px; font-size: 11.5px; padding: 5px 10px; }
+    }
+    .video-note {
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      border-radius: 14px; padding: 14px 16px; margin: 18px 0 22px;
+      font-size: 14.5px; line-height: 1.7; color: var(--muted);
+    }
+    .video-note strong { color: var(--text); }
+    .video-note .video-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; font-size: 14px; }
+    .video-note .video-links a { color: var(--accent); text-decoration: none; font-weight: 700; }
+    .video-note .video-links a:hover { text-decoration: underline; }
     .caption { font-size: 13px; color: var(--muted); text-align: center; margin-bottom: 28px; }
 
     h2 {
@@ -176,7 +210,18 @@
     10년 뒤를 그리는 글은 대개 두 극단으로 갑니다. 하나는 초지능이 기업과 정부를 대신 운영하고 집집마다 휴머노이드가 요리하며 화성에 도시가 서는 <strong>SF</strong>이고, 다른 하나는 아무것도 달라지지 않는다는 <strong>회의론</strong>입니다. 2036~2037년을 다룬 미래 10년 세분화 보고서 다섯 권과 통합보고서, 그 안에 인용된 arXiv·NBER·Lancet·NIST·NASA·IMF·IEA 같은 1차 문헌을 27개 분야로 다시 세워 보면 답은 그 사이에 있습니다. 2035년에서 2037년 사이, 즉 지금부터 10년 뒤의 세상은 <strong>“압축된 디지털 혁명이 무거운 물리 세계와 화해하는 10년”</strong>입니다. 기술은 사람과 제도를 이기지 못하고, 제도 안에 정착합니다.
   </div>
 
-  <img decoding="async" loading="eager" class="hero-img" src="/assets/2035-future-hero.webp" alt="2035~2037년 현실적인 통합 미래 도시 전경" width="1000" height="563" />
+  <div class="video-note">
+    <strong>🎬 영상 안내</strong> — 10년 후(2035) 전용 영상은 준비 중입니다. 5년 후(2031~2032) 분야별 영상 27편은 <strong>/future/</strong> 아틀라스 카드 그림을 누르거나, 유튜브 <strong>@2032futurecity</strong> 채널에서 바로 볼 수 있습니다.
+    <div class="video-links">
+      <a href="/future/">← 5년 후 아틀라스 27개 분야 영상 보기</a>
+      <a href="https://www.youtube.com/@2032futurecity/shorts" target="_blank" rel="noopener noreferrer">▶ 2032 미래도시 유튜브 쇼츠 채널 ↗</a>
+    </div>
+  </div>
+
+  <a class="img-link" href="https://www.youtube.com/@2032futurecity/shorts" target="_blank" rel="noopener noreferrer" aria-label="2032 미래도시 유튜브 채널 보기">
+    <img decoding="async" loading="eager" class="hero-img" src="/assets/2035-future-hero.webp" alt="2035~2037년 현실적인 통합 미래 도시 전경" width="1000" height="563" />
+    <span class="yt-badge"><span class="tri">▶</span> 2032 미래도시 유튜브 채널 보기</span>
+  </a>
   <div class="caption">▲ 무인화보다 “AI가 먼저, 사람이 확인”으로 요약되는 10년. 바퀴형 로봇은 평평한 일터에, 두 발 로봇은 계단에, 사람은 서명 자리에 남습니다.</div>
 
   <h2>1. AI와 컴퓨팅: 만능 천재가 아니라 ‘검증하는 조수’</h2>
@@ -382,7 +427,10 @@
   <h2>8. 역사가 말하는 것: 보급은 가장 빠르고, 생산성은 가장 늦다</h2>
   <p>네 번의 기술혁명을 같은 자로 재면 이상한 답이 나옵니다. <strong>보급은 가장 빠른데, 생산성은 가장 늦게 옵니다.</strong> 증기 80~160년 → 전기화 40년 → PC·인터넷 20~30년 → 생성형 AI 2년(성인 39.4%)으로 보급 시계는 압축됐습니다. 그런데 1882년 발전소에서 1920년대 제조업 생산성 폭발까지 40년이 걸린 이유는 기술이 느려서가 아니라, 다층 공장의 중앙 구동축을 기계별 소형 모터의 ‘개별 구동(Unit Drive)’으로 바꾸며 공간까지 다시 지었기 때문입니다.</p>
 
-  <img decoding="async" loading="lazy" class="hero-img" src="/assets/2035-future-history.webp" alt="증기·전기화, PC·인터넷, 스마트폰, AI·물리 혁명의 네 번의 기술혁명" width="1000" height="563" />
+  <a class="img-link" href="https://www.youtube.com/@2032futurecity/shorts" target="_blank" rel="noopener noreferrer" aria-label="2032 미래도시 유튜브 채널 보기">
+    <img decoding="async" loading="lazy" class="hero-img" src="/assets/2035-future-history.webp" alt="증기·전기화, PC·인터넷, 스마트폰, AI·물리 혁명의 네 번의 기술혁명" width="1000" height="563" />
+    <span class="yt-badge"><span class="tri">▶</span> 2032 미래도시 유튜브 채널 보기</span>
+  </a>
   <div class="caption">▲ 보급은 매번 빨라졌지만, 조직이 기술에 맞춰 다시 지어지는 시간은 줄지 않았습니다.</div>
 
   <div class="table-box">

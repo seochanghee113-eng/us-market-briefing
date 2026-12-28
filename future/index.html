@@ -217,6 +217,30 @@
     display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
     background: var(--surface-2);
   }
+  /* 분야별 그림 → 유튜브 쇼츠 링크 (2026-12-28) */
+  .card-img-link { position: relative; display: block; cursor: pointer; }
+  .modal-img-link { position: relative; display: block; cursor: pointer; }
+  .yt-badge {
+    position: absolute; right: 10px; bottom: 10px;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px 10px; border-radius: 999px;
+    background: rgba(7, 11, 20, 0.72); color: #fff;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.01em; line-height: 1.2;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    pointer-events: none; white-space: nowrap;
+  }
+  .yt-badge .tri { color: #ff5a5a; font-size: 10px; }
+  .yt-badge--modal { right: 14px; bottom: 14px; font-size: 12.5px; padding: 7px 13px; }
+  .card-img-link:hover .yt-badge,
+  .modal-img-link.has-yt:hover .yt-badge {
+    background: rgba(185, 28, 28, 0.9); border-color: rgba(255, 255, 255, 0.4);
+  }
+  .card-img-link:hover .yt-badge .tri,
+  .modal-img-link.has-yt:hover .yt-badge .tri { color: #fff; }
+  .modal-img-link:not(.has-yt) { cursor: default; pointer-events: none; }
+  .modal-img-link:not(.has-yt) .yt-badge { display: none; }
   .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 7px; }
   .card-head {
     display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
@@ -730,7 +754,10 @@
 
 <div class="modal-bg" id="modalBg">
   <div class="modal" role="dialog" aria-modal="true">
-    <img class="modal-img" id="mImg" src="" alt="" />
+    <a class="modal-img-link" id="mImgLink" href="https://www.youtube.com/@2032futurecity/shorts" target="_blank" rel="noopener noreferrer" aria-label="YouTube 쇼츠 보기">
+      <img class="modal-img" id="mImg" src="" alt="" />
+      <span class="yt-badge yt-badge--modal"><span class="tri">▶</span> YouTube 쇼츠 보기</span>
+    </a>
     <div class="modal-inner">
       <div class="modal-top">
         <div>
@@ -830,8 +857,15 @@
     filtered.forEach(function (d) {
       var card = document.createElement('div');
       card.className = 'card';
+      var yt = d.yt || '';
+      var imgHtml = yt
+        ? '<a class="card-img-link" href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(d.name) + ' 유튜브 쇼츠 보기">' +
+            '<img class="card-img" src="' + esc(d.img) + '" alt="' + esc(d.name) + ' 그림" loading="lazy" />' +
+            '<span class="yt-badge"><span class="tri">▶</span> 영상 보기</span>' +
+          '</a>'
+        : '<img class="card-img" src="' + esc(d.img) + '" alt="' + esc(d.name) + ' 그림" loading="lazy" />';
       card.innerHTML =
-        '<img class="card-img" src="' + esc(d.img) + '" alt="' + esc(d.name) + ' 그림" loading="lazy" />' +
+        imgHtml +
         '<div class="card-body">' +
           '<div class="card-head">' +
             '<span class="ch-code">' + esc(d.code) + '</span>' +
@@ -852,6 +886,12 @@
         render();
       });
 
+      var imgLink = card.querySelector('.card-img-link');
+      if (imgLink) {
+        // 이미지 클릭은 유튜브 새 탭으로 — 모달이 같이 열리지 않게 전파만 막는다
+        imgLink.addEventListener('click', function (ev) { ev.stopPropagation(); });
+      }
+
       card.addEventListener('click', function () { openModal(d); });
       grid.appendChild(card);
     });
@@ -861,6 +901,16 @@
     var img = document.getElementById('mImg');
     img.src = d.img;
     img.alt = d.name + ' 그림';
+    var mImgLink = document.getElementById('mImgLink');
+    if (d.yt) {
+      mImgLink.href = d.yt;
+      mImgLink.classList.add('has-yt');
+      mImgLink.setAttribute('aria-label', d.name + ' 유튜브 쇼츠 보기');
+    } else {
+      mImgLink.removeAttribute('href');
+      mImgLink.classList.remove('has-yt');
+      mImgLink.setAttribute('aria-label', d.name + ' 그림');
+    }
     document.getElementById('mCode').textContent = d.code;
     document.getElementById('mTitle').textContent = d.name;
     document.getElementById('mKw').textContent = d.secName + ' · ' + d.keywords;
@@ -883,6 +933,10 @@
     document.getElementById('modalBg').classList.add('open');
     document.querySelector('.modal').scrollTop = 0;
   }
+
+  document.getElementById('mImgLink').addEventListener('click', function (ev) {
+    if (!this.getAttribute('href')) ev.preventDefault();
+  });
 
   document.getElementById('closeModal').addEventListener('click', function () {
     document.getElementById('modalBg').classList.remove('open');
