@@ -296,6 +296,24 @@
     .faq details[open] summary { color: var(--accent); }
     .faq .faq-a { padding: 0 14px 13px 30px; font-size: 13px; color: var(--muted); line-height: 1.7; }
 
+    /* ── 추천인 배너 (SKT air 친구 초대) ─────────────────── */
+    .refbb { margin-top: 18px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 16px; padding: 15px 16px 14px; box-shadow: var(--shadow); }
+    .refbb-kicker { display: block; font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: .4px; }
+    .refbb-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.2px; margin-top: 3px; line-height: 1.45; }
+    .refbb-desc { font-size: 12.8px; color: var(--muted); margin-top: 5px; line-height: 1.65; word-break: keep-all; }
+    .refbb-desc b { color: var(--text); }
+    .refbb-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; font-weight: 800; color: var(--accent); background: var(--accent-bg); border: 1px solid var(--border); border-radius: 7px; padding: 1px 7px; white-space: nowrap; letter-spacing: .5px; }
+    .refbb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 11px; }
+    .refbb-btn, .refbb-copy { font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.3; border-radius: 10px; padding: 9px 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; }
+    .refbb-btn { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); }
+    .refbb-btn:hover { filter: brightness(1.07); }
+    .refbb-copy { background: transparent; color: var(--accent); border: 1.5px solid var(--border); }
+    .refbb-copy:hover { border-color: var(--accent); }
+    .refbb-copy.is-copied { color: var(--ok); border-color: var(--ok); }
+    @media (prefers-color-scheme: dark) { .refbb-btn { color: #0f131a; } }
+    .refbb-note { font-size: 11px; color: var(--muted); margin-top: 9px; line-height: 1.6; word-break: keep-all; }
+    @media (max-width: 420px) { .refbb-btn, .refbb-copy { flex: 1 1 auto; } }
+
     footer { margin-top: 20px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
     footer p { margin-bottom: 6px; line-height: 1.65; }
   </style>
@@ -588,6 +606,19 @@
   </section>
   <!-- SUBSCRIBE_CTA_END -->
 
+  <!-- REFERRAL_BANNER_START : SKT air 친구 초대 1,000P — 추천인 혜택 고지(공정위 표시) 문구는 임의로 바꾸지 말 것 -->
+  <section class="refbb" id="sktair" aria-labelledby="refbb-title">
+    <span class="refbb-kicker">🎁 통신비 아끼기 · SKT air 친구 초대</span>
+    <h2 class="refbb-title" id="refbb-title">SKT air 친구 초대 1,000P</h2>
+    <p class="refbb-desc">초대 링크로 가입하고 <b>48시간 안에</b> 초대 코드 <code class="refbb-code">1178 1N0U</code>를 입력하면 <b>친구도 나도 1,000P</b> 적립됩니다. (최대 20명 · 20,000P까지)</p>
+    <div class="refbb-actions">
+      <a class="refbb-btn" href="https://www.sktair.com/share/invite?code=11781N0U" target="_blank" rel="noopener noreferrer">초대 링크로 가입하기 →</a>
+      <button type="button" class="refbb-copy" data-copy-code="11781N0U" aria-label="초대 코드 11781N0U 복사">코드 복사</button>
+    </div>
+    <p class="refbb-note">※ 초대 코드 입력 시 친구와 작성자 모두 1,000P를 받는 추천인 링크입니다.</p>
+  </section>
+  <!-- REFERRAL_BANNER_END -->
+
   <footer>
     <p>· 적용 기준: 2026년 귀속 소득세법·조세특례제한법 — 해외주식 양도소득세 22%(양도소득세 20% + 지방소득세 2%), 기본공제 250만 원, 연금계좌 세액공제 16.5%/13.2%(지방소득세 포함), 연금저축 600만 원·합산 900만 원 한도.</p>
     <p>· 간이 추정기입니다. 환율 적용 시점, 대주주 여부, 종합과세 선택, 다른 양도소득과의 기본공제 중복, ISA 만기전환 추가 공제(300만 원), 결정세액 한도, 회사 연말정산 반영 방식 등은 계산에 반영하지 않았습니다. 실제 신고·환급액은 홈택스와 세무 전문가·금융사 안내로 확인하세요.</p>
@@ -596,5 +627,40 @@
 </div>
 
 <script src="calc.js"></script>
+<script>
+/* 추천인 배너 — 초대 코드 복사 버튼 */
+(function () {
+  var btns = document.querySelectorAll('[data-copy-code]');
+  if (!btns.length) return;
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  [].forEach.call(btns, function (btn) {
+    var orig = btn.textContent;
+    var timer = null;
+    btn.addEventListener('click', function () {
+      var code = btn.getAttribute('data-copy-code') || '';
+      function done(ok) {
+        btn.textContent = ok ? '복사됨 ✓' : '복사 실패 — 코드 확인';
+        btn.classList.toggle('is-copied', ok);
+        if (timer) clearTimeout(timer);
+        timer = setTimeout(function () { btn.textContent = orig; btn.classList.remove('is-copied'); }, 1900);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(legacyCopy(code)); });
+      } else {
+        done(legacyCopy(code));
+      }
+    });
+  });
+})();
+</script>
 </body>
 </html>
