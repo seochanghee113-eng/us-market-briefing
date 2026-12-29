@@ -8,3 +8,7 @@
 /lecture /request 301
 /lecture/ /request 301
 /lecture/* /request 301
+
+# 2026-12-30 개인정보처리방침을 /privacy/ 페이지로 통합 — 기존 /privacy.html·/privacy 링크를 새 페이지로 넘긴다.
+/privacy.html /privacy/ 301
+/privacy /privacy/ 301
