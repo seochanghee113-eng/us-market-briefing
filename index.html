@@ -816,6 +816,20 @@
     @media (prefers-color-scheme: dark) { .refbb-btn { color: #0f131a; } .refbb-copy.is-copied { color: #34d399; border-color: #34d399; } }
     .refbb-note { font-size: 11px; color: var(--muted); margin-top: 9px; line-height: 1.6; word-break: keep-all; }
     @media (max-width: 420px) { .refbb-btn, .refbb-copy { flex: 1 1 auto; } }
+
+    /* ── 2027 신년 특집 배너 (2027 달라지는 제도) ─────────────── */
+    .nyb { margin: 12px 0 4px; background: linear-gradient(135deg, rgba(37,99,235,0.10), rgba(14,165,233,0.06) 55%, var(--card)); border: 1px solid rgba(37,99,235,0.28); border-radius: 18px; padding: 18px 20px 17px; box-shadow: 0 1px 2px rgba(16,24,40,0.04), 0 10px 28px rgba(37,99,235,0.08); }
+    .nyb-kicker { display: block; font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: .5px; }
+    .nyb-title { font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -0.4px; margin-top: 4px; word-break: keep-all; }
+    .nyb-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-top: 6px; word-break: keep-all; }
+    .nyb-desc b { color: var(--text); }
+    .nyb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .nyb-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 800; padding: 10px 15px; border-radius: 11px; border: 1.5px solid var(--accent); }
+    .nyb-btn:hover { filter: brightness(1.07); }
+    .nyb-ghost { display: inline-flex; align-items: center; justify-content: center; background: var(--card); color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 800; padding: 10px 14px; border-radius: 11px; border: 1.5px solid var(--border); }
+    .nyb-ghost:hover { border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .nyb-btn { color: #0f131a; } .nyb { background: linear-gradient(135deg, rgba(96,165,250,0.14), rgba(14,165,233,0.06) 55%, var(--card)); border-color: rgba(96,165,250,0.35); } }
+    @media (max-width: 460px) { .nyb { padding: 15px 15px 14px; } .nyb-title { font-size: 18px; } .nyb-btn, .nyb-ghost { flex: 1 1 auto; } }
   </style>
 <link rel="stylesheet" href="./assets/site-nav.css" />
 </head>
@@ -884,11 +898,24 @@
           <a href="./infinity">나스닥 레버리지 투자법</a>
           <a href="./simulator/">국민연금 추납 시뮬레이터</a>
           <a href="./calc/">무료 절세·양도세 계산기</a>
+          <a href="./2027/">🧭 2027 달라지는 제도</a>
         </div>
       </div>
     </div>
   </header>
   <!-- PROFILE_HERO_END -->
+
+  <!-- 2027_NEW_YEAR_BANNER_START : 2027 달라지는 제도 허브 — 신년 검색 유입 배너. 삭제·변형 금지 -->
+  <section class="nyb" id="y2027" aria-labelledby="nyb-title">
+    <span class="nyb-kicker">🧭 2027 NEW YEAR · 신년 특집</span>
+    <h2 class="nyb-title" id="nyb-title">2027년 1월 1일, 무엇이 바뀌나</h2>
+    <p class="nyb-desc">국민연금 <b>10%</b> · 최저임금 <b>10,700원</b> · 월세 세액공제 <b>1,400만 원</b> — 47개 제도를 2026년과 한눈에 비교하고 <b>확정</b>과 <b>국회 계류·예정</b>을 구분했습니다. 카테고리·키워드로 내게 해당하는 것만 골라 보세요.</p>
+    <div class="nyb-actions">
+      <a class="nyb-btn" href="./2027/">🧭 2027 달라지는 제도 보기 →</a>
+      <a class="nyb-ghost" href="./articles/2027-pension-tax-changes">📄 칼럼: 2027 연금·절세·금융 20선</a>
+    </div>
+  </section>
+  <!-- 2027_NEW_YEAR_BANNER_END -->
 
   <section class="brief-head" id="latest" aria-labelledby="brief-heading">
     <div class="brief-tag">📊 DAILY MARKET BRIEFING · 🇺🇸 미국장 + 🇰🇷 국내장</div>
