@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="color-scheme" content="light dark" />
 <title>국민연금 추납 시뮬레이터 | 지금 낼까, 나중에 낼까 — 보험료율 인상·소득공제 반영</title>
-<meta name="description" content="국민연금 추납(추후납부)을 지금 할지, N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율, 납부기한 요율, 12월 신청 특례, 최대 119개월 한도, 소득대체율 43%·A값 3,193,511원을 반영하고 추납보험료 소득공제·절세까지 계산합니다. 입력값은 서버로 전송되지 않고 브라우저에서만 계산됩니다." />
+<meta name="description" content="국민연금 추납(추후납부)을 지금 할지, N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율과 최대 119개월 한도, 소득공제 절세까지 반영합니다. 입력값은 브라우저에서만 계산." />
 <meta name="keywords" content="국민연금, 추납, 추후납부, 추납 시뮬레이터, 보험료율 인상, 119개월, 12월 특례, 연금보험료공제, 소득공제, 절세, 노후준비" />
 <meta name="author" content="서창희 (Changhee Seo)" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -22,12 +22,12 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:site_name" content="서창희 공식 홈페이지" />
 <meta property="og:title" content="국민연금 추납 시뮬레이터 — 지금 낼까, 나중에 낼까" />
-<meta property="og:description" content="지금 추납 vs N년 후 추납. 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익과 추납보험료 소득공제 절세 효과를 한 화면에서 비교합니다." />
+<meta property="og:description" content="국민연금 추납(추후납부)을 지금 할지, N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율과 최대 119개월 한도, 소득공제 절세까지 반영합니다. 입력값은 브라우저에서만 계산." />
 <meta property="og:url" content="https://zuvor.pages.dev/simulator/" />
 <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="국민연금 추납 시뮬레이터 — 지금 낼까, 나중에 낼까" />
-<meta name="twitter:description" content="지금 추납 vs N년 후 추납을 총 납부액·월 연금 증가액·회수 나이·순이익으로 비교하고, 추납보험료 소득공제 절세 효과까지 계산합니다." />
+<meta name="twitter:description" content="국민연금 추납(추후납부)을 지금 할지, N년 후에 할지 총 납부액·월 연금 증가액·원금 회수 나이·세후 순이익으로 비교합니다. 2026년 9.5%에서 2033년 13%까지 오르는 보험료율과 최대 119개월 한도, 소득공제 절세까지 반영합니다. 입력값은 브라우저에서만 계산." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -245,7 +245,7 @@
         </ul>
       </li>
       <li><a href="../#tools" aria-current="page">도구</a></li>
-      <li><a href="../request.html">강의 신청</a></li>
+      <li><a href="/request">강의 신청</a></li>
       <li><a href="../about">강사 소개</a></li>
     </ul>
     <a class="zsn-cta" href="../subscribe">무료 구독</a>
@@ -440,11 +440,11 @@
         <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
       </div>
       <div class="subcta-actions">
-        <a class="subcta-btn" href="../subscribe.html?from=simulator">✉️ 무료 구독 신청</a>
-        <a class="subcta-btn-ghost" href="../request.html">🎤 강의·상담 문의</a>
+        <a class="subcta-btn" href="/subscribe?from=simulator">✉️ 무료 구독 신청</a>
+        <a class="subcta-btn-ghost" href="/request">🎤 강의·상담 문의</a>
       </div>
     </div>
-    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="/privacy/" style="color:inherit">개인정보 처리방침</a></p>
   </section>
   <!-- SUBSCRIBE_CTA_END -->
 

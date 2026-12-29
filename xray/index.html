@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>은퇴·창업용 인력·상권 X-ray | 국민연금 입퇴사 × 상가 점포 × 실거래·임대료 교차 판독</title>
-<meta name="description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. ① 국민연금 사업장가입자 월별 순증감(일자리 활력) ② 업종별 점포 수·개폐업·경쟁 밀도 ③ 임대료·공실률·상업용 실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 2026년 2분기 서울시 상권분석서비스·한국부동산원 임대동향조사·국민연금공단 빅데이터 실측값 내장, 인증키 없이 3종 API 실시간 조회, 내 조건 입력 시뮬레이터 포함." />
+<meta name="description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. 국민연금 사업장가입자 월별 순증감(일자리 활력), 업종별 점포 수·개폐업, 임대료·공실률·실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 3종 공공데이터 실시간 조회." />
 <meta name="keywords" content="상권분석, 창업, 은퇴 창업, 국민연금 가입 사업장, 입사 퇴사, 소상공인 상가정보, 상권 과밀도, 임대료 부담, 공실률, 상업용 부동산 실거래가, 손익분기, 서울 상권, 공공데이터" />
 <meta name="author" content="서창희 (Changhee Seo)" />
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -21,12 +21,12 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:site_name" content="서창희 공식 홈페이지" />
 <meta property="og:title" content="은퇴·창업용 인력·상권 X-ray" />
-<meta property="og:description" content="일자리(국민연금 입퇴사) · 점포 경쟁(개폐업·점포당 매출) · 임대료(㎡당 월세·공실)를 한 화면에서 교차 판독. 표본 상권 10곳 실측, 3종 공공API 연동, 내 조건 손익분기 시뮬레이터." />
+<meta property="og:description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. 국민연금 사업장가입자 월별 순증감(일자리 활력), 업종별 점포 수·개폐업, 임대료·공실률·실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 3종 공공데이터 실시간 조회." />
 <meta property="og:url" content="https://zuvor.pages.dev/xray/" />
 <meta property="og:image" content="https://zuvor.pages.dev/assets/profile.jpg" />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content="은퇴·창업용 인력·상권 X-ray" />
-<meta name="twitter:description" content="국민연금 입퇴사 × 상가 점포 × 임대료·실거래가 교차 판독" />
+<meta name="twitter:description" content="상권 매출만 보는 창업 분석의 사각지대를 걷어냅니다. 국민연금 사업장가입자 월별 순증감(일자리 활력), 업종별 점포 수·개폐업, 임대료·공실률·실거래가를 교차해 서울 주요 상권 10곳을 🟢/🟡/🔴로 판독합니다. 3종 공공데이터 실시간 조회." />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -263,7 +263,7 @@ dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
         </ul>
       </li>
       <li><a href="../#tools" aria-current="page">도구</a></li>
-      <li><a href="../request.html">강의 신청</a></li>
+      <li><a href="/request">강의 신청</a></li>
       <li><a href="../about">강사 소개</a></li>
     </ul>
     <a class="zsn-cta" href="../subscribe">무료 구독</a>
@@ -457,11 +457,11 @@ dialog::backdrop{background:rgba(6,20,17,.55);backdrop-filter:blur(2px)}
         <span class="subcta-desc">미국장 월~토 07:30 · 국내장 평일 16:30. 노후·연금·절세, 공매·나라장터·상권 데이터도 관심 주제로 고를 수 있습니다. 무료이고 언제든 해지됩니다.</span>
       </div>
       <div class="subcta-actions">
-        <a class="subcta-btn" href="../subscribe.html?from=xray">✉️ 무료 구독 신청</a>
-        <a class="subcta-btn-ghost" href="../request.html">🎤 강의·상담 문의</a>
+        <a class="subcta-btn" href="/subscribe?from=xray">✉️ 무료 구독 신청</a>
+        <a class="subcta-btn-ghost" href="/request">🎤 강의·상담 문의</a>
       </div>
     </div>
-    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="../privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+    <p class="subcta-note">이메일 주소는 뉴스레터 발송에만 사용하고, 해지 요청 시 바로 삭제합니다. <a href="/privacy/" style="color:inherit">개인정보 처리방침</a></p>
   </section>
   <!-- SUBSCRIBE_CTA_END -->
 
