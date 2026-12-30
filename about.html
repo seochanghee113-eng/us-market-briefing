@@ -274,8 +274,8 @@
     .rating-text span { color: var(--muted); }
 
     /* 출연 영상 — 썸네일 카드 */
-    .vid-grid { display: grid; gap: 12px; max-width: 232px; margin: 14px auto 0; }
-    @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; max-width: 524px; } }
+    .vid-grid { display: grid; gap: 12px; width: 68%; max-width: 232px; margin: 14px auto 0; }
+    @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; width: auto; max-width: 524px; } }
     .vid {
       display: flex; flex-direction: column; text-decoration: none; color: var(--text);
       background: var(--quote); border: 1px solid var(--border); border-radius: 14px;
@@ -337,11 +337,11 @@
     .press:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(16,24,40,0.10); transform: translateY(-1px); }
     .press:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .press:hover .press-title { color: var(--accent); }
-    .press-thumb { position: relative; display: block; width: 100%; max-width: 220px; justify-self: center; aspect-ratio: 3 / 2; overflow: hidden; background: #dde3ec; }
+    .press-thumb { position: relative; display: block; width: 68%; max-width: 220px; justify-self: center; aspect-ratio: 3 / 2; overflow: hidden; background: #dde3ec; }
     @media (prefers-color-scheme: dark) { .press-thumb { background: #1e2633; } }
     .press-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
     .press:hover .press-thumb img { transform: scale(1.03); }
-    @media (min-width: 620px) { .press-thumb { max-width: none; justify-self: stretch; aspect-ratio: auto; min-height: 0; } }
+    @media (min-width: 620px) { .press-thumb { width: 100%; max-width: none; justify-self: stretch; aspect-ratio: auto; min-height: 0; } }
     .press-body { display: block; padding: 13px 15px 13px; min-width: 0; }
     .press-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; flex-wrap: wrap; }
     .press-media { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
