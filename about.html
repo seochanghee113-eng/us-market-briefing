@@ -274,8 +274,8 @@
     .rating-text span { color: var(--muted); }
 
     /* 출연 영상 — 썸네일 카드 */
-    .vid-grid { display: grid; gap: 12px; margin-top: 14px; }
-    @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; } }
+    .vid-grid { display: grid; gap: 12px; max-width: 232px; margin: 14px auto 0; }
+    @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; max-width: 524px; } }
     .vid {
       display: flex; flex-direction: column; text-decoration: none; color: var(--text);
       background: var(--quote); border: 1px solid var(--border); border-radius: 14px;
@@ -293,25 +293,25 @@
     .vid-play {
       position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
       display: inline-flex; align-items: center; justify-content: center;
-      width: 48px; height: 48px; border-radius: 50%; padding-left: 3px;
-      background: rgba(15,23,42,0.62); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+      width: 32px; height: 32px; border-radius: 50%; padding-left: 2px;
+      background: rgba(15,23,42,0.62); color: #fff; font-size: 11px; font-weight: 800; line-height: 1;
       box-shadow: 0 2px 10px rgba(0,0,0,0.28); pointer-events: none;
       transition: background-color .15s ease, transform .15s ease;
     }
     .vid:hover .vid-play { background: var(--accent); transform: translate(-50%, -50%) scale(1.08); }
     @media (prefers-color-scheme: dark) { .vid:hover .vid-play { color: #0f131a; } }
     .vid-dur {
-      position: absolute; right: 8px; bottom: 8px;
+      position: absolute; right: 6px; bottom: 6px;
       background: rgba(15,23,42,0.84); color: #fff;
-      font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .2px;
-      padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; pointer-events: none;
+      font-size: 10px; font-weight: 700; line-height: 1.4; letter-spacing: .2px;
+      padding: 1px 5px; border-radius: 5px; font-variant-numeric: tabular-nums; pointer-events: none;
     }
-    .vid-body { display: flex; flex-direction: column; gap: 6px; padding: 11px 13px 13px; flex: 1 1 auto; min-width: 0; }
+    .vid-body { display: flex; flex-direction: column; gap: 5px; padding: 9px 11px 11px; flex: 1 1 auto; min-width: 0; }
     .vid-series {
-      align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .2px;
-      color: var(--accent); background: var(--navy-soft); border-radius: 999px; padding: 1px 8px;
+      align-self: flex-start; font-size: 10px; font-weight: 800; letter-spacing: .2px;
+      color: var(--accent); background: var(--navy-soft); border-radius: 999px; padding: 1px 7px;
     }
-    .vid-title { display: block; font-size: 14px; font-weight: 800; line-height: 1.48; word-break: keep-all; text-wrap: balance; }
+    .vid-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.45; word-break: keep-all; text-wrap: balance; }
     .vid:hover .vid-title { color: var(--accent); }
     .vid-channel {
       display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
@@ -333,15 +333,15 @@
       border-radius: 14px; overflow: hidden;
       transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
-    @media (min-width: 620px) { .press { grid-template-columns: 236px minmax(0, 1fr); } }
+    @media (min-width: 620px) { .press { grid-template-columns: 158px minmax(0, 1fr); } }
     .press:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(16,24,40,0.10); transform: translateY(-1px); }
     .press:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .press:hover .press-title { color: var(--accent); }
-    .press-thumb { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #dde3ec; }
+    .press-thumb { position: relative; display: block; width: 100%; max-width: 220px; justify-self: center; aspect-ratio: 3 / 2; overflow: hidden; background: #dde3ec; }
     @media (prefers-color-scheme: dark) { .press-thumb { background: #1e2633; } }
     .press-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
     .press:hover .press-thumb img { transform: scale(1.03); }
-    @media (min-width: 620px) { .press-thumb { aspect-ratio: auto; min-height: 170px; } }
+    @media (min-width: 620px) { .press-thumb { max-width: none; justify-self: stretch; aspect-ratio: auto; min-height: 0; } }
     .press-body { display: block; padding: 13px 15px 13px; min-width: 0; }
     .press-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; flex-wrap: wrap; }
     .press-media { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
