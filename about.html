@@ -273,26 +273,46 @@
     .rating-text strong { display: block; font-size: 13px; }
     .rating-text span { color: var(--muted); }
 
-    /* 출연 영상 */
-    .vid-grid { display: grid; gap: 10px; margin-top: 14px; }
+    /* 출연 영상 — 썸네일 카드 */
+    .vid-grid { display: grid; gap: 12px; margin-top: 14px; }
     @media (min-width: 620px) { .vid-grid { grid-template-columns: 1fr 1fr; } }
     .vid {
-      display: block; text-decoration: none; color: var(--text);
+      display: flex; flex-direction: column; text-decoration: none; color: var(--text);
       background: var(--quote); border: 1px solid var(--border); border-radius: 14px;
-      padding: 13px 15px 12px;
+      overflow: hidden;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
-    .vid:hover { border-color: var(--accent); }
-    .vid:hover .vid-title { color: var(--accent); }
-    .vid-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
+    .vid:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(16,24,40,0.10); transform: translateY(-1px); }
+    .vid:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .vid-thumb {
+      position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #0f172a;
+    }
+    .vid-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    .vid:hover .vid-thumb img { transform: scale(1.03); }
     .vid-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
       display: inline-flex; align-items: center; justify-content: center;
-      width: 22px; height: 22px; border-radius: 50%; flex: 0 0 auto;
-      background: var(--accent); color: #fff; font-size: 9px; font-weight: 800;
+      width: 48px; height: 48px; border-radius: 50%; padding-left: 3px;
+      background: rgba(15,23,42,0.62); color: #fff; font-size: 16px; font-weight: 800; line-height: 1;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.28); pointer-events: none;
+      transition: background-color .15s ease, transform .15s ease;
     }
-    @media (prefers-color-scheme: dark) { .vid-play { color: #0f131a; } }
-    .vid-series { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .2px; }
-    .vid-dur { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .vid-title { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.5; word-break: keep-all; }
+    .vid:hover .vid-play { background: var(--accent); transform: translate(-50%, -50%) scale(1.08); }
+    @media (prefers-color-scheme: dark) { .vid:hover .vid-play { color: #0f131a; } }
+    .vid-dur {
+      position: absolute; right: 8px; bottom: 8px;
+      background: rgba(15,23,42,0.84); color: #fff;
+      font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .2px;
+      padding: 2px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; pointer-events: none;
+    }
+    .vid-body { display: flex; flex-direction: column; gap: 6px; padding: 11px 13px 13px; flex: 1 1 auto; min-width: 0; }
+    .vid-series {
+      align-self: flex-start; font-size: 10.5px; font-weight: 800; letter-spacing: .2px;
+      color: var(--accent); background: var(--navy-soft); border-radius: 999px; padding: 1px 8px;
+    }
+    .vid-title { display: block; font-size: 14px; font-weight: 800; line-height: 1.48; word-break: keep-all; text-wrap: balance; }
+    .vid:hover .vid-title { color: var(--accent); }
     .vid-channel {
       display: inline-flex; align-items: center; gap: 7px; margin-top: 12px;
       font-size: 12.5px; font-weight: 700; text-decoration: none;
@@ -308,12 +328,21 @@
       font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .3px;
     }
     .press {
-      display: block; text-decoration: none; color: var(--text); margin-top: 10px;
+      display: grid; grid-template-columns: 1fr; text-decoration: none; color: var(--text); margin-top: 10px;
       background: var(--quote); border: 1px solid var(--border); border-left: 3px solid var(--accent);
-      border-radius: 14px; padding: 13px 15px 13px;
+      border-radius: 14px; overflow: hidden;
+      transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
     }
-    .press:hover { border-color: var(--accent); }
+    @media (min-width: 620px) { .press { grid-template-columns: 236px minmax(0, 1fr); } }
+    .press:hover { border-color: var(--accent); box-shadow: 0 8px 20px rgba(16,24,40,0.10); transform: translateY(-1px); }
+    .press:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .press:hover .press-title { color: var(--accent); }
+    .press-thumb { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: #dde3ec; }
+    @media (prefers-color-scheme: dark) { .press-thumb { background: #1e2633; } }
+    .press-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+    .press:hover .press-thumb img { transform: scale(1.03); }
+    @media (min-width: 620px) { .press-thumb { aspect-ratio: auto; min-height: 170px; } }
+    .press-body { display: block; padding: 13px 15px 13px; min-width: 0; }
     .press-top { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; flex-wrap: wrap; }
     .press-media { font-size: 10.5px; font-weight: 800; color: var(--accent); letter-spacing: .2px; }
     .press-date { margin-left: auto; font-size: 10.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -588,21 +617,21 @@
     <h2 id="about-videos"><span class="h-emoji">📺</span> 출연 영상 · 언론 인터뷰</h2>
     <p class="lede">국민연금공단 중앙노후준비지원센터 공식 유튜브 <strong>[재무의참견]</strong> 시리즈에 출연했습니다. 실제 상담 사례를 숫자로 풀어낸 4편입니다.</p>
     <div class="vid-grid">
-      <a class="vid" href="https://www.youtube.com/watch?v=zM66KypptTs" target="_blank" rel="noopener">
-        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 1편</span><span class="vid-dur">10:59</span></span>
-        <span class="vid-title">연금만으로 부족한 생활비, '이것'으로 채우세요</span>
-      </a>
-      <a class="vid" href="https://www.youtube.com/watch?v=oEp7dyqCeYw" target="_blank" rel="noopener">
-        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 2편</span><span class="vid-dur">11:28</span></span>
-        <span class="vid-title">총 자산 5억 6천, 노후에 충분할까요?</span>
+      <a class="vid" href="https://www.youtube.com/watch?v=eroWaMv537o" target="_blank" rel="noopener">
+        <span class="vid-thumb"><img src="./assets/about/video-eroWaMv537o.webp" alt="사회초년생 재무 처방 — 월급 250으로 유럽여행 vs 대출 갚기 ([재무의참견] 1편 썸네일)" width="800" height="450" loading="lazy" decoding="async" /><span class="vid-play" aria-hidden="true">▶</span><span class="vid-dur">12:16</span></span>
+        <span class="vid-body"><span class="vid-series">[재무의참견] 1편</span><span class="vid-title">월급 250 그대로 매달 40만 원 더 저축하고 유럽여행 가는 법</span></span>
       </a>
       <a class="vid" href="https://www.youtube.com/watch?v=s0S94KmpAVI" target="_blank" rel="noopener">
-        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 3편</span><span class="vid-dur">14:08</span></span>
-        <span class="vid-title">노후 생활비 월 210만 원, 대출 갚고 자녀 지원하면서 가능할까요?</span>
+        <span class="vid-thumb"><img src="./assets/about/video-s0S94KmpAVI.webp" alt="중장년 노후 처방 — 대출 2.9억과 딸 독립자금, 노후 월 210만 원 가능할까? ([재무의참견] 2편 썸네일)" width="800" height="450" loading="lazy" decoding="async" /><span class="vid-play" aria-hidden="true">▶</span><span class="vid-dur">14:08</span></span>
+        <span class="vid-body"><span class="vid-series">[재무의참견] 2편</span><span class="vid-title">노후 생활비 월 210만 원, 대출 갚고 자녀 지원하면서 가능할까요?</span></span>
       </a>
-      <a class="vid" href="https://www.youtube.com/watch?v=eroWaMv537o" target="_blank" rel="noopener">
-        <span class="vid-top"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-series">[재무의참견] 4편</span><span class="vid-dur">12:16</span></span>
-        <span class="vid-title">월급 250 그대로 매달 40만 원 더 저축하고 유럽여행 가는 법</span>
+      <a class="vid" href="https://www.youtube.com/watch?v=oEp7dyqCeYw" target="_blank" rel="noopener">
+        <span class="vid-thumb"><img src="./assets/about/video-oEp7dyqCeYw.webp" alt="은퇴 준비 자산 처방 — 총 자산 5억 6천, 노후에 충분할까요? ([재무의참견] 3편 썸네일)" width="800" height="450" loading="lazy" decoding="async" /><span class="vid-play" aria-hidden="true">▶</span><span class="vid-dur">11:28</span></span>
+        <span class="vid-body"><span class="vid-series">[재무의참견] 3편</span><span class="vid-title">총 자산 5억 6천, 노후에 충분할까요?</span></span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=zM66KypptTs" target="_blank" rel="noopener">
+        <span class="vid-thumb"><img src="./assets/about/video-zM66KypptTs.webp" alt="연금 적자 긴급 처방 — 연금만으로 부족한 생활비, '이것'으로 채우세요 ([재무의참견] 4편 썸네일)" width="800" height="450" loading="lazy" decoding="async" /><span class="vid-play" aria-hidden="true">▶</span><span class="vid-dur">10:59</span></span>
+        <span class="vid-body"><span class="vid-series">[재무의참견] 4편</span><span class="vid-title">연금만으로 부족한 생활비, '이것'으로 채우세요</span></span>
       </a>
     </div>
     <a class="vid-channel" href="https://www.youtube.com/@CSA_nps" target="_blank" rel="noopener">📺 중앙노후준비지원센터 공식 채널 @CSA_nps <span aria-hidden="true">↗</span></a>
@@ -611,10 +640,13 @@
     <div class="press-label">🗞 언론 인터뷰</div>
     <p class="lede" style="margin-top:8px">브라보 마이 라이프가 국민연금공단 중앙노후준비지원센터와 함께 연재한 <strong>[국민연금 노후설계]</strong> 기획에서 제 인터뷰가 실렸습니다.</p>
     <a class="press" href="https://bravo.etoday.co.kr/view/atc_view/19941" target="_blank" rel="noopener noreferrer">
-      <span class="press-top"><span class="press-media">브라보 마이 라이프 · 국민연금 노후설계 ⑧</span><span class="press-date">2026.09.02</span></span>
-      <span class="press-title">“하반신마비 겪고 건강의 중요성 깨달았죠”</span>
-      <span class="press-sum">두 차례 허리디스크 파열과 재활 경험, ‘상상 속 나’와 ‘현실의 나’ 사이의 간극을 메우는 건강관리, 하체 근력과 ‘신호등 걷기’ 점검법을 이야기했습니다.</span>
-      <span class="press-more">기사 원문 보기 <span aria-hidden="true">↗</span></span>
+      <span class="press-thumb"><img src="./assets/about/press-bravo-19941.webp" alt="브라보 마이 라이프와 인터뷰 중인 서창희 노후준비강사" width="800" height="533" loading="lazy" decoding="async" /></span>
+      <span class="press-body">
+        <span class="press-top"><span class="press-media">브라보 마이 라이프 · 국민연금 노후설계 ⑧</span><span class="press-date">2026.09.02</span></span>
+        <span class="press-title">“하반신마비 겪고 건강의 중요성 깨달았죠”</span>
+        <span class="press-sum">두 차례 허리디스크 파열과 재활 경험, ‘상상 속 나’와 ‘현실의 나’ 사이의 간극을 메우는 건강관리, 하체 근력과 ‘신호등 걷기’ 점검법을 이야기했습니다.</span>
+        <span class="press-more">기사 원문 보기 <span aria-hidden="true">↗</span></span>
+      </span>
     </a>
   </section>
 
