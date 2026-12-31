@@ -805,5 +805,33 @@
   </footer>
 </div>
 
+<!-- EN-ONLY VISITOR COUNTER: 내부 집계 전용(화면 위젯 없음), 한국어 메인(zuvor-usmarket)과 별도 네임스페이스 -->
+<script>
+(function () {
+  if (navigator.webdriver) return;
+  var NS = 'zuvor-en-guide';
+  var BASE = 'https://abacus.jasoncameron.dev/';
+  function fmtDate(d) {
+    try {
+      return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(d);
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  var today = fmtDate(new Date());
+  var key = 'zuvor-en-visit-' + today;
+  var seen = false;
+  try { seen = window.localStorage.getItem(key) === '1'; } catch (e) {}
+  if (seen) return;
+  try { window.localStorage.setItem(key, '1'); } catch (e) {}
+  var dayKey = 'd' + today.replace(/-/g, '');
+  var opts = { cache: 'no-store', mode: 'cors' };
+  fetch(BASE + 'hit/' + NS + '/' + dayKey, opts).then(function (r) { return r.text(); }).catch(function () {});
+  fetch(BASE + 'hit/' + NS + '/total', opts).then(function (r) { return r.text(); }).catch(function () {});
+})();
+</script>
+
 </body>
 </html>
