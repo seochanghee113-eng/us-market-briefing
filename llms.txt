@@ -151,6 +151,7 @@
 
 ## 사이트 구조
 - 메인 페이지: https://zuvor.pages.dev/
+- English Guide (for foreigners & expats in Korea): https://zuvor.pages.dev/en/ (영어 전용 가이드 — 2026~2027년 국민연금 외국인 반환일시금·가입·보험료율 9.5%→10%, 건강보험 6개월 의무가입·7.19% 동결·장기요양 0.9994%, 외국인 근로자 단일세율 19%→21%·연말정산, 공식 링크·FAQ. `html lang="en"`, FAQPage·Article JSON-LD)
 - 아카이브(지난 리포트 전체 보기·검색): https://zuvor.pages.dev/archive/ (전체 101건을 제목·키워드로 검색, 카테고리 전체/미국장/국내장/칼럼/도구 필터, 날짜별 아카이브. 메인 페이지의 `지난 리포트 전체 보기`·`키워드 검색`·`날짜별 아카이브` 버튼이 이 페이지로 연결된다. 데이터는 `archive/index.html`의 `DATA` 하나로 검색 목록·칩 개수·날짜별 목록이 함께 갱신된다)
 - 무료 구독 페이지: https://zuvor.pages.dev/subscribe (이메일 + 관심 주제 3종 선택 → `[구독신청]` 제목으로 접수, 메인 `#subscribe` 섹션과 각 페이지 하단 CTA 배너에서 연결)
 - 개인정보 처리방침: https://zuvor.pages.dev/privacy
