@@ -30,7 +30,7 @@ except ImportError:
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = (sorted(glob.glob(os.path.join(ROOT, 'posts/*.html'))) +
-           sorted(glob.glob(os.path.join(ROOT, 'daily/2026-*.html'))) +
+           sorted(glob.glob(os.path.join(ROOT, 'daily/20*.html'))) +
            sorted(glob.glob(os.path.join(ROOT, 'articles/*.html'))) +
            [os.path.join(ROOT, 'index.html')])
 
