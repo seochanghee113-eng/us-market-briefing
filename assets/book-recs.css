@@ -102,6 +102,15 @@
   word-break: keep-all;
 }
 
+/* 표지 이미지(image URL)가 등록된 책에만 표시된다 (coupang-books.js) */
+.bookrec-thumb {
+  display: block;
+  width: 54px;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 7px;
+}
+
 @media (max-width: 520px) {
   .bookrec { margin: 22px 0 4px; padding: 17px 16px 13px; border-radius: 16px; }
   .bookrec-grid { grid-template-columns: 1fr; }
