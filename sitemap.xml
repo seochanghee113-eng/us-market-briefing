@@ -32,9 +32,15 @@
   </url>
   <url>
     <loc>https://zuvor.pages.dev/daily/</loc>
-    <lastmod>2027-01-02</lastmod>
+    <lastmod>2027-01-03</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://zuvor.pages.dev/daily/2027-01-03-iran-strike-vahidi</loc>
+    <lastmod>2027-01-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://zuvor.pages.dev/daily/2027-01-02-us-treasury-yearend-shock</loc>
